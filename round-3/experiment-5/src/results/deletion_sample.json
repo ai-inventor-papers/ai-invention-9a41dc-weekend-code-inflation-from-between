@@ -1,0 +1,56 @@
+{
+  "absent_count_k": 5,
+  "audit_n": 200,
+  "batch_A_absent_ids": null,
+  "batch_A_ids_sha256": "ec2b6858682fef70629f16183695ff27323326ff00c45ef48b8834ef82564519",
+  "batch_A_total": 98,
+  "batch_B_absent_ids": null,
+  "batch_B_ids_sha256": "23e188e9e1f0f81004dac114ea1117f2beccd729f1c564b9885efd7797223265",
+  "batch_B_total": 97,
+  "batch_method": "filter_total",
+  "batch_tA": 98,
+  "batch_tB": 97,
+  "binomial_exact_95pct_interval": {
+    "L": 0,
+    "U": 7,
+    "coverage_of_integer_interval": 0.9859019833169893,
+    "method": "scipy.stats.binom.ppf(0.025/0.975, n=200, p_ref=0.0156303158) computed at runtime"
+  },
+  "binomial_tails": {
+    "P_K_ge_k": 0.2051346305389323,
+    "P_K_le_k": 0.9044584069288768,
+    "pmf_at_k": 0.10959303746780956
+  },
+  "direction_rough_band": [
+    0,
+    9
+  ],
+  "expected_absent_count": 3.126063153424651,
+  "hypergeom_exact_95pct_interval": {
+    "L": 0,
+    "U": 7,
+    "coverage_of_integer_interval": 0.9859248775543671,
+    "method": "scipy.stats.hypergeom.ppf(0.025/0.975, M=D, n=deleted_ref, N=200) computed at runtime"
+  },
+  "hypergeom_tails": {
+    "P_K_ge_k": 0.20509698984213087,
+    "P_K_le_k": 0.9045079124334229,
+    "pmf_at_k": 0.10960490227601213
+  },
+  "ids_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+  "interval_contains_k": true,
+  "k": 5,
+  "k_a": 2,
+  "k_b": 3,
+  "k_in_0_to_200": true,
+  "observed_absent_share": 0.025,
+  "observed_minus_reference_share": 0.009369684232876745,
+  "reference_deleted_count": 6478,
+  "reference_deleted_share_p_ref": 0.015630315767123256,
+  "returned_total": 195,
+  "rough_band_contains_k": true,
+  "sample_family": "dependency parser-audit SHA-ordered Ids (single-body-revision subset, 194,770 of 414,451 dump questions)",
+  "sample_gate": true,
+  "seed": 20261229,
+  "subset_restriction": "the 200 Ids are single-body-revision questions only (194,770/414,451 = 0.469947 of the dump); k tests that subset's absence rate, not a fresh uniform sample"
+}

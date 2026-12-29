@@ -1,0 +1,23 @@
+{
+  "conflict": false,
+  "creation_dates": [],
+  "details_items_count": null,
+  "diagnostic_p3_total": 0,
+  "excluded_per_epoch": {
+    "1711927986": 0,
+    "1712358659": 0,
+    "1712423280": 0,
+    "1712475834": 0
+  },
+  "excluded_totals_per_epoch": {
+    "1711927986": 407973,
+    "1712358659": 408122,
+    "1712423280": 408136,
+    "1712475834": 408150
+  },
+  "ids": [
+    1000000001,
+    1000000010
+  ],
+  "inside_cutoff_ids": []
+}

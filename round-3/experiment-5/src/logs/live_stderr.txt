@@ -1,0 +1,5 @@
+2026-12-29T22:07:41+00:00 | INFO     | live run start mode=live snapshot_date=2026-12-29 diagnostics=True outdir=results
+2026-12-29T22:07:41+00:00 | INFO     | dependency integrity: ok=True problems=[]
+2026-12-29T22:07:47+00:00 | INFO     | live run complete elapsed_s=6.142 verdict=supported reason=all_gates_pass rule_step=rule_6_supported
+2026-12-29T22:07:47+00:00 | INFO     | totals observed=[407973, 408122, 408136, 408150] reference={'1711927986': 407973, '1712358659': 408122, '1712423280': 408136, '1712475834': 408150} requests_made=19 retries=0 quota_remaining_first=176 last=159
+2026-12-29T22:07:47+00:00 | INFO     | support files written to results and metadata_core.json ready for writer prose + --finalize

@@ -1,0 +1,22 @@
+{
+  "type": "waterfall",
+  "title": "How the April 2024 data dump reaches the current Ask Ubuntu count",
+  "show_title": true,
+  "xlabel": "Questions (count)",
+  "orient": "h",
+  "annotate": true,
+  "fmt": ",.0f",
+  "totals": [0, 3],
+  "categories": [
+    "April 2024 data dump",
+    "Missing from current count",
+    "Newer questions added",
+    "Current count on 29 Dec 2026"
+  ],
+  "series": [
+    {
+      "label": "Ask Ubuntu questions",
+      "values": [414451, -6478, 177, 408150]
+    }
+  ]
+}

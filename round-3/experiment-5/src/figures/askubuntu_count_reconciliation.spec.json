@@ -1,0 +1,21 @@
+{
+  "type": "barh",
+  "title": "Ask Ubuntu question counts: pinned dump versus live todate census",
+  "xlabel": "Questions (integer count)",
+  "annotate": true,
+  "fmt": ",.0f",
+  "highlight": ["Live todate C"],
+  "categories": [
+    "Pinned dump D",
+    "Live todate E0",
+    "Live todate E1",
+    "Live todate E2",
+    "Live todate C"
+  ],
+  "series": [
+    {
+      "label": "Question count",
+      "values": [414451, 407973, 408122, 408136, 408150]
+    }
+  ]
+}

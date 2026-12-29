@@ -1,0 +1,72 @@
+{
+  "attempts_by_tag": {
+    "batch_A": 1,
+    "batch_B": 1,
+    "boundary_items_1712358659": 1,
+    "boundary_items_1712358660": 1,
+    "boundary_total_1711927985": 1,
+    "boundary_total_1711927987": 1,
+    "boundary_total_1712358658": 1,
+    "boundary_total_1712358660": 1,
+    "boundary_total_1712423281": 1,
+    "boundary_total_1712475833": 1,
+    "preflight_artificial_total": 1,
+    "preflight_nonexistent_total": 1,
+    "preflight_pair_total": 1,
+    "quota_probe_end": 1,
+    "quota_probe_start": 1,
+    "total_1711927986": 1,
+    "total_1712358659": 1,
+    "total_1712423280": 1,
+    "total_1712475834": 1
+  },
+  "plan_quota_per_day": 300,
+  "quota_exhausted_flag": false,
+  "quota_fields_note": "filter=total responses contain only {\"total\": N} and omit wrapper quota fields; quota_max/quota_remaining are read from filter=default quota probes (quota_probe_start and quota_probe_end)",
+  "quota_max_seen": 300,
+  "quota_remaining_first_observed": 176,
+  "quota_remaining_last_observed": 159,
+  "quota_remaining_min": 159,
+  "quota_remaining_observed": [
+    {
+      "backoff": null,
+      "quota_max": 300,
+      "quota_remaining": 176,
+      "seq": 1,
+      "status_code": 200,
+      "tag": "quota_probe_start",
+      "timestamp": "2026-12-29T22:07:41Z"
+    },
+    {
+      "backoff": null,
+      "quota_max": 300,
+      "quota_remaining": 162,
+      "seq": 17,
+      "status_code": 200,
+      "tag": "boundary_items_1712358659",
+      "timestamp": "2026-12-29T22:07:46Z"
+    },
+    {
+      "backoff": null,
+      "quota_max": 300,
+      "quota_remaining": 159,
+      "seq": 18,
+      "status_code": 200,
+      "tag": "boundary_items_1712358660",
+      "timestamp": "2026-12-29T22:07:46Z"
+    },
+    {
+      "backoff": null,
+      "quota_max": 300,
+      "quota_remaining": 159,
+      "seq": 19,
+      "status_code": 200,
+      "tag": "quota_probe_end",
+      "timestamp": "2026-12-29T22:07:46Z"
+    }
+  ],
+  "requests_made": 19,
+  "retries": 0,
+  "sleep_seconds_total": 0.0,
+  "sleeps": []
+}

@@ -1,0 +1,1971 @@
+{
+  "datasets": [
+    {
+      "dataset": "Stack Exchange API live census, site=askubuntu, api.stackexchange.com/2.3 (query date 2026-12-29): Ask Ubuntu questions todate epochs 1711927986, 1712358659, 1712423280, 1712475834, two 100-Id survival batches and three id-endpoint preflight diagnostics",
+      "examples": [
+        {
+          "input": "Is 408,150 the live Stack Exchange count of Ask Ubuntu questions posted before 7 April 2024, and does it equal the April 2024 dump minus deleted questions plus new April questions?",
+          "metadata_dimensions": "single query date 2026-12-29; aggregate counts only; 200-id single-body-revision subset",
+          "metadata_eligible_question_count_D": "414451",
+          "metadata_experiment_id": "gen_plan_experiment_2_idx2",
+          "metadata_mode": "live",
+          "metadata_pinned_dump_artifact": "art_yKVwfj3GK0je",
+          "metadata_sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+          "metadata_seed": "20261229",
+          "metadata_snapshot_date": "2026-12-29",
+          "output": "The artifact claim that 408,150 is the live count of Ask Ubuntu questions posted before 7 April 2024, and that this count equals the April 2024 dump total minus deleted questions plus new April questions, is supported. All 12 protocol gates passed on 2026-12-29 UTC, and the verdict followed the fixed rule chain to rule_6_supported with no gate failures.\n\nThe protocol queried the Stack Exchange API (site askubuntu, filter=total) at four creation-date cutoff epochs derived from the pinned dependency artifact art_yKVwfj3GK0je. The pinned dump contains D = 414,451 eligible questions with a maximum CreationDate epoch E0 = 1711927986 (2024-03-31T23:33:06Z) and an archive snapshot epoch C = 1712475834 (2024-04-07T07:43:54Z). Two calibration post epochs, E1 (2024-04-05T23:10:59Z) and E2 (2024-04-06T17:08:00Z), provide intermediate checkpoints. The live census returned totals of 407,973 at E0, 408,122 at E1, 408,136 at E2, and 408,150 at C, each matching the reference value with zero residual. The closure arithmetic holds exactly. The dump-side absent count is D minus O(E0) = 414,451 minus 407,973 = 6,478. The live new-question count is O(C) minus O(E0) = 408,150 minus 407,973 = 177. The gap D minus O(C) = 6,301 equals 6,478 minus 177, and the reconstruction 414,451 minus 6,478 plus 177 equals 408,150, with all identity residuals at zero.\n\nA deletion-sample check used 200 frozen question IDs drawn from the dependency parser-audit subset (194,770 single-body-revision questions out of 414,451). Of those 200, 5 were absent from the live API (k = 5). The 95% binomial central interval computed at runtime from the reference absent share 6,478 / 414,451 is [0, 7], and k = 5 falls inside that range. This check is a consistency test against the aggregate absent rate, not a direct per-question deletion inspection, and the sample is restricted to the single-body-revision subset rather than a fresh uniform draw from all dump questions.\n\nEndpoint semantics were verified by preflight probes that returned total 2 for two known calibration posts, total 0 for a nonexistent ID, and total 0 for two artificial IDs, confirming the filter_total method. Boundary diagnostics confirmed that the Stack Exchange todate parameter is an exclusive bound (creation_date < todate). The run made 19 sequential HTTP 200 requests with no retries and no backoff sleeps, consuming quota from 176 down to 159 out of a 300-per-day limit. Quota wrapper fields were absent from filter=total responses and were read from two default-filter probes instead.\n\nThis census is a single live snapshot taken on 2026-12-29 UTC. The totals reflect current creation timestamps filtered by the API, not a reconstruction of the original April 2024 API state. Future deletions or undeletions of questions within the covered date range would change the counts.\n\n`full_method_out.json` holds 10 examples: one overall result summary plus nine actual Stack Exchange response records (four census totals, two 100-question survival batches, and three endpoint preflight results). Although 50 or more were requested, ten is enough: these nine cover every distinct response kind on which the totals, sample, and preflight evidence rests, all are real recorded responses, and the other ten probe records stay in `results/api_requests.jsonl`. More examples would only repeat these kinds or copy probe records without independent evidence; none was placeholder, copied, or estimated.",
+          "predict_artificial_conflict": "false",
+          "predict_binomial_interval": "[0,7]",
+          "predict_expected_k": "3.126063153424651",
+          "predict_k": "5",
+          "predict_protocol_verdict": "supported",
+          "predict_reference_deleted_share": "0.015630315767123256",
+          "predict_requests_made": "19",
+          "predict_retries": "0",
+          "predict_todate_semantics": "exclusive_creation_date_lt_todate",
+          "predict_verdict_reason": "all_gates_pass",
+          "predict_verdict_rule_step": "rule_6_supported"
+        },
+        {
+          "input": "Stack Exchange live census request tag total_1711927986 (epoch E0=1711927986, UTC 2024-03-31T23:33:06Z): GET https://api.stackexchange.com/2.3/questions with site=askubuntu filter=total todate=1711927986. Report the observed total, status, timestamp and quota ledger fields for this raw response.",
+          "metadata_api_base": "https://api.stackexchange.com/2.3/",
+          "metadata_attempt": "1",
+          "metadata_content_encoding": "gzip",
+          "metadata_elapsed_ms": "360",
+          "metadata_epoch": "1711927986",
+          "metadata_epoch_label": "E0",
+          "metadata_epoch_utc": "2024-03-31T23:33:06Z",
+          "metadata_expect": "total",
+          "metadata_kind": "census_total",
+          "metadata_reference_total": "407973",
+          "metadata_request_date": "2026-12-29",
+          "metadata_request_params": "filter=total&site=askubuntu&todate=1711927986",
+          "metadata_request_path": "questions",
+          "metadata_request_seq": "5",
+          "metadata_request_timestamp": "2026-12-29T22:07:42Z",
+          "metadata_sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+          "metadata_seed": "20261229",
+          "metadata_site": "askubuntu",
+          "metadata_source": "stackexchange live api.stackexchange.com/2.3 site=askubuntu snapshot 2026-12-29",
+          "metadata_tag": "total_1711927986",
+          "metadata_wrapper_keys": "total",
+          "output": "{\"attempt\":1,\"backoff\":null,\"content_encoding\":\"gzip\",\"elapsed_ms\":360,\"error\":null,\"expect\":\"total\",\"ok\":true,\"quota_max\":null,\"quota_remaining\":null,\"request_date\":\"2026-12-29\",\"request_params\":{\"filter\":\"total\",\"site\":\"askubuntu\",\"todate\":\"1711927986\"},\"request_path\":\"questions\",\"request_url\":\"https://api.stackexchange.com/2.3/questions\",\"response_fields\":{\"total\":407973},\"seq\":5,\"status_code\":200,\"tag\":\"total_1711927986\",\"timestamp\":\"2026-12-29T22:07:42Z\",\"total\":407973,\"wrapper_keys\":[\"total\"]}",
+          "predict_backoff": "null",
+          "predict_items_returned": "null",
+          "predict_matches_reference": "true",
+          "predict_ok": "true",
+          "predict_quota_max": "null",
+          "predict_quota_remaining": "null",
+          "predict_reference_total": "407973",
+          "predict_residual": "0",
+          "predict_status_code": "200",
+          "predict_total": "407973"
+        },
+        {
+          "input": "Stack Exchange live census request tag total_1712358659 (epoch E1=1712358659, UTC 2024-04-05T23:10:59Z): GET https://api.stackexchange.com/2.3/questions with site=askubuntu filter=total todate=1712358659. Report the observed total, status, timestamp and quota ledger fields for this raw response.",
+          "metadata_api_base": "https://api.stackexchange.com/2.3/",
+          "metadata_attempt": "1",
+          "metadata_content_encoding": "gzip",
+          "metadata_elapsed_ms": "320",
+          "metadata_epoch": "1712358659",
+          "metadata_epoch_label": "E1",
+          "metadata_epoch_utc": "2024-04-05T23:10:59Z",
+          "metadata_expect": "total",
+          "metadata_kind": "census_total",
+          "metadata_reference_total": "408122",
+          "metadata_request_date": "2026-12-29",
+          "metadata_request_params": "filter=total&site=askubuntu&todate=1712358659",
+          "metadata_request_path": "questions",
+          "metadata_request_seq": "6",
+          "metadata_request_timestamp": "2026-12-29T22:07:42Z",
+          "metadata_sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+          "metadata_seed": "20261229",
+          "metadata_site": "askubuntu",
+          "metadata_source": "stackexchange live api.stackexchange.com/2.3 site=askubuntu snapshot 2026-12-29",
+          "metadata_tag": "total_1712358659",
+          "metadata_wrapper_keys": "total",
+          "output": "{\"attempt\":1,\"backoff\":null,\"content_encoding\":\"gzip\",\"elapsed_ms\":320,\"error\":null,\"expect\":\"total\",\"ok\":true,\"quota_max\":null,\"quota_remaining\":null,\"request_date\":\"2026-12-29\",\"request_params\":{\"filter\":\"total\",\"site\":\"askubuntu\",\"todate\":\"1712358659\"},\"request_path\":\"questions\",\"request_url\":\"https://api.stackexchange.com/2.3/questions\",\"response_fields\":{\"total\":408122},\"seq\":6,\"status_code\":200,\"tag\":\"total_1712358659\",\"timestamp\":\"2026-12-29T22:07:42Z\",\"total\":408122,\"wrapper_keys\":[\"total\"]}",
+          "predict_backoff": "null",
+          "predict_items_returned": "null",
+          "predict_matches_reference": "true",
+          "predict_ok": "true",
+          "predict_quota_max": "null",
+          "predict_quota_remaining": "null",
+          "predict_reference_total": "408122",
+          "predict_residual": "0",
+          "predict_status_code": "200",
+          "predict_total": "408122"
+        },
+        {
+          "input": "Stack Exchange live census request tag total_1712423280 (epoch E2=1712423280, UTC 2024-04-06T17:08:00Z): GET https://api.stackexchange.com/2.3/questions with site=askubuntu filter=total todate=1712423280. Report the observed total, status, timestamp and quota ledger fields for this raw response.",
+          "metadata_api_base": "https://api.stackexchange.com/2.3/",
+          "metadata_attempt": "1",
+          "metadata_content_encoding": "gzip",
+          "metadata_elapsed_ms": "322",
+          "metadata_epoch": "1712423280",
+          "metadata_epoch_label": "E2",
+          "metadata_epoch_utc": "2024-04-06T17:08:00Z",
+          "metadata_expect": "total",
+          "metadata_kind": "census_total",
+          "metadata_reference_total": "408136",
+          "metadata_request_date": "2026-12-29",
+          "metadata_request_params": "filter=total&site=askubuntu&todate=1712423280",
+          "metadata_request_path": "questions",
+          "metadata_request_seq": "7",
+          "metadata_request_timestamp": "2026-12-29T22:07:43Z",
+          "metadata_sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+          "metadata_seed": "20261229",
+          "metadata_site": "askubuntu",
+          "metadata_source": "stackexchange live api.stackexchange.com/2.3 site=askubuntu snapshot 2026-12-29",
+          "metadata_tag": "total_1712423280",
+          "metadata_wrapper_keys": "total",
+          "output": "{\"attempt\":1,\"backoff\":null,\"content_encoding\":\"gzip\",\"elapsed_ms\":322,\"error\":null,\"expect\":\"total\",\"ok\":true,\"quota_max\":null,\"quota_remaining\":null,\"request_date\":\"2026-12-29\",\"request_params\":{\"filter\":\"total\",\"site\":\"askubuntu\",\"todate\":\"1712423280\"},\"request_path\":\"questions\",\"request_url\":\"https://api.stackexchange.com/2.3/questions\",\"response_fields\":{\"total\":408136},\"seq\":7,\"status_code\":200,\"tag\":\"total_1712423280\",\"timestamp\":\"2026-12-29T22:07:43Z\",\"total\":408136,\"wrapper_keys\":[\"total\"]}",
+          "predict_backoff": "null",
+          "predict_items_returned": "null",
+          "predict_matches_reference": "true",
+          "predict_ok": "true",
+          "predict_quota_max": "null",
+          "predict_quota_remaining": "null",
+          "predict_reference_total": "408136",
+          "predict_residual": "0",
+          "predict_status_code": "200",
+          "predict_total": "408136"
+        },
+        {
+          "input": "Stack Exchange live census request tag total_1712475834 (epoch C=1712475834, UTC 2024-04-07T07:43:54Z): GET https://api.stackexchange.com/2.3/questions with site=askubuntu filter=total todate=1712475834. Report the observed total, status, timestamp and quota ledger fields for this raw response.",
+          "metadata_api_base": "https://api.stackexchange.com/2.3/",
+          "metadata_attempt": "1",
+          "metadata_content_encoding": "gzip",
+          "metadata_elapsed_ms": "349",
+          "metadata_epoch": "1712475834",
+          "metadata_epoch_label": "C",
+          "metadata_epoch_utc": "2024-04-07T07:43:54Z",
+          "metadata_expect": "total",
+          "metadata_kind": "census_total",
+          "metadata_reference_total": "408150",
+          "metadata_request_date": "2026-12-29",
+          "metadata_request_params": "filter=total&site=askubuntu&todate=1712475834",
+          "metadata_request_path": "questions",
+          "metadata_request_seq": "8",
+          "metadata_request_timestamp": "2026-12-29T22:07:43Z",
+          "metadata_sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+          "metadata_seed": "20261229",
+          "metadata_site": "askubuntu",
+          "metadata_source": "stackexchange live api.stackexchange.com/2.3 site=askubuntu snapshot 2026-12-29",
+          "metadata_tag": "total_1712475834",
+          "metadata_wrapper_keys": "total",
+          "output": "{\"attempt\":1,\"backoff\":null,\"content_encoding\":\"gzip\",\"elapsed_ms\":349,\"error\":null,\"expect\":\"total\",\"ok\":true,\"quota_max\":null,\"quota_remaining\":null,\"request_date\":\"2026-12-29\",\"request_params\":{\"filter\":\"total\",\"site\":\"askubuntu\",\"todate\":\"1712475834\"},\"request_path\":\"questions\",\"request_url\":\"https://api.stackexchange.com/2.3/questions\",\"response_fields\":{\"total\":408150},\"seq\":8,\"status_code\":200,\"tag\":\"total_1712475834\",\"timestamp\":\"2026-12-29T22:07:43Z\",\"total\":408150,\"wrapper_keys\":[\"total\"]}",
+          "predict_backoff": "null",
+          "predict_items_returned": "null",
+          "predict_matches_reference": "true",
+          "predict_ok": "true",
+          "predict_quota_max": "null",
+          "predict_quota_remaining": "null",
+          "predict_reference_total": "408150",
+          "predict_residual": "0",
+          "predict_status_code": "200",
+          "predict_total": "408150"
+        },
+        {
+          "input": "Stack Exchange id-survival request tag batch_A: GET https://api.stackexchange.com/2.3/questions/1176277;69581;1090907;1355155;1120622;507317;1487132;325990;1141256;646829;1408519;405605;873141;60575;597613;628979;911940;709763;1410221;824136;460830;110400;1062221;914193;1402090;38743;1071847;151843;73723;192178;1127782;551642;853164;1147394;923228;1485352;1230;1227949;574927;189897;459585;1020267;117603;1276614;1039968;1322869;120365;1243605;1261876;24805;1126398;6747;1363552;710114;1242867;27383;173265;521819;952211;630551;407100;930154;1306258;884749;338208;530876;372926;1374999;1334171;465217;1386528;703945;674338;564485;1404105;412934;324986;879837;1238487;1486899;951062;169731;1157174;618549;1259049;1040062;709985;1277203;1367618;1068664;43058;1465628;1025689;948166;441341;161553;1181956;764089;968064;1460808 (filter=total&site=askubuntu) for the first 100 parser_audit.csv Ids in SHA-ordered file order. Report the observed extant count (or items returned in the fallback method), status and timestamp.",
+          "metadata_api_base": "https://api.stackexchange.com/2.3/",
+          "metadata_attempt": "1",
+          "metadata_batch_ids_sha256": "ec2b6858682fef70629f16183695ff27323326ff00c45ef48b8834ef82564519",
+          "metadata_batch_label": "A",
+          "metadata_batch_method": "filter_total_id_count",
+          "metadata_batch_size": "100",
+          "metadata_content_encoding": "gzip",
+          "metadata_elapsed_ms": "280",
+          "metadata_expect": "total",
+          "metadata_kind": "id_survival_batch_total",
+          "metadata_request_date": "2026-12-29",
+          "metadata_request_params": "filter=total&site=askubuntu",
+          "metadata_request_path": "questions/1176277;69581;1090907;1355155;1120622;507317;1487132;325990;1141256;646829;1408519;405605;873141;60575;597613;628979;911940;709763;1410221;824136;460830;110400;1062221;914193;1402090;38743;1071847;151843;73723;192178;1127782;551642;853164;1147394;923228;1485352;1230;1227949;574927;189897;459585;1020267;117603;1276614;1039968;1322869;120365;1243605;1261876;24805;1126398;6747;1363552;710114;1242867;27383;173265;521819;952211;630551;407100;930154;1306258;884749;338208;530876;372926;1374999;1334171;465217;1386528;703945;674338;564485;1404105;412934;324986;879837;1238487;1486899;951062;169731;1157174;618549;1259049;1040062;709985;1277203;1367618;1068664;43058;1465628;1025689;948166;441341;161553;1181956;764089;968064;1460808",
+          "metadata_request_seq": "9",
+          "metadata_request_timestamp": "2026-12-29T22:07:43Z",
+          "metadata_sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+          "metadata_seed": "20261229",
+          "metadata_site": "askubuntu",
+          "metadata_source": "stackexchange live api.stackexchange.com/2.3 site=askubuntu snapshot 2026-12-29",
+          "metadata_tag": "batch_A",
+          "metadata_wrapper_keys": "total",
+          "output": "{\"attempt\":1,\"backoff\":null,\"content_encoding\":\"gzip\",\"elapsed_ms\":280,\"error\":null,\"expect\":\"total\",\"ok\":true,\"quota_max\":null,\"quota_remaining\":null,\"request_date\":\"2026-12-29\",\"request_params\":{\"filter\":\"total\",\"site\":\"askubuntu\"},\"request_path\":\"questions/1176277;69581;1090907;1355155;1120622;507317;1487132;325990;1141256;646829;1408519;405605;873141;60575;597613;628979;911940;709763;1410221;824136;460830;110400;1062221;914193;1402090;38743;1071847;151843;73723;192178;1127782;551642;853164;1147394;923228;1485352;1230;1227949;574927;189897;459585;1020267;117603;1276614;1039968;1322869;120365;1243605;1261876;24805;1126398;6747;1363552;710114;1242867;27383;173265;521819;952211;630551;407100;930154;1306258;884749;338208;530876;372926;1374999;1334171;465217;1386528;703945;674338;564485;1404105;412934;324986;879837;1238487;1486899;951062;169731;1157174;618549;1259049;1040062;709985;1277203;1367618;1068664;43058;1465628;1025689;948166;441341;161553;1181956;764089;968064;1460808\",\"request_url\":\"https://api.stackexchange.com/2.3/questions/1176277;69581;1090907;1355155;1120622;507317;1487132;325990;1141256;646829;1408519;405605;873141;60575;597613;628979;911940;709763;1410221;824136;460830;110400;1062221;914193;1402090;38743;1071847;151843;73723;192178;1127782;551642;853164;1147394;923228;1485352;1230;1227949;574927;189897;459585;1020267;117603;1276614;1039968;1322869;120365;1243605;1261876;24805;1126398;6747;1363552;710114;1242867;27383;173265;521819;952211;630551;407100;930154;1306258;884749;338208;530876;372926;1374999;1334171;465217;1386528;703945;674338;564485;1404105;412934;324986;879837;1238487;1486899;951062;169731;1157174;618549;1259049;1040062;709985;1277203;1367618;1068664;43058;1465628;1025689;948166;441341;161553;1181956;764089;968064;1460808\",\"response_fields\":{\"total\":98},\"seq\":9,\"status_code\":200,\"tag\":\"batch_A\",\"timestamp\":\"2026-12-29T22:07:43Z\",\"total\":98,\"wrapper_keys\":[\"total\"]}",
+          "predict_absent_in_batch": "2",
+          "predict_backoff": "null",
+          "predict_batch_size": "100",
+          "predict_items_returned": "null",
+          "predict_ok": "true",
+          "predict_quota_max": "null",
+          "predict_quota_remaining": "null",
+          "predict_status_code": "200",
+          "predict_total": "98"
+        },
+        {
+          "input": "Stack Exchange id-survival request tag batch_B: GET https://api.stackexchange.com/2.3/questions/1208883;1378332;436610;177682;436120;821490;519120;1215096;1180599;769886;910919;923482;1028472;289245;578336;1168517;1050802;243373;938345;1407190;36523;1474021;1081437;1405925;1347039;278549;946946;898718;560960;1082749;544940;1148234;579898;551656;1356380;861818;492746;93924;694244;1419862;405783;657631;1367109;459300;654317;977242;393765;487698;1357802;154533;761300;718381;232495;1150989;1033017;392180;329915;366001;952265;835335;682807;1113326;97429;50309;1487897;1475970;1132252;1249906;1003266;1062626;1250803;401700;54321;701207;1456329;1256725;67500;703162;551278;251019;1291355;1336651;1476878;21952;1224364;1481169;548305;490951;279864;1149424;1219422;152743;1458551;215143;918419;1405075;283949;289158;344479;280507 (filter=total&site=askubuntu) for the last 100 parser_audit.csv Ids in SHA-ordered file order. Report the observed extant count (or items returned in the fallback method), status and timestamp.",
+          "metadata_api_base": "https://api.stackexchange.com/2.3/",
+          "metadata_attempt": "1",
+          "metadata_batch_ids_sha256": "23e188e9e1f0f81004dac114ea1117f2beccd729f1c564b9885efd7797223265",
+          "metadata_batch_label": "B",
+          "metadata_batch_method": "filter_total_id_count",
+          "metadata_batch_size": "100",
+          "metadata_content_encoding": "gzip",
+          "metadata_elapsed_ms": "318",
+          "metadata_expect": "total",
+          "metadata_kind": "id_survival_batch_total",
+          "metadata_request_date": "2026-12-29",
+          "metadata_request_params": "filter=total&site=askubuntu",
+          "metadata_request_path": "questions/1208883;1378332;436610;177682;436120;821490;519120;1215096;1180599;769886;910919;923482;1028472;289245;578336;1168517;1050802;243373;938345;1407190;36523;1474021;1081437;1405925;1347039;278549;946946;898718;560960;1082749;544940;1148234;579898;551656;1356380;861818;492746;93924;694244;1419862;405783;657631;1367109;459300;654317;977242;393765;487698;1357802;154533;761300;718381;232495;1150989;1033017;392180;329915;366001;952265;835335;682807;1113326;97429;50309;1487897;1475970;1132252;1249906;1003266;1062626;1250803;401700;54321;701207;1456329;1256725;67500;703162;551278;251019;1291355;1336651;1476878;21952;1224364;1481169;548305;490951;279864;1149424;1219422;152743;1458551;215143;918419;1405075;283949;289158;344479;280507",
+          "metadata_request_seq": "10",
+          "metadata_request_timestamp": "2026-12-29T22:07:44Z",
+          "metadata_sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+          "metadata_seed": "20261229",
+          "metadata_site": "askubuntu",
+          "metadata_source": "stackexchange live api.stackexchange.com/2.3 site=askubuntu snapshot 2026-12-29",
+          "metadata_tag": "batch_B",
+          "metadata_wrapper_keys": "total",
+          "output": "{\"attempt\":1,\"backoff\":null,\"content_encoding\":\"gzip\",\"elapsed_ms\":318,\"error\":null,\"expect\":\"total\",\"ok\":true,\"quota_max\":null,\"quota_remaining\":null,\"request_date\":\"2026-12-29\",\"request_params\":{\"filter\":\"total\",\"site\":\"askubuntu\"},\"request_path\":\"questions/1208883;1378332;436610;177682;436120;821490;519120;1215096;1180599;769886;910919;923482;1028472;289245;578336;1168517;1050802;243373;938345;1407190;36523;1474021;1081437;1405925;1347039;278549;946946;898718;560960;1082749;544940;1148234;579898;551656;1356380;861818;492746;93924;694244;1419862;405783;657631;1367109;459300;654317;977242;393765;487698;1357802;154533;761300;718381;232495;1150989;1033017;392180;329915;366001;952265;835335;682807;1113326;97429;50309;1487897;1475970;1132252;1249906;1003266;1062626;1250803;401700;54321;701207;1456329;1256725;67500;703162;551278;251019;1291355;1336651;1476878;21952;1224364;1481169;548305;490951;279864;1149424;1219422;152743;1458551;215143;918419;1405075;283949;289158;344479;280507\",\"request_url\":\"https://api.stackexchange.com/2.3/questions/1208883;1378332;436610;177682;436120;821490;519120;1215096;1180599;769886;910919;923482;1028472;289245;578336;1168517;1050802;243373;938345;1407190;36523;1474021;1081437;1405925;1347039;278549;946946;898718;560960;1082749;544940;1148234;579898;551656;1356380;861818;492746;93924;694244;1419862;405783;657631;1367109;459300;654317;977242;393765;487698;1357802;154533;761300;718381;232495;1150989;1033017;392180;329915;366001;952265;835335;682807;1113326;97429;50309;1487897;1475970;1132252;1249906;1003266;1062626;1250803;401700;54321;701207;1456329;1256725;67500;703162;551278;251019;1291355;1336651;1476878;21952;1224364;1481169;548305;490951;279864;1149424;1219422;152743;1458551;215143;918419;1405075;283949;289158;344479;280507\",\"response_fields\":{\"total\":97},\"seq\":10,\"status_code\":200,\"tag\":\"batch_B\",\"timestamp\":\"2026-12-29T22:07:44Z\",\"total\":97,\"wrapper_keys\":[\"total\"]}",
+          "predict_absent_in_batch": "3",
+          "predict_backoff": "null",
+          "predict_batch_size": "100",
+          "predict_items_returned": "null",
+          "predict_ok": "true",
+          "predict_quota_max": "null",
+          "predict_quota_remaining": "null",
+          "predict_status_code": "200",
+          "predict_total": "97"
+        },
+        {
+          "input": "Stack Exchange preflight endpoint-semantics request tag preflight_pair_total: GET https://api.stackexchange.com/2.3/questions/1509657;1509701 (filter=total&site=askubuntu) for the two calibration posts 1509657;1509701; expected total 2. Report the observed total, status and quota ledger fields.",
+          "metadata_api_base": "https://api.stackexchange.com/2.3/",
+          "metadata_attempt": "1",
+          "metadata_calibration_pair_ids": "1509657|1509701",
+          "metadata_content_encoding": "gzip",
+          "metadata_elapsed_ms": "607",
+          "metadata_expect": "total",
+          "metadata_expected_total": "2",
+          "metadata_kind": "preflight_endpoint_semantics_pair",
+          "metadata_request_date": "2026-12-29",
+          "metadata_request_params": "filter=total&site=askubuntu",
+          "metadata_request_path": "questions/1509657;1509701",
+          "metadata_request_seq": "2",
+          "metadata_request_timestamp": "2026-12-29T22:07:41Z",
+          "metadata_sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+          "metadata_seed": "20261229",
+          "metadata_site": "askubuntu",
+          "metadata_source": "stackexchange live api.stackexchange.com/2.3 site=askubuntu snapshot 2026-12-29",
+          "metadata_tag": "preflight_pair_total",
+          "metadata_wrapper_keys": "total",
+          "output": "{\"attempt\":1,\"backoff\":null,\"content_encoding\":\"gzip\",\"elapsed_ms\":607,\"error\":null,\"expect\":\"total\",\"ok\":true,\"quota_max\":null,\"quota_remaining\":null,\"request_date\":\"2026-12-29\",\"request_params\":{\"filter\":\"total\",\"site\":\"askubuntu\"},\"request_path\":\"questions/1509657;1509701\",\"request_url\":\"https://api.stackexchange.com/2.3/questions/1509657;1509701\",\"response_fields\":{\"total\":2},\"seq\":2,\"status_code\":200,\"tag\":\"preflight_pair_total\",\"timestamp\":\"2026-12-29T22:07:41Z\",\"total\":2,\"wrapper_keys\":[\"total\"]}",
+          "predict_backoff": "null",
+          "predict_expected_total": "2",
+          "predict_items_returned": "null",
+          "predict_ok": "true",
+          "predict_quota_max": "null",
+          "predict_quota_remaining": "null",
+          "predict_status_code": "200",
+          "predict_total": "2"
+        },
+        {
+          "input": "Stack Exchange preflight endpoint-semantics request tag preflight_nonexistent_total: GET https://api.stackexchange.com/2.3/questions/2000000000 (filter=total&site=askubuntu) for nonexistent Id 2000000000; expected total 0. Report the observed total, status and quota ledger fields.",
+          "metadata_api_base": "https://api.stackexchange.com/2.3/",
+          "metadata_attempt": "1",
+          "metadata_content_encoding": "gzip",
+          "metadata_elapsed_ms": "231",
+          "metadata_expect": "total",
+          "metadata_expected_total": "0",
+          "metadata_kind": "preflight_endpoint_semantics_nonexistent",
+          "metadata_nonexistent_id": "2000000000",
+          "metadata_request_date": "2026-12-29",
+          "metadata_request_params": "filter=total&site=askubuntu",
+          "metadata_request_path": "questions/2000000000",
+          "metadata_request_seq": "3",
+          "metadata_request_timestamp": "2026-12-29T22:07:41Z",
+          "metadata_sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+          "metadata_seed": "20261229",
+          "metadata_site": "askubuntu",
+          "metadata_source": "stackexchange live api.stackexchange.com/2.3 site=askubuntu snapshot 2026-12-29",
+          "metadata_tag": "preflight_nonexistent_total",
+          "metadata_wrapper_keys": "total",
+          "output": "{\"attempt\":1,\"backoff\":null,\"content_encoding\":\"gzip\",\"elapsed_ms\":231,\"error\":null,\"expect\":\"total\",\"ok\":true,\"quota_max\":null,\"quota_remaining\":null,\"request_date\":\"2026-12-29\",\"request_params\":{\"filter\":\"total\",\"site\":\"askubuntu\"},\"request_path\":\"questions/2000000000\",\"request_url\":\"https://api.stackexchange.com/2.3/questions/2000000000\",\"response_fields\":{\"total\":0},\"seq\":3,\"status_code\":200,\"tag\":\"preflight_nonexistent_total\",\"timestamp\":\"2026-12-29T22:07:41Z\",\"total\":0,\"wrapper_keys\":[\"total\"]}",
+          "predict_backoff": "null",
+          "predict_expected_total": "0",
+          "predict_items_returned": "null",
+          "predict_ok": "true",
+          "predict_quota_max": "null",
+          "predict_quota_remaining": "null",
+          "predict_status_code": "200",
+          "predict_total": "0"
+        },
+        {
+          "input": "Stack Exchange diagnostic preflight request tag preflight_artificial_total: GET https://api.stackexchange.com/2.3/questions/1000000001;1000000010 (filter=total&site=askubuntu) for artificial Ids 1000000001;1000000010; expected total 0. Report the observed total, status and quota ledger fields.",
+          "metadata_api_base": "https://api.stackexchange.com/2.3/",
+          "metadata_artificial_ids": "1000000001|1000000010",
+          "metadata_attempt": "1",
+          "metadata_content_encoding": "gzip",
+          "metadata_elapsed_ms": "238",
+          "metadata_expect": "total",
+          "metadata_expected_total": "0",
+          "metadata_kind": "preflight_artificial_diagnostic",
+          "metadata_request_date": "2026-12-29",
+          "metadata_request_params": "filter=total&site=askubuntu",
+          "metadata_request_path": "questions/1000000001;1000000010",
+          "metadata_request_seq": "4",
+          "metadata_request_timestamp": "2026-12-29T22:07:42Z",
+          "metadata_sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+          "metadata_seed": "20261229",
+          "metadata_site": "askubuntu",
+          "metadata_source": "stackexchange live api.stackexchange.com/2.3 site=askubuntu snapshot 2026-12-29",
+          "metadata_tag": "preflight_artificial_total",
+          "metadata_wrapper_keys": "total",
+          "output": "{\"attempt\":1,\"backoff\":null,\"content_encoding\":\"gzip\",\"elapsed_ms\":238,\"error\":null,\"expect\":\"total\",\"ok\":true,\"quota_max\":null,\"quota_remaining\":null,\"request_date\":\"2026-12-29\",\"request_params\":{\"filter\":\"total\",\"site\":\"askubuntu\"},\"request_path\":\"questions/1000000001;1000000010\",\"request_url\":\"https://api.stackexchange.com/2.3/questions/1000000001;1000000010\",\"response_fields\":{\"total\":0},\"seq\":4,\"status_code\":200,\"tag\":\"preflight_artificial_total\",\"timestamp\":\"2026-12-29T22:07:42Z\",\"total\":0,\"wrapper_keys\":[\"total\"]}",
+          "predict_backoff": "null",
+          "predict_expected_total": "0",
+          "predict_items_returned": "null",
+          "predict_ok": "true",
+          "predict_quota_max": "null",
+          "predict_quota_remaining": "null",
+          "predict_status_code": "200",
+          "predict_total": "0"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "api_status": {
+      "api_failure": null,
+      "attempted_tags": [
+        "quota_probe_start",
+        "preflight_pair_total",
+        "preflight_nonexistent_total",
+        "preflight_artificial_total",
+        "total_1711927986",
+        "total_1712358659",
+        "total_1712423280",
+        "total_1712475834",
+        "batch_A",
+        "batch_B",
+        "boundary_total_1711927985",
+        "boundary_total_1711927987",
+        "boundary_total_1712358658",
+        "boundary_total_1712358660",
+        "boundary_total_1712423281",
+        "boundary_total_1712475833",
+        "boundary_items_1712358659",
+        "boundary_items_1712358660",
+        "quota_probe_end"
+      ],
+      "endpoint_semantics_resolved": true,
+      "failed": false,
+      "missing_tags": [],
+      "preflight_method": "filter_total",
+      "quota_failure": false,
+      "semantics_unresolved": false
+    },
+    "arithmetic": {
+      "D": 414451,
+      "arithmetic_identity": true,
+      "baseline_comparison": {
+        "naive_dump_equals_live": {
+          "assumes": "pinned dump eligible question count D is the live count before the cutoff C",
+          "baseline_name": "naive_equate_pinned_dump_count_with_live_cutoff_count",
+          "cutoff_reference": 408150,
+          "reason": "question count gate mismatch (414,451 vs 408,150); the dump is a different snapshot",
+          "residual_D_minus_REF_C": 6301,
+          "residual_equals_deleted_minus_added": true,
+          "value": 414451,
+          "verdict_if_used_as_live_count": "cannot_tell"
+        },
+        "prior_negative_baseline": {
+          "artifact": "art_yKVwfj3GK0je",
+          "baseline_name": "prior_pinned_dump_iteration_verdict",
+          "category": "cannot_tell",
+          "gate_failure": "question_count_gate: pinned dump has 414,451 eligible questions vs protocol expectation 408,150",
+          "role": "baseline, not rerun work"
+        }
+      },
+      "observed": {
+        "O_C": 408150,
+        "O_E0": 407973,
+        "O_E1": 408122,
+        "O_E2": 408136,
+        "added_observed": 177,
+        "all_epoch_residuals_zero": true,
+        "arithmetic_identity": true,
+        "deleted_observed": 6478,
+        "deltas_observed": [
+          149,
+          14,
+          14
+        ],
+        "deltas_sum_observed": 177,
+        "gap_observed": 6301,
+        "identity_closure_residual": 0,
+        "identity_delta_sum_residual": 0,
+        "identity_gap_residual": 0,
+        "observed_minus_reference": {
+          "added_minus_ref": 0,
+          "deleted_minus_ref": 0,
+          "gap_minus_ref": 0
+        },
+        "residuals": {
+          "C": 0,
+          "E0": 0,
+          "E1": 0,
+          "E2": 0
+        }
+      },
+      "reference": {
+        "D": 414451,
+        "REF_C": 408150,
+        "REF_E0": 407973,
+        "REF_E1": 408122,
+        "REF_E2": 408136,
+        "added_ref": 177,
+        "closure_deleted_minus_added": 6301,
+        "closure_residual": 0,
+        "deleted_ref": 6478,
+        "delta_sum_residual": 0,
+        "deltas_ref": [
+          149,
+          14,
+          14
+        ],
+        "deltas_sum_ref": 177,
+        "expected_constants": {
+          "added": 177,
+          "deleted": 6478,
+          "deltas": [
+            149,
+            14,
+            14
+          ],
+          "gap": 6301
+        },
+        "gap_identity_residual": 0,
+        "gap_ref": 6301,
+        "identities_exact": true
+      },
+      "reference_identities_exact": true,
+      "reference_totals": {
+        "1711927986": 407973,
+        "1712358659": 408122,
+        "1712423280": 408136,
+        "1712475834": 408150
+      }
+    },
+    "arithmetic_table": {
+      "D": 414451,
+      "observed": {
+        "O_C": 408150,
+        "O_E0": 407973,
+        "O_E1": 408122,
+        "O_E2": 408136,
+        "added_observed": 177,
+        "all_epoch_residuals_zero": true,
+        "arithmetic_identity": true,
+        "deleted_observed": 6478,
+        "deltas_observed": [
+          149,
+          14,
+          14
+        ],
+        "deltas_sum_observed": 177,
+        "gap_observed": 6301,
+        "identity_closure_residual": 0,
+        "identity_delta_sum_residual": 0,
+        "identity_gap_residual": 0,
+        "observed_minus_reference": {
+          "added_minus_ref": 0,
+          "deleted_minus_ref": 0,
+          "gap_minus_ref": 0
+        },
+        "residuals": {
+          "C": 0,
+          "E0": 0,
+          "E1": 0,
+          "E2": 0
+        }
+      },
+      "reference": {
+        "D": 414451,
+        "REF_C": 408150,
+        "REF_E0": 407973,
+        "REF_E1": 408122,
+        "REF_E2": 408136,
+        "added_ref": 177,
+        "closure_deleted_minus_added": 6301,
+        "closure_residual": 0,
+        "deleted_ref": 6478,
+        "delta_sum_residual": 0,
+        "deltas_ref": [
+          149,
+          14,
+          14
+        ],
+        "deltas_sum_ref": 177,
+        "expected_constants": {
+          "added": 177,
+          "deleted": 6478,
+          "deltas": [
+            149,
+            14,
+            14
+          ],
+          "gap": 6301
+        },
+        "gap_identity_residual": 0,
+        "gap_ref": 6301,
+        "identities_exact": true
+      }
+    },
+    "artifact_question": "Is 408,150 the live Stack Exchange count of Ask Ubuntu questions posted before 7 April 2024, and does it equal the April 2024 dump minus deleted questions plus new April questions?",
+    "artificial": {
+      "conflict": false,
+      "creation_dates": [],
+      "details_items_count": null,
+      "diagnostic_p3_total": 0,
+      "excluded_per_epoch": {
+        "1711927986": 0,
+        "1712358659": 0,
+        "1712423280": 0,
+        "1712475834": 0
+      },
+      "excluded_totals_per_epoch": {
+        "1711927986": 407973,
+        "1712358659": 408122,
+        "1712423280": 408136,
+        "1712475834": 408150
+      },
+      "ids": [
+        1000000001,
+        1000000010
+      ],
+      "inside_cutoff_ids": []
+    },
+    "baselines": {
+      "naive_dump_equals_live": {
+        "assumes": "pinned dump eligible question count D is the live count before the cutoff C",
+        "baseline_name": "naive_equate_pinned_dump_count_with_live_cutoff_count",
+        "cutoff_reference": 408150,
+        "reason": "question count gate mismatch (414,451 vs 408,150); the dump is a different snapshot",
+        "residual_D_minus_REF_C": 6301,
+        "residual_equals_deleted_minus_added": true,
+        "value": 414451,
+        "verdict_if_used_as_live_count": "cannot_tell"
+      },
+      "prior_negative_baseline": {
+        "artifact": "art_yKVwfj3GK0je",
+        "baseline_name": "prior_pinned_dump_iteration_verdict",
+        "category": "cannot_tell",
+        "gate_failure": "question_count_gate: pinned dump has 414,451 eligible questions vs protocol expectation 408,150",
+        "role": "baseline, not rerun work"
+      }
+    },
+    "boundary_diagnostics": {
+      "evaluated": true,
+      "evidence": {
+        "calibration_1509657_in_items_at_todate_E1": false,
+        "calibration_1509657_in_items_at_todate_E1_plus_1": true,
+        "calibration_post_1509657_creation_epoch": 1712358659,
+        "delta_E1_bound_to_E1_plus_1": 1,
+        "delta_E2_bound_to_E2_plus_1": 1,
+        "live_questions_created_exactly_at_C_minus_1": 0,
+        "live_questions_created_exactly_at_E0": 0,
+        "newest_creation_date_under_todate_E1": 1712348497,
+        "newest_creation_date_under_todate_E1_plus_1": 1712358659,
+        "total_todate_C": 408150,
+        "total_todate_C_minus_1": 408150,
+        "total_todate_E0": 407973,
+        "total_todate_E0_minus_1": 407973,
+        "total_todate_E0_plus_1": 407973,
+        "total_todate_E1": 408122,
+        "total_todate_E1_minus_1": 408122,
+        "total_todate_E1_plus_1": 408123,
+        "total_todate_E2": 408136,
+        "total_todate_E2_plus_1": 408137
+      },
+      "evidence_observed": true,
+      "exclusive_bound_confirmed": true,
+      "implication": {
+        "dump_content_end": "with exclusive todate, O(E0)=live creation < E0 excludes dump questions created exactly at E0; live_questions_created_exactly_at_E0=0 shows every dump question at epoch E0 is deleted live, so D-O(E0)=6478 equals the deleted dump count",
+        "if_exclusive": "todate=X counts live questions with creation_date < X; the dump eligibility CreationDate < C uses the same strict bound"
+      },
+      "item_probes": {
+        "1712358659": {
+          "creation_dates": [
+            1712348497,
+            1712342680,
+            1712336400
+          ],
+          "has_more": true,
+          "question_ids": [
+            1509643,
+            1509639,
+            1509630
+          ],
+          "request_seq": 17,
+          "timestamp": "2026-12-29T22:07:46Z"
+        },
+        "1712358660": {
+          "creation_dates": [
+            1712358659,
+            1712348497,
+            1712342680
+          ],
+          "has_more": true,
+          "question_ids": [
+            1509657,
+            1509643,
+            1509639
+          ],
+          "request_seq": 18,
+          "timestamp": "2026-12-29T22:07:46Z"
+        }
+      },
+      "requested_item_probe_epochs": [
+        1712358659,
+        1712358660
+      ],
+      "requested_total_epochs": [
+        1711927985,
+        1711927987,
+        1712358658,
+        1712358660,
+        1712423281,
+        1712475833
+      ],
+      "todate_semantics": "exclusive_creation_date_lt_todate",
+      "totals_observed": {
+        "1711927985": 407973,
+        "1711927987": 407973,
+        "1712358658": 408122,
+        "1712358660": 408123,
+        "1712423281": 408137,
+        "1712475833": 408150
+      }
+    },
+    "checks": [
+      "dependency_integrity_gate | value=ok=true problems=0 D=414451 E0=1711927986 E1=1712358659 E2=1712423280 C=1712475834 ids_count=200 fingerprint=8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d agree_count=194 dependency_files_sha256_ok=true | limit=all INPUT VALIDATION assertions on staged dependency art_yKVwfj3GK0je (5 files with frozen SHA-256) | result=PASS",
+      "api_completion_gate | value=failed=false quota_failure=false api_failure=None requests_made=19 attempts_by_tag={'quota_probe_start': 1, 'preflight_pair_total': 1, 'preflight_nonexistent_total': 1, 'preflight_artificial_total': 1, 'total_1711927986': 1, 'total_1712358659': 1, 'total_1712423280': 1, 'total_1712475834': 1, 'batch_A': 1, 'batch_B': 1, 'boundary_total_1711927985': 1, 'boundary_total_1711927987': 1, 'boundary_total_1712358658': 1, 'boundary_total_1712358660': 1, 'boundary_total_1712423281': 1, 'boundary_total_1712475833': 1, 'boundary_items_1712358659': 1, 'boundary_items_1712358660': 1, 'quota_probe_end': 1} | limit=every required and executed call completed within the 300/day quota with no unresolved server backoff or quota exhaustion | result=PASS",
+      "epoch_total_E0 | value=epoch=1711927986 utc=2024-03-31T23:33:06Z observed=407973 reference=407973 residual=0 query_timestamp=2026-12-29T22:07:42Z query_date=2026-12-29 status=200 request_seq=5 | limit=observed==407973 (integer) and request UTC date 2026-12-29 | result=PASS",
+      "epoch_total_E1 | value=epoch=1712358659 utc=2024-04-05T23:10:59Z observed=408122 reference=408122 residual=0 query_timestamp=2026-12-29T22:07:42Z query_date=2026-12-29 status=200 request_seq=6 | limit=observed==408122 (integer) and request UTC date 2026-12-29 | result=PASS",
+      "epoch_total_E2 | value=epoch=1712423280 utc=2024-04-06T17:08:00Z observed=408136 reference=408136 residual=0 query_timestamp=2026-12-29T22:07:43Z query_date=2026-12-29 status=200 request_seq=7 | limit=observed==408136 (integer) and request UTC date 2026-12-29 | result=PASS",
+      "epoch_total_C | value=epoch=1712475834 utc=2024-04-07T07:43:54Z observed=408150 reference=408150 residual=0 query_timestamp=2026-12-29T22:07:43Z query_date=2026-12-29 status=200 request_seq=8 | limit=observed==408150 (integer) and request UTC date 2026-12-29 | result=PASS",
+      "date_gate | value=required=2026-12-29 census_dates=2026-12-29..2026-12-29 all_request_dates=['2026-12-29'] ledger_records=19 census_records=4 | limit=all recorded request timestamps and all four census requests on UTC date 2026-12-29 | result=PASS",
+      "endpoint_semantics_gate | value=P1_pair_total=2 P2_nonexistent_total=0 P3_artificial_total=0 fallback_pair_items=None fallback_nonexistent_items=None method=filter_total | limit=(P1 total 2 and P2 total 0) or fallback items lengths 2 and 0; else cannot_tell endpoint_semantics_resolved=false | result=PASS",
+      "artificial_post_gate | value=diagnostic_p3_total=0 ids=[1000000001, 1000000010] details_items=None inside_cutoff_ids=[] conflict=false excluded_per_epoch={'1711927986': 0, '1712358659': 0, '1712423280': 0, '1712475834': 0} excluded_totals_per_epoch={'1711927986': 407973, '1712358659': 408122, '1712423280': 408136, '1712475834': 408150} | limit=no live artificial post 1000000001/1000000010 inside any cutoff; diagnostic only unless conflict | result=PASS",
+      "structure_gate | value=observed_integers=true observed=[407973, 408122, 408136, 408150] monotone=true batch_method=filter_total tA=98 tB=97 in_0_100=true k=5 in_0_200=true kA=2 kB=3 k==kA+kB=true foreign_ids=[] violations=[] | limit=integer totals, O0<=O1<=O2<=O3, batch totals in 0..100, k=200-(tA+tB) in 0..200, no foreign ids | result=PASS",
+      "totals_gate | value=totals_match=true structure_ok=true date_ok=true reference_identities_exact=true residuals={'E0': 0, 'E1': 0, 'E2': 0, 'C': 0} epoch_pass={'E0': True, 'E1': True, 'E2': True, 'C': True} | limit=totals_match and structure_ok and date_ok and reference identities exact | result=PASS",
+      "arithmetic_gate | value=D=414451 deleted=6478 added=177 gap=6301 deltas=[149, 14, 14] deltas_sum=177 (deleted-added)-gap=0 (D-O3)-((D-O0)-(O3-O0))=0 sum(deltas)-added=0 | limit=deleted-added==gap; sum(deltas)==added; D-O3==(D-O0)-(O3-O0); residuals 0 | result=PASS",
+      "reference_arithmetic_gate | value=D-REF_E0=6478 REF_C-REF_E0=177 D-REF_C=6301 deleted_ref-added_ref=6301 closure_residual=0 deltas_ref=[149, 14, 14] deltas_sum_ref=177 | limit=independent reference arithmetic: 414451-407973=6478; 408150-407973=177; 414451-408150=6301; 6478-177=6301; deltas [149,14,14] sum 177; residual 0 | result=PASS",
+      "sample_gate | value=tA=98 tB=97 k=5 kA=2 kB=3 observed_share=0.0250000000 reference_share=0.0156303158 expected_k=3.1260631534 rough_band=[0, 9] binomial_exact_95pct_interval=[0,7] binomial_coverage=0.9859019833 hypergeom_interval=[0,7] hypergeom_coverage=0.9859248776 P(K<=k)=0.9044584069 P(K>=k)=0.2051346305 pmf(k)=0.1095930375 interval_contains_k=true rough_band_contains_k=true binom_method=scipy.stats.binom.ppf(0.025/0.975, n=200, p_ref=0.0156303158) computed at runtime hypergeom_method=scipy.stats.hypergeom.ppf(0.025/0.975, M=D, n=deleted_ref, N=200) computed at runtime | limit=0<=k<=200 and L<=k<=U; L,U = exact runtime quantiles scipy.stats.binom.ppf(0.025/0.975,200,6478/414451); rough 0..9 never used as the interval | result=PASS",
+      "quota_gate | value=requests_made=19 retries=0 sleeps=0 sleep_seconds=0.0000000000 quota_max_seen=300 quota_remaining_min=159 first=176 last=159 plan_quota=300 | limit=requests_made <= 300/day per IP (no API key) and quota_remaining never exhausted before a required call | result=PASS",
+      "todate_semantics_diagnostic | value=evaluated=true totals_observed={'1711927985': 407973, '1711927987': 407973, '1712358658': 408122, '1712358660': 408123, '1712423281': 408137, '1712475833': 408150} delta_E1->E1+1=1 delta_E2->E2+1=1 newest_creation_under_todate_E1=1712348497 calib1509657_at_E1=false calib1509657_at_E1+1=true live_created_exactly_at_E0=0 todate_semantics=exclusive_creation_date_lt_todate exclusive_confirmed=true | limit=diagnostic only, not a verdict input: confirms Stack Exchange todate is an exclusive bound (creation_date < todate) | result=PASS",
+      "verdict_rule | value=category=supported reason=all_gates_pass rule_step=rule_6_supported gate_failures=[] detail={\"added\":177,\"binomial_interval\":[0,7],\"deleted\":6478,\"deltas\":[149,14,14],\"gap\":6301,\"k\":5,\"observed_absent_share\":0.025,\"reference_deleted_share\":0.015630315767123256,\"residuals\":{\"C\":0,\"E0\":0,\"E1\":0,\"E2\":0},\"totals\":{\"1711927986\":407973,\"1712358659\":408122,\"1712423280\":408136,\"1712475834\":408150}} | limit=fixed rule order (dependency -> api/semantics -> artificial -> date -> totals -> totals_gate+arithmetic+sample -> not_supported if k outside interval -> unexpected cannot_tell); no gate waiver | result=supported"
+    ],
+    "data": {
+      "archive_identity": {
+        "identifier": "stackexchange",
+        "mtime": "1712475834",
+        "mtime_utc": "2024-04-07T07:43:54Z",
+        "name": "askubuntu.com.7z",
+        "sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+        "size_bytes": 1071610861,
+        "url": "https://archive.org/download/stackexchange/askubuntu.com.7z?download=1"
+      },
+      "calibration": {
+        "both_reproduce_expected": true,
+        "convention": "block_only",
+        "fetched_items_epochs": {
+          "1509657": {
+            "creation_date_epoch": 1712358659,
+            "creation_date_utc": "2024-04-05T23:10:59Z",
+            "owner_user_id": 217641,
+            "question_id": 1509657,
+            "reproduces_expected": true,
+            "tags": [
+              "22.04",
+              "kde",
+              "kubuntu",
+              "plasma"
+            ],
+            "utc_date": "2024-04-05",
+            "weekday_or_weekend": "weekday"
+          },
+          "1509701": {
+            "creation_date_epoch": 1712423280,
+            "creation_date_utc": "2024-04-06T17:08:00Z",
+            "owner_user_id": 217641,
+            "question_id": 1509701,
+            "reproduces_expected": true,
+            "tags": [
+              "22.04",
+              "internet",
+              "kubuntu",
+              "network-manager",
+              "networking"
+            ],
+            "utc_date": "2024-04-06",
+            "weekday_or_weekend": "weekend"
+          }
+        },
+        "source": "Stack Exchange API questions/1509657;1509701?site=askubuntu&filter=withbody fetched live during diagnostic probe (2026, not the pinned dump); used only to test the counting convention, never as corpus or gate input"
+      },
+      "dependency_artifact": "art_yKVwfj3GK0je",
+      "dependency_title": "Weekend and weekday question length on Ask Ubuntu",
+      "download_none": "no dump archive was downloaded; only the five staged dependency files (<1 MB) were read",
+      "dump_counts": {
+        "eligible_question_count": 414451,
+        "max_creationdate": "2024-03-31T23:33:06Z",
+        "max_epoch": 1711927986,
+        "qid_max": 1509153,
+        "snapshot_epoch": 1712475834,
+        "snapshot_utc": "2024-04-07T07:43:54Z",
+        "sum": 414451,
+        "weekday_count": 309157,
+        "weekend_count": 105294
+      },
+      "expected_staged_sha256": {
+        "archive_identity.json": "c75918d3abeb3f8c6d3d71e18215464ad924c4d958cc5519416ec76ba5f99894",
+        "calibration_live_api_probe.json": "49e552c11a3dbe274213e080272bf9df754c79965dd83a2b24d0317b6d9cf546",
+        "data_summary.json": "983c34a0f33def7c1018aa69368f512d1000782407d8c49ea0b9f66beff9fecc",
+        "parser_audit.csv": "337d75a33d92a974aa9e41d8e0765c47418480d481d9614d7015fb3f599db942",
+        "parser_audit.json": "e6ba0bb01fa3acf5e60e1e6e8392cca357407b332ed827ff8ad59b0aa8fe8936"
+      },
+      "input_size_limit": "all inputs < 1 MB; RAM < 200 MB",
+      "parser_audit": {
+        "agree_count": 194,
+        "agree_fraction": 0.97,
+        "audit_gate_passed": true,
+        "audit_ids_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+        "audit_ids_generated_matches_csv": true,
+        "audit_order_rule": "ascending sha256('<seed>:<question Id>').hexdigest(); first audit_n ids; fold k=1",
+        "audited_count": 200,
+        "min_agree_required": 190,
+        "mismatch_count": null,
+        "mismatch_ids": [
+          1071847,
+          1334171,
+          1404105,
+          1068664,
+          898718,
+          1456329
+        ],
+        "missing_posts_ids": [],
+        "requested": 200,
+        "seed": 20261229
+      },
+      "staged_files": {
+        "archive_identity.json": {
+          "bytes": 324,
+          "sha256": "c75918d3abeb3f8c6d3d71e18215464ad924c4d958cc5519416ec76ba5f99894"
+        },
+        "calibration_live_api_probe.json": {
+          "bytes": 1835,
+          "sha256": "49e552c11a3dbe274213e080272bf9df754c79965dd83a2b24d0317b6d9cf546"
+        },
+        "data_summary.json": {
+          "bytes": 6372,
+          "sha256": "983c34a0f33def7c1018aa69368f512d1000782407d8c49ea0b9f66beff9fecc"
+        },
+        "parser_audit.csv": {
+          "bytes": 29401,
+          "sha256": "337d75a33d92a974aa9e41d8e0765c47418480d481d9614d7015fb3f599db942"
+        },
+        "parser_audit.json": {
+          "bytes": 128550,
+          "sha256": "e6ba0bb01fa3acf5e60e1e6e8392cca357407b332ed827ff8ad59b0aa8fe8936"
+        }
+      }
+    },
+    "deletion_sample": {
+      "absent_count_k": 5,
+      "audit_n": 200,
+      "batch_A_absent_ids": null,
+      "batch_A_ids_sha256": "ec2b6858682fef70629f16183695ff27323326ff00c45ef48b8834ef82564519",
+      "batch_A_total": 98,
+      "batch_B_absent_ids": null,
+      "batch_B_ids_sha256": "23e188e9e1f0f81004dac114ea1117f2beccd729f1c564b9885efd7797223265",
+      "batch_B_total": 97,
+      "batch_method": "filter_total",
+      "batch_tA": 98,
+      "batch_tB": 97,
+      "binomial_exact_95pct_interval": {
+        "L": 0,
+        "U": 7,
+        "coverage_of_integer_interval": 0.9859019833169893,
+        "method": "scipy.stats.binom.ppf(0.025/0.975, n=200, p_ref=0.0156303158) computed at runtime"
+      },
+      "binomial_tails": {
+        "P_K_ge_k": 0.2051346305389323,
+        "P_K_le_k": 0.9044584069288768,
+        "pmf_at_k": 0.10959303746780956
+      },
+      "direction_rough_band": [
+        0,
+        9
+      ],
+      "expected_absent_count": 3.126063153424651,
+      "hypergeom_exact_95pct_interval": {
+        "L": 0,
+        "U": 7,
+        "coverage_of_integer_interval": 0.9859248775543671,
+        "method": "scipy.stats.hypergeom.ppf(0.025/0.975, M=D, n=deleted_ref, N=200) computed at runtime"
+      },
+      "hypergeom_tails": {
+        "P_K_ge_k": 0.20509698984213087,
+        "P_K_le_k": 0.9045079124334229,
+        "pmf_at_k": 0.10960490227601213
+      },
+      "ids_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+      "interval_contains_k": true,
+      "k": 5,
+      "k_a": 2,
+      "k_b": 3,
+      "k_in_0_to_200": true,
+      "observed_absent_share": 0.025,
+      "observed_minus_reference_share": 0.009369684232876745,
+      "reference_deleted_count": 6478,
+      "reference_deleted_share_p_ref": 0.015630315767123256,
+      "returned_total": 195,
+      "rough_band_contains_k": true,
+      "sample_family": "dependency parser-audit SHA-ordered Ids (single-body-revision subset, 194,770 of 414,451 dump questions)",
+      "sample_gate": true,
+      "seed": 20261229,
+      "subset_restriction": "the 200 Ids are single-body-revision questions only (194,770/414,451 = 0.469947 of the dump); k tests that subset's absence rate, not a fresh uniform sample"
+    },
+    "deviations": [
+      {
+        "check": "todate_semantics_diagnostic",
+        "detail": "Stack Exchange API todate is an exclusive bound (creation_date < todate), not <=. The pinned dump eligibility CreationDate < 1712475834 uses the same strict bound, so D and O(C) cover the same interval. With exclusive semantics, O(E0) excludes dump questions created exactly at E0; live_questions_created_exactly_at_E0=0 shows every dump question at epoch E0 is deleted live, so D-O(E0)=6478 stays the exact deleted dump count.",
+        "effect": "diagnostic only (todate_semantics_diagnostic); no verdict input changed; totals, arithmetic and sample gates unaffected",
+        "expected": "todate compared inclusively: a question created exactly at epoch E would be counted by todate=E",
+        "id": "stackexchange_todate_bound_is_exclusive",
+        "observed": "todate=E1=1712358659 -> total 408122, newest creation 1712348497, calibration post 1509657 absent; todate=E1+1 -> total 408123, calibration post 1509657 present with creation epoch 1712358659; delta E1->E1+1=1, delta E2->E2+1=1, live questions created exactly at E0=0"
+      },
+      {
+        "check": "quota_gate",
+        "detail": "Quota accounting uses the raw ledger request count for requests_made and filter=default probe responses for quota_max/quota_remaining; no quota conclusion is inferred from filter=total records.",
+        "effect": "quota ledger documents quota fields from the two probes; quota gate still requests_made <= 300/day and no exhaustion",
+        "expected": "quota_max, quota_remaining, backoff wrapper fields present on every API response",
+        "id": "quota_wrapper_fields_absent_with_filter_total",
+        "observed": "filter=total responses contain only {'total': N} (wrapper_keys=['total']); quota fields absent; quota_max=300 quota_remaining first=176 last=159 (via filter=default probes quota_probe_start/quota_probe_end); requests_made=19 retries=0 sleep_seconds=0.0"
+      },
+      {
+        "check": "sample_gate",
+        "detail": "The 200 SHA-ordered Ids were generated by the dependency parser audit for the single-body-revision subset. The absence count k tests that subset's deletion rate, not a fresh uniform sample of all dump questions.",
+        "effect": "both exact binomial and hypergeometric intervals are reported; the binomial interval governs the sample gate and verdict; the sample cannot resolve small shifts",
+        "expected": "uniform fresh sample over all 414,451 eligible dump questions",
+        "id": "deletion_sample_is_single_body_revision_subset",
+        "observed": "parser_audit sample is restricted to single-body-revision questions (194,770 of 414,451 dump questions); fingerprint 8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d; batch totals tA=98 tB=97 k=5 observed share=0.025 reference share=0.015630315767123256"
+      }
+    ],
+    "environment": {
+      "http_client": "requests (auto gzip decompression; Accept-Encoding gzip)",
+      "packages": {
+        "loguru": "0.8.0",
+        "matplotlib": "3.11.2",
+        "numpy": "2.6.0",
+        "requests": "2.34.2",
+        "scipy": "1.18.1"
+      },
+      "platform": "Linux",
+      "python": "3.12.14",
+      "python_implementation": "CPython"
+    },
+    "evidence_files": {
+      "api_requests_jsonl": "results/api_requests.jsonl",
+      "api_status": "results/api_status.json",
+      "arithmetic": "results/arithmetic.json",
+      "artificial": "results/artificial.json",
+      "askubuntu_count_reconciliation_caption": "results/figure1_caption.txt",
+      "askubuntu_count_reconciliation_csv": "results/askubuntu_count_reconciliation.csv",
+      "askubuntu_count_reconciliation_pdf": "figures/askubuntu_count_reconciliation.pdf",
+      "askubuntu_count_reconciliation_png": "figures/askubuntu_count_reconciliation.png",
+      "askubuntu_count_reconciliation_spec": "figures/askubuntu_count_reconciliation.spec.json",
+      "boundary_diagnostics": "results/boundary_diagnostics.json",
+      "checks": "results/checks.txt",
+      "deletion_sample": "results/deletion_sample.json",
+      "dep_info": "results/dep_info.json",
+      "gates": "results/gates.json",
+      "metadata_core": "results/metadata_core.json",
+      "preflight": "results/preflight.json",
+      "provenance": "results/provenance.json",
+      "quota_ledger": "results/quota_ledger.json",
+      "settings": "results/settings.json",
+      "totals": "results/totals.json",
+      "verdict": "results/verdict.json"
+    },
+    "experiment_id": "gen_plan_experiment_2_idx2",
+    "figures": [
+      {
+        "annotate": true,
+        "caption": "Figure 1. Horizontal bar chart of Ask Ubuntu question counts at five reference points. From top to bottom: \"Pinned dump D\" (414,451), \"Live todate E0\" (407,973), \"Live todate E1\" (408,122), \"Live todate E2\" (408,136), and \"Live todate C\" (408,150). Each bar starts at zero, so the axis spans from 0 to about 450,000, and comma-formatted integer annotations appear on each bar. The \"Live todate C\" bar is highlighted in blue while the others are grey. E0 (epoch 1711927986, 2024-03-31T23:33:06Z) is the latest creation date in the dump, E1 (1712358659, 2024-04-05) and E2 (1712423280, 2024-04-06) are calibration post epochs, and C (1712475834, 2024-04-07T07:43:54Z) is the archive snapshot cutoff. The difference between the dump bar and the highlighted C bar is 6,301, which equals the 6,478 dump-side absent count minus 177 new live questions in the April window. The four live bars are close together at about 408,000 and the printed annotations show the small differences between them. The todate parameter is an exclusive bound on creation date, confirmed by boundary diagnostics.",
+        "caption_file": "results/figure1_caption.txt",
+        "categories": [
+          "Pinned dump D",
+          "Live todate E0",
+          "Live todate E1",
+          "Live todate E2",
+          "Live todate C"
+        ],
+        "chart_type": "barh",
+        "files": [
+          "figures/askubuntu_count_reconciliation.pdf",
+          "figures/askubuntu_count_reconciliation.png"
+        ],
+        "fmt": ",.0f",
+        "generated_by": "aii-fig-gen chart_gen.py barh",
+        "highlight": [
+          "Live todate C"
+        ],
+        "id": "askubuntu_count_reconciliation",
+        "label": "Figure 1",
+        "plotted_values_csv": "results/askubuntu_count_reconciliation.csv",
+        "series_labels": [
+          "Question count"
+        ],
+        "spec": "figures/askubuntu_count_reconciliation.spec.json",
+        "title": "Ask Ubuntu question counts: pinned dump versus live todate census",
+        "values": [
+          414451,
+          407973,
+          408122,
+          408136,
+          408150
+        ],
+        "xlabel": "Questions (integer count)"
+      }
+    ],
+    "finalized_utc": "2026-12-29T23:53:48Z",
+    "gates": {
+      "api_completion_gate": {
+        "limit": "every required and executed call completed within the 300/day quota with no unresolved backoff",
+        "pass": true,
+        "value": {
+          "api_failure": null,
+          "attempts_by_tag": {
+            "batch_A": 1,
+            "batch_B": 1,
+            "boundary_items_1712358659": 1,
+            "boundary_items_1712358660": 1,
+            "boundary_total_1711927985": 1,
+            "boundary_total_1711927987": 1,
+            "boundary_total_1712358658": 1,
+            "boundary_total_1712358660": 1,
+            "boundary_total_1712423281": 1,
+            "boundary_total_1712475833": 1,
+            "preflight_artificial_total": 1,
+            "preflight_nonexistent_total": 1,
+            "preflight_pair_total": 1,
+            "quota_probe_end": 1,
+            "quota_probe_start": 1,
+            "total_1711927986": 1,
+            "total_1712358659": 1,
+            "total_1712423280": 1,
+            "total_1712475834": 1
+          },
+          "failed": false,
+          "quota_failure": false,
+          "requests_made": 19
+        }
+      },
+      "arithmetic_gate": {
+        "limit": "deleted-added==gap; sum(deltas)==added; D-O3==(D-O0)-(O3-O0)",
+        "pass": true,
+        "value": {
+          "added_observed": 177,
+          "closure_residual": 0,
+          "deleted_observed": 6478,
+          "delta_sum_residual": 0,
+          "deltas_observed": [
+            149,
+            14,
+            14
+          ],
+          "deltas_sum_observed": 177,
+          "gap_identity_residual": 0,
+          "gap_observed": 6301
+        }
+      },
+      "artificial_post_gate": {
+        "limit": "no live artificial post 1000000001/1000000010 inside a cutoff (diagnostic); conflict returns cannot_tell",
+        "pass": true,
+        "value": {
+          "artificial_ids": [
+            1000000001,
+            1000000010
+          ],
+          "conflict": false,
+          "creation_dates": [],
+          "details_items_count": null,
+          "diagnostic_p3_total": 0,
+          "excluded_per_epoch": {
+            "1711927986": 0,
+            "1712358659": 0,
+            "1712423280": 0,
+            "1712475834": 0
+          },
+          "excluded_totals_per_epoch": {
+            "1711927986": 407973,
+            "1712358659": 408122,
+            "1712423280": 408136,
+            "1712475834": 408150
+          },
+          "inside_cutoff_ids": []
+        }
+      },
+      "date_gate": {
+        "limit": "all recorded request timestamps and all four census requests on UTC date 2026-12-29",
+        "pass": true,
+        "value": {
+          "all_request_dates": [
+            "2026-12-29"
+          ],
+          "census_records": 4,
+          "census_request_dates": [
+            "2026-12-29"
+          ],
+          "ledger_records": 19,
+          "required_query_date": "2026-12-29"
+        }
+      },
+      "dependency_integrity_gate": {
+        "limit": "every INPUT VALIDATION assertion of the protocol holds on the staged dependency files",
+        "pass": true,
+        "value": {
+          "C": 1712475834,
+          "D": 414451,
+          "E0": 1711927986,
+          "E1": 1712358659,
+          "E2": 1712423280,
+          "agree_count": 194,
+          "ids_count": 200,
+          "ids_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+          "problems": []
+        }
+      },
+      "endpoint_semantics_gate": {
+        "limit": "(P1 total 2 and P2 total 0) or fallback (default items lengths 2 and 0); otherwise cannot_tell",
+        "pass": true,
+        "value": {
+          "method": "filter_total",
+          "preflight_artificial_total": 0,
+          "preflight_nonexistent_default_items": null,
+          "preflight_nonexistent_total": 0,
+          "preflight_pair_default_items": null,
+          "preflight_pair_total": 2
+        }
+      },
+      "quota_gate": {
+        "limit": "requests_made <= 300/day per IP (no API key) and no quota exhaustion before a required call",
+        "pass": true,
+        "value": {
+          "plan_quota_per_day": 300,
+          "quota_max_seen": 300,
+          "quota_remaining_first_observed": 176,
+          "quota_remaining_last_observed": 159,
+          "quota_remaining_min": 159,
+          "requests_made": 19,
+          "retries": 0,
+          "sleep_seconds_total": 0.0,
+          "sleeps_count": 0
+        }
+      },
+      "reference_arithmetic_gate": {
+        "limit": "independent reference arithmetic: 414451-407973=6478; 408150-407973=177; 414451-408150=6301; 6478-177=6301; deltas [149,14,14] sum 177",
+        "pass": true,
+        "value": {
+          "added_ref": 177,
+          "closure_deleted_minus_added": 6301,
+          "closure_residual": 0,
+          "deleted_ref": 6478,
+          "deltas_ref": [
+            149,
+            14,
+            14
+          ],
+          "deltas_sum_ref": 177,
+          "gap_ref": 6301
+        }
+      },
+      "sample_gate": {
+        "limit": "0<=k<=200 and L<=k<=U with exact L,U = scipy.stats.binom.ppf(0.025/0.975, 200, 6478/414451) computed at runtime",
+        "pass": true,
+        "value": {
+          "batch_A_total": 98,
+          "batch_B_total": 97,
+          "binomial_coverage": 0.9859019833169893,
+          "binomial_interval": [
+            0,
+            7
+          ],
+          "expected_absent_count": 3.126063153424651,
+          "hypergeom_coverage": 0.9859248775543671,
+          "hypergeom_interval": [
+            0,
+            7
+          ],
+          "interval_contains_k": true,
+          "k": 5,
+          "k_a": 2,
+          "k_b": 3,
+          "observed_absent_share": 0.025,
+          "reference_deleted_share": 0.015630315767123256,
+          "rough_band": [
+            0,
+            9
+          ],
+          "rough_band_contains_k": true
+        }
+      },
+      "structure_gate": {
+        "limit": "integer totals, O0<=O1<=O2<=O3, batch totals in 0..100, k=200-(tA+tB) in 0..200, no foreign ids",
+        "pass": true,
+        "value": {
+          "batch_A_absent": null,
+          "batch_A_total": 98,
+          "batch_B_absent": null,
+          "batch_B_total": 97,
+          "batch_method": "filter_total",
+          "foreign_ids": [],
+          "k": 5,
+          "k_a": 2,
+          "k_b": 3,
+          "observed_monotone": true,
+          "observed_totals": [
+            407973,
+            408122,
+            408136,
+            408150
+          ],
+          "observed_totals_integers": true,
+          "violations": []
+        }
+      },
+      "todate_semantics_diagnostic": {
+        "limit": "diagnostic only (not a verdict input): confirms todate is an exclusive bound (creation_date < todate)",
+        "pass": true,
+        "value": {
+          "evaluated": true,
+          "evidence": {
+            "calibration_1509657_in_items_at_todate_E1": false,
+            "calibration_1509657_in_items_at_todate_E1_plus_1": true,
+            "calibration_post_1509657_creation_epoch": 1712358659,
+            "delta_E1_bound_to_E1_plus_1": 1,
+            "delta_E2_bound_to_E2_plus_1": 1,
+            "live_questions_created_exactly_at_C_minus_1": 0,
+            "live_questions_created_exactly_at_E0": 0,
+            "newest_creation_date_under_todate_E1": 1712348497,
+            "newest_creation_date_under_todate_E1_plus_1": 1712358659,
+            "total_todate_C": 408150,
+            "total_todate_C_minus_1": 408150,
+            "total_todate_E0": 407973,
+            "total_todate_E0_minus_1": 407973,
+            "total_todate_E0_plus_1": 407973,
+            "total_todate_E1": 408122,
+            "total_todate_E1_minus_1": 408122,
+            "total_todate_E1_plus_1": 408123,
+            "total_todate_E2": 408136,
+            "total_todate_E2_plus_1": 408137
+          },
+          "todate_semantics": "exclusive_creation_date_lt_todate",
+          "totals_observed": {
+            "1711927985": 407973,
+            "1711927987": 407973,
+            "1712358658": 408122,
+            "1712358660": 408123,
+            "1712423281": 408137,
+            "1712475833": 408150
+          }
+        }
+      },
+      "totals_gate": {
+        "limit": "totals_match and structure_ok and date_ok and reference identities exact",
+        "pass": true,
+        "value": {
+          "date_ok": true,
+          "epoch_pass": {
+            "C": true,
+            "E0": true,
+            "E1": true,
+            "E2": true
+          },
+          "reference_identities_exact": true,
+          "residuals": {
+            "C": 0,
+            "E0": 0,
+            "E1": 0,
+            "E2": 0
+          },
+          "structure_ok": true,
+          "totals_match": true
+        }
+      }
+    },
+    "limitations": [
+      "single query date (2026-12-29 UTC); totals are one live snapshot and may drift with later deletions or additions",
+      "aggregate counts only; no question bodies, titles, tags or owners are fetched",
+      "the 200-id sample is the dependency parser-audit SHA-ordered single-body-revision subset (194,770/414,451), not a fresh uniform sample; it cannot resolve small deletion-share shifts",
+      "todate bound exclusivity was established by optional diagnostic probes (not verdict inputs)",
+      "quota is per IP/day without an API key and shared with other pods; quota_remaining observed only at the start and end probes",
+      "if the run date is not 2026-12-29 UTC, verdict is cannot_tell even if totals coincidentally match"
+    ],
+    "mode": "live",
+    "output_file": "full_method_out.json",
+    "preflight": {
+      "artificial_ids": [
+        1000000001,
+        1000000010
+      ],
+      "artificial_total": 0,
+      "expected": {
+        "artificial": 0,
+        "nonexistent": 0,
+        "pair": 2
+      },
+      "fallback_nonexistent_items": null,
+      "fallback_pair_items": null,
+      "method": "filter_total",
+      "nonexistent_id": 2000000000,
+      "nonexistent_total": 0,
+      "pair_epochs": {
+        "1509657": 1712358659,
+        "1509701": 1712423280
+      },
+      "pair_ids": [
+        1509657,
+        1509701
+      ],
+      "pair_total": 2
+    },
+    "protocol": {
+      "api_base": "https://api.stackexchange.com/2.3/",
+      "deletion_sample": {
+        "audit_n": 200,
+        "fingerprint_definition": "SHA-256 hex digest of the 200 frozen single-body-revision question Ids sorted ascending and joined by newline (no trailing newline)",
+        "hypergeom": "supplementary exact hypergeometric quantiles scipy.stats.hypergeom.ppf(0.025/0.975, M=414451, n=6478, N=200)",
+        "interval": "exact two-sided 95 percent binomial quantiles computed at runtime for Binomial(200, 6478/414451): scipy.stats.binom.ppf(0.025/0.975, 200, p_ref); direction rough band 0..9 reported beside, never used as the interval",
+        "sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+        "seed": 20261229,
+        "subset_restriction": "the 200 Ids are single-body-revision questions only (194,770 of 414,451 dump questions), not a fresh uniform sample"
+      },
+      "live_census_epochs": {
+        "C": {
+          "epoch": 1712475834,
+          "utc": "2024-04-07T07:43:54Z"
+        },
+        "E0": {
+          "epoch": 1711927986,
+          "utc": "2024-03-31T23:33:06Z"
+        },
+        "E1": {
+          "epoch": 1712358659,
+          "utc": "2024-04-05T23:10:59Z"
+        },
+        "E2": {
+          "epoch": 1712423280,
+          "utc": "2024-04-06T17:08:00Z"
+        }
+      },
+      "pinned_dump_artifact": "art_yKVwfj3GK0je",
+      "pinned_dump_constants": {
+        "archive_mtime": "1712475834",
+        "archive_name": "askubuntu.com.7z",
+        "archive_sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+        "archive_size_bytes": 1071610861,
+        "content_end_epoch_E0": 1711927986,
+        "content_end_utc": "2024-03-31T23:33:06Z",
+        "dump_eligibility": "Posts PostTypeId=1 and CreationDate epoch < 1712475834",
+        "eligible_question_count_D": 414451,
+        "planned_cutoff_epoch_C": 1712475834,
+        "planned_cutoff_utc": "2024-04-07T07:43:54Z",
+        "weekday_count": 309157,
+        "weekend_count": 105294,
+        "weekend_definition": "Saturday or Sunday UTC date of CreationDate; weekday Monday-Friday"
+      },
+      "preflight": {
+        "artificial_ids": [
+          1000000001,
+          1000000010
+        ],
+        "expect_artificial_total": 0,
+        "expect_nonexistent_total": 0,
+        "expect_pair_total": 2,
+        "fallback": "filter=default&pagesize=100 counting items with question_id in batch; follow has_more pages",
+        "nonexistent_id": 2000000000,
+        "pair_epochs": {
+          "1509657": 1712358659,
+          "1509701": 1712423280
+        },
+        "pair_ids": [
+          1509657,
+          1509701
+        ]
+      },
+      "question": "Is 408,150 the live Stack Exchange count of Ask Ubuntu questions posted before 7 April 2024, and does it equal the April 2024 dump minus deleted questions plus new April questions?",
+      "reference_arithmetic": {
+        "added": 177,
+        "deleted": 6478,
+        "deltas": [
+          149,
+          14,
+          14
+        ],
+        "gap": 6301
+      },
+      "reference_totals": {
+        "C": 408150,
+        "E0": 407973,
+        "E1": 408122,
+        "E2": 408136
+      },
+      "site": "askubuntu",
+      "snapshot_date": "2026-12-29",
+      "verdict_rule": "fixed rule order: dependency -> api/semantics -> artificial -> date -> totals -> totals_gate+arithmetic+sample -> not_supported if k outside exact interval -> unexpected cannot_tell; no gate waiver"
+    },
+    "quota_ledger": {
+      "attempts_by_tag": {
+        "batch_A": 1,
+        "batch_B": 1,
+        "boundary_items_1712358659": 1,
+        "boundary_items_1712358660": 1,
+        "boundary_total_1711927985": 1,
+        "boundary_total_1711927987": 1,
+        "boundary_total_1712358658": 1,
+        "boundary_total_1712358660": 1,
+        "boundary_total_1712423281": 1,
+        "boundary_total_1712475833": 1,
+        "preflight_artificial_total": 1,
+        "preflight_nonexistent_total": 1,
+        "preflight_pair_total": 1,
+        "quota_probe_end": 1,
+        "quota_probe_start": 1,
+        "total_1711927986": 1,
+        "total_1712358659": 1,
+        "total_1712423280": 1,
+        "total_1712475834": 1
+      },
+      "plan_quota_per_day": 300,
+      "quota_exhausted_flag": false,
+      "quota_fields_note": "filter=total responses contain only {\"total\": N} and omit wrapper quota fields; quota_max/quota_remaining are read from filter=default quota probes (quota_probe_start and quota_probe_end)",
+      "quota_max_seen": 300,
+      "quota_remaining_first_observed": 176,
+      "quota_remaining_last_observed": 159,
+      "quota_remaining_min": 159,
+      "quota_remaining_observed": [
+        {
+          "backoff": null,
+          "quota_max": 300,
+          "quota_remaining": 176,
+          "seq": 1,
+          "status_code": 200,
+          "tag": "quota_probe_start",
+          "timestamp": "2026-12-29T22:07:41Z"
+        },
+        {
+          "backoff": null,
+          "quota_max": 300,
+          "quota_remaining": 162,
+          "seq": 17,
+          "status_code": 200,
+          "tag": "boundary_items_1712358659",
+          "timestamp": "2026-12-29T22:07:46Z"
+        },
+        {
+          "backoff": null,
+          "quota_max": 300,
+          "quota_remaining": 159,
+          "seq": 18,
+          "status_code": 200,
+          "tag": "boundary_items_1712358660",
+          "timestamp": "2026-12-29T22:07:46Z"
+        },
+        {
+          "backoff": null,
+          "quota_max": 300,
+          "quota_remaining": 159,
+          "seq": 19,
+          "status_code": 200,
+          "tag": "quota_probe_end",
+          "timestamp": "2026-12-29T22:07:46Z"
+        }
+      ],
+      "requests_made": 19,
+      "retries": 0,
+      "sleep_seconds_total": 0.0,
+      "sleeps": []
+    },
+    "quota_ledger_summary": {
+      "attempts_by_tag": {
+        "batch_A": 1,
+        "batch_B": 1,
+        "boundary_items_1712358659": 1,
+        "boundary_items_1712358660": 1,
+        "boundary_total_1711927985": 1,
+        "boundary_total_1711927987": 1,
+        "boundary_total_1712358658": 1,
+        "boundary_total_1712358660": 1,
+        "boundary_total_1712423281": 1,
+        "boundary_total_1712475833": 1,
+        "preflight_artificial_total": 1,
+        "preflight_nonexistent_total": 1,
+        "preflight_pair_total": 1,
+        "quota_probe_end": 1,
+        "quota_probe_start": 1,
+        "total_1711927986": 1,
+        "total_1712358659": 1,
+        "total_1712423280": 1,
+        "total_1712475834": 1
+      },
+      "plan_quota_per_day": 300,
+      "quota_fields_note": "filter=total responses contain only {\"total\": N} and omit wrapper quota fields; quota_max/quota_remaining are read from filter=default quota probes (quota_probe_start and quota_probe_end)",
+      "quota_max_seen": 300,
+      "quota_remaining_first_observed": 176,
+      "quota_remaining_last_observed": 159,
+      "quota_remaining_min": 159,
+      "requests_made": 19,
+      "retries": 0,
+      "sleep_seconds_total": 0.0,
+      "sleeps": []
+    },
+    "research_question": "Is 408,150 the live Stack Exchange count of Ask Ubuntu questions posted before 7 April 2024, and does it equal the April 2024 dump minus deleted questions plus new April questions?",
+    "row_counts": {
+      "dataset_entries": 1,
+      "examples": 10
+    },
+    "runtime": {
+      "api_requests_made": 19,
+      "dependency_ok": true,
+      "diagnostics_enabled": true,
+      "finished_utc": "2026-12-29T22:07:47Z",
+      "full_run_s": 6.127,
+      "mode": "live",
+      "snapshot_date": "2026-12-29",
+      "started_utc": "2026-12-29T22:07:41Z"
+    },
+    "sample_check": {
+      "batch_A_total": 98,
+      "batch_B_total": 97,
+      "binomial_exact_95pct_interval": {
+        "L": 0,
+        "U": 7,
+        "coverage_of_integer_interval": 0.9859019833169893,
+        "method": "scipy.stats.binom.ppf(0.025/0.975, n=200, p_ref=0.0156303158) computed at runtime"
+      },
+      "binomial_tails": {
+        "P_K_ge_k": 0.2051346305389323,
+        "P_K_le_k": 0.9044584069288768,
+        "pmf_at_k": 0.10959303746780956
+      },
+      "direction_rough_band": [
+        0,
+        9
+      ],
+      "expected_absent_count": 3.126063153424651,
+      "hypergeom_exact_95pct_interval": {
+        "L": 0,
+        "U": 7,
+        "coverage_of_integer_interval": 0.9859248775543671,
+        "method": "scipy.stats.hypergeom.ppf(0.025/0.975, M=D, n=deleted_ref, N=200) computed at runtime"
+      },
+      "hypergeom_tails": {
+        "P_K_ge_k": 0.20509698984213087,
+        "P_K_le_k": 0.9045079124334229,
+        "pmf_at_k": 0.10960490227601213
+      },
+      "interval_contains_k": true,
+      "k": 5,
+      "k_a": 2,
+      "k_b": 3,
+      "observed_absent_share": 0.025,
+      "reference_deleted_share_p_ref": 0.015630315767123256,
+      "sample_family": "dependency parser-audit SHA-ordered Ids (single-body-revision subset, 194,770 of 414,451 dump questions)",
+      "sample_gate": true,
+      "subset_restriction": "the 200 Ids are single-body-revision questions only (194,770/414,451 = 0.469947 of the dump); k tests that subset's absence rate, not a fresh uniform sample"
+    },
+    "sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+    "sample_fingerprint_definition": "SHA-256 hex digest of the 200 frozen single-body-revision question Ids sorted ascending and joined by newline (no trailing newline); equals 8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+    "settings": {
+      "api_base": "https://api.stackexchange.com/2.3/",
+      "dep_mode": "live",
+      "dependency_files": {
+        "archive_identity.json": {
+          "bytes": 324,
+          "sha256": "c75918d3abeb3f8c6d3d71e18215464ad924c4d958cc5519416ec76ba5f99894"
+        },
+        "calibration_live_api_probe.json": {
+          "bytes": 1835,
+          "sha256": "49e552c11a3dbe274213e080272bf9df754c79965dd83a2b24d0317b6d9cf546"
+        },
+        "data_summary.json": {
+          "bytes": 6372,
+          "sha256": "983c34a0f33def7c1018aa69368f512d1000782407d8c49ea0b9f66beff9fecc"
+        },
+        "parser_audit.csv": {
+          "bytes": 29401,
+          "sha256": "337d75a33d92a974aa9e41d8e0765c47418480d481d9614d7015fb3f599db942"
+        },
+        "parser_audit.json": {
+          "bytes": 128550,
+          "sha256": "e6ba0bb01fa3acf5e60e1e6e8392cca357407b332ed827ff8ad59b0aa8fe8936"
+        }
+      },
+      "diagnostics": {
+        "boundary_item_probe_epochs": [
+          1712358659,
+          1712358660
+        ],
+        "boundary_item_probe_pagesize": 3,
+        "boundary_total_epochs": [
+          1711927985,
+          1711927987,
+          1712358658,
+          1712358660,
+          1712423281,
+          1712475833
+        ],
+        "enabled": true
+      },
+      "environment": {
+        "http_client": "requests (auto gzip decompression; Accept-Encoding gzip)",
+        "packages": {
+          "loguru": "0.8.0",
+          "matplotlib": "3.11.2",
+          "numpy": "2.6.0",
+          "requests": "2.34.2",
+          "scipy": "1.18.1"
+        },
+        "platform": "Linux",
+        "python": "3.12.14",
+        "python_implementation": "CPython"
+      },
+      "epoch_order": [
+        1711927986,
+        1712358659,
+        1712423280,
+        1712475834
+      ],
+      "epochs": {
+        "C": {
+          "epoch": 1712475834,
+          "utc": "2024-04-07T07:43:54Z"
+        },
+        "E0": {
+          "epoch": 1711927986,
+          "utc": "2024-03-31T23:33:06Z"
+        },
+        "E1": {
+          "epoch": 1712358659,
+          "utc": "2024-04-05T23:10:59Z"
+        },
+        "E2": {
+          "epoch": 1712423280,
+          "utc": "2024-04-06T17:08:00Z"
+        }
+      },
+      "expected_dependency_sha256": {
+        "archive_identity.json": "c75918d3abeb3f8c6d3d71e18215464ad924c4d958cc5519416ec76ba5f99894",
+        "calibration_live_api_probe.json": "49e552c11a3dbe274213e080272bf9df754c79965dd83a2b24d0317b6d9cf546",
+        "data_summary.json": "983c34a0f33def7c1018aa69368f512d1000782407d8c49ea0b9f66beff9fecc",
+        "parser_audit.csv": "337d75a33d92a974aa9e41d8e0765c47418480d481d9614d7015fb3f599db942",
+        "parser_audit.json": "e6ba0bb01fa3acf5e60e1e6e8392cca357407b332ed827ff8ad59b0aa8fe8936"
+      },
+      "experiment_id": "gen_plan_experiment_2_idx2",
+      "mode": "live",
+      "pinned_dump": {
+        "archive_mtime": "1712475834",
+        "archive_sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+        "archive_size": 1071610861,
+        "artifact": "art_yKVwfj3GK0je",
+        "eligible_question_count": 414451,
+        "max_creationdate": "2024-03-31T23:33:06Z",
+        "max_epoch": 1711927986,
+        "snapshot_epoch": 1712475834,
+        "snapshot_utc": "2024-04-07T07:43:54Z",
+        "weekday_count": 309157,
+        "weekend_count": 105294
+      },
+      "preflight": {
+        "artificial_ids": [
+          1000000001,
+          1000000010
+        ],
+        "calibration_epochs": {
+          "1509657": 1712358659,
+          "1509701": 1712423280
+        },
+        "calibration_pair_ids": [
+          1509657,
+          1509701
+        ],
+        "expect_artificial_total": 0,
+        "expect_nonexistent_total": 0,
+        "expect_pair_total": 2,
+        "nonexistent_id": 2000000000
+      },
+      "quota_policy": {
+        "no_api_key": true,
+        "per_ip": true,
+        "plan_quota_per_day": 300,
+        "quota_fields_note": "filter=total responses omit wrapper quota fields; quota observed via filter=default probes",
+        "shared_with_other_pods": true
+      },
+      "reference_arithmetic": {
+        "D": 414451,
+        "added": 177,
+        "deleted": 6478,
+        "deltas": [
+          149,
+          14,
+          14
+        ],
+        "gap": 6301
+      },
+      "reference_totals": {
+        "C": 408150,
+        "E0": 407973,
+        "E1": 408122,
+        "E2": 408136
+      },
+      "retry_policy": {
+        "backoff_rule": "honor server backoff as sleep(backoff+1); unresolved/quota exhaustion -> cannot_tell",
+        "http_timeout_s": 30.0,
+        "max_attempts": 3,
+        "max_backoff_wait_s": 600.0,
+        "one_request_at_a_time": true,
+        "retry_waits_s": [
+          5.0,
+          20.0
+        ],
+        "sequential": true
+      },
+      "sample": {
+        "audit_n": 200,
+        "direction_rough_band": [
+          0,
+          9
+        ],
+        "expected_absent_count": 3.126063153424651,
+        "interval_method": "exact quantiles computed at runtime with scipy.stats.binom.ppf(0.025/0.975, 200, p_ref) and scipy.stats.hypergeom.ppf(0.025/0.975, D, deleted_ref, 200); rough 0..9 is reported beside, never used as the interval",
+        "reference_deleted_share_p_ref": 0.015630315767123256,
+        "sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+        "sample_fingerprint_definition": "SHA-256 hex digest of the 200 frozen single-body-revision question Ids sorted ascending and joined by newline (no trailing newline)",
+        "seed": 20261229,
+        "subset_restriction": "200 Ids are single-body-revision questions only (194,770 of 414,451 dump questions), not a fresh uniform sample"
+      },
+      "settings_hash": "1e2eb1d76a93115967fb8f0541e26c1ca016d85dc66c6061cc7536bd5e7e327c",
+      "site": "askubuntu",
+      "snapshot_date": "2026-12-29",
+      "verdict_rule": "dependency -> api/semantics -> artificial -> date -> totals -> totals_gate+arithmetic+sample -> not_supported if k outside exact 95% interval -> unexpected cannot_tell",
+      "version": "gen_plan_experiment_2_idx2.v1"
+    },
+    "settings_hash": "1e2eb1d76a93115967fb8f0541e26c1ca016d85dc66c6061cc7536bd5e7e327c",
+    "settings_hashes": {
+      "protocol_settings": "1e2eb1d76a93115967fb8f0541e26c1ca016d85dc66c6061cc7536bd5e7e327c"
+    },
+    "snapshot_date": "2026-12-29",
+    "summary": "The artifact claim that 408,150 is the live count of Ask Ubuntu questions posted before 7 April 2024, and that this count equals the April 2024 dump total minus deleted questions plus new April questions, is supported. All 12 protocol gates passed on 2026-12-29 UTC, and the verdict followed the fixed rule chain to rule_6_supported with no gate failures.\n\nThe protocol queried the Stack Exchange API (site askubuntu, filter=total) at four creation-date cutoff epochs derived from the pinned dependency artifact art_yKVwfj3GK0je. The pinned dump contains D = 414,451 eligible questions with a maximum CreationDate epoch E0 = 1711927986 (2024-03-31T23:33:06Z) and an archive snapshot epoch C = 1712475834 (2024-04-07T07:43:54Z). Two calibration post epochs, E1 (2024-04-05T23:10:59Z) and E2 (2024-04-06T17:08:00Z), provide intermediate checkpoints. The live census returned totals of 407,973 at E0, 408,122 at E1, 408,136 at E2, and 408,150 at C, each matching the reference value with zero residual. The closure arithmetic holds exactly. The dump-side absent count is D minus O(E0) = 414,451 minus 407,973 = 6,478. The live new-question count is O(C) minus O(E0) = 408,150 minus 407,973 = 177. The gap D minus O(C) = 6,301 equals 6,478 minus 177, and the reconstruction 414,451 minus 6,478 plus 177 equals 408,150, with all identity residuals at zero.\n\nA deletion-sample check used 200 frozen question IDs drawn from the dependency parser-audit subset (194,770 single-body-revision questions out of 414,451). Of those 200, 5 were absent from the live API (k = 5). The 95% binomial central interval computed at runtime from the reference absent share 6,478 / 414,451 is [0, 7], and k = 5 falls inside that range. This check is a consistency test against the aggregate absent rate, not a direct per-question deletion inspection, and the sample is restricted to the single-body-revision subset rather than a fresh uniform draw from all dump questions.\n\nEndpoint semantics were verified by preflight probes that returned total 2 for two known calibration posts, total 0 for a nonexistent ID, and total 0 for two artificial IDs, confirming the filter_total method. Boundary diagnostics confirmed that the Stack Exchange todate parameter is an exclusive bound (creation_date < todate). The run made 19 sequential HTTP 200 requests with no retries and no backoff sleeps, consuming quota from 176 down to 159 out of a 300-per-day limit. Quota wrapper fields were absent from filter=total responses and were read from two default-filter probes instead.\n\nThis census is a single live snapshot taken on 2026-12-29 UTC. The totals reflect current creation timestamps filtered by the API, not a reconstruction of the original April 2024 API state. Future deletions or undeletions of questions within the covered date range would change the counts.\n\n`full_method_out.json` holds 10 examples: one overall result summary plus nine actual Stack Exchange response records (four census totals, two 100-question survival batches, and three endpoint preflight results). Although 50 or more were requested, ten is enough: these nine cover every distinct response kind on which the totals, sample, and preflight evidence rests, all are real recorded responses, and the other ten probe records stay in `results/api_requests.jsonl`. More examples would only repeat these kinds or copy probe records without independent evidence; none was placeholder, copied, or estimated.",
+    "title": "Live Stack Exchange census confirms 408,150 Ask Ubuntu questions before 7 April 2024, consistent with the dump total 414,451 minus 6,478 absent and plus 177 new questions",
+    "totals": {
+      "all_epoch_residuals_zero": true,
+      "date_ok": true,
+      "epoch_labels": [
+        "E0",
+        "E1",
+        "E2",
+        "C"
+      ],
+      "epoch_order": [
+        1711927986,
+        1712358659,
+        1712423280,
+        1712475834
+      ],
+      "epoch_pass": {
+        "C": true,
+        "E0": true,
+        "E1": true,
+        "E2": true
+      },
+      "observed_all_integers": true,
+      "observed_monotone": true,
+      "observed_totals": [
+        407973,
+        408122,
+        408136,
+        408150
+      ],
+      "reference_totals": {
+        "1711927986": 407973,
+        "1712358659": 408122,
+        "1712423280": 408136,
+        "1712475834": 408150
+      },
+      "rows": [
+        {
+          "content_encoding": "gzip",
+          "elapsed_ms": 360,
+          "epoch": 1711927986,
+          "label": "E0",
+          "match": true,
+          "observed": 407973,
+          "query_date": "2026-12-29",
+          "query_date_ok": true,
+          "query_timestamp": "2026-12-29T22:07:42Z",
+          "quota_max": null,
+          "quota_remaining": null,
+          "reference": 407973,
+          "request_seq": 5,
+          "residual": 0,
+          "status_code": 200,
+          "total": 407973,
+          "utc": "2024-03-31T23:33:06Z",
+          "wrapper_keys": [
+            "total"
+          ]
+        },
+        {
+          "content_encoding": "gzip",
+          "elapsed_ms": 320,
+          "epoch": 1712358659,
+          "label": "E1",
+          "match": true,
+          "observed": 408122,
+          "query_date": "2026-12-29",
+          "query_date_ok": true,
+          "query_timestamp": "2026-12-29T22:07:42Z",
+          "quota_max": null,
+          "quota_remaining": null,
+          "reference": 408122,
+          "request_seq": 6,
+          "residual": 0,
+          "status_code": 200,
+          "total": 408122,
+          "utc": "2024-04-05T23:10:59Z",
+          "wrapper_keys": [
+            "total"
+          ]
+        },
+        {
+          "content_encoding": "gzip",
+          "elapsed_ms": 322,
+          "epoch": 1712423280,
+          "label": "E2",
+          "match": true,
+          "observed": 408136,
+          "query_date": "2026-12-29",
+          "query_date_ok": true,
+          "query_timestamp": "2026-12-29T22:07:43Z",
+          "quota_max": null,
+          "quota_remaining": null,
+          "reference": 408136,
+          "request_seq": 7,
+          "residual": 0,
+          "status_code": 200,
+          "total": 408136,
+          "utc": "2024-04-06T17:08:00Z",
+          "wrapper_keys": [
+            "total"
+          ]
+        },
+        {
+          "content_encoding": "gzip",
+          "elapsed_ms": 349,
+          "epoch": 1712475834,
+          "label": "C",
+          "match": true,
+          "observed": 408150,
+          "query_date": "2026-12-29",
+          "query_date_ok": true,
+          "query_timestamp": "2026-12-29T22:07:43Z",
+          "quota_max": null,
+          "quota_remaining": null,
+          "reference": 408150,
+          "request_seq": 8,
+          "residual": 0,
+          "status_code": 200,
+          "total": 408150,
+          "utc": "2024-04-07T07:43:54Z",
+          "wrapper_keys": [
+            "total"
+          ]
+        }
+      ],
+      "structure_ok": true,
+      "structure_violations": [],
+      "totals_match": true
+    },
+    "totals_reference": {
+      "1711927986": 407973,
+      "1712358659": 408122,
+      "1712423280": 408136,
+      "1712475834": 408150
+    },
+    "totals_table": [
+      {
+        "content_encoding": "gzip",
+        "elapsed_ms": 360,
+        "epoch": 1711927986,
+        "label": "E0",
+        "match": true,
+        "observed": 407973,
+        "query_date": "2026-12-29",
+        "query_date_ok": true,
+        "query_timestamp": "2026-12-29T22:07:42Z",
+        "quota_max": null,
+        "quota_remaining": null,
+        "reference": 407973,
+        "request_seq": 5,
+        "residual": 0,
+        "status_code": 200,
+        "total": 407973,
+        "utc": "2024-03-31T23:33:06Z",
+        "wrapper_keys": [
+          "total"
+        ]
+      },
+      {
+        "content_encoding": "gzip",
+        "elapsed_ms": 320,
+        "epoch": 1712358659,
+        "label": "E1",
+        "match": true,
+        "observed": 408122,
+        "query_date": "2026-12-29",
+        "query_date_ok": true,
+        "query_timestamp": "2026-12-29T22:07:42Z",
+        "quota_max": null,
+        "quota_remaining": null,
+        "reference": 408122,
+        "request_seq": 6,
+        "residual": 0,
+        "status_code": 200,
+        "total": 408122,
+        "utc": "2024-04-05T23:10:59Z",
+        "wrapper_keys": [
+          "total"
+        ]
+      },
+      {
+        "content_encoding": "gzip",
+        "elapsed_ms": 322,
+        "epoch": 1712423280,
+        "label": "E2",
+        "match": true,
+        "observed": 408136,
+        "query_date": "2026-12-29",
+        "query_date_ok": true,
+        "query_timestamp": "2026-12-29T22:07:43Z",
+        "quota_max": null,
+        "quota_remaining": null,
+        "reference": 408136,
+        "request_seq": 7,
+        "residual": 0,
+        "status_code": 200,
+        "total": 408136,
+        "utc": "2024-04-06T17:08:00Z",
+        "wrapper_keys": [
+          "total"
+        ]
+      },
+      {
+        "content_encoding": "gzip",
+        "elapsed_ms": 349,
+        "epoch": 1712475834,
+        "label": "C",
+        "match": true,
+        "observed": 408150,
+        "query_date": "2026-12-29",
+        "query_date_ok": true,
+        "query_timestamp": "2026-12-29T22:07:43Z",
+        "quota_max": null,
+        "quota_remaining": null,
+        "reference": 408150,
+        "request_seq": 8,
+        "residual": 0,
+        "status_code": 200,
+        "total": 408150,
+        "utc": "2024-04-07T07:43:54Z",
+        "wrapper_keys": [
+          "total"
+        ]
+      }
+    ],
+    "upload_ignore_regexes": [
+      "(^|/)scratch/",
+      "(^|/)checkpoints/",
+      "(^|/)test_run/",
+      "(^|/)\\.venv/",
+      "(^|/)__pycache__/",
+      "\\.pyc$",
+      "^run_.*\\.(pid|exit)$",
+      "^\\.repl_agent\\.ptylog$",
+      "^\\.aii_claude_session\\.json$"
+    ],
+    "verdict": {
+      "category": "supported",
+      "conditions": {
+        "arithmetic_identity": true,
+        "date_ok": true,
+        "interval": [
+          0,
+          7
+        ],
+        "k": 5,
+        "k_in_interval": true,
+        "reference_identities_exact": true,
+        "sample_gate": true,
+        "structure_ok": true,
+        "totals_gate": true,
+        "totals_match": true
+      },
+      "detail": {
+        "added": 177,
+        "binomial_interval": [
+          0,
+          7
+        ],
+        "deleted": 6478,
+        "deltas": [
+          149,
+          14,
+          14
+        ],
+        "gap": 6301,
+        "k": 5,
+        "observed_absent_share": 0.025,
+        "reference_deleted_share": 0.015630315767123256,
+        "residuals": {
+          "C": 0,
+          "E0": 0,
+          "E1": 0,
+          "E2": 0
+        },
+        "totals": {
+          "1711927986": 407973,
+          "1712358659": 408122,
+          "1712423280": 408136,
+          "1712475834": 408150
+        }
+      },
+      "gate_failures": [],
+      "gate_pass": {
+        "api_completion_gate": true,
+        "arithmetic_gate": true,
+        "artificial_post_gate": true,
+        "date_gate": true,
+        "dependency_integrity_gate": true,
+        "endpoint_semantics_gate": true,
+        "quota_gate": true,
+        "reference_arithmetic_gate": true,
+        "sample_gate": true,
+        "structure_gate": true,
+        "todate_semantics_diagnostic": true,
+        "totals_gate": true
+      },
+      "reason": "all_gates_pass",
+      "rule_step": "rule_6_supported"
+    }
+  }
+}

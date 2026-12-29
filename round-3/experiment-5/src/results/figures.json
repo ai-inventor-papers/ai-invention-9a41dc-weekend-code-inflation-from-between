@@ -1,0 +1,40 @@
+[
+  {
+    "id": "askubuntu_count_reconciliation",
+    "label": "Figure 1",
+    "title": "Ask Ubuntu question counts: pinned dump versus live todate census",
+    "chart_type": "barh",
+    "spec": "figures/askubuntu_count_reconciliation.spec.json",
+    "files": [
+      "figures/askubuntu_count_reconciliation.pdf",
+      "figures/askubuntu_count_reconciliation.png"
+    ],
+    "plotted_values_csv": "results/askubuntu_count_reconciliation.csv",
+    "caption_file": "results/figure1_caption.txt",
+    "caption": "Figure 1. Horizontal bar chart of Ask Ubuntu question counts at five reference points. From top to bottom: \"Pinned dump D\" (414,451), \"Live todate E0\" (407,973), \"Live todate E1\" (408,122), \"Live todate E2\" (408,136), and \"Live todate C\" (408,150). Each bar starts at zero, so the axis spans from 0 to about 450,000, and comma-formatted integer annotations appear on each bar. The \"Live todate C\" bar is highlighted in blue while the others are grey. E0 (epoch 1711927986, 2024-03-31T23:33:06Z) is the latest creation date in the dump, E1 (1712358659, 2024-04-05) and E2 (1712423280, 2024-04-06) are calibration post epochs, and C (1712475834, 2024-04-07T07:43:54Z) is the archive snapshot cutoff. The difference between the dump bar and the highlighted C bar is 6,301, which equals the 6,478 dump-side absent count minus 177 new live questions in the April window. The four live bars are close together at about 408,000 and the printed annotations show the small differences between them. The todate parameter is an exclusive bound on creation date, confirmed by boundary diagnostics.",
+    "categories": [
+      "Pinned dump D",
+      "Live todate E0",
+      "Live todate E1",
+      "Live todate E2",
+      "Live todate C"
+    ],
+    "series_labels": [
+      "Question count"
+    ],
+    "values": [
+      414451,
+      407973,
+      408122,
+      408136,
+      408150
+    ],
+    "xlabel": "Questions (integer count)",
+    "highlight": [
+      "Live todate C"
+    ],
+    "annotate": true,
+    "fmt": ",.0f",
+    "generated_by": "aii-fig-gen chart_gen.py barh"
+  }
+]

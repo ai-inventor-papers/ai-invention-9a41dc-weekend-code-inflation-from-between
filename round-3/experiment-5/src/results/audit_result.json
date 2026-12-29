@@ -1,0 +1,508 @@
+{
+  "all_equalities_pass": true,
+  "audit_version": "audit_from_logs.v1",
+  "audited_full_file": "full_method_out.json",
+  "audited_ledger": "results/api_requests.jsonl",
+  "audited_results_dir": "results",
+  "checks_lines": [
+    "published.totals.json | mismatches=[] | result=PASS",
+    "published.arithmetic.json | mismatches=[] | result=PASS",
+    "published.deletion_sample.json | mismatches=[] | result=PASS",
+    "published.boundary_diagnostics.json | mismatches=[] | result=PASS",
+    "published.api_status.json | mismatches=[] | result=PASS",
+    "published.quota_ledger.json | mismatches=[] | result=PASS",
+    "published.gates.json | mismatches=[] | result=PASS",
+    "published.verdict.json | mismatches=[] | result=PASS",
+    "published.checks.txt | mismatches=[] | result=PASS",
+    "metadata_core.verdict | mismatches=[] | result=PASS",
+    "metadata_core.gates | mismatches=[] | result=PASS",
+    "metadata_core.totals | mismatches=[] | result=PASS",
+    "metadata_core.arithmetic | mismatches=[] | result=PASS",
+    "metadata_core.deletion_sample | mismatches=[] | result=PASS",
+    "metadata_core.boundary_diagnostics | mismatches=[] | result=PASS",
+    "metadata_core.api_status | mismatches=[] | result=PASS",
+    "metadata_core.quota_ledger | mismatches=[] | result=PASS",
+    "metadata_core.checks | mismatches=[] | result=PASS",
+    "full.metadata.verdict | mismatches=[] | result=PASS",
+    "full.metadata.gates | mismatches=[] | result=PASS",
+    "full.metadata.totals | mismatches=[] | result=PASS",
+    "full.metadata.arithmetic | mismatches=[] | result=PASS",
+    "full.metadata.deletion_sample | mismatches=[] | result=PASS",
+    "full.metadata.boundary_diagnostics | mismatches=[] | result=PASS",
+    "full.metadata.api_status | mismatches=[] | result=PASS",
+    "full.metadata.quota_ledger | mismatches=[] | result=PASS",
+    "full.metadata.checks | mismatches=[] | result=PASS",
+    "full.metadata.sample_fingerprint | mismatches=[] | result=PASS",
+    "full.evidence_files_exist | mismatches=[] | result=PASS",
+    "full.examples | mismatches=[] | result=PASS",
+    "ledger.fields_and_seq | mismatches=[] | result=PASS",
+    "ledger.requests_made_matches_quota_ledger | mismatches=[] | result=PASS",
+    "ledger.retries_matches_quota_ledger | mismatches=[] | result=PASS",
+    "ledger.attempts_by_tag_matches_quota_ledger | mismatches=[] | result=PASS",
+    "ledger.quota_max_seen_matches_quota_ledger | mismatches=[] | result=PASS",
+    "ledger.quota_remaining_min_matches_quota_ledger | mismatches=[] | result=PASS",
+    "ledger.quota_remaining_first_observed_matches_quota_ledger | mismatches=[] | result=PASS",
+    "ledger.quota_remaining_last_observed_matches_quota_ledger | mismatches=[] | result=PASS",
+    "ledger.requests_made_equals_ledger_records | mismatches=[] | result=PASS",
+    "verdict.category_is_valid | mismatches=[] | result=PASS"
+  ],
+  "diagnostics_enabled": true,
+  "equalities": {
+    "full.evidence_files_exist": {
+      "equal": true,
+      "mismatches": []
+    },
+    "full.examples": {
+      "equal": true,
+      "mismatches": []
+    },
+    "full.metadata.api_status": {
+      "equal": true,
+      "mismatches": []
+    },
+    "full.metadata.arithmetic": {
+      "equal": true,
+      "mismatches": []
+    },
+    "full.metadata.boundary_diagnostics": {
+      "equal": true,
+      "mismatches": []
+    },
+    "full.metadata.checks": {
+      "equal": true,
+      "mismatches": []
+    },
+    "full.metadata.deletion_sample": {
+      "equal": true,
+      "mismatches": []
+    },
+    "full.metadata.gates": {
+      "equal": true,
+      "mismatches": []
+    },
+    "full.metadata.quota_ledger": {
+      "equal": true,
+      "mismatches": []
+    },
+    "full.metadata.sample_fingerprint": {
+      "equal": true,
+      "mismatches": []
+    },
+    "full.metadata.totals": {
+      "equal": true,
+      "mismatches": []
+    },
+    "full.metadata.verdict": {
+      "equal": true,
+      "mismatches": []
+    },
+    "ledger.attempts_by_tag_matches_quota_ledger": {
+      "equal": true,
+      "mismatches": []
+    },
+    "ledger.fields_and_seq": {
+      "equal": true,
+      "mismatches": []
+    },
+    "ledger.quota_max_seen_matches_quota_ledger": {
+      "equal": true,
+      "mismatches": []
+    },
+    "ledger.quota_remaining_first_observed_matches_quota_ledger": {
+      "equal": true,
+      "mismatches": []
+    },
+    "ledger.quota_remaining_last_observed_matches_quota_ledger": {
+      "equal": true,
+      "mismatches": []
+    },
+    "ledger.quota_remaining_min_matches_quota_ledger": {
+      "equal": true,
+      "mismatches": []
+    },
+    "ledger.requests_made_equals_ledger_records": {
+      "equal": true,
+      "mismatches": []
+    },
+    "ledger.requests_made_matches_quota_ledger": {
+      "equal": true,
+      "mismatches": []
+    },
+    "ledger.retries_matches_quota_ledger": {
+      "equal": true,
+      "mismatches": []
+    },
+    "metadata_core.api_status": {
+      "equal": true,
+      "mismatches": []
+    },
+    "metadata_core.arithmetic": {
+      "equal": true,
+      "mismatches": []
+    },
+    "metadata_core.boundary_diagnostics": {
+      "equal": true,
+      "mismatches": []
+    },
+    "metadata_core.checks": {
+      "equal": true,
+      "mismatches": []
+    },
+    "metadata_core.deletion_sample": {
+      "equal": true,
+      "mismatches": []
+    },
+    "metadata_core.gates": {
+      "equal": true,
+      "mismatches": []
+    },
+    "metadata_core.quota_ledger": {
+      "equal": true,
+      "mismatches": []
+    },
+    "metadata_core.totals": {
+      "equal": true,
+      "mismatches": []
+    },
+    "metadata_core.verdict": {
+      "equal": true,
+      "mismatches": []
+    },
+    "published.api_status.json": {
+      "equal": true,
+      "mismatches": []
+    },
+    "published.arithmetic.json": {
+      "equal": true,
+      "mismatches": []
+    },
+    "published.boundary_diagnostics.json": {
+      "equal": true,
+      "mismatches": []
+    },
+    "published.checks.txt": {
+      "equal": true,
+      "mismatches": []
+    },
+    "published.deletion_sample.json": {
+      "equal": true,
+      "mismatches": []
+    },
+    "published.gates.json": {
+      "equal": true,
+      "mismatches": []
+    },
+    "published.quota_ledger.json": {
+      "equal": true,
+      "mismatches": []
+    },
+    "published.totals.json": {
+      "equal": true,
+      "mismatches": []
+    },
+    "published.verdict.json": {
+      "equal": true,
+      "mismatches": []
+    },
+    "verdict.category_is_valid": {
+      "equal": true,
+      "mismatches": []
+    }
+  },
+  "examples_audit": {
+    "checked_tags": [
+      {
+        "ledger_seq": 5,
+        "ledger_total": 407973,
+        "predict_ok": "true",
+        "predict_quota_remaining": "null",
+        "predict_status_code": "200",
+        "predict_total": "407973",
+        "tag": "total_1711927986"
+      },
+      {
+        "ledger_seq": 6,
+        "ledger_total": 408122,
+        "predict_ok": "true",
+        "predict_quota_remaining": "null",
+        "predict_status_code": "200",
+        "predict_total": "408122",
+        "tag": "total_1712358659"
+      },
+      {
+        "ledger_seq": 7,
+        "ledger_total": 408136,
+        "predict_ok": "true",
+        "predict_quota_remaining": "null",
+        "predict_status_code": "200",
+        "predict_total": "408136",
+        "tag": "total_1712423280"
+      },
+      {
+        "ledger_seq": 8,
+        "ledger_total": 408150,
+        "predict_ok": "true",
+        "predict_quota_remaining": "null",
+        "predict_status_code": "200",
+        "predict_total": "408150",
+        "tag": "total_1712475834"
+      },
+      {
+        "ledger_seq": 9,
+        "ledger_total": 98,
+        "predict_ok": "true",
+        "predict_quota_remaining": "null",
+        "predict_status_code": "200",
+        "predict_total": "98",
+        "tag": "batch_A"
+      },
+      {
+        "ledger_seq": 10,
+        "ledger_total": 97,
+        "predict_ok": "true",
+        "predict_quota_remaining": "null",
+        "predict_status_code": "200",
+        "predict_total": "97",
+        "tag": "batch_B"
+      },
+      {
+        "ledger_seq": 2,
+        "ledger_total": 2,
+        "predict_ok": "true",
+        "predict_quota_remaining": "null",
+        "predict_status_code": "200",
+        "predict_total": "2",
+        "tag": "preflight_pair_total"
+      },
+      {
+        "ledger_seq": 3,
+        "ledger_total": 0,
+        "predict_ok": "true",
+        "predict_quota_remaining": "null",
+        "predict_status_code": "200",
+        "predict_total": "0",
+        "tag": "preflight_nonexistent_total"
+      },
+      {
+        "ledger_seq": 4,
+        "ledger_total": 0,
+        "predict_ok": "true",
+        "predict_quota_remaining": "null",
+        "predict_status_code": "200",
+        "predict_total": "0",
+        "tag": "preflight_artificial_total"
+      }
+    ],
+    "example_count": 10,
+    "expected_example_count": 10,
+    "ok": true,
+    "present_tags": [
+      "total_1711927986",
+      "total_1712358659",
+      "total_1712423280",
+      "total_1712475834",
+      "batch_A",
+      "batch_B",
+      "preflight_pair_total",
+      "preflight_nonexistent_total",
+      "preflight_artificial_total"
+    ],
+    "problems": [],
+    "shape_ok": true
+  },
+  "experiment_id": "gen_plan_experiment_2_idx2",
+  "failed_checks": [],
+  "input_bytes": {
+    "dep/results/archive_identity.json": 324,
+    "dep/results/calibration_live_api_probe.json": 1835,
+    "dep/results/data_summary.json": 6372,
+    "dep/results/parser_audit.csv": 29401,
+    "dep/results/parser_audit.json": 128550,
+    "results/api_requests.jsonl": 18579,
+    "results/figures.json": 2090,
+    "results/final_summary.txt": 3448,
+    "results/final_title.txt": 171,
+    "results/metadata_core.json": 57844
+  },
+  "input_sha256": {
+    "dep/results/archive_identity.json": "c75918d3abeb3f8c6d3d71e18215464ad924c4d958cc5519416ec76ba5f99894",
+    "dep/results/calibration_live_api_probe.json": "49e552c11a3dbe274213e080272bf9df754c79965dd83a2b24d0317b6d9cf546",
+    "dep/results/data_summary.json": "983c34a0f33def7c1018aa69368f512d1000782407d8c49ea0b9f66beff9fecc",
+    "dep/results/parser_audit.csv": "337d75a33d92a974aa9e41d8e0765c47418480d481d9614d7015fb3f599db942",
+    "dep/results/parser_audit.json": "e6ba0bb01fa3acf5e60e1e6e8392cca357407b332ed827ff8ad59b0aa8fe8936",
+    "results/api_requests.jsonl": "4deec24130c5a8c09d527b632d1ee057b302615ef9f3672855a5f5b420155394",
+    "results/figures.json": "af75ca14956437ab7e60ea2ba3c1ffc89eb7fc69fd86b1a15c5ded946c201ead",
+    "results/final_summary.txt": "ac66ef41225b9d4d1f57d24c6ec187faa5134ab93508ad7d1c0e6a50df30c49b",
+    "results/final_title.txt": "7420bdb1a893c744750130f71bac1fd41641d13e85948c68d7dd9f956a458194",
+    "results/metadata_core.json": "892bc9f48ed17f3ee51fda330118da2a2ab53885c6be8e26412c2734b038e4e5"
+  },
+  "ledger_record_tags_order": [
+    "quota_probe_start",
+    "preflight_pair_total",
+    "preflight_nonexistent_total",
+    "preflight_artificial_total",
+    "total_1711927986",
+    "total_1712358659",
+    "total_1712423280",
+    "total_1712475834",
+    "batch_A",
+    "batch_B",
+    "boundary_total_1711927985",
+    "boundary_total_1711927987",
+    "boundary_total_1712358658",
+    "boundary_total_1712358660",
+    "boundary_total_1712423281",
+    "boundary_total_1712475833",
+    "boundary_items_1712358659",
+    "boundary_items_1712358660",
+    "quota_probe_end"
+  ],
+  "ledger_summary": {
+    "attempts_by_tag": {
+      "batch_A": 1,
+      "batch_B": 1,
+      "boundary_items_1712358659": 1,
+      "boundary_items_1712358660": 1,
+      "boundary_total_1711927985": 1,
+      "boundary_total_1711927987": 1,
+      "boundary_total_1712358658": 1,
+      "boundary_total_1712358660": 1,
+      "boundary_total_1712423281": 1,
+      "boundary_total_1712475833": 1,
+      "preflight_artificial_total": 1,
+      "preflight_nonexistent_total": 1,
+      "preflight_pair_total": 1,
+      "quota_probe_end": 1,
+      "quota_probe_start": 1,
+      "total_1711927986": 1,
+      "total_1712358659": 1,
+      "total_1712423280": 1,
+      "total_1712475834": 1
+    },
+    "failed_records": 0,
+    "ok_records": 19,
+    "quota_max_seen": 300,
+    "quota_observed_records": [
+      {
+        "backoff": null,
+        "quota_max": 300,
+        "quota_remaining": 176,
+        "seq": 1,
+        "status_code": 200,
+        "tag": "quota_probe_start",
+        "ts": "2026-12-29T22:07:41Z"
+      },
+      {
+        "backoff": null,
+        "quota_max": 300,
+        "quota_remaining": 162,
+        "seq": 17,
+        "status_code": 200,
+        "tag": "boundary_items_1712358659",
+        "ts": "2026-12-29T22:07:46Z"
+      },
+      {
+        "backoff": null,
+        "quota_max": 300,
+        "quota_remaining": 159,
+        "seq": 18,
+        "status_code": 200,
+        "tag": "boundary_items_1712358660",
+        "ts": "2026-12-29T22:07:46Z"
+      },
+      {
+        "backoff": null,
+        "quota_max": 300,
+        "quota_remaining": 159,
+        "seq": 19,
+        "status_code": 200,
+        "tag": "quota_probe_end",
+        "ts": "2026-12-29T22:07:46Z"
+      }
+    ],
+    "quota_remaining_first_observed": 176,
+    "quota_remaining_last_observed": 159,
+    "quota_remaining_min": 159,
+    "records": 19,
+    "records_with_quota_fields": 4,
+    "request_tags_order": [],
+    "requests_made": 19,
+    "retries": 0
+  },
+  "mode": "live",
+  "offline_no_api_calls": true,
+  "ok": true,
+  "output_bytes": {
+    "figures/askubuntu_count_reconciliation.pdf": 12252,
+    "figures/askubuntu_count_reconciliation.png": 45455,
+    "figures/askubuntu_count_reconciliation.spec.json": 464,
+    "full_method_out.json": 100208,
+    "results/api_requests.jsonl": 18579,
+    "results/api_status.json": 764,
+    "results/arithmetic.json": 2358,
+    "results/artificial.json": 436,
+    "results/askubuntu_count_reconciliation.csv": 123,
+    "results/boundary_diagnostics.json": 2420,
+    "results/checks.txt": 6739,
+    "results/deletion_sample.json": 1988,
+    "results/dep_info.json": 2619,
+    "results/figure1_caption.txt": 1086,
+    "results/gates.json": 7608,
+    "results/metadata_core.json": 57844,
+    "results/preflight.json": 461,
+    "results/provenance.json": 3871,
+    "results/quota_ledger.json": 2006,
+    "results/settings.json": 5386,
+    "results/totals.json": 2819,
+    "results/verdict.json": 1312
+  },
+  "output_sha256": {
+    "figures/askubuntu_count_reconciliation.pdf": "4cc9df4da8540df7c437d4589727c485f950b0de94f09406228d47fcb40d757d",
+    "figures/askubuntu_count_reconciliation.png": "5a6f587b61bc0da65178501b8917017f1620d6bba830b2c7515afd02a2d458ca",
+    "figures/askubuntu_count_reconciliation.spec.json": "e75c26b35e9fe79d9c27133e206640ee6a7de74ceb353931192227e4e5f61f28",
+    "full_method_out.json": "4e2a32a8b2c3271af26dabec16970509f9d0d6d2a2de874bffcbe1227a442a25",
+    "results/api_requests.jsonl": "4deec24130c5a8c09d527b632d1ee057b302615ef9f3672855a5f5b420155394",
+    "results/api_status.json": "6c82a92e02ca53554bf30e6397b80c9ff39641b26122c318e7af1f231d10f386",
+    "results/arithmetic.json": "6d791ffb3c27df950f0b7997c33600336f55f31eac82f06c5c1f6b05c1658c9e",
+    "results/artificial.json": "d0436d436f0ec373e184ed93fdd24fd3fe4b87f0622fcdacd2c158c260719fbd",
+    "results/askubuntu_count_reconciliation.csv": "81ba48657e1500c5e79f0e8af249c2419ba4e7293e0078f65ceaa4f23f9d3acc",
+    "results/boundary_diagnostics.json": "d0c8faf922bfe62ddec6da8857f45e7b84d906a3cfdc2b24fbaeca153a43bda1",
+    "results/checks.txt": "f634662bbe76eec80e6a3a7edf724a77a1cbe910625440468bf3c518c11e52bb",
+    "results/deletion_sample.json": "8fd682fd74c7d5155838fbb63be2ae2038adb68b1f1579c0999e68228f667810",
+    "results/dep_info.json": "2b227864802ff540f16f34155335d78417ff95ccc61d13d90341592f5fc4d1b4",
+    "results/figure1_caption.txt": "593998c04581231bb4643a3e1f8b7189558e27737203a83f25797aba1c138cd0",
+    "results/gates.json": "4efe8dcfe5487d0096022784f9b4174e075919c1a90c230a0a7c4b79055819ad",
+    "results/metadata_core.json": "892bc9f48ed17f3ee51fda330118da2a2ab53885c6be8e26412c2734b038e4e5",
+    "results/preflight.json": "918358f1e847f88046fe701c621309e70c44f4d8bbe6c2839ece1b6fa56d1e1a",
+    "results/provenance.json": "d8d8abca0d05ab22450b58f97044dfa11af059286bcc3c14e01057f106d5241b",
+    "results/quota_ledger.json": "b868576773009087856a0bc6d82ef415413e75a128e3170924a3f78adeb54adb",
+    "results/settings.json": "98366bc550ba9e03430fb8d4075652b21d7eb1333d045a583283963875a3dc7c",
+    "results/totals.json": "189fab21a2e43ed977d41e17af446c18a12a11981c407667cb5dd0e0bbf79633",
+    "results/verdict.json": "7723a5ee85d44bb57031821d11c667bd0e49b0341d177f1b84a4106bede17abc"
+  },
+  "reconstructed_gates_pass": {
+    "api_completion_gate": true,
+    "arithmetic_gate": true,
+    "artificial_post_gate": true,
+    "date_gate": true,
+    "dependency_integrity_gate": true,
+    "endpoint_semantics_gate": true,
+    "quota_gate": true,
+    "reference_arithmetic_gate": true,
+    "sample_gate": true,
+    "structure_gate": true,
+    "todate_semantics_diagnostic": true,
+    "totals_gate": true
+  },
+  "reconstructed_interval": [
+    0,
+    7
+  ],
+  "reconstructed_k": 5,
+  "reconstructed_verdict": {
+    "category": "supported",
+    "reason": "all_gates_pass",
+    "rule_step": "rule_6_supported"
+  },
+  "snapshot_date": "2026-12-29"
+}

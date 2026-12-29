@@ -1,0 +1,83 @@
+{
+  "evaluated": true,
+  "evidence": {
+    "calibration_1509657_in_items_at_todate_E1": false,
+    "calibration_1509657_in_items_at_todate_E1_plus_1": true,
+    "calibration_post_1509657_creation_epoch": 1712358659,
+    "delta_E1_bound_to_E1_plus_1": 1,
+    "delta_E2_bound_to_E2_plus_1": 1,
+    "live_questions_created_exactly_at_C_minus_1": 0,
+    "live_questions_created_exactly_at_E0": 0,
+    "newest_creation_date_under_todate_E1": 1712348497,
+    "newest_creation_date_under_todate_E1_plus_1": 1712358659,
+    "total_todate_C": 408150,
+    "total_todate_C_minus_1": 408150,
+    "total_todate_E0": 407973,
+    "total_todate_E0_minus_1": 407973,
+    "total_todate_E0_plus_1": 407973,
+    "total_todate_E1": 408122,
+    "total_todate_E1_minus_1": 408122,
+    "total_todate_E1_plus_1": 408123,
+    "total_todate_E2": 408136,
+    "total_todate_E2_plus_1": 408137
+  },
+  "evidence_observed": true,
+  "exclusive_bound_confirmed": true,
+  "implication": {
+    "dump_content_end": "with exclusive todate, O(E0)=live creation < E0 excludes dump questions created exactly at E0; live_questions_created_exactly_at_E0=0 shows every dump question at epoch E0 is deleted live, so D-O(E0)=6478 equals the deleted dump count",
+    "if_exclusive": "todate=X counts live questions with creation_date < X; the dump eligibility CreationDate < C uses the same strict bound"
+  },
+  "item_probes": {
+    "1712358659": {
+      "creation_dates": [
+        1712348497,
+        1712342680,
+        1712336400
+      ],
+      "has_more": true,
+      "question_ids": [
+        1509643,
+        1509639,
+        1509630
+      ],
+      "request_seq": 17,
+      "timestamp": "2026-12-29T22:07:46Z"
+    },
+    "1712358660": {
+      "creation_dates": [
+        1712358659,
+        1712348497,
+        1712342680
+      ],
+      "has_more": true,
+      "question_ids": [
+        1509657,
+        1509643,
+        1509639
+      ],
+      "request_seq": 18,
+      "timestamp": "2026-12-29T22:07:46Z"
+    }
+  },
+  "requested_item_probe_epochs": [
+    1712358659,
+    1712358660
+  ],
+  "requested_total_epochs": [
+    1711927985,
+    1711927987,
+    1712358658,
+    1712358660,
+    1712423281,
+    1712475833
+  ],
+  "todate_semantics": "exclusive_creation_date_lt_todate",
+  "totals_observed": {
+    "1711927985": 407973,
+    "1711927987": 407973,
+    "1712358658": 408122,
+    "1712358660": 408123,
+    "1712423281": 408137,
+    "1712475833": 408150
+  }
+}

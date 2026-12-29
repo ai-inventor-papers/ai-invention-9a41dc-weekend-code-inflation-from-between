@@ -1,0 +1,2 @@
+2026-12-29T22:36:30+00:00 | INFO     | finalize complete out_file=full_method_out.json examples=10 verdict=supported reason=all_gates_pass
+finalized=full_method_out.json examples=10 verdict=supported reason=all_gates_pass

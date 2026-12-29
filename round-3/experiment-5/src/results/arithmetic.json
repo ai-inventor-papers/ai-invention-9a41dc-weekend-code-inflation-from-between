@@ -1,0 +1,92 @@
+{
+  "D": 414451,
+  "arithmetic_identity": true,
+  "baseline_comparison": {
+    "naive_dump_equals_live": {
+      "assumes": "pinned dump eligible question count D is the live count before the cutoff C",
+      "baseline_name": "naive_equate_pinned_dump_count_with_live_cutoff_count",
+      "cutoff_reference": 408150,
+      "reason": "question count gate mismatch (414,451 vs 408,150); the dump is a different snapshot",
+      "residual_D_minus_REF_C": 6301,
+      "residual_equals_deleted_minus_added": true,
+      "value": 414451,
+      "verdict_if_used_as_live_count": "cannot_tell"
+    },
+    "prior_negative_baseline": {
+      "artifact": "art_yKVwfj3GK0je",
+      "baseline_name": "prior_pinned_dump_iteration_verdict",
+      "category": "cannot_tell",
+      "gate_failure": "question_count_gate: pinned dump has 414,451 eligible questions vs protocol expectation 408,150",
+      "role": "baseline, not rerun work"
+    }
+  },
+  "observed": {
+    "O_C": 408150,
+    "O_E0": 407973,
+    "O_E1": 408122,
+    "O_E2": 408136,
+    "added_observed": 177,
+    "all_epoch_residuals_zero": true,
+    "arithmetic_identity": true,
+    "deleted_observed": 6478,
+    "deltas_observed": [
+      149,
+      14,
+      14
+    ],
+    "deltas_sum_observed": 177,
+    "gap_observed": 6301,
+    "identity_closure_residual": 0,
+    "identity_delta_sum_residual": 0,
+    "identity_gap_residual": 0,
+    "observed_minus_reference": {
+      "added_minus_ref": 0,
+      "deleted_minus_ref": 0,
+      "gap_minus_ref": 0
+    },
+    "residuals": {
+      "C": 0,
+      "E0": 0,
+      "E1": 0,
+      "E2": 0
+    }
+  },
+  "reference": {
+    "D": 414451,
+    "REF_C": 408150,
+    "REF_E0": 407973,
+    "REF_E1": 408122,
+    "REF_E2": 408136,
+    "added_ref": 177,
+    "closure_deleted_minus_added": 6301,
+    "closure_residual": 0,
+    "deleted_ref": 6478,
+    "delta_sum_residual": 0,
+    "deltas_ref": [
+      149,
+      14,
+      14
+    ],
+    "deltas_sum_ref": 177,
+    "expected_constants": {
+      "added": 177,
+      "deleted": 6478,
+      "deltas": [
+        149,
+        14,
+        14
+      ],
+      "gap": 6301
+    },
+    "gap_identity_residual": 0,
+    "gap_ref": 6301,
+    "identities_exact": true
+  },
+  "reference_identities_exact": true,
+  "reference_totals": {
+    "1711927986": 407973,
+    "1712358659": 408122,
+    "1712423280": 408136,
+    "1712475834": 408150
+  }
+}

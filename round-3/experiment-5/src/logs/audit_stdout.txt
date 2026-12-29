@@ -1,0 +1,2 @@
+2026-12-29 22:36:31.887 +00:00 | INFO     | dependencies:load_dependencies:586 - dependency integrity: ok=True problems=[]
+audit ok=true verdict=supported reason=all_gates_pass ledger_records=19 checks=40

@@ -1,0 +1,26 @@
+{
+  "artificial_ids": [
+    1000000001,
+    1000000010
+  ],
+  "artificial_total": 0,
+  "expected": {
+    "artificial": 0,
+    "nonexistent": 0,
+    "pair": 2
+  },
+  "fallback_nonexistent_items": null,
+  "fallback_pair_items": null,
+  "method": "filter_total",
+  "nonexistent_id": 2000000000,
+  "nonexistent_total": 0,
+  "pair_epochs": {
+    "1509657": 1712358659,
+    "1509701": 1712423280
+  },
+  "pair_ids": [
+    1509657,
+    1509701
+  ],
+  "pair_total": 2
+}

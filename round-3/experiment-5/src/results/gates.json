@@ -1,0 +1,265 @@
+{
+  "api_completion_gate": {
+    "limit": "every required and executed call completed within the 300/day quota with no unresolved backoff",
+    "pass": true,
+    "value": {
+      "api_failure": null,
+      "attempts_by_tag": {
+        "batch_A": 1,
+        "batch_B": 1,
+        "boundary_items_1712358659": 1,
+        "boundary_items_1712358660": 1,
+        "boundary_total_1711927985": 1,
+        "boundary_total_1711927987": 1,
+        "boundary_total_1712358658": 1,
+        "boundary_total_1712358660": 1,
+        "boundary_total_1712423281": 1,
+        "boundary_total_1712475833": 1,
+        "preflight_artificial_total": 1,
+        "preflight_nonexistent_total": 1,
+        "preflight_pair_total": 1,
+        "quota_probe_end": 1,
+        "quota_probe_start": 1,
+        "total_1711927986": 1,
+        "total_1712358659": 1,
+        "total_1712423280": 1,
+        "total_1712475834": 1
+      },
+      "failed": false,
+      "quota_failure": false,
+      "requests_made": 19
+    }
+  },
+  "arithmetic_gate": {
+    "limit": "deleted-added==gap; sum(deltas)==added; D-O3==(D-O0)-(O3-O0)",
+    "pass": true,
+    "value": {
+      "added_observed": 177,
+      "closure_residual": 0,
+      "deleted_observed": 6478,
+      "delta_sum_residual": 0,
+      "deltas_observed": [
+        149,
+        14,
+        14
+      ],
+      "deltas_sum_observed": 177,
+      "gap_identity_residual": 0,
+      "gap_observed": 6301
+    }
+  },
+  "artificial_post_gate": {
+    "limit": "no live artificial post 1000000001/1000000010 inside a cutoff (diagnostic); conflict returns cannot_tell",
+    "pass": true,
+    "value": {
+      "artificial_ids": [
+        1000000001,
+        1000000010
+      ],
+      "conflict": false,
+      "creation_dates": [],
+      "details_items_count": null,
+      "diagnostic_p3_total": 0,
+      "excluded_per_epoch": {
+        "1711927986": 0,
+        "1712358659": 0,
+        "1712423280": 0,
+        "1712475834": 0
+      },
+      "excluded_totals_per_epoch": {
+        "1711927986": 407973,
+        "1712358659": 408122,
+        "1712423280": 408136,
+        "1712475834": 408150
+      },
+      "inside_cutoff_ids": []
+    }
+  },
+  "date_gate": {
+    "limit": "all recorded request timestamps and all four census requests on UTC date 2026-12-29",
+    "pass": true,
+    "value": {
+      "all_request_dates": [
+        "2026-12-29"
+      ],
+      "census_records": 4,
+      "census_request_dates": [
+        "2026-12-29"
+      ],
+      "ledger_records": 19,
+      "required_query_date": "2026-12-29"
+    }
+  },
+  "dependency_integrity_gate": {
+    "limit": "every INPUT VALIDATION assertion of the protocol holds on the staged dependency files",
+    "pass": true,
+    "value": {
+      "C": 1712475834,
+      "D": 414451,
+      "E0": 1711927986,
+      "E1": 1712358659,
+      "E2": 1712423280,
+      "agree_count": 194,
+      "ids_count": 200,
+      "ids_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+      "problems": []
+    }
+  },
+  "endpoint_semantics_gate": {
+    "limit": "(P1 total 2 and P2 total 0) or fallback (default items lengths 2 and 0); otherwise cannot_tell",
+    "pass": true,
+    "value": {
+      "method": "filter_total",
+      "preflight_artificial_total": 0,
+      "preflight_nonexistent_default_items": null,
+      "preflight_nonexistent_total": 0,
+      "preflight_pair_default_items": null,
+      "preflight_pair_total": 2
+    }
+  },
+  "quota_gate": {
+    "limit": "requests_made <= 300/day per IP (no API key) and no quota exhaustion before a required call",
+    "pass": true,
+    "value": {
+      "plan_quota_per_day": 300,
+      "quota_max_seen": 300,
+      "quota_remaining_first_observed": 176,
+      "quota_remaining_last_observed": 159,
+      "quota_remaining_min": 159,
+      "requests_made": 19,
+      "retries": 0,
+      "sleep_seconds_total": 0.0,
+      "sleeps_count": 0
+    }
+  },
+  "reference_arithmetic_gate": {
+    "limit": "independent reference arithmetic: 414451-407973=6478; 408150-407973=177; 414451-408150=6301; 6478-177=6301; deltas [149,14,14] sum 177",
+    "pass": true,
+    "value": {
+      "added_ref": 177,
+      "closure_deleted_minus_added": 6301,
+      "closure_residual": 0,
+      "deleted_ref": 6478,
+      "deltas_ref": [
+        149,
+        14,
+        14
+      ],
+      "deltas_sum_ref": 177,
+      "gap_ref": 6301
+    }
+  },
+  "sample_gate": {
+    "limit": "0<=k<=200 and L<=k<=U with exact L,U = scipy.stats.binom.ppf(0.025/0.975, 200, 6478/414451) computed at runtime",
+    "pass": true,
+    "value": {
+      "batch_A_total": 98,
+      "batch_B_total": 97,
+      "binomial_coverage": 0.9859019833169893,
+      "binomial_interval": [
+        0,
+        7
+      ],
+      "expected_absent_count": 3.126063153424651,
+      "hypergeom_coverage": 0.9859248775543671,
+      "hypergeom_interval": [
+        0,
+        7
+      ],
+      "interval_contains_k": true,
+      "k": 5,
+      "k_a": 2,
+      "k_b": 3,
+      "observed_absent_share": 0.025,
+      "reference_deleted_share": 0.015630315767123256,
+      "rough_band": [
+        0,
+        9
+      ],
+      "rough_band_contains_k": true
+    }
+  },
+  "structure_gate": {
+    "limit": "integer totals, O0<=O1<=O2<=O3, batch totals in 0..100, k=200-(tA+tB) in 0..200, no foreign ids",
+    "pass": true,
+    "value": {
+      "batch_A_absent": null,
+      "batch_A_total": 98,
+      "batch_B_absent": null,
+      "batch_B_total": 97,
+      "batch_method": "filter_total",
+      "foreign_ids": [],
+      "k": 5,
+      "k_a": 2,
+      "k_b": 3,
+      "observed_monotone": true,
+      "observed_totals": [
+        407973,
+        408122,
+        408136,
+        408150
+      ],
+      "observed_totals_integers": true,
+      "violations": []
+    }
+  },
+  "todate_semantics_diagnostic": {
+    "limit": "diagnostic only (not a verdict input): confirms todate is an exclusive bound (creation_date < todate)",
+    "pass": true,
+    "value": {
+      "evaluated": true,
+      "evidence": {
+        "calibration_1509657_in_items_at_todate_E1": false,
+        "calibration_1509657_in_items_at_todate_E1_plus_1": true,
+        "calibration_post_1509657_creation_epoch": 1712358659,
+        "delta_E1_bound_to_E1_plus_1": 1,
+        "delta_E2_bound_to_E2_plus_1": 1,
+        "live_questions_created_exactly_at_C_minus_1": 0,
+        "live_questions_created_exactly_at_E0": 0,
+        "newest_creation_date_under_todate_E1": 1712348497,
+        "newest_creation_date_under_todate_E1_plus_1": 1712358659,
+        "total_todate_C": 408150,
+        "total_todate_C_minus_1": 408150,
+        "total_todate_E0": 407973,
+        "total_todate_E0_minus_1": 407973,
+        "total_todate_E0_plus_1": 407973,
+        "total_todate_E1": 408122,
+        "total_todate_E1_minus_1": 408122,
+        "total_todate_E1_plus_1": 408123,
+        "total_todate_E2": 408136,
+        "total_todate_E2_plus_1": 408137
+      },
+      "todate_semantics": "exclusive_creation_date_lt_todate",
+      "totals_observed": {
+        "1711927985": 407973,
+        "1711927987": 407973,
+        "1712358658": 408122,
+        "1712358660": 408123,
+        "1712423281": 408137,
+        "1712475833": 408150
+      }
+    }
+  },
+  "totals_gate": {
+    "limit": "totals_match and structure_ok and date_ok and reference identities exact",
+    "pass": true,
+    "value": {
+      "date_ok": true,
+      "epoch_pass": {
+        "C": true,
+        "E0": true,
+        "E1": true,
+        "E2": true
+      },
+      "reference_identities_exact": true,
+      "residuals": {
+        "C": 0,
+        "E0": 0,
+        "E1": 0,
+        "E2": 0
+      },
+      "structure_ok": true,
+      "totals_match": true
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "all_epoch_residuals_zero": true,
+  "date_ok": true,
+  "epoch_labels": [
+    "E0",
+    "E1",
+    "E2",
+    "C"
+  ],
+  "epoch_order": [
+    1711927986,
+    1712358659,
+    1712423280,
+    1712475834
+  ],
+  "epoch_pass": {
+    "C": true,
+    "E0": true,
+    "E1": true,
+    "E2": true
+  },
+  "observed_all_integers": true,
+  "observed_monotone": true,
+  "observed_totals": [
+    407973,
+    408122,
+    408136,
+    408150
+  ],
+  "reference_totals": {
+    "1711927986": 407973,
+    "1712358659": 408122,
+    "1712423280": 408136,
+    "1712475834": 408150
+  },
+  "rows": [
+    {
+      "content_encoding": "gzip",
+      "elapsed_ms": 360,
+      "epoch": 1711927986,
+      "label": "E0",
+      "match": true,
+      "observed": 407973,
+      "query_date": "2026-12-29",
+      "query_date_ok": true,
+      "query_timestamp": "2026-12-29T22:07:42Z",
+      "quota_max": null,
+      "quota_remaining": null,
+      "reference": 407973,
+      "request_seq": 5,
+      "residual": 0,
+      "status_code": 200,
+      "total": 407973,
+      "utc": "2024-03-31T23:33:06Z",
+      "wrapper_keys": [
+        "total"
+      ]
+    },
+    {
+      "content_encoding": "gzip",
+      "elapsed_ms": 320,
+      "epoch": 1712358659,
+      "label": "E1",
+      "match": true,
+      "observed": 408122,
+      "query_date": "2026-12-29",
+      "query_date_ok": true,
+      "query_timestamp": "2026-12-29T22:07:42Z",
+      "quota_max": null,
+      "quota_remaining": null,
+      "reference": 408122,
+      "request_seq": 6,
+      "residual": 0,
+      "status_code": 200,
+      "total": 408122,
+      "utc": "2024-04-05T23:10:59Z",
+      "wrapper_keys": [
+        "total"
+      ]
+    },
+    {
+      "content_encoding": "gzip",
+      "elapsed_ms": 322,
+      "epoch": 1712423280,
+      "label": "E2",
+      "match": true,
+      "observed": 408136,
+      "query_date": "2026-12-29",
+      "query_date_ok": true,
+      "query_timestamp": "2026-12-29T22:07:43Z",
+      "quota_max": null,
+      "quota_remaining": null,
+      "reference": 408136,
+      "request_seq": 7,
+      "residual": 0,
+      "status_code": 200,
+      "total": 408136,
+      "utc": "2024-04-06T17:08:00Z",
+      "wrapper_keys": [
+        "total"
+      ]
+    },
+    {
+      "content_encoding": "gzip",
+      "elapsed_ms": 349,
+      "epoch": 1712475834,
+      "label": "C",
+      "match": true,
+      "observed": 408150,
+      "query_date": "2026-12-29",
+      "query_date_ok": true,
+      "query_timestamp": "2026-12-29T22:07:43Z",
+      "quota_max": null,
+      "quota_remaining": null,
+      "reference": 408150,
+      "request_seq": 8,
+      "residual": 0,
+      "status_code": 200,
+      "total": 408150,
+      "utc": "2024-04-07T07:43:54Z",
+      "wrapper_keys": [
+        "total"
+      ]
+    }
+  ],
+  "structure_ok": true,
+  "structure_violations": [],
+  "totals_match": true
+}

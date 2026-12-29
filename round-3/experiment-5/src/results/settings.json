@@ -1,0 +1,174 @@
+{
+  "api_base": "https://api.stackexchange.com/2.3/",
+  "dep_mode": "live",
+  "dependency_files": {
+    "archive_identity.json": {
+      "bytes": 324,
+      "sha256": "c75918d3abeb3f8c6d3d71e18215464ad924c4d958cc5519416ec76ba5f99894"
+    },
+    "calibration_live_api_probe.json": {
+      "bytes": 1835,
+      "sha256": "49e552c11a3dbe274213e080272bf9df754c79965dd83a2b24d0317b6d9cf546"
+    },
+    "data_summary.json": {
+      "bytes": 6372,
+      "sha256": "983c34a0f33def7c1018aa69368f512d1000782407d8c49ea0b9f66beff9fecc"
+    },
+    "parser_audit.csv": {
+      "bytes": 29401,
+      "sha256": "337d75a33d92a974aa9e41d8e0765c47418480d481d9614d7015fb3f599db942"
+    },
+    "parser_audit.json": {
+      "bytes": 128550,
+      "sha256": "e6ba0bb01fa3acf5e60e1e6e8392cca357407b332ed827ff8ad59b0aa8fe8936"
+    }
+  },
+  "diagnostics": {
+    "boundary_item_probe_epochs": [
+      1712358659,
+      1712358660
+    ],
+    "boundary_item_probe_pagesize": 3,
+    "boundary_total_epochs": [
+      1711927985,
+      1711927987,
+      1712358658,
+      1712358660,
+      1712423281,
+      1712475833
+    ],
+    "enabled": true
+  },
+  "environment": {
+    "http_client": "requests (auto gzip decompression; Accept-Encoding gzip)",
+    "packages": {
+      "loguru": "0.8.0",
+      "matplotlib": "3.11.2",
+      "numpy": "2.6.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Linux",
+    "python": "3.12.14",
+    "python_implementation": "CPython"
+  },
+  "epoch_order": [
+    1711927986,
+    1712358659,
+    1712423280,
+    1712475834
+  ],
+  "epochs": {
+    "C": {
+      "epoch": 1712475834,
+      "utc": "2024-04-07T07:43:54Z"
+    },
+    "E0": {
+      "epoch": 1711927986,
+      "utc": "2024-03-31T23:33:06Z"
+    },
+    "E1": {
+      "epoch": 1712358659,
+      "utc": "2024-04-05T23:10:59Z"
+    },
+    "E2": {
+      "epoch": 1712423280,
+      "utc": "2024-04-06T17:08:00Z"
+    }
+  },
+  "expected_dependency_sha256": {
+    "archive_identity.json": "c75918d3abeb3f8c6d3d71e18215464ad924c4d958cc5519416ec76ba5f99894",
+    "calibration_live_api_probe.json": "49e552c11a3dbe274213e080272bf9df754c79965dd83a2b24d0317b6d9cf546",
+    "data_summary.json": "983c34a0f33def7c1018aa69368f512d1000782407d8c49ea0b9f66beff9fecc",
+    "parser_audit.csv": "337d75a33d92a974aa9e41d8e0765c47418480d481d9614d7015fb3f599db942",
+    "parser_audit.json": "e6ba0bb01fa3acf5e60e1e6e8392cca357407b332ed827ff8ad59b0aa8fe8936"
+  },
+  "experiment_id": "gen_plan_experiment_2_idx2",
+  "mode": "live",
+  "pinned_dump": {
+    "archive_mtime": "1712475834",
+    "archive_sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+    "archive_size": 1071610861,
+    "artifact": "art_yKVwfj3GK0je",
+    "eligible_question_count": 414451,
+    "max_creationdate": "2024-03-31T23:33:06Z",
+    "max_epoch": 1711927986,
+    "snapshot_epoch": 1712475834,
+    "snapshot_utc": "2024-04-07T07:43:54Z",
+    "weekday_count": 309157,
+    "weekend_count": 105294
+  },
+  "preflight": {
+    "artificial_ids": [
+      1000000001,
+      1000000010
+    ],
+    "calibration_epochs": {
+      "1509657": 1712358659,
+      "1509701": 1712423280
+    },
+    "calibration_pair_ids": [
+      1509657,
+      1509701
+    ],
+    "expect_artificial_total": 0,
+    "expect_nonexistent_total": 0,
+    "expect_pair_total": 2,
+    "nonexistent_id": 2000000000
+  },
+  "quota_policy": {
+    "no_api_key": true,
+    "per_ip": true,
+    "plan_quota_per_day": 300,
+    "quota_fields_note": "filter=total responses omit wrapper quota fields; quota observed via filter=default probes",
+    "shared_with_other_pods": true
+  },
+  "reference_arithmetic": {
+    "D": 414451,
+    "added": 177,
+    "deleted": 6478,
+    "deltas": [
+      149,
+      14,
+      14
+    ],
+    "gap": 6301
+  },
+  "reference_totals": {
+    "C": 408150,
+    "E0": 407973,
+    "E1": 408122,
+    "E2": 408136
+  },
+  "retry_policy": {
+    "backoff_rule": "honor server backoff as sleep(backoff+1); unresolved/quota exhaustion -> cannot_tell",
+    "http_timeout_s": 30.0,
+    "max_attempts": 3,
+    "max_backoff_wait_s": 600.0,
+    "one_request_at_a_time": true,
+    "retry_waits_s": [
+      5.0,
+      20.0
+    ],
+    "sequential": true
+  },
+  "sample": {
+    "audit_n": 200,
+    "direction_rough_band": [
+      0,
+      9
+    ],
+    "expected_absent_count": 3.126063153424651,
+    "interval_method": "exact quantiles computed at runtime with scipy.stats.binom.ppf(0.025/0.975, 200, p_ref) and scipy.stats.hypergeom.ppf(0.025/0.975, D, deleted_ref, 200); rough 0..9 is reported beside, never used as the interval",
+    "reference_deleted_share_p_ref": 0.015630315767123256,
+    "sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+    "sample_fingerprint_definition": "SHA-256 hex digest of the 200 frozen single-body-revision question Ids sorted ascending and joined by newline (no trailing newline)",
+    "seed": 20261229,
+    "subset_restriction": "200 Ids are single-body-revision questions only (194,770 of 414,451 dump questions), not a fresh uniform sample"
+  },
+  "settings_hash": "1e2eb1d76a93115967fb8f0541e26c1ca016d85dc66c6061cc7536bd5e7e327c",
+  "site": "askubuntu",
+  "snapshot_date": "2026-12-29",
+  "verdict_rule": "dependency -> api/semantics -> artificial -> date -> totals -> totals_gate+arithmetic+sample -> not_supported if k outside exact 95% interval -> unexpected cannot_tell",
+  "version": "gen_plan_experiment_2_idx2.v1"
+}

@@ -1,0 +1,30 @@
+{
+  "api_failure": null,
+  "attempted_tags": [
+    "quota_probe_start",
+    "preflight_pair_total",
+    "preflight_nonexistent_total",
+    "preflight_artificial_total",
+    "total_1711927986",
+    "total_1712358659",
+    "total_1712423280",
+    "total_1712475834",
+    "batch_A",
+    "batch_B",
+    "boundary_total_1711927985",
+    "boundary_total_1711927987",
+    "boundary_total_1712358658",
+    "boundary_total_1712358660",
+    "boundary_total_1712423281",
+    "boundary_total_1712475833",
+    "boundary_items_1712358659",
+    "boundary_items_1712358660",
+    "quota_probe_end"
+  ],
+  "endpoint_semantics_resolved": true,
+  "failed": false,
+  "missing_tags": [],
+  "preflight_method": "filter_total",
+  "quota_failure": false,
+  "semantics_unresolved": false
+}
