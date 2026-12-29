@@ -1,0 +1,27 @@
+[project]
+name = "weekend-code-share-study"
+version = "0.1.0"
+description = "Weekend code-share fall versus within-stratum weekday/weekend label shuffling on the Ask Ubuntu Stack Exchange dump."
+requires-python = ">=3.12"
+dependencies = [
+    "backports-zstd==1.9.0",
+    "brotli==1.2.1",
+    "inflate64==1.1.1",
+    "loguru==0.8.0",
+    "markdown==3.11.5",
+    "multivolumefile==0.2.3",
+    "numpy==2.6.0",
+    "pandas==3.1.2",
+    "psutil==7.2.2",
+    "py7zr==1.1.5",
+    "pyarrow==27.0.0",
+    "pybcj==1.0.8",
+    "pycryptodome==4.8.1",
+    "pyppmd==1.3.3",
+    "python-dateutil==4.0.0",
+    "texttable==1.7.7",
+    "tzdata==2026.6",
+]
+
+[tool.setuptools]
+py-modules = ["method", "artifacts", "analysis_stage", "gates_verdict", "measure_stage", "permutation_null", "provenance", "report_stage", "stackexchange_parse", "strata_analysis", "tag_taxonomy", "text_measures"]

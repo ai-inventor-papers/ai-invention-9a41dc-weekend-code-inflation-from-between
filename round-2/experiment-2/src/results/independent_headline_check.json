@@ -1,0 +1,206 @@
+{
+  "audit_script": "results/verify_headline_numbers.py",
+  "reads_raw_results_only_for_numbers": true,
+  "note": "Does not read aggregated metadata fields of full_method_out.json.",
+  "archive_local_check": {
+    "exists": true,
+    "bytes": 1071610861,
+    "sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+    "md5": "eb73b916968b8580e10f208941991eb3",
+    "expected_bytes": 1071610861,
+    "expected_sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+    "expected_md5": "eb73b916968b8580e10f208941991eb3",
+    "bytes_match": true,
+    "sha1_match": true,
+    "md5_match": true
+  },
+  "extracted_members": {
+    "Posts.xml": {
+      "exists": true,
+      "bytes": 1400891844
+    },
+    "PostHistory.xml": {
+      "exists": true,
+      "bytes": 2900187244
+    }
+  },
+  "raw_posts_xml_scan": {
+    "question_rows_posttype1": 414451,
+    "question_rows_before_snapshot_date": 414451,
+    "filtered_out_by_snapshot": 0,
+    "max_qid": 1509153,
+    "min_creation_date": "2009-01-08T07:47:55.393Z",
+    "max_creation_date": "2024-03-31T23:33:06.157Z",
+    "tags_pipe_rows": 414451,
+    "tags_angle_rows": 0,
+    "tags_empty_rows": 0,
+    "tags_attr_missing_rows": 0,
+    "owner_missing_question_rows": 7516
+  },
+  "question_table_recomputed": {
+    "rows": 414451,
+    "qid_min": 1,
+    "qid_max": 1509153,
+    "creation_min_utc": "2009-01-08T07:47:55.393Z",
+    "creation_max_utc": "2024-03-31T23:33:06.157Z",
+    "owner_missing_rows": 7516,
+    "raw_zero_rows": 5,
+    "eligible_owner_present_raw_gt0_rows": 406930,
+    "eligible_tag_memberships": 1141717,
+    "eligible_distinct_owner_tag_keys": 1012523,
+    "tag_memberships_all_rows": 1162642,
+    "distinct_tags_all_rows": 3162,
+    "code_chars_zero_fraction": 0.7557081536779982,
+    "positive_code_share_rows": 101247,
+    "body_route_counts": {
+      "rendered_initial_markdown": 219681,
+      "posts_body_single_body_revision": 194770
+    },
+    "fallback_flag_rows": 0,
+    "measure_error_rows": 0,
+    "single_body_revision_rows": 194770,
+    "measure_invariants_ok": true,
+    "sample_fingerprint": "5ac4545df98080757704004bbd9b9e78b01f33a5e5f0b22cde41326a822edec9",
+    "calibration_qids_present": {
+      "1509657": false,
+      "1509701": false
+    }
+  },
+  "parser_audit_recomputed": {
+    "audited_rows": 200,
+    "agree_rows": 194,
+    "disagree_rows": 6,
+    "errors": 0,
+    "agree_recomputed_from_tolerances": 194,
+    "audit_pass": true
+  },
+  "strata_recomputed": {
+    "rows": 31186,
+    "topic_strata": 24084,
+    "metadata_strata": 7102,
+    "close_topic_strata": 7962,
+    "total_qualified": 31186,
+    "qualified_strata_rows": 31186,
+    "distinct_owners_topic": 9723,
+    "distinct_tags_topic": 1421,
+    "distinct_owners_close_topic": 4330,
+    "distinct_tags_close_topic": 947,
+    "distinct_owners_metadata": 5782,
+    "distinct_tags_metadata": 40,
+    "distinct_owners_all": 12444,
+    "distinct_tags_all": 1461,
+    "observed_all_topic": 0.0,
+    "observed_close_topic": 0.0,
+    "observed_metadata": 0.0,
+    "nonzero_paired_diff_strata": 14615,
+    "nonzero_paired_diff_topic": 11531,
+    "nonzero_paired_diff_metadata": 3084,
+    "required_checked_pair_strata": {
+      "217641|22.04": {
+        "exists": true,
+        "tag_class": "metadata",
+        "n_total": 3,
+        "n_weekday": 2,
+        "n_weekend": 1,
+        "paired_diff_share": 0.0
+      },
+      "217641|kubuntu": {
+        "exists": true,
+        "tag_class": "metadata",
+        "n_total": 23,
+        "n_weekday": 18,
+        "n_weekend": 5,
+        "paired_diff_share": 0.0
+      }
+    },
+    "required_metadata_sorted_indices": {
+      "217641|22.04": 2930,
+      "217641|kubuntu": 2931
+    }
+  },
+  "null_summaries_recomputed": {
+    "all_topic": {
+      "draws": 10000,
+      "finite_all": true,
+      "null_median": 0.0,
+      "null_mean": 0.0,
+      "null_min": 0.0,
+      "null_max": 0.0,
+      "null_p025": 0.0,
+      "null_p975": 0.0,
+      "null_interval_half_width": 0.0,
+      "observed_from_strata_table": 0.0,
+      "tail_low_count_le_observed": 10000,
+      "tail_low_fraction": 1.0,
+      "tail_high_count_ge_observed": 10000,
+      "tail_high_fraction": 1.0,
+      "stored_n_strata": 24084
+    },
+    "close_topic": {
+      "draws": 10000,
+      "finite_all": true,
+      "null_median": 0.0,
+      "null_mean": 0.0,
+      "null_min": 0.0,
+      "null_max": 0.0,
+      "null_p025": 0.0,
+      "null_p975": 0.0,
+      "null_interval_half_width": 0.0,
+      "observed_from_strata_table": 0.0,
+      "tail_low_count_le_observed": 10000,
+      "tail_low_fraction": 1.0,
+      "tail_high_count_ge_observed": 10000,
+      "tail_high_fraction": 1.0,
+      "stored_n_strata": 7962
+    },
+    "metadata": {
+      "draws": 10000,
+      "finite_all": true,
+      "null_median": 0.0,
+      "null_mean": 0.0,
+      "null_min": 0.0,
+      "null_max": 0.0,
+      "null_p025": 0.0,
+      "null_p975": 0.0,
+      "null_interval_half_width": 0.0,
+      "observed_from_strata_table": 0.0,
+      "tail_low_count_le_observed": 10000,
+      "tail_low_fraction": 1.0,
+      "tail_high_count_ge_observed": 10000,
+      "tail_high_fraction": 1.0,
+      "stored_n_strata": 7102
+    }
+  },
+  "independent_verdict_recomputation": {
+    "calibration_pass": false,
+    "parser_audit_pass": true,
+    "question_count_match": false,
+    "gates_ok": false,
+    "n_topic_ge_min": true,
+    "n_close_ge_min": true,
+    "low_tail_rule_ok": false,
+    "magnitude_rule_ok": false,
+    "opposite_sign_rule_ok": false,
+    "observed_inside_null_interval": {
+      "all_topic": true,
+      "close_topic": true,
+      "metadata": true
+    },
+    "verdict": "cannot_tell",
+    "verdict_reason": "gates failed in independent recomputation"
+  },
+  "shuffled_label_placebo_check": {
+    "topic_strata_used": 24084,
+    "expanded_eligible_topic_question_tag_rows": 72041,
+    "label_shuffle_seed": 314159,
+    "placebo_all_topic_observed": 0.0,
+    "null_all_topic_tail_low_fraction": 1.0,
+    "would_support_under_low_tail_and_magnitude_rule": false,
+    "fails_support_rule": true
+  },
+  "runtime_from_log": {
+    "elapsed_seconds": 502.4,
+    "peak_rss_gb": 1.57,
+    "line": "14:53:26|INFO   |method complete verdict=cannot_tell elapsed=502.4s peak_rss=1.57GB"
+  }
+}

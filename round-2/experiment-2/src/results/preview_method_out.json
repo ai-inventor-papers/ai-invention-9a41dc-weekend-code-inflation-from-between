@@ -1,0 +1,1379 @@
+{
+  "metadata": {
+    "artifact_id": "gen_plan_experiment_2_idx2",
+    "method_name": "weekend code-share fall versus within-stratum weekday/weekend label permutations",
+    "question": "Do people ask longer questions at the weekend? A small study on one public question-and-answer dataset (Ask Ubuntu Stack Exchange dump): within each (OwnerUserId, tag) stratum, does weekend code share...",
+    "data_source": {
+      "archive_item": "stackexchange",
+      "archive_file": "askubuntu.com.7z",
+      "archive_url": "https://archive.org/download/stackexchange/askubuntu.com.7z",
+      "archive_expected_bytes": 1071610861,
+      "archive_metadata_mtime_epoch": 1712475834,
+      "snapshot_epoch": 1712475834,
+      "snapshot_utc": "2024-04-07T07:43:54.000Z",
+      "filter": "Posts rows with PostTypeId == 1 and CreationDate epoch seconds < 1712475834 (strictly); weekend = Saturday/Sunday on UTC date, weekday = Monday-Friday; no time-zone shift",
+      "question_count_actual": 414451,
+      "question_count_expected": 408150,
+      "created_date_range": {
+        "min_creation_utc": "2009-01-08T07:47:55.393Z",
+        "max_creation_utc": "2024-03-31T23:33:06.157Z",
+        "min_epoch_us": 1231400875393000,
+        "max_epoch_us": 1711927986157000
+      },
+      "tags_attribute_format_in_dump": "pipe-delimited |tag|tag| (all kept questions); angle-bracket '<tag>' fallback supported defensively",
+      "calendar_note": "Archive metadata mtime is 1712475834 (2024-04-07T07:43:54Z); the dump content itself ends at 2024-03-31T23:33:06.157Z, so the snapshot threshold filtered out 0 question rows and questions created 2024..."
+    },
+    "provenance": {
+      "source_ok": true,
+      "mode": "pinned_archive",
+      "archive_verification": {
+        "archive_path": "scratch/download/askubuntu.com.7z",
+        "expected_bytes": 1071610861,
+        "expected_sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+        "expected_md5": "eb73b916968b8580e10f208941991eb3",
+        "metadata_mtime_epoch": 1712475834,
+        "source_url": "https://archive.org/download/stackexchange/askubuntu.com.7z",
+        "exists": true,
+        "actual_bytes": 1071610861,
+        "size_match": true,
+        "sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+        "md5": "eb73b916968b8580e10f208941991eb3",
+        "sha1_match": true,
+        "md5_match": true,
+        "verify_seconds": 3.54,
+        "ok": true
+      },
+      "extraction": {
+        "out_dir": "scratch/extracted",
+        "targets": [
+          "Posts.xml",
+          "PostHistory.xml"
+        ],
+        "method": "already_extracted_size_verified",
+        "elapsed_seconds": null,
+        "errors": [],
+        "member_sizes": {
+          "Posts.xml": 1400891844,
+          "PostHistory.xml": 2900187244
+        }
+      },
+      "download": null,
+      "input_paths": {
+        "posts_xml_relative": "scratch/extracted/Posts.xml",
+        "posthistory_xml_relative": "scratch/extracted/PostHistory.xml",
+        "posthistory_available": true
+      },
+      "errors": []
+    },
+    "counts": {
+      "question_count_actual": 414451,
+      "question_count_expected": 408150,
+      "question_count_match": false,
+      "n_post_rows_total": 945111,
+      "post_type_counts": {
+        "1": 414451,
+        "2": 523728,
+        "7": 5,
+        "5": 3410,
+        "4": 3410,
+        "3": 6,
+        "6": 101
+      },
+      "n_question_rows_before_snapshot_filter": 414451,
+      "n_questions_filtered_out_by_snapshot": 0,
+      "n_questions_kept": 414451,
+      "owner_missing_questions": 7516,
+      "owner_nonpositive_questions": 0,
+      "tags_empty_questions": 0,
+      "tags_pipe_format_questions": 414451,
+      "tags_angle_format_questions": 0,
+      "body_missing_questions": 0,
+      "creation_date_parse_errors": 0,
+      "posthistory_rows_total": 3092126,
+      "posthistory_rows_matching_kept_questions": 815823,
+      "body_revision_rows_type2": 414451,
+      "body_revision_rows_type5": 399690,
+      "body_revision_rows_type8": 1682,
+      "questions_with_type2_row": 414451,
+      "questions_single_body_revision_type2": 194770,
+      "questions_body_revisions_multiple": 219681,
+      "questions_multi_or_other_without_type2": 0,
+      "questions_with_zero_body_rev_rows": 0,
+      "measure_rows": 414451,
+      "measure_route_counts": {
+        "rendered_initial_markdown": 219681,
+        "posts_body_single_body_revision": 194770
+      },
+      "fallback_flag_count": 0,
+      "measure_error_count": 0,
+      "n_topic_strata": 24084,
+      "n_close_topic_strata": 7962,
+      "n_metadata_strata": 7102,
+      "n_topic": 24084,
+      "n_close": 7962,
+      "n_metadata": 7102,
+      "distinct_owners_topic": 9723,
+      "distinct_topic_tags": 1421,
+      "distinct_owners_close_topic": 4330,
+      "distinct_topic_tags_close_topic": 947,
+      "distinct_owners_metadata": 5782,
+      "distinct_metadata_tags": 40,
+      "distinct_owners_all_qualified_strata": 12444,
+      "distinct_tags_all_qualified_strata": 1461,
+      "strata_diagnostics": {
+        "eligible_questions_with_owner_and_raw_gt0": 406930,
+        "owner_tag_keys_total": 1012523,
+        "qualified_topic_strata": 24084,
+        "qualified_close_topic_strata": 7962,
+        "qualified_metadata_strata": 7102,
+        "qualified_strata_total": 31186,
+        "close_window_seconds": 1209600,
+        "close_window_us": 1209600000000
+      },
+      "tag_memberships_total_questions": 1162642,
+      "distinct_tags_all_questions": 3162
+    },
+    "calibration": {
+      "calibration_pass": false,
+      "missing_qids_in_snapshot": [
+        1509657,
+        1509701
+      ],
+      "per_question": {
+        "1509657": {
+          "found_in_snapshot": false,
+          "target": {
+            "owner": 217641,
+            "day_label": "weekday",
+            "raw_chars": 504,
+            "code_chars": 146,
+            "outside_chars": 358,
+            "prose_words": 72,
+            "share_rounded_3dp": 0.29
+          },
+          "computed": null,
+          "checks": {
+            "found": false
+          },
+          "pass": false
+        },
+        "1509701": {
+          "found_in_snapshot": false,
+          "target": {
+            "owner": 217641,
+            "day_label": "weekend",
+            "raw_chars": 584,
+            "code_chars": 0,
+            "outside_chars": 584,
+            "prose_words": 114,
+            "share_rounded_3dp": 0.0
+          },
+          "computed": null,
+          "checks": {
+            "found": false
+          },
+          "pass": false
+        }
+      }
+    },
+    "parser_audit": {
+      "parser_audit_pass": true,
+      "audited_n": 200,
+      "single_body_revision_candidates": 194770,
+      "agreements": 194,
+      "disagreements": 6,
+      "errors": 0,
+      "audit_min_agree": 190,
+      "audit_n_requested": 200,
+      "sufficient_candidates": true,
+      "tolerances": {
+        "code_chars": 2,
+        "raw_chars": 2,
+        "prose_words": 1
+      },
+      "hash_rule": "sha256('20261229:'+str(qid)) ascending; first 200",
+      "rows": [
+        {
+          "qid": 1176277,
+          "sha256": "000029f56056ce6f61bb9e2e9208b0d696075227ec63275e7a45a505c3eade3b",
+          "route_a_raw": 1025,
+          "route_a_code": 282,
+          "route_a_prose": 128,
+          "route_b_raw": 1025,
+          "route_b_code": 282,
+          "route_b_prose": 128,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 69581,
+          "sha256": "00005863527247bf6bb9a9cf73d07d3f898bee4afad3e0f202c36c18c507a588",
+          "route_a_raw": 91,
+          "route_a_code": 0,
+          "route_a_prose": 20,
+          "route_b_raw": 91,
+          "route_b_code": 0,
+          "route_b_prose": 20,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1090907,
+          "sha256": "0000a8c5327c88f01e1d1ae8eed19a768a620aefe55fc46a189807033f23a045",
+          "route_a_raw": 719,
+          "route_a_code": 0,
+          "route_a_prose": 147,
+          "route_b_raw": 719,
+          "route_b_code": 0,
+          "route_b_prose": 147,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        }
+      ]
+    },
+    "observed_statistics": {
+      "all_topic": 0.0,
+      "close_topic": 0.0,
+      "metadata": 0.0,
+      "sign": "weekend minus weekday",
+      "definition": "unweighted median over strata (each stratum one vote) of paired weekend-minus-weekday code-share differences"
+    },
+    "permutation_summaries": {
+      "all_topic": {
+        "draws": 10000,
+        "observed": 0.0,
+        "null_median": 0.0,
+        "null_p025": 0.0,
+        "null_p975": 0.0,
+        "null_min": 0.0,
+        "null_max": 0.0,
+        "null_mean": 0.0,
+        "null_interval_half_width": 0.0,
+        "tail_low_count": 10000,
+        "tail_low_fraction": 1.0,
+        "tail_high_count": 10000,
+        "tail_high_fraction": 1.0,
+        "observed_inside_null_2_5_97_5_interval": true,
+        "observed_below_null_p025": false,
+        "observed_above_null_p975": false,
+        "available": true,
+        "set_name": "all_topic",
+        "n_strata": 24084,
+        "enum_comb_threshold": 252,
+        "stored_diffs_count": 109173,
+        "n_small_strata": 23864,
+        "n_large_strata": 220,
+        "elapsed_seconds": 87.7422227859497,
+        "resumed_from_draw": 0,
+        "resumed": false,
+        "null_draws_array_path_relative": "results/permutation_null_statistics.npz",
+        "progress_checkpoint_relative": "checkpoints/perm_progress/null_all_topic",
+        "statistic_definition": "unweighted median over strata of (median weekend code share - median weekday code share)",
+        "rng_order": "per set: per draw: small-L enumeration groups ascending L, then large (n,k) groups ascending (n,k); strata lists sorted by (owner, tag)"
+      },
+      "close_topic": {
+        "draws": 10000,
+        "observed": 0.0,
+        "null_median": 0.0,
+        "null_p025": 0.0,
+        "null_p975": 0.0,
+        "null_min": 0.0,
+        "null_max": 0.0,
+        "null_mean": 0.0,
+        "null_interval_half_width": 0.0,
+        "tail_low_count": 10000,
+        "tail_low_fraction": 1.0,
+        "tail_high_count": 10000,
+        "tail_high_fraction": 1.0,
+        "observed_inside_null_2_5_97_5_interval": true,
+        "observed_below_null_p025": false,
+        "observed_above_null_p975": false,
+        "available": true,
+        "set_name": "close_topic",
+        "n_strata": 7962,
+        "enum_comb_threshold": 252,
+        "stored_diffs_count": 27443,
+        "n_small_strata": 7921,
+        "n_large_strata": 41,
+        "elapsed_seconds": 22.09202480316162,
+        "resumed_from_draw": 0,
+        "resumed": false,
+        "null_draws_array_path_relative": "results/permutation_null_statistics.npz",
+        "progress_checkpoint_relative": "checkpoints/perm_progress/null_close_topic",
+        "statistic_definition": "unweighted median over strata of (median weekend code share - median weekday code share)",
+        "rng_order": "per set: per draw: small-L enumeration groups ascending L, then large (n,k) groups ascending (n,k); strata lists sorted by (owner, tag)"
+      },
+      "metadata": {
+        "draws": 10000,
+        "observed": 0.0,
+        "null_median": 0.0,
+        "null_p025": 0.0,
+        "null_p975": 0.0,
+        "null_min": 0.0,
+        "null_max": 0.0,
+        "null_mean": 0.0,
+        "null_interval_half_width": 0.0,
+        "tail_low_count": 10000,
+        "tail_low_fraction": 1.0,
+        "tail_high_count": 10000,
+        "tail_high_fraction": 1.0,
+        "observed_inside_null_2_5_97_5_interval": true,
+        "observed_below_null_p025": false,
+        "observed_above_null_p975": false,
+        "available": true,
+        "set_name": "metadata",
+        "n_strata": 7102,
+        "enum_comb_threshold": 252,
+        "stored_diffs_count": 50542,
+        "n_small_strata": 6903,
+        "n_large_strata": 199,
+        "elapsed_seconds": 68.63981342315674,
+        "resumed_from_draw": 0,
+        "resumed": false,
+        "null_draws_array_path_relative": "results/permutation_null_statistics.npz",
+        "progress_checkpoint_relative": "checkpoints/perm_progress/null_metadata",
+        "statistic_definition": "descriptive only; unweighted median over release-version metadata strata of paired code-share diff",
+        "rng_order": "per set: per draw: small-L enumeration groups ascending L, then large (n,k) groups ascending (n,k); strata lists sorted by (owner, tag)",
+        "descriptive_only": true,
+        "counts_toward_hypothesis_support": false
+      }
+    },
+    "checked_pair_strata": {
+      "checked_question_ids": [
+        1509657,
+        1509701
+      ],
+      "dump_question_presence": {
+        "1509657": {
+          "present_in_pinned_snapshot": false,
+          "n_matching_rows": 0
+        },
+        "1509701": {
+          "present_in_pinned_snapshot": false,
+          "n_matching_rows": 0
+        }
+      },
+      "both_checked_questions_present_in_dump": false,
+      "shared_tags_of_checked_pair_in_dump": null,
+      "shared_topic_tags_of_checked_pair_in_dump": null,
+      "topic_tag_partition_of_checked_pair_in_dump": null,
+      "metadata_tag_partition_of_checked_pair_in_dump": null,
+      "required_strata_owner_217641_tags_22_04_and_kubuntu": {
+        "217641|22.04": {
+          "owner": 217641,
+          "tag": "22.04",
+          "tag_class_by_taxonomy": "metadata",
+          "qualified_stratum_exists_in_dump": true,
+          "n_total": 3,
+          "n_weekday": 2,
+          "n_weekend": 1,
+          "weekday_median_share": 0.0,
+          "weekend_median_share": 0.0,
+          "paired_diff_share": 0.0,
+          "sorted_metadata_strata_index": 2930,
+          "sorted_topic_strata_index": null
+        },
+        "217641|kubuntu": {
+          "owner": 217641,
+          "tag": "kubuntu",
+          "tag_class_by_taxonomy": "metadata",
+          "qualified_stratum_exists_in_dump": true,
+          "n_total": 23,
+          "n_weekday": 18,
+          "n_weekend": 5,
+          "weekday_median_share": 0.0,
+          "weekend_median_share": 0.0,
+          "paired_diff_share": 0.0,
+          "sorted_metadata_strata_index": 2931,
+          "sorted_topic_strata_index": null
+        }
+      },
+      "both_metadata_strata_exist_in_dump": true,
+      "required_strata_metadata_class_by_taxonomy": true,
+      "metadata_strata_placement_sorted_index": {
+        "217641|22.04": 2930,
+        "217641|kubuntu": 2931
+      },
+      "topic_strata_containing_both_checked_qids": {
+        "evaluable_in_dump": false,
+        "count": 0,
+        "reason": "checked questions 1509657/1509701 absent from pinned snapshot"
+      },
+      "metadata_strata_containing_both_checked_qids": {
+        "evaluable_in_dump": false,
+        "count": 0,
+        "reason": "checked questions 1509657/1509701 absent from pinned snapshot"
+      },
+      "external_live_api_diagnostic": {
+        "role": "external_live_api_diagnostic_only_not_used_in_gate_or_verdict",
+        "source": "Stack Exchange API /2.3/questions/1509657;1509701?site=askubuntu&filter=withbody (queried during preparation)",
+        "owner_user_id": 217641,
+        "questions": {
+          "1509657": {
+            "creation_date_unix": 1712358659,
+            "creation_utc": "2024-04-05T23:10:59.000Z",
+            "day_label": "weekday",
+            "tags": [
+              "22.04",
+              "kubuntu",
+              "kde"
+            ],
+            "live_body_measure": {
+              "raw_chars": 504,
+              "code_chars": 146,
+              "outside_chars": 358,
+              "prose_words": 72,
+              "code_share": 0.2896825396825397
+            }
+          },
+          "1509701": {
+            "creation_date_unix": 1712423280,
+            "creation_utc": "2024-04-06T17:08:00.000Z",
+            "day_label": "weekend",
+            "tags": [
+              "networking",
+              "22.04",
+              "kubuntu"
+            ],
+            "live_body_measure": {
+              "raw_chars": 584,
+              "code_chars": 0,
+              "outside_chars": 584,
+              "prose_words": 114,
+              "code_share": 0.0
+            }
+          }
+        },
+        "shared_tags": [
+          "22.04",
+          "kubuntu"
+        ],
+        "shared_metadata_tags": [
+          "22.04",
+          "kubuntu"
+        ],
+        "shared_topic_tags": []
+      }
+    },
+    "gates_structured": {
+      "data_provenance": {
+        "value": {
+          "mode": "pinned_archive",
+          "archive_verified": true,
+          "archive_actual_bytes": 1071610861,
+          "archive_sha1_match": true,
+          "archive_md5_match": true
+        },
+        "limit": "pinned archive 1071610861 bytes, sha1 15102a3bfa4578cd67ed34df8952ed5064184c7a, metadata mtime 1712475834",
+        "status": "pass"
+      },
+      "tag_taxonomy_exactly_one_class": {
+        "value": true,
+        "limit": "every lowercased tag matches exactly one of release-version metadata (numeric/codename/flavor) or topic",
+        "status": "pass"
+      },
+      "question_count_gate": {
+        "value": {
+          "actual": 414451,
+          "expected": 408150
+        },
+        "limit": "actual == 408150",
+        "status": "fail"
+      },
+      "calibration_q1509657": {
+        "value": {
+          "found_in_snapshot": false,
+          "pass": false,
+          "computed": null,
+          "target": {
+            "owner": 217641,
+            "day_label": "weekday",
+            "raw_chars": 504,
+            "code_chars": 146,
+            "outside_chars": 358,
+            "prose_words": 72,
+            "share_rounded_3dp": 0.29
+          }
+        },
+        "limit": "found in snapshot; owner=217641 day=weekday raw=504 code=146 outside=358 prose=72 share_rounded=0.29",
+        "status": "fail"
+      },
+      "calibration_q1509701": {
+        "value": {
+          "found_in_snapshot": false,
+          "pass": false,
+          "computed": null,
+          "target": {
+            "owner": 217641,
+            "day_label": "weekend",
+            "raw_chars": 584,
+            "code_chars": 0,
+            "outside_chars": 584,
+            "prose_words": 114,
+            "share_rounded_3dp": 0.0
+          }
+        },
+        "limit": "found in snapshot; owner=217641 day=weekend raw=584 code=0 outside=584 prose=114 share_rounded=0.0",
+        "status": "fail"
+      },
+      "calibration_gate_overall": {
+        "value": false,
+        "limit": "both calibration questions found in snapshot and all exact targets match",
+        "status": "fail"
+      },
+      "parser_audit_gate": {
+        "value": {
+          "audited_n": 200,
+          "agreements": 194,
+          "disagreements": 6,
+          "errors": 0,
+          "single_body_revision_candidates": 194770,
+          "tolerances": {
+            "code_chars": 2,
+            "raw_chars": 2,
+            "prose_words": 1
+          }
+        },
+        "limit": "at least 190 of 200 hash-ordered candidates agree (code/raw tol 2 chars, prose tol 1 word)",
+        "status": "pass"
+      },
+      "n_topic_strata_gate": {
+        "value": 24084,
+        "limit": ">= 300 topic-tag strata",
+        "status": "pass"
+      },
+      "n_close_topic_strata_gate": {
+        "value": 7962,
+        "limit": ">= 300 temporally close topic-tag strata",
+        "status": "pass"
+      },
+      "tail_low_all_topic_rule": {
+        "value": {
+          "tail_low_fraction": 1.0,
+          "tail_low_count": 10000
+        },
+        "limit": "tail_low_fraction < 0.025",
+        "status": "fail"
+      },
+      "tail_low_close_topic_rule": {
+        "value": {
+          "tail_low_fraction": 1.0,
+          "tail_low_count": 10000
+        },
+        "limit": "tail_low_fraction < 0.025",
+        "status": "fail"
+      },
+      "magnitude_all_topic_rule": {
+        "value": 0.0,
+        "limit": "observed <= -0.02",
+        "status": "fail"
+      },
+      "magnitude_close_topic_rule": {
+        "value": 0.0,
+        "limit": "observed <= -0.02",
+        "status": "fail"
+      },
+      "opposite_sign_all_topic_rule": {
+        "value": {
+          "observed": 0.0,
+          "tail_high_fraction": 1.0
+        },
+        "limit": "observed >= +0.02 and tail_high_fraction < 0.025",
+        "status": "fail"
+      },
+      "opposite_sign_close_topic_rule": {
+        "value": {
+          "observed": 0.0,
+          "tail_high_fraction": 1.0
+        },
+        "limit": "observed >= +0.02 and tail_high_fraction < 0.025",
+        "status": "fail"
+      },
+      "observed_inside_null_interval_all_topic": {
+        "value": true,
+        "limit": "null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass)",
+        "status": "informational"
+      },
+      "observed_inside_null_interval_close_topic": {
+        "value": true,
+        "limit": "null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass)",
+        "status": "informational"
+      },
+      "observed_inside_null_interval_metadata": {
+        "value": true,
+        "limit": "null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass)",
+        "status": "informational"
+      },
+      "release_version_metadata_strata_role": {
+        "value": "descriptive_only",
+        "limit": "metadata strata paired differences never count toward hypothesis support",
+        "status": "informational"
+      },
+      "gates_ok": {
+        "value": false,
+        "limit": "calibration_pass AND parser_audit_pass AND question_count_match",
+        "status": "fail"
+      },
+      "strata_count_gates_ok": {
+        "value": true,
+        "limit": "n_topic >= 300 AND n_close_topic >= 300",
+        "status": "pass"
+      },
+      "verdict_rule_outcome": {
+        "value": "cannot_tell",
+        "limit": "cannot_tell if gates fail or strata<300; supports_beyond_random_labels if both lower tails<0.025 and both observed<=-0.02; against_opposite_sign if both observed>=+0.02 and both upper tails<0.025; els...",
+        "status": "applied"
+      },
+      "support_claim_stopped": {
+        "value": true,
+        "limit": "true when verdict cannot_tell from gate/strata-count failure; support claims stop",
+        "status": "applied"
+      },
+      "measure_invariant_validation": {
+        "value": true,
+        "limit": "raw==code+outside; 0<=code<=raw; share finite in [0,1] when raw>0 and NaN when raw==0",
+        "status": "pass"
+      },
+      "null_array_validation": {
+        "value": true,
+        "limit": "all three sets: null length == draws (10000), finite, tail counts match count<=observed/count>=observed, percentiles ordered",
+        "status": "pass"
+      },
+      "permutation_determinism_subset_check": {
+        "value": true,
+        "limit": "two identical seeded reruns on a fixed first topic-strata subset give identical null arrays",
+        "status": "pass"
+      },
+      "sample_fingerprint_valid": {
+        "value": true,
+        "limit": "64-hex SHA-256 of sorted frozen question Ids joined by newline",
+        "status": "pass"
+      }
+    },
+    "gate_lines": [
+      "data_provenance: value={\"archive_actual_bytes\":1071610861,\"archive_md5_match\":true,\"archive_sha1_match\":true,\"archive_verified\":true,\"mode\":\"pinned_archive\"}; limit=pinned archive 1071610861 bytes, sh...",
+      "tag_taxonomy_exactly_one_class: value=true; limit=every lowercased tag matches exactly one of release-version metadata (numeric/codename/flavor) or topic; status=pass",
+      "question_count_gate: value={\"actual\":414451,\"expected\":408150}; limit=actual == 408150; status=fail"
+    ],
+    "verdict": {
+      "verdict": "cannot_tell",
+      "reason": "calibration gate failed (questions absent or values mismatch); question count 414451 != expected 408150",
+      "support_claim_stopped": true,
+      "component_checks": {
+        "gates_ok": false,
+        "calibration_pass": false,
+        "parser_audit_pass": true,
+        "question_count_match": false,
+        "n_topic_strata_ge_min": true,
+        "n_close_topic_strata_ge_min": true,
+        "low_tail_rule_ok": false,
+        "magnitude_rule_ok": false,
+        "opposite_sign_rule_ok": false,
+        "metadata_never_supports_hypothesis": true,
+        "metadata_verdict_role": "descriptive_only",
+        "stop_rule_applied": "verdict cannot_tell because gates failed; support claims stopped",
+        "observed_inside_null_2_5_97_5_interval": {
+          "all_topic": true,
+          "close_topic": true,
+          "metadata": true
+        }
+      },
+      "thresholds": {
+        "min_strata": 300,
+        "tail_threshold": 0.025,
+        "code_share_magnitude_threshold": -0.02,
+        "one_sided_lower_tail_rule": "tail_low_fraction < 0.025 for both all-topic and close-topic statistics",
+        "magnitude_rule": "observed <= -0.02 for both all-topic and close-topic statistics",
+        "opposite_sign_rule": "observed >= +0.02 with tail_high_fraction < 0.025 for both",
+        "metadata_rule": "release-version metadata strata are descriptive only and never support the hypothesis"
+      }
+    },
+    "component_checks": {
+      "gates_ok": false,
+      "calibration_pass": false,
+      "parser_audit_pass": true,
+      "question_count_match": false,
+      "n_topic_strata_ge_min": true,
+      "n_close_topic_strata_ge_min": true,
+      "low_tail_rule_ok": false,
+      "magnitude_rule_ok": false,
+      "opposite_sign_rule_ok": false,
+      "metadata_never_supports_hypothesis": true,
+      "metadata_verdict_role": "descriptive_only",
+      "stop_rule_applied": "verdict cannot_tell because gates failed; support claims stopped",
+      "observed_inside_null_2_5_97_5_interval": {
+        "all_topic": true,
+        "close_topic": true,
+        "metadata": true
+      }
+    },
+    "scope_limitations": [
+      "single public Q&A site (Ask Ubuntu) and one pinned archive snapshot; no cross-site generalization",
+      "UTC calendar day boundaries; weekend = Saturday/Sunday and weekday = Monday-Friday with no timezone adjustment",
+      "comparison lives inside (OwnerUserId, tag) strata; unweighted median over strata gives each stratum one vote"
+    ],
+    "deviations": [
+      {
+        "id": "tags_attribute_format_adaptation",
+        "plan_pseudocode": "regex <([^<>]+)> over the Posts Tags attribute",
+        "observed_dump": "Tags attribute is pipe-delimited, e.g. |power-management|notification|",
+        "action": "parse_tags_attr splits on '|' first, falls back to <tag> regex if no pipe, otherwise a single token; lowercases/deduplicates; taxonomy unchanged",
+        "facts": {
+          "tags_pipe_format_questions": 414451,
+          "tags_angle_format_questions": 0,
+          "tags_empty_questions": 0
+        },
+        "why_required": "the plan's angle-bracket regex would parse zero tags from this dump"
+      },
+      {
+        "id": "question_count_mismatch",
+        "expected_question_count": 408150,
+        "actual_question_count": 414451,
+        "difference_actual_minus_expected": 6301,
+        "snapshot_filter": {
+          "snapshot_epoch": 1712475834,
+          "snapshot_utc": "2024-04-07T07:43:54Z",
+          "n_questions_filtered_out_by_snapshot": 0,
+          "min_creation_utc": "2009-01-08T07:47:55.393Z",
+          "max_creation_utc": "2024-03-31T23:33:06.157Z",
+          "min_qid": 1,
+          "max_qid": 1509153
+        },
+        "action": "no rows altered or fabricated; actual count 414,451 is used in the question-count gate, which fails against the planned 408,150"
+      },
+      {
+        "id": "calibration_questions_absent_from_pinned_snapshot",
+        "missing_qids_in_snapshot": [
+          1509657,
+          1509701
+        ],
+        "dump_max_question_id": 1509153,
+        "action": "calibration gate fails because both qids are not in the snapshot; no external body is used to fabricate calibration rows or measures",
+        "external_live_api_diagnostic_only": {
+          "source": "Stack Exchange API withbody query during preparation (not the pinned dump; not used in gate, measures, or verdict)",
+          "q1509657": {
+            "creation_unix": 1712358659,
+            "day_label": "weekday",
+            "owner": 217641,
+            "tags": [
+              "22.04",
+              "kubuntu",
+              "kde"
+            ],
+            "live_body_measure": {
+              "raw": 504,
+              "code": 146,
+              "outside": 358,
+              "prose": 72,
+              "share": 0.2896825396825397
+            }
+          },
+          "q1509701": {
+            "creation_unix": 1712423280,
+            "day_label": "weekend",
+            "owner": 217641,
+            "tags": [
+              "networking",
+              "22.04",
+              "kubuntu"
+            ],
+            "live_body_measure": {
+              "raw": 584,
+              "code": 0,
+              "outside": 584,
+              "prose": 114,
+              "share": 0.0
+            }
+          }
+        }
+      }
+    ],
+    "diagnostics": {
+      "measure_chunks": [
+        {
+          "start": 0,
+          "end": 20000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 7.37
+        },
+        {
+          "start": 20000,
+          "end": 40000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 7.55
+        },
+        {
+          "start": 40000,
+          "end": 60000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 9.59
+        }
+      ],
+      "measure_chunks_computed": 21,
+      "measure_chunks_cached": 0,
+      "measure_error_rows_first50": [],
+      "measure_invariant_validation": {
+        "n_rows": 414451,
+        "raw_equals_code_plus_outside_violations": 0,
+        "code_gt_raw_violations": 0,
+        "negative_count_violations": 0,
+        "defined_share_not_finite_violations": 0,
+        "share_outside_0_1_violations": 0,
+        "undefined_share_not_nan_violations": 0,
+        "raw_zero_count": 5,
+        "measure_error_count": 0,
+        "fallback_flag_count": 0,
+        "qid_duplicate_count": 0,
+        "all_count_invariants_ok": true
+      },
+      "null_summary_validation": {
+        "all_ok": true,
+        "draws": 10000,
+        "per_set": {
+          "all_topic": {
+            "available": true,
+            "length": 10000,
+            "length_equals_draws": true,
+            "all_finite": true,
+            "observed_finite": true,
+            "tail_low_count_matches": true,
+            "tail_high_count_matches": true,
+            "tail_low_fraction_matches": true,
+            "tail_high_fraction_matches": true,
+            "percentiles_ordered": true,
+            "null_min_le_p025_le_p975_le_max": true,
+            "ok": true
+          },
+          "close_topic": {
+            "available": true,
+            "length": 10000,
+            "length_equals_draws": true,
+            "all_finite": true,
+            "observed_finite": true,
+            "tail_low_count_matches": true,
+            "tail_high_count_matches": true,
+            "tail_low_fraction_matches": true,
+            "tail_high_fraction_matches": true,
+            "percentiles_ordered": true,
+            "null_min_le_p025_le_p975_le_max": true,
+            "ok": true
+          },
+          "metadata": {
+            "available": true,
+            "length": 10000,
+            "length_equals_draws": true,
+            "all_finite": true,
+            "observed_finite": true,
+            "tail_low_count_matches": true,
+            "tail_high_count_matches": true,
+            "tail_low_fraction_matches": true,
+            "tail_high_fraction_matches": true,
+            "percentiles_ordered": true,
+            "null_min_le_p025_le_p975_le_max": true,
+            "ok": true
+          }
+        }
+      },
+      "determinism_subset_check": {
+        "available": true,
+        "ok": true,
+        "subset_size": 200,
+        "subset_draws": 25,
+        "seed": 20261229,
+        "first_run_null_head": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "second_run_null_head": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "note": "two identical seeded reruns on the first topic strata subset must match exactly"
+      },
+      "taxonomy_audit": {
+        "all_ok": true,
+        "n_codenames": 43,
+        "n_flavors": 18,
+        "numeric_regex": "^[0-9]{2}\\.[0-9]{2}(\\.[0-9]+)?$",
+        "results": {
+          "numeric_versions_metadata": {
+            "ok": true,
+            "n": 5,
+            "classes": {
+              "22.04": "metadata",
+              "22.04.1": "metadata",
+              "20.04": "metadata",
+              "18.04": "metadata",
+              "24.10": "metadata"
+            }
+          },
+          "numeric_non_metadata": {
+            "ok": true,
+            "n": 5,
+            "classes": {
+              "22.4": "topic",
+              "2204": "topic",
+              "4.04": "topic",
+              "022.04": "topic",
+              "22.04-beta": "topic"
+            }
+          },
+          "codenames_metadata": {
+            "ok": true,
+            "n": 43,
+            "classes": {
+              "artful": "metadata",
+              "bionic": "metadata",
+              "breezy": "metadata",
+              "cosmic": "metadata",
+              "dapper": "metadata",
+              "disco": "metadata",
+              "edgy": "metadata",
+              "eoan": "metadata",
+              "feisty": "metadata",
+              "focal": "metadata",
+              "groovy": "metadata",
+              "gutsy": "metadata",
+              "hardy": "metadata",
+              "hirsute": "metadata",
+              "hoary": "metadata",
+              "impish": "metadata",
+              "intrepid": "metadata",
+              "jammy": "metadata",
+              "jaunty": "metadata",
+              "karmic": "metadata",
+              "kinetic": "metadata",
+              "lucid": "metadata",
+              "lunar": "metadata",
+              "mantic": "metadata",
+              "maverick": "metadata",
+              "natty": "metadata",
+              "noble": "metadata",
+              "oneiric": "metadata",
+              "oracular": "metadata",
+              "plucky": "metadata",
+              "precise": "metadata",
+              "quantal": "metadata",
+              "questing": "metadata",
+              "raring": "metadata",
+              "saucy": "metadata",
+              "trusty": "metadata",
+              "utopic": "metadata",
+              "vivid": "metadata",
+              "warty": "metadata",
+              "wily": "metadata",
+              "xenial": "metadata",
+              "yakkety": "metadata",
+              "zesty": "metadata"
+            }
+          },
+          "flavors_metadata": {
+            "ok": true,
+            "n": 18,
+            "classes": {
+              "budgie": "metadata",
+              "edubuntu": "metadata",
+              "elementary-os": "metadata",
+              "kubuntu": "metadata",
+              "kylin": "metadata",
+              "lts": "metadata",
+              "lubuntu": "metadata",
+              "ubuntu": "metadata",
+              "ubuntu-budgie": "metadata",
+              "ubuntu-core": "metadata",
+              "ubuntu-desktop": "metadata",
+              "ubuntu-gnome": "metadata",
+              "ubuntu-kylin": "metadata",
+              "ubuntu-mate": "metadata",
+              "ubuntu-server": "metadata",
+              "ubuntu-studio": "metadata",
+              "ubuntu-touch": "metadata",
+              "xubuntu": "metadata"
+            }
+          },
+          "topic_examples": {
+            "ok": true,
+            "n": 7,
+            "classes": {
+              "kde": "topic",
+              "plasma": "topic",
+              "networking": "topic",
+              "network-manager": "topic",
+              "internet": "topic",
+              "apt": "topic",
+              "bash": "topic"
+            }
+          }
+        }
+      },
+      "external_live_api_diagnostic": {
+        "role": "external_live_api_diagnostic_only_not_used_in_gate_or_verdict",
+        "source": "Stack Exchange API /2.3/questions/1509657;1509701?site=askubuntu&filter=withbody (queried during preparation)",
+        "owner_user_id": 217641,
+        "questions": {
+          "1509657": {
+            "creation_date_unix": 1712358659,
+            "creation_utc": "2024-04-05T23:10:59.000Z",
+            "day_label": "weekday",
+            "tags": [
+              "22.04",
+              "kubuntu",
+              "kde"
+            ],
+            "live_body_measure": {
+              "raw_chars": 504,
+              "code_chars": 146,
+              "outside_chars": 358,
+              "prose_words": 72,
+              "code_share": 0.2896825396825397
+            }
+          },
+          "1509701": {
+            "creation_date_unix": 1712423280,
+            "creation_utc": "2024-04-06T17:08:00.000Z",
+            "day_label": "weekend",
+            "tags": [
+              "networking",
+              "22.04",
+              "kubuntu"
+            ],
+            "live_body_measure": {
+              "raw_chars": 584,
+              "code_chars": 0,
+              "outside_chars": 584,
+              "prose_words": 114,
+              "code_share": 0.0
+            }
+          }
+        },
+        "shared_tags": [
+          "22.04",
+          "kubuntu"
+        ],
+        "shared_metadata_tags": [
+          "22.04",
+          "kubuntu"
+        ],
+        "shared_topic_tags": []
+      },
+      "strata_summary_rows_count": 31186
+    },
+    "environment": {
+      "compute_profile": "cpu_basic container (CPU-only, no GPU)",
+      "python_version": "3.12.14",
+      "platform": "Linux 6.8.0-155-generic x86_64",
+      "cpu_quota_cpus": 2,
+      "cpu_cgroup_info": {
+        "cpu.max": [
+          "200000",
+          "100000"
+        ],
+        "quota_cpus": 2
+      },
+      "cpu_affinity_count": 112,
+      "container_ram_limit_bytes": 17179869184,
+      "container_ram_limit_gb": 17.18,
+      "process_ram_cap_bytes": 12884901888,
+      "resource_limits_record": {
+        "ram_cap_bytes": 12884901888,
+        "ram_cap_gb": 12.88,
+        "cpu_limit_seconds": 14400,
+        "rlmit_as_set": true,
+        "rlmit_cpu_set": true
+      },
+      "package_versions": {
+        "numpy": "2.6.0",
+        "pandas": "3.1.2",
+        "pyarrow": "27.0.0",
+        "Markdown": "3.11.5",
+        "py7zr": "1.1.5",
+        "loguru": "0.8.0",
+        "psutil": "7.2.2"
+      },
+      "markdown_extension": "fenced_code",
+      "python_markdown_rendering_rule": "markdown.markdown(text, extensions=['fenced_code'])"
+    },
+    "runtime": {
+      "phase_timings_seconds": {
+        "parse_posts": 32.58,
+        "parse_posthistory": 59.4,
+        "measure": 217.64,
+        "calibration": 0.0,
+        "parser_audit": 0.86,
+        "strata_and_permutation_null": 187.38,
+        "validations_and_determinism": 0.33
+      },
+      "total_elapsed_seconds": 502.34,
+      "peak_rss_gb": 1.57,
+      "rss_after_phases_gb": {
+        "after_parse_posts": 0.882,
+        "after_parse_posthistory": 1.341,
+        "after_measure": 1.527,
+        "after_text_release": 1.499,
+        "after_strata_and_null": 1.57,
+        "after_validation": 1.57
+      },
+      "process_pid": 2345,
+      "wall_clock_utc_start": "2026-12-29T14:45:04Z",
+      "wall_clock_utc_end": "2026-12-29T14:53:26Z"
+    },
+    "outputs": {
+      "full_method_out_json": "results/full_method_out.json",
+      "question_measures_parquet": "results/question_measures.parquet",
+      "strata_summary_csv": "results/strata_summary.csv",
+      "parser_audit_csv": "results/parser_audit.csv",
+      "permutation_null_statistics_npz": "results/permutation_null_statistics.npz",
+      "checkpoints_dir": "checkpoints/ (regenerable intermediates; not read by downstream verdict)",
+      "test_outputs_dir": "tests/test_outputs/ (synthetic fixture test run only, not full-run artifacts)"
+    },
+    "sample_fingerprint": "5ac4545df98080757704004bbd9b9e78b01f33a5e5f0b22cde41326a822edec9",
+    "gates": {
+      "data_provenance": {
+        "value": {
+          "mode": "pinned_archive",
+          "archive_verified": true,
+          "archive_actual_bytes": 1071610861,
+          "archive_sha1_match": true,
+          "archive_md5_match": true
+        },
+        "limit": "pinned archive 1071610861 bytes, sha1 15102a3bfa4578cd67ed34df8952ed5064184c7a, metadata mtime 1712475834",
+        "status": "pass"
+      },
+      "tag_taxonomy_exactly_one_class": {
+        "value": true,
+        "limit": "every lowercased tag matches exactly one of release-version metadata (numeric/codename/flavor) or topic",
+        "status": "pass"
+      },
+      "question_count_gate": {
+        "value": {
+          "actual": 414451,
+          "expected": 408150
+        },
+        "limit": "actual == 408150",
+        "status": "fail"
+      },
+      "calibration_q1509657": {
+        "value": {
+          "found_in_snapshot": false,
+          "pass": false,
+          "computed": null,
+          "target": {
+            "owner": 217641,
+            "day_label": "weekday",
+            "raw_chars": 504,
+            "code_chars": 146,
+            "outside_chars": 358,
+            "prose_words": 72,
+            "share_rounded_3dp": 0.29
+          }
+        },
+        "limit": "found in snapshot; owner=217641 day=weekday raw=504 code=146 outside=358 prose=72 share_rounded=0.29",
+        "status": "fail"
+      },
+      "calibration_q1509701": {
+        "value": {
+          "found_in_snapshot": false,
+          "pass": false,
+          "computed": null,
+          "target": {
+            "owner": 217641,
+            "day_label": "weekend",
+            "raw_chars": 584,
+            "code_chars": 0,
+            "outside_chars": 584,
+            "prose_words": 114,
+            "share_rounded_3dp": 0.0
+          }
+        },
+        "limit": "found in snapshot; owner=217641 day=weekend raw=584 code=0 outside=584 prose=114 share_rounded=0.0",
+        "status": "fail"
+      },
+      "calibration_gate_overall": {
+        "value": false,
+        "limit": "both calibration questions found in snapshot and all exact targets match",
+        "status": "fail"
+      },
+      "parser_audit_gate": {
+        "value": {
+          "audited_n": 200,
+          "agreements": 194,
+          "disagreements": 6,
+          "errors": 0,
+          "single_body_revision_candidates": 194770,
+          "tolerances": {
+            "code_chars": 2,
+            "raw_chars": 2,
+            "prose_words": 1
+          }
+        },
+        "limit": "at least 190 of 200 hash-ordered candidates agree (code/raw tol 2 chars, prose tol 1 word)",
+        "status": "pass"
+      },
+      "n_topic_strata_gate": {
+        "value": 24084,
+        "limit": ">= 300 topic-tag strata",
+        "status": "pass"
+      },
+      "n_close_topic_strata_gate": {
+        "value": 7962,
+        "limit": ">= 300 temporally close topic-tag strata",
+        "status": "pass"
+      },
+      "tail_low_all_topic_rule": {
+        "value": {
+          "tail_low_fraction": 1.0,
+          "tail_low_count": 10000
+        },
+        "limit": "tail_low_fraction < 0.025",
+        "status": "fail"
+      },
+      "tail_low_close_topic_rule": {
+        "value": {
+          "tail_low_fraction": 1.0,
+          "tail_low_count": 10000
+        },
+        "limit": "tail_low_fraction < 0.025",
+        "status": "fail"
+      },
+      "magnitude_all_topic_rule": {
+        "value": 0.0,
+        "limit": "observed <= -0.02",
+        "status": "fail"
+      },
+      "magnitude_close_topic_rule": {
+        "value": 0.0,
+        "limit": "observed <= -0.02",
+        "status": "fail"
+      },
+      "opposite_sign_all_topic_rule": {
+        "value": {
+          "observed": 0.0,
+          "tail_high_fraction": 1.0
+        },
+        "limit": "observed >= +0.02 and tail_high_fraction < 0.025",
+        "status": "fail"
+      },
+      "opposite_sign_close_topic_rule": {
+        "value": {
+          "observed": 0.0,
+          "tail_high_fraction": 1.0
+        },
+        "limit": "observed >= +0.02 and tail_high_fraction < 0.025",
+        "status": "fail"
+      },
+      "observed_inside_null_interval_all_topic": {
+        "value": true,
+        "limit": "null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass)",
+        "status": "informational"
+      },
+      "observed_inside_null_interval_close_topic": {
+        "value": true,
+        "limit": "null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass)",
+        "status": "informational"
+      },
+      "observed_inside_null_interval_metadata": {
+        "value": true,
+        "limit": "null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass)",
+        "status": "informational"
+      },
+      "release_version_metadata_strata_role": {
+        "value": "descriptive_only",
+        "limit": "metadata strata paired differences never count toward hypothesis support",
+        "status": "informational"
+      },
+      "gates_ok": {
+        "value": false,
+        "limit": "calibration_pass AND parser_audit_pass AND question_count_match",
+        "status": "fail"
+      },
+      "strata_count_gates_ok": {
+        "value": true,
+        "limit": "n_topic >= 300 AND n_close_topic >= 300",
+        "status": "pass"
+      },
+      "verdict_rule_outcome": {
+        "value": "cannot_tell",
+        "limit": "cannot_tell if gates fail or strata<300; supports_beyond_random_labels if both lower tails<0.025 and both observed<=-0.02; against_opposite_sign if both observed>=+0.02 and both upper tails<0.025; els...",
+        "status": "applied"
+      },
+      "support_claim_stopped": {
+        "value": true,
+        "limit": "true when verdict cannot_tell from gate/strata-count failure; support claims stop",
+        "status": "applied"
+      },
+      "measure_invariant_validation": {
+        "value": true,
+        "limit": "raw==code+outside; 0<=code<=raw; share finite in [0,1] when raw>0 and NaN when raw==0",
+        "status": "pass"
+      },
+      "null_array_validation": {
+        "value": true,
+        "limit": "all three sets: null length == draws (10000), finite, tail counts match count<=observed/count>=observed, percentiles ordered",
+        "status": "pass"
+      },
+      "permutation_determinism_subset_check": {
+        "value": true,
+        "limit": "two identical seeded reruns on a fixed first topic-strata subset give identical null arrays",
+        "status": "pass"
+      },
+      "sample_fingerprint_valid": {
+        "value": true,
+        "limit": "64-hex SHA-256 of sorted frozen question Ids joined by newline",
+        "status": "pass"
+      }
+    },
+    "method_notes": "This design pairs weekend and weekday questions posted by the same Ask Ubuntu user under the same topic tag. It tests whether weekend code share falls below weekday code share beyond what conditional ...",
+    "summary": "The verdict is cannot_tell because gates failed, and all support claims stopped. The calibration gate failed because both calibration questions (IDs 1509657 and 1509701) are absent from the pinned Ask...",
+    "upload_ignore_regexes": [
+      "(^|/)scratch/",
+      "(^|/)checkpoints/",
+      "(^|/)\\.venv/"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "Internet Archive stackexchange/askubuntu.com.7z (snapshot 1712475834); parsed Ask Ubuntu question table",
+      "examples": [
+        {
+          "input": "Is the weekend code-share fall among the same asker's same-topic-tag questions beyond what random weekday/weekend label reassignment produces, both across all topic-tag strata and inside temporally cl...",
+          "output": "{\"n_close_topic_strata\":7962,\"n_topic_strata\":24084,\"reason\":\"calibration gate failed (questions absent or values mismatch); question count 414451 != expected 408150\",\"verdict\":\"cannot_tell\"}",
+          "metadata_statistic": "verdict",
+          "predict_permutation_verdict": "cannot_tell"
+        },
+        {
+          "input": "Within-stratum weekday/weekend label-permutation null for the all_topic topic-tag statistic (or descriptive release-version metadata statistic).",
+          "output": "{\"n_strata\":24084,\"null_median\":0.0,\"null_p025\":0.0,\"null_p975\":0.0,\"observed\":0.0,\"tail_high_fraction\":1.0,\"tail_low_count\":10000,\"tail_low_fraction\":1.0}",
+          "metadata_statistic": "all_topic",
+          "predict_observed_median_paired_code_share_diff": "0.000000",
+          "predict_null_median": "0.000000",
+          "predict_tail_low_fraction": "1.000000"
+        },
+        {
+          "input": "Within-stratum weekday/weekend label-permutation null for the close_topic topic-tag statistic (or descriptive release-version metadata statistic).",
+          "output": "{\"n_strata\":7962,\"null_median\":0.0,\"null_p025\":0.0,\"null_p975\":0.0,\"observed\":0.0,\"tail_high_fraction\":1.0,\"tail_low_count\":10000,\"tail_low_fraction\":1.0}",
+          "metadata_statistic": "close_topic",
+          "predict_observed_median_paired_code_share_diff": "0.000000",
+          "predict_null_median": "0.000000",
+          "predict_tail_low_fraction": "1.000000"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+entries:
+  - path: results/
+    keep: "Final deliverables read by downstream steps: full JSON, question_measures.parquet (414,451 rows), strata_summary.csv, parser_audit.csv, permutation_null_statistics.npz; keep on the run volume."
+  - path: checkpoints/
+    keep: "Retention keep list always keeps checkpoints/measure_chunks/chunk_080000_100000.meta.json, so the whole regenerable checkpoint tree is kept on the run volume."

@@ -1,0 +1,32 @@
+{
+  "type": "bullet",
+  "title": "Three checks against required values",
+  "relative": true,
+  "fmt": ",.0f",
+  "at_most": [
+    "Questions in dump"
+  ],
+  "categories": [
+    "Check questions found",
+    "Questions in dump",
+    "Text checks agreed"
+  ],
+  "series": [
+    {
+      "label": "Reached",
+      "values": [
+        0,
+        414451,
+        194
+      ]
+    },
+    {
+      "label": "Required",
+      "values": [
+        2,
+        408150,
+        190
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+.venv/
+scratch/
+checkpoints/
+__pycache__/
+**/__pycache__/
+tests/test_checkpoints/

@@ -1,0 +1,31 @@
+{
+  "snapshot_epoch": 1712475834,
+  "posts_rows_total": 646,
+  "post_type_counts": {
+    "1": 645,
+    "2": 1
+  },
+  "question_rows_before_snapshot_filter": 645,
+  "questions_filtered_out_by_snapshot": 1,
+  "questions_kept": 644,
+  "owner_missing_questions": 2,
+  "owner_nonpositive_questions": 0,
+  "tags_pipe_format_questions": 643,
+  "tags_angle_format_questions": 1,
+  "tags_empty_questions": 0,
+  "posthistory_rows_total": 645,
+  "posthistory_rows_matching_kept_questions": 644,
+  "questions_single_body_revision_type2": 644,
+  "n_topic_strata": 320,
+  "n_close_topic_strata": 320,
+  "n_metadata_strata": 322,
+  "n_topic": 320,
+  "n_close": 320,
+  "metadata_required_keys_qualified": [
+    "217641|22.04",
+    "217641|kubuntu"
+  ],
+  "metadata_strata_containing_both_checked_qids": 2,
+  "topic_strata_containing_both_checked_qids": 0,
+  "calibration_pair_present": true
+}

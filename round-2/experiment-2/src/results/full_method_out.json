@@ -1,0 +1,4846 @@
+{
+  "metadata": {
+    "artifact_id": "gen_plan_experiment_2_idx2",
+    "method_name": "weekend code-share fall versus within-stratum weekday/weekend label permutations",
+    "question": "Do people ask longer questions at the weekend? A small study on one public question-and-answer dataset (Ask Ubuntu Stack Exchange dump): within each (OwnerUserId, tag) stratum, does weekend code share fall versus weekday code share beyond within-stratum weekday/weekend label permutations?",
+    "data_source": {
+      "archive_item": "stackexchange",
+      "archive_file": "askubuntu.com.7z",
+      "archive_url": "https://archive.org/download/stackexchange/askubuntu.com.7z",
+      "archive_expected_bytes": 1071610861,
+      "archive_metadata_mtime_epoch": 1712475834,
+      "snapshot_epoch": 1712475834,
+      "snapshot_utc": "2024-04-07T07:43:54.000Z",
+      "filter": "Posts rows with PostTypeId == 1 and CreationDate epoch seconds < 1712475834 (strictly); weekend = Saturday/Sunday on UTC date, weekday = Monday-Friday; no time-zone shift",
+      "question_count_actual": 414451,
+      "question_count_expected": 408150,
+      "created_date_range": {
+        "min_creation_utc": "2009-01-08T07:47:55.393Z",
+        "max_creation_utc": "2024-03-31T23:33:06.157Z",
+        "min_epoch_us": 1231400875393000,
+        "max_epoch_us": 1711927986157000
+      },
+      "tags_attribute_format_in_dump": "pipe-delimited |tag|tag| (all kept questions); angle-bracket '<tag>' fallback supported defensively",
+      "calendar_note": "Archive metadata mtime is 1712475834 (2024-04-07T07:43:54Z); the dump content itself ends at 2024-03-31T23:33:06.157Z, so the snapshot threshold filtered out 0 question rows and questions created 2024-04-01..2024-04-07 are absent from this file"
+    },
+    "provenance": {
+      "source_ok": true,
+      "mode": "pinned_archive",
+      "archive_verification": {
+        "archive_path": "scratch/download/askubuntu.com.7z",
+        "expected_bytes": 1071610861,
+        "expected_sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+        "expected_md5": "eb73b916968b8580e10f208941991eb3",
+        "metadata_mtime_epoch": 1712475834,
+        "source_url": "https://archive.org/download/stackexchange/askubuntu.com.7z",
+        "exists": true,
+        "actual_bytes": 1071610861,
+        "size_match": true,
+        "sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+        "md5": "eb73b916968b8580e10f208941991eb3",
+        "sha1_match": true,
+        "md5_match": true,
+        "verify_seconds": 3.54,
+        "ok": true
+      },
+      "extraction": {
+        "out_dir": "scratch/extracted",
+        "targets": [
+          "Posts.xml",
+          "PostHistory.xml"
+        ],
+        "method": "already_extracted_size_verified",
+        "elapsed_seconds": null,
+        "errors": [],
+        "member_sizes": {
+          "Posts.xml": 1400891844,
+          "PostHistory.xml": 2900187244
+        }
+      },
+      "download": null,
+      "input_paths": {
+        "posts_xml_relative": "scratch/extracted/Posts.xml",
+        "posthistory_xml_relative": "scratch/extracted/PostHistory.xml",
+        "posthistory_available": true
+      },
+      "errors": []
+    },
+    "counts": {
+      "question_count_actual": 414451,
+      "question_count_expected": 408150,
+      "question_count_match": false,
+      "n_post_rows_total": 945111,
+      "post_type_counts": {
+        "1": 414451,
+        "2": 523728,
+        "7": 5,
+        "5": 3410,
+        "4": 3410,
+        "3": 6,
+        "6": 101
+      },
+      "n_question_rows_before_snapshot_filter": 414451,
+      "n_questions_filtered_out_by_snapshot": 0,
+      "n_questions_kept": 414451,
+      "owner_missing_questions": 7516,
+      "owner_nonpositive_questions": 0,
+      "tags_empty_questions": 0,
+      "tags_pipe_format_questions": 414451,
+      "tags_angle_format_questions": 0,
+      "body_missing_questions": 0,
+      "creation_date_parse_errors": 0,
+      "posthistory_rows_total": 3092126,
+      "posthistory_rows_matching_kept_questions": 815823,
+      "body_revision_rows_type2": 414451,
+      "body_revision_rows_type5": 399690,
+      "body_revision_rows_type8": 1682,
+      "questions_with_type2_row": 414451,
+      "questions_single_body_revision_type2": 194770,
+      "questions_body_revisions_multiple": 219681,
+      "questions_multi_or_other_without_type2": 0,
+      "questions_with_zero_body_rev_rows": 0,
+      "measure_rows": 414451,
+      "measure_route_counts": {
+        "rendered_initial_markdown": 219681,
+        "posts_body_single_body_revision": 194770
+      },
+      "fallback_flag_count": 0,
+      "measure_error_count": 0,
+      "n_topic_strata": 24084,
+      "n_close_topic_strata": 7962,
+      "n_metadata_strata": 7102,
+      "n_topic": 24084,
+      "n_close": 7962,
+      "n_metadata": 7102,
+      "distinct_owners_topic": 9723,
+      "distinct_topic_tags": 1421,
+      "distinct_owners_close_topic": 4330,
+      "distinct_topic_tags_close_topic": 947,
+      "distinct_owners_metadata": 5782,
+      "distinct_metadata_tags": 40,
+      "distinct_owners_all_qualified_strata": 12444,
+      "distinct_tags_all_qualified_strata": 1461,
+      "strata_diagnostics": {
+        "eligible_questions_with_owner_and_raw_gt0": 406930,
+        "owner_tag_keys_total": 1012523,
+        "qualified_topic_strata": 24084,
+        "qualified_close_topic_strata": 7962,
+        "qualified_metadata_strata": 7102,
+        "qualified_strata_total": 31186,
+        "close_window_seconds": 1209600,
+        "close_window_us": 1209600000000
+      },
+      "tag_memberships_total_questions": 1162642,
+      "distinct_tags_all_questions": 3162
+    },
+    "calibration": {
+      "calibration_pass": false,
+      "missing_qids_in_snapshot": [
+        1509657,
+        1509701
+      ],
+      "per_question": {
+        "1509657": {
+          "found_in_snapshot": false,
+          "target": {
+            "owner": 217641,
+            "day_label": "weekday",
+            "raw_chars": 504,
+            "code_chars": 146,
+            "outside_chars": 358,
+            "prose_words": 72,
+            "share_rounded_3dp": 0.29
+          },
+          "computed": null,
+          "checks": {
+            "found": false
+          },
+          "pass": false
+        },
+        "1509701": {
+          "found_in_snapshot": false,
+          "target": {
+            "owner": 217641,
+            "day_label": "weekend",
+            "raw_chars": 584,
+            "code_chars": 0,
+            "outside_chars": 584,
+            "prose_words": 114,
+            "share_rounded_3dp": 0.0
+          },
+          "computed": null,
+          "checks": {
+            "found": false
+          },
+          "pass": false
+        }
+      }
+    },
+    "parser_audit": {
+      "parser_audit_pass": true,
+      "audited_n": 200,
+      "single_body_revision_candidates": 194770,
+      "agreements": 194,
+      "disagreements": 6,
+      "errors": 0,
+      "audit_min_agree": 190,
+      "audit_n_requested": 200,
+      "sufficient_candidates": true,
+      "tolerances": {
+        "code_chars": 2,
+        "raw_chars": 2,
+        "prose_words": 1
+      },
+      "hash_rule": "sha256('20261229:'+str(qid)) ascending; first 200",
+      "rows": [
+        {
+          "qid": 1176277,
+          "sha256": "000029f56056ce6f61bb9e2e9208b0d696075227ec63275e7a45a505c3eade3b",
+          "route_a_raw": 1025,
+          "route_a_code": 282,
+          "route_a_prose": 128,
+          "route_b_raw": 1025,
+          "route_b_code": 282,
+          "route_b_prose": 128,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 69581,
+          "sha256": "00005863527247bf6bb9a9cf73d07d3f898bee4afad3e0f202c36c18c507a588",
+          "route_a_raw": 91,
+          "route_a_code": 0,
+          "route_a_prose": 20,
+          "route_b_raw": 91,
+          "route_b_code": 0,
+          "route_b_prose": 20,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1090907,
+          "sha256": "0000a8c5327c88f01e1d1ae8eed19a768a620aefe55fc46a189807033f23a045",
+          "route_a_raw": 719,
+          "route_a_code": 0,
+          "route_a_prose": 147,
+          "route_b_raw": 719,
+          "route_b_code": 0,
+          "route_b_prose": 147,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1355155,
+          "sha256": "00016a08b02792434a748b3aa4dbb0915537969e0f86f96597cfba52b19a2db7",
+          "route_a_raw": 224,
+          "route_a_code": 0,
+          "route_a_prose": 49,
+          "route_b_raw": 224,
+          "route_b_code": 0,
+          "route_b_prose": 49,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1120622,
+          "sha256": "0001b0516d64db798c40e32cc78720bc388b5b9dfbbc9e7cbfd7d70d572622d2",
+          "route_a_raw": 182,
+          "route_a_code": 0,
+          "route_a_prose": 42,
+          "route_b_raw": 182,
+          "route_b_code": 0,
+          "route_b_prose": 42,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 507317,
+          "sha256": "0001fa041749545ad512b4fd1ad464aa6d46ff4faa367276383ba4199ae1b625",
+          "route_a_raw": 307,
+          "route_a_code": 0,
+          "route_a_prose": 73,
+          "route_b_raw": 307,
+          "route_b_code": 0,
+          "route_b_prose": 73,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1487132,
+          "sha256": "000293b1e55d025fed3cf26750f83b105b70b4076c17bbc1a259359c2a1370ba",
+          "route_a_raw": 699,
+          "route_a_code": 0,
+          "route_a_prose": 133,
+          "route_b_raw": 699,
+          "route_b_code": 0,
+          "route_b_prose": 133,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 325990,
+          "sha256": "00033130f5905b7422057cf0d3309a4089e9e184cef7c1f83705e37f1d039d8e",
+          "route_a_raw": 440,
+          "route_a_code": 0,
+          "route_a_prose": 96,
+          "route_b_raw": 440,
+          "route_b_code": 0,
+          "route_b_prose": 96,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1141256,
+          "sha256": "0003735d325ebf4ad3d1169e69ccf54fafb0721fdeab7d5da229111297511abe",
+          "route_a_raw": 2315,
+          "route_a_code": 1319,
+          "route_a_prose": 228,
+          "route_b_raw": 2315,
+          "route_b_code": 1319,
+          "route_b_prose": 228,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 646829,
+          "sha256": "00037c1d9710c03160c7e98e159be9c7af95c8b91906d5a7c383f1c380f545e4",
+          "route_a_raw": 577,
+          "route_a_code": 0,
+          "route_a_prose": 108,
+          "route_b_raw": 577,
+          "route_b_code": 0,
+          "route_b_prose": 108,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1408519,
+          "sha256": "0003852b19b6f31c2a26baa458ef37dfaa3d29e47cd2cc5a672fd45e9402dd22",
+          "route_a_raw": 244,
+          "route_a_code": 0,
+          "route_a_prose": 53,
+          "route_b_raw": 244,
+          "route_b_code": 0,
+          "route_b_prose": 53,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 405605,
+          "sha256": "0003bba61c63bd7896d018a8fa72b5ca528ce2123e2da3438d374ed77e74060b",
+          "route_a_raw": 170,
+          "route_a_code": 0,
+          "route_a_prose": 39,
+          "route_b_raw": 170,
+          "route_b_code": 0,
+          "route_b_prose": 39,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 873141,
+          "sha256": "0004362ae8b021d300e04a0a4330c91dbf7d71107d69f0c81c38798e9bd67ec2",
+          "route_a_raw": 308,
+          "route_a_code": 0,
+          "route_a_prose": 78,
+          "route_b_raw": 308,
+          "route_b_code": 0,
+          "route_b_prose": 78,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 60575,
+          "sha256": "00044176c62da7f9e8101909033bd3e8a167dc9d995c524a60cc36a7d26cb44f",
+          "route_a_raw": 180,
+          "route_a_code": 0,
+          "route_a_prose": 39,
+          "route_b_raw": 180,
+          "route_b_code": 0,
+          "route_b_prose": 39,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 597613,
+          "sha256": "00048738f5e63812b3c28c7e4faf94834fe1734840348d0e4a2715e3ab97ab53",
+          "route_a_raw": 582,
+          "route_a_code": 144,
+          "route_a_prose": 101,
+          "route_b_raw": 582,
+          "route_b_code": 144,
+          "route_b_prose": 101,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 628979,
+          "sha256": "0004913e4c116028af701f6c491a651522ca6a76ccd1bd3c4d5e781914b732f6",
+          "route_a_raw": 492,
+          "route_a_code": 0,
+          "route_a_prose": 110,
+          "route_b_raw": 492,
+          "route_b_code": 0,
+          "route_b_prose": 110,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 911940,
+          "sha256": "0004f064535c274dead7ee8304f80f2a5717cf466db5d26a007a8dee1f47ecf4",
+          "route_a_raw": 309,
+          "route_a_code": 193,
+          "route_a_prose": 25,
+          "route_b_raw": 309,
+          "route_b_code": 193,
+          "route_b_prose": 25,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 709763,
+          "sha256": "00050e3343ea8dd90086beeb02296c3849d4c036d2c2af0b5e2019d98d8636ad",
+          "route_a_raw": 515,
+          "route_a_code": 0,
+          "route_a_prose": 118,
+          "route_b_raw": 515,
+          "route_b_code": 0,
+          "route_b_prose": 118,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1410221,
+          "sha256": "0005386e30fb0bed8511ae7dcc7a125ff8280ce4059ec06b8795d287b3793919",
+          "route_a_raw": 529,
+          "route_a_code": 0,
+          "route_a_prose": 109,
+          "route_b_raw": 529,
+          "route_b_code": 0,
+          "route_b_prose": 109,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 824136,
+          "sha256": "0005496358db6fdf4db8d15a5f768c9566893b2e3deaba18db98a84b3a52c47b",
+          "route_a_raw": 1444,
+          "route_a_code": 938,
+          "route_a_prose": 115,
+          "route_b_raw": 1444,
+          "route_b_code": 938,
+          "route_b_prose": 115,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 460830,
+          "sha256": "0005fb09568ef49592c5c26a1e50eb6c120a4537287aa51663de271fb66d0664",
+          "route_a_raw": 335,
+          "route_a_code": 0,
+          "route_a_prose": 78,
+          "route_b_raw": 335,
+          "route_b_code": 0,
+          "route_b_prose": 78,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 110400,
+          "sha256": "0006b4184df3b79c3f233124e4e26be81c91e1afdd9de37ba62676b4cb88864a",
+          "route_a_raw": 290,
+          "route_a_code": 0,
+          "route_a_prose": 61,
+          "route_b_raw": 290,
+          "route_b_code": 0,
+          "route_b_prose": 61,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1062221,
+          "sha256": "0006d14203d7b1e7b2a4d4eab6c25f011834f00f2c8c2e6de37c8232227a0ac3",
+          "route_a_raw": 304,
+          "route_a_code": 0,
+          "route_a_prose": 78,
+          "route_b_raw": 304,
+          "route_b_code": 0,
+          "route_b_prose": 78,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 914193,
+          "sha256": "00071661758e256992c9257fed9ff4fb8cf1b65e1744945b0828edf4a8571513",
+          "route_a_raw": 423,
+          "route_a_code": 0,
+          "route_a_prose": 99,
+          "route_b_raw": 423,
+          "route_b_code": 0,
+          "route_b_prose": 99,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1402090,
+          "sha256": "0007394c4e148c89815031eae815f757aceeabb5fbe5d55a9d53f4ec062597c7",
+          "route_a_raw": 2087,
+          "route_a_code": 1600,
+          "route_a_prose": 85,
+          "route_b_raw": 2087,
+          "route_b_code": 1600,
+          "route_b_prose": 85,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 38743,
+          "sha256": "000852994ba40710c2ca50366eec4cf988dff2dd7dc1770494608488af387d64",
+          "route_a_raw": 253,
+          "route_a_code": 0,
+          "route_a_prose": 64,
+          "route_b_raw": 253,
+          "route_b_code": 0,
+          "route_b_prose": 64,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1071847,
+          "sha256": "0008824c10a7f89129d89978f2fe63730376321ad52acfab2481b31fa897d3aa",
+          "route_a_raw": 718,
+          "route_a_code": 0,
+          "route_a_prose": 150,
+          "route_b_raw": 765,
+          "route_b_code": 0,
+          "route_b_prose": 141,
+          "agree": false,
+          "raw_delta": 47,
+          "code_delta": 0,
+          "prose_delta": -9,
+          "error": null
+        },
+        {
+          "qid": 151843,
+          "sha256": "0008cab72a5a94194e59f5bf68b0b08b304a1d3e28e03234eedd1d5156a72cce",
+          "route_a_raw": 144,
+          "route_a_code": 0,
+          "route_a_prose": 37,
+          "route_b_raw": 144,
+          "route_b_code": 0,
+          "route_b_prose": 37,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 73723,
+          "sha256": "0008f8972be477888d7518366aa52cf7efed72ad94c255e4cf6e604208497ad0",
+          "route_a_raw": 245,
+          "route_a_code": 0,
+          "route_a_prose": 47,
+          "route_b_raw": 245,
+          "route_b_code": 0,
+          "route_b_prose": 47,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 192178,
+          "sha256": "000990f1ead4a9e69d7ba6573f970b254b35f162d95c3507390feaf99627197f",
+          "route_a_raw": 170,
+          "route_a_code": 0,
+          "route_a_prose": 46,
+          "route_b_raw": 170,
+          "route_b_code": 0,
+          "route_b_prose": 46,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1127782,
+          "sha256": "00099a53d6ef7782be16004277aa3a9f89fd03b7168c33bf0003834801dcd495",
+          "route_a_raw": 353,
+          "route_a_code": 0,
+          "route_a_prose": 76,
+          "route_b_raw": 353,
+          "route_b_code": 0,
+          "route_b_prose": 76,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 551642,
+          "sha256": "000a5b259763343ab52133b5f476e46bc02365223ab4365706c1bd0e229c5633",
+          "route_a_raw": 265,
+          "route_a_code": 0,
+          "route_a_prose": 59,
+          "route_b_raw": 265,
+          "route_b_code": 0,
+          "route_b_prose": 59,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 853164,
+          "sha256": "000ad23a3d987118a21cbdf9225841e17192385ebda604a13ae050f951c54b9e",
+          "route_a_raw": 1546,
+          "route_a_code": 1271,
+          "route_a_prose": 59,
+          "route_b_raw": 1546,
+          "route_b_code": 1271,
+          "route_b_prose": 59,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1147394,
+          "sha256": "000ae6cfaa4adf79acd1fc59d432c93fda75135e02118fc548fae48e7767bd0e",
+          "route_a_raw": 289,
+          "route_a_code": 62,
+          "route_a_prose": 50,
+          "route_b_raw": 289,
+          "route_b_code": 62,
+          "route_b_prose": 50,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 923228,
+          "sha256": "000b45c3a8926c30fc6ea89f90af70fad3c118810dd318d10f9737bb6afda79b",
+          "route_a_raw": 1424,
+          "route_a_code": 210,
+          "route_a_prose": 247,
+          "route_b_raw": 1424,
+          "route_b_code": 210,
+          "route_b_prose": 247,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1485352,
+          "sha256": "000b4805ce2ea336b08c063c8e7ed3cefa5663a22f6d942cbf99b0cc84029c39",
+          "route_a_raw": 364,
+          "route_a_code": 0,
+          "route_a_prose": 75,
+          "route_b_raw": 364,
+          "route_b_code": 0,
+          "route_b_prose": 75,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1230,
+          "sha256": "000b5e4cbcbc15b99e17844f4f085fa23a5532a74fc253ed3ef6a89383520679",
+          "route_a_raw": 157,
+          "route_a_code": 0,
+          "route_a_prose": 33,
+          "route_b_raw": 157,
+          "route_b_code": 0,
+          "route_b_prose": 33,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1227949,
+          "sha256": "000b93806d3a978a3afdb075daf6131c9d469b82a7352e9eb17bd78d97882bf8",
+          "route_a_raw": 79,
+          "route_a_code": 0,
+          "route_a_prose": 19,
+          "route_b_raw": 79,
+          "route_b_code": 0,
+          "route_b_prose": 19,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 574927,
+          "sha256": "000c5b9f086659ecfa30848a362378c838f65cb1d7c4560b9a4be44eb15fd3d5",
+          "route_a_raw": 1288,
+          "route_a_code": 0,
+          "route_a_prose": 277,
+          "route_b_raw": 1288,
+          "route_b_code": 0,
+          "route_b_prose": 277,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 189897,
+          "sha256": "000d60a0798d6159ba3b62a8c59ef5c7976170c234652ff8449dfbe5bc34f013",
+          "route_a_raw": 172,
+          "route_a_code": 0,
+          "route_a_prose": 33,
+          "route_b_raw": 172,
+          "route_b_code": 0,
+          "route_b_prose": 33,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 459585,
+          "sha256": "000d72e37e2fe9b983b52ae83f6936e23e1e4a06d4457f2d138f71a878de43bf",
+          "route_a_raw": 164,
+          "route_a_code": 0,
+          "route_a_prose": 32,
+          "route_b_raw": 164,
+          "route_b_code": 0,
+          "route_b_prose": 32,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1020267,
+          "sha256": "000d95594dce1dc5e71d0f51d23a20110b8d77709d7e8cb93a61bb04fd66d1fe",
+          "route_a_raw": 280,
+          "route_a_code": 0,
+          "route_a_prose": 63,
+          "route_b_raw": 280,
+          "route_b_code": 0,
+          "route_b_prose": 63,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 117603,
+          "sha256": "000e21d8d261be4e1b57e149c216561cafe4b2ca08a33793bdf0d1b01de00b77",
+          "route_a_raw": 249,
+          "route_a_code": 0,
+          "route_a_prose": 49,
+          "route_b_raw": 249,
+          "route_b_code": 0,
+          "route_b_prose": 49,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1276614,
+          "sha256": "000e53cbc0d779f231634e170f15261bdc151aebc4b3b67bbb0b6cdc447d7ed1",
+          "route_a_raw": 690,
+          "route_a_code": 271,
+          "route_a_prose": 84,
+          "route_b_raw": 690,
+          "route_b_code": 271,
+          "route_b_prose": 84,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1039968,
+          "sha256": "000e9e31b8766cf72a3d6a123d117d42bcef58c9f32e28c3181d22d58202deb5",
+          "route_a_raw": 1309,
+          "route_a_code": 142,
+          "route_a_prose": 181,
+          "route_b_raw": 1309,
+          "route_b_code": 142,
+          "route_b_prose": 181,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1322869,
+          "sha256": "000efcedb588f4715e0c6762a773e5211281e9a1838461dfb3760abf3220ef95",
+          "route_a_raw": 2038,
+          "route_a_code": 898,
+          "route_a_prose": 253,
+          "route_b_raw": 2036,
+          "route_b_code": 898,
+          "route_b_prose": 253,
+          "agree": true,
+          "raw_delta": -2,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 120365,
+          "sha256": "000f2228204342c1e87b538d7469c215374382609edd7c91b1801981ee33d317",
+          "route_a_raw": 86,
+          "route_a_code": 0,
+          "route_a_prose": 24,
+          "route_b_raw": 86,
+          "route_b_code": 0,
+          "route_b_prose": 24,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1243605,
+          "sha256": "000f2768fa0e6c66e32003d72234349917564609f16b40748e10a3ff3a8c2997",
+          "route_a_raw": 388,
+          "route_a_code": 0,
+          "route_a_prose": 97,
+          "route_b_raw": 388,
+          "route_b_code": 0,
+          "route_b_prose": 97,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1261876,
+          "sha256": "000f65d664d4c9b4a7f9ea775f0b890cd35608714ed7c79f0b87beb97d8adee4",
+          "route_a_raw": 156,
+          "route_a_code": 0,
+          "route_a_prose": 33,
+          "route_b_raw": 156,
+          "route_b_code": 0,
+          "route_b_prose": 33,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 24805,
+          "sha256": "000f77b712d34998d8f37f744af42c78ddba9ba274221b1e9b3b3d45327e09b9",
+          "route_a_raw": 138,
+          "route_a_code": 0,
+          "route_a_prose": 35,
+          "route_b_raw": 138,
+          "route_b_code": 0,
+          "route_b_prose": 35,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1126398,
+          "sha256": "000f8b83c57fb3790064ef5e1eb3beb42813195b82b01ef025ce66ef4a84b989",
+          "route_a_raw": 2702,
+          "route_a_code": 2277,
+          "route_a_prose": 89,
+          "route_b_raw": 2702,
+          "route_b_code": 2277,
+          "route_b_prose": 89,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 6747,
+          "sha256": "000f9f1bee95f4290608dc8bf3f400b8dce9c94a36183aea89a56665cdf7da11",
+          "route_a_raw": 2917,
+          "route_a_code": 2327,
+          "route_a_prose": 139,
+          "route_b_raw": 2917,
+          "route_b_code": 2327,
+          "route_b_prose": 139,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1363552,
+          "sha256": "001044c85b3af81d9ef59e9fcb9361587705f486739039d67acbe0dae5e79dd0",
+          "route_a_raw": 360,
+          "route_a_code": 208,
+          "route_a_prose": 28,
+          "route_b_raw": 360,
+          "route_b_code": 208,
+          "route_b_prose": 28,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 710114,
+          "sha256": "00107d29830e6f5046c75ab7882cecec4567d0ae6f3500a40eda15a036f1e644",
+          "route_a_raw": 351,
+          "route_a_code": 0,
+          "route_a_prose": 80,
+          "route_b_raw": 351,
+          "route_b_code": 0,
+          "route_b_prose": 80,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1242867,
+          "sha256": "001084979dddec1bc27c4c5086823e7c214f707b970017cdf65300b6dd3f5bc7",
+          "route_a_raw": 273,
+          "route_a_code": 0,
+          "route_a_prose": 66,
+          "route_b_raw": 273,
+          "route_b_code": 0,
+          "route_b_prose": 66,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 27383,
+          "sha256": "0010af53e8597ac977a75d255bfe300901a3c87c9eee0256e620c329c5b37d53",
+          "route_a_raw": 472,
+          "route_a_code": 0,
+          "route_a_prose": 105,
+          "route_b_raw": 472,
+          "route_b_code": 0,
+          "route_b_prose": 105,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 173265,
+          "sha256": "0010bbb513be8121d3e48f55031c27baa064ad1b59cf98bb198299ed757d3ea4",
+          "route_a_raw": 535,
+          "route_a_code": 0,
+          "route_a_prose": 120,
+          "route_b_raw": 535,
+          "route_b_code": 0,
+          "route_b_prose": 120,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 521819,
+          "sha256": "00111da28a54c2055ad22dedecc96cc09ea3743e0686dd27f3f72a21d64b996f",
+          "route_a_raw": 155,
+          "route_a_code": 0,
+          "route_a_prose": 40,
+          "route_b_raw": 155,
+          "route_b_code": 0,
+          "route_b_prose": 40,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 952211,
+          "sha256": "001182dc2d75f7f0e052c0e88c9a030292abab51487c4836e3956ea06a2c508d",
+          "route_a_raw": 631,
+          "route_a_code": 0,
+          "route_a_prose": 151,
+          "route_b_raw": 631,
+          "route_b_code": 0,
+          "route_b_prose": 151,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 630551,
+          "sha256": "001280f78e93b66e8920619378efb126b82df85511f028ee89d0b88aeba11aee",
+          "route_a_raw": 669,
+          "route_a_code": 0,
+          "route_a_prose": 139,
+          "route_b_raw": 669,
+          "route_b_code": 0,
+          "route_b_prose": 139,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 407100,
+          "sha256": "0012f4179ef3d3dfdc66beaf159816f67ab443e1d75233d65dd461c199c8dfd5",
+          "route_a_raw": 415,
+          "route_a_code": 0,
+          "route_a_prose": 94,
+          "route_b_raw": 415,
+          "route_b_code": 0,
+          "route_b_prose": 94,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 930154,
+          "sha256": "00132dd258593feed1c401ff2b4a93fc57958fe3fe5d29f71a60643ef7b7cb46",
+          "route_a_raw": 504,
+          "route_a_code": 54,
+          "route_a_prose": 124,
+          "route_b_raw": 504,
+          "route_b_code": 54,
+          "route_b_prose": 124,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1306258,
+          "sha256": "00141de23959f65f140ff27be8893ea0efdbf3259ea3b9150af63be5c5f8d7cd",
+          "route_a_raw": 345,
+          "route_a_code": 0,
+          "route_a_prose": 73,
+          "route_b_raw": 345,
+          "route_b_code": 0,
+          "route_b_prose": 73,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 884749,
+          "sha256": "001553f8784c4a83ead8495572212b4dcbb168ee84d36c9fd8cae6343664b742",
+          "route_a_raw": 165,
+          "route_a_code": 0,
+          "route_a_prose": 36,
+          "route_b_raw": 165,
+          "route_b_code": 0,
+          "route_b_prose": 36,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 338208,
+          "sha256": "0015701c189f72859215e218f19cf28b54a08a886a2b1bb64dd8df3854a2f69e",
+          "route_a_raw": 337,
+          "route_a_code": 0,
+          "route_a_prose": 87,
+          "route_b_raw": 337,
+          "route_b_code": 0,
+          "route_b_prose": 87,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 530876,
+          "sha256": "00158afcea4709b89c40f96db5ae9effd3a4664cd675a1e19d2b26d6c3117a49",
+          "route_a_raw": 585,
+          "route_a_code": 0,
+          "route_a_prose": 119,
+          "route_b_raw": 585,
+          "route_b_code": 0,
+          "route_b_prose": 119,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 372926,
+          "sha256": "0015bd8c1b5fac04afbcaf29b9bfe77abc51dc63c59395f489f717916a738571",
+          "route_a_raw": 238,
+          "route_a_code": 132,
+          "route_a_prose": 25,
+          "route_b_raw": 238,
+          "route_b_code": 132,
+          "route_b_prose": 25,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1374999,
+          "sha256": "0015d590291c94aea71b28032f64d92a8ed25ea51adba599e521b07082a2ae5a",
+          "route_a_raw": 264,
+          "route_a_code": 0,
+          "route_a_prose": 64,
+          "route_b_raw": 264,
+          "route_b_code": 0,
+          "route_b_prose": 64,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1334171,
+          "sha256": "0016a245e81d32a7f2837852b5b62855f259b281729b65e36aeb7e3bf89b3930",
+          "route_a_raw": 355,
+          "route_a_code": 0,
+          "route_a_prose": 79,
+          "route_b_raw": 403,
+          "route_b_code": 0,
+          "route_b_prose": 71,
+          "agree": false,
+          "raw_delta": 48,
+          "code_delta": 0,
+          "prose_delta": -8,
+          "error": null
+        },
+        {
+          "qid": 465217,
+          "sha256": "00173fbcb481e3c6173b02f4791fa421b25fb32fce4d0d55a5e568d01fb3a256",
+          "route_a_raw": 796,
+          "route_a_code": 306,
+          "route_a_prose": 110,
+          "route_b_raw": 796,
+          "route_b_code": 306,
+          "route_b_prose": 110,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1386528,
+          "sha256": "0017d009607e6a49a1ee6951905d729f083a0a46cb3b6f043ca82bb1ae86b960",
+          "route_a_raw": 1969,
+          "route_a_code": 209,
+          "route_a_prose": 373,
+          "route_b_raw": 1969,
+          "route_b_code": 209,
+          "route_b_prose": 373,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 703945,
+          "sha256": "0017ff7cd1fe3c9ed2ae5cd6902f00e38f8f39f614d6dc9447015c9536fd8cb7",
+          "route_a_raw": 389,
+          "route_a_code": 0,
+          "route_a_prose": 75,
+          "route_b_raw": 389,
+          "route_b_code": 0,
+          "route_b_prose": 75,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 674338,
+          "sha256": "00183312d1098f086ed330db4866db1bd2a7d6eb56e6b9b3d036e94ec3b13d16",
+          "route_a_raw": 402,
+          "route_a_code": 0,
+          "route_a_prose": 91,
+          "route_b_raw": 402,
+          "route_b_code": 0,
+          "route_b_prose": 91,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 564485,
+          "sha256": "0018e87486ca62dcd8f0c771b4250cd4274f2e39d34b81c87c020ebf2b19da50",
+          "route_a_raw": 262,
+          "route_a_code": 0,
+          "route_a_prose": 56,
+          "route_b_raw": 262,
+          "route_b_code": 0,
+          "route_b_prose": 56,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1404105,
+          "sha256": "001904eb05e1e5582c164a70dacec64b124516be6d8736d5e1afba29c1d9d827",
+          "route_a_raw": 548,
+          "route_a_code": 116,
+          "route_a_prose": 99,
+          "route_b_raw": 554,
+          "route_b_code": 116,
+          "route_b_prose": 102,
+          "agree": false,
+          "raw_delta": 6,
+          "code_delta": 0,
+          "prose_delta": 3,
+          "error": null
+        },
+        {
+          "qid": 412934,
+          "sha256": "001980a3765ef7355ef095ad31f07ccd8f191695570ba14ed6cd0793c3362952",
+          "route_a_raw": 426,
+          "route_a_code": 0,
+          "route_a_prose": 102,
+          "route_b_raw": 426,
+          "route_b_code": 0,
+          "route_b_prose": 102,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 324986,
+          "sha256": "001982aa9721904760817aa8e55d93eccca18da18010e2247946bbbefe96c6c1",
+          "route_a_raw": 297,
+          "route_a_code": 0,
+          "route_a_prose": 70,
+          "route_b_raw": 297,
+          "route_b_code": 0,
+          "route_b_prose": 70,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 879837,
+          "sha256": "0019943c8fb7955bd400c668d20d1f96d72a8fd784ed4795541b7322fdd2c65f",
+          "route_a_raw": 1123,
+          "route_a_code": 247,
+          "route_a_prose": 185,
+          "route_b_raw": 1123,
+          "route_b_code": 247,
+          "route_b_prose": 185,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1238487,
+          "sha256": "0019c53e89c026eadfe2adf263b48609f30c9dbd952640b0d73dcd257e99199f",
+          "route_a_raw": 453,
+          "route_a_code": 0,
+          "route_a_prose": 90,
+          "route_b_raw": 453,
+          "route_b_code": 0,
+          "route_b_prose": 90,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1486899,
+          "sha256": "0019c803e627875b93ca6cfc5f5fd0f7d231b8e4381c22b50cd1e7dfd38ab1fc",
+          "route_a_raw": 1055,
+          "route_a_code": 745,
+          "route_a_prose": 56,
+          "route_b_raw": 1055,
+          "route_b_code": 745,
+          "route_b_prose": 56,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 951062,
+          "sha256": "0019dc9d2fdd03c2848e6c95e360fb4b90a9bcb4a838e8045c6d6f1d894550a9",
+          "route_a_raw": 1075,
+          "route_a_code": 626,
+          "route_a_prose": 86,
+          "route_b_raw": 1075,
+          "route_b_code": 626,
+          "route_b_prose": 86,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 169731,
+          "sha256": "0019e8bce6798dd745fb9cdba1ce3fa8d04c100fb84eee2b98094988e0bd833e",
+          "route_a_raw": 895,
+          "route_a_code": 0,
+          "route_a_prose": 192,
+          "route_b_raw": 894,
+          "route_b_code": 0,
+          "route_b_prose": 191,
+          "agree": true,
+          "raw_delta": -1,
+          "code_delta": 0,
+          "prose_delta": -1,
+          "error": null
+        },
+        {
+          "qid": 1157174,
+          "sha256": "0019f18894673bd9d48d96cbd7dcc6bee718a732de26c2e7316d63f5ed106bd3",
+          "route_a_raw": 372,
+          "route_a_code": 83,
+          "route_a_prose": 66,
+          "route_b_raw": 372,
+          "route_b_code": 83,
+          "route_b_prose": 66,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 618549,
+          "sha256": "001ab394b9529c7d8aa2f183371253b2e04440b8f385035f3b22cacd1a9ef3ec",
+          "route_a_raw": 390,
+          "route_a_code": 0,
+          "route_a_prose": 90,
+          "route_b_raw": 390,
+          "route_b_code": 0,
+          "route_b_prose": 90,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1259049,
+          "sha256": "001b7ae9fcc5e79671cedde5b4a00c5b52e60f984de15562ad35606adc4a4a61",
+          "route_a_raw": 759,
+          "route_a_code": 0,
+          "route_a_prose": 188,
+          "route_b_raw": 759,
+          "route_b_code": 0,
+          "route_b_prose": 188,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1040062,
+          "sha256": "001b89c16a8112b0a194c03a1fea5726befdebb7c543e10eaa8a62deef11ffbd",
+          "route_a_raw": 136,
+          "route_a_code": 0,
+          "route_a_prose": 34,
+          "route_b_raw": 136,
+          "route_b_code": 0,
+          "route_b_prose": 34,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 709985,
+          "sha256": "001c0fb30be29c458cf336a3ce04e4068d6a530784b55987b3f22d446e5a95d4",
+          "route_a_raw": 244,
+          "route_a_code": 0,
+          "route_a_prose": 57,
+          "route_b_raw": 244,
+          "route_b_code": 0,
+          "route_b_prose": 57,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1277203,
+          "sha256": "001c1063894ea52798be09657ea81c19807ef1a27db3dd5b69a6ba8499cc8828",
+          "route_a_raw": 1115,
+          "route_a_code": 638,
+          "route_a_prose": 103,
+          "route_b_raw": 1115,
+          "route_b_code": 638,
+          "route_b_prose": 103,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1367618,
+          "sha256": "001c7c9d4925596f28fed0c0298ac9fae89c7bece4f5d0be54cb28f36b0bd871",
+          "route_a_raw": 176,
+          "route_a_code": 0,
+          "route_a_prose": 38,
+          "route_b_raw": 176,
+          "route_b_code": 0,
+          "route_b_prose": 38,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1068664,
+          "sha256": "001cf0f94e20e1b5bb8f6e65e99c4447df777723fc10f0d7f263b6888a3e17f1",
+          "route_a_raw": 2496,
+          "route_a_code": 2330,
+          "route_a_prose": 36,
+          "route_b_raw": 2496,
+          "route_b_code": 129,
+          "route_b_prose": 101,
+          "agree": false,
+          "raw_delta": 0,
+          "code_delta": -2201,
+          "prose_delta": 65,
+          "error": null
+        },
+        {
+          "qid": 43058,
+          "sha256": "001d52fa573cc1881863672d09f4d81a6924e7a57d10d0c41c95fcb82d723a8b",
+          "route_a_raw": 131,
+          "route_a_code": 0,
+          "route_a_prose": 36,
+          "route_b_raw": 131,
+          "route_b_code": 0,
+          "route_b_prose": 36,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1465628,
+          "sha256": "001d734702c45314fdb4409fbae9f6319279253424d3b33f84c9cf5ff06a76e3",
+          "route_a_raw": 2090,
+          "route_a_code": 1900,
+          "route_a_prose": 41,
+          "route_b_raw": 2090,
+          "route_b_code": 1900,
+          "route_b_prose": 41,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1025689,
+          "sha256": "001e0c7a88c437cefa5f1b7f384abb3ce9c71e6dc301666c18c4e567a718f9a0",
+          "route_a_raw": 205,
+          "route_a_code": 0,
+          "route_a_prose": 45,
+          "route_b_raw": 205,
+          "route_b_code": 0,
+          "route_b_prose": 45,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 948166,
+          "sha256": "001e7eb813a9d4e1d57fb4f9a493bb747d6feaf2f14b3f05327d63c7ce20593e",
+          "route_a_raw": 427,
+          "route_a_code": 0,
+          "route_a_prose": 104,
+          "route_b_raw": 427,
+          "route_b_code": 0,
+          "route_b_prose": 104,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 441341,
+          "sha256": "001eb50f5ff94b4f5d8e903d2fcce3b761cf955c70ebd96bbeeb9e9182d4137d",
+          "route_a_raw": 717,
+          "route_a_code": 0,
+          "route_a_prose": 147,
+          "route_b_raw": 717,
+          "route_b_code": 0,
+          "route_b_prose": 147,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 161553,
+          "sha256": "001f8682ac2953faa8b789cc1f3d3b4f78b654431cb46de1215986af9e85522f",
+          "route_a_raw": 1602,
+          "route_a_code": 299,
+          "route_a_prose": 280,
+          "route_b_raw": 1602,
+          "route_b_code": 299,
+          "route_b_prose": 280,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1181956,
+          "sha256": "001fd5f1ee162706236e44c5a90d7b93ba554c3479e18786c880e3e76a7091d3",
+          "route_a_raw": 475,
+          "route_a_code": 221,
+          "route_a_prose": 53,
+          "route_b_raw": 475,
+          "route_b_code": 221,
+          "route_b_prose": 53,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 764089,
+          "sha256": "00201bfc6d33ba5623d710fb4ea133d7a37513ca86f9876aaaca91f57af4a4c6",
+          "route_a_raw": 256,
+          "route_a_code": 0,
+          "route_a_prose": 59,
+          "route_b_raw": 256,
+          "route_b_code": 0,
+          "route_b_prose": 59,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 968064,
+          "sha256": "0021733375679f345539dd7afc0ad9a11455d3c946754fff1e81185931909adc",
+          "route_a_raw": 284,
+          "route_a_code": 0,
+          "route_a_prose": 61,
+          "route_b_raw": 284,
+          "route_b_code": 0,
+          "route_b_prose": 61,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1460808,
+          "sha256": "0021c98c38cc5ba5f96a30fafcd3c7905c701cb88abe115030e73a570fce6816",
+          "route_a_raw": 137,
+          "route_a_code": 0,
+          "route_a_prose": 31,
+          "route_b_raw": 137,
+          "route_b_code": 0,
+          "route_b_prose": 31,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1208883,
+          "sha256": "0021d11ff0043a32aef1d838ead99e12db2ddd7adfd987217de567156e55b53a",
+          "route_a_raw": 1283,
+          "route_a_code": 1084,
+          "route_a_prose": 41,
+          "route_b_raw": 1283,
+          "route_b_code": 1084,
+          "route_b_prose": 41,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1378332,
+          "sha256": "0021e81c0922f63e28e9dd63be86f8ba06fbad6b70542cfbd3004369e7fd4324",
+          "route_a_raw": 9411,
+          "route_a_code": 8637,
+          "route_a_prose": 142,
+          "route_b_raw": 9411,
+          "route_b_code": 8637,
+          "route_b_prose": 142,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 436610,
+          "sha256": "0021ef7cf080bb5a6f588b129bab34d31b49ac571cd04775c217878686799f5e",
+          "route_a_raw": 1317,
+          "route_a_code": 1112,
+          "route_a_prose": 44,
+          "route_b_raw": 1317,
+          "route_b_code": 1112,
+          "route_b_prose": 44,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 177682,
+          "sha256": "0021f1e13b58fe6523d39f8234497f3bbeb146000107a2caceb732668b74dede",
+          "route_a_raw": 205,
+          "route_a_code": 0,
+          "route_a_prose": 51,
+          "route_b_raw": 205,
+          "route_b_code": 0,
+          "route_b_prose": 51,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 436120,
+          "sha256": "00225d4dbedf7ce701ad9bbc4352368e1332b78ea0fa8576e200313fd6f0e85d",
+          "route_a_raw": 521,
+          "route_a_code": 217,
+          "route_a_prose": 73,
+          "route_b_raw": 521,
+          "route_b_code": 217,
+          "route_b_prose": 73,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 821490,
+          "sha256": "002268d7181e5c4180361f7bb1fc6587c8d27815299d08801940557fbbb227b5",
+          "route_a_raw": 791,
+          "route_a_code": 87,
+          "route_a_prose": 126,
+          "route_b_raw": 791,
+          "route_b_code": 87,
+          "route_b_prose": 126,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 519120,
+          "sha256": "0022bc3617ff5b98e9a4c3afb9909aab011e8b9eab41dc796398f095646df4b4",
+          "route_a_raw": 243,
+          "route_a_code": 0,
+          "route_a_prose": 51,
+          "route_b_raw": 243,
+          "route_b_code": 0,
+          "route_b_prose": 51,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1215096,
+          "sha256": "0022f358befb30b24b239e3599b46d1df4f9eceb670de1f5e8591124efe3e35e",
+          "route_a_raw": 413,
+          "route_a_code": 118,
+          "route_a_prose": 66,
+          "route_b_raw": 413,
+          "route_b_code": 118,
+          "route_b_prose": 66,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1180599,
+          "sha256": "0022f7dd1fda68552929dd681e3518f86cba78d28bade17ab796c31419938aa5",
+          "route_a_raw": 1626,
+          "route_a_code": 843,
+          "route_a_prose": 178,
+          "route_b_raw": 1626,
+          "route_b_code": 843,
+          "route_b_prose": 178,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 769886,
+          "sha256": "002327ce344f5d6d3ca76feca5cfa0098a31a557a1826b726208276a65567006",
+          "route_a_raw": 543,
+          "route_a_code": 422,
+          "route_a_prose": 28,
+          "route_b_raw": 543,
+          "route_b_code": 422,
+          "route_b_prose": 28,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 910919,
+          "sha256": "0023effdfacb318036989ee9e8700301f203e81905998920d54f8aa9b66ff946",
+          "route_a_raw": 937,
+          "route_a_code": 502,
+          "route_a_prose": 111,
+          "route_b_raw": 937,
+          "route_b_code": 502,
+          "route_b_prose": 111,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 923482,
+          "sha256": "0024294f1b8df193df8ac47313797e996a497e9c7808b4474311eecc1312d6ba",
+          "route_a_raw": 7355,
+          "route_a_code": 6713,
+          "route_a_prose": 125,
+          "route_b_raw": 7355,
+          "route_b_code": 6713,
+          "route_b_prose": 125,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1028472,
+          "sha256": "0024458cd2ebc966eabe46ac98168689b32676ceb6850bb68809d3d92861dc86",
+          "route_a_raw": 246,
+          "route_a_code": 0,
+          "route_a_prose": 46,
+          "route_b_raw": 246,
+          "route_b_code": 0,
+          "route_b_prose": 46,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 289245,
+          "sha256": "002458e15054594c75283236ef799e23dd15fc9fb4da9f6a2dfd423bd5b6fc09",
+          "route_a_raw": 82,
+          "route_a_code": 0,
+          "route_a_prose": 23,
+          "route_b_raw": 82,
+          "route_b_code": 0,
+          "route_b_prose": 23,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 578336,
+          "sha256": "0026085ec82f374ed70d7cd8d5c6a9320beb43b51a354da79a0bdd6c108db30d",
+          "route_a_raw": 137,
+          "route_a_code": 0,
+          "route_a_prose": 36,
+          "route_b_raw": 137,
+          "route_b_code": 0,
+          "route_b_prose": 36,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1168517,
+          "sha256": "0026445a07457664de5af8e6491845b0b31694c2e69bf938fcec9aa2a0e914dc",
+          "route_a_raw": 2446,
+          "route_a_code": 1391,
+          "route_a_prose": 205,
+          "route_b_raw": 2446,
+          "route_b_code": 1391,
+          "route_b_prose": 205,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1050802,
+          "sha256": "002665e48086c79346846954efb10ccb61d437355629b50818eeea9a11469bb8",
+          "route_a_raw": 231,
+          "route_a_code": 0,
+          "route_a_prose": 47,
+          "route_b_raw": 231,
+          "route_b_code": 0,
+          "route_b_prose": 47,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 243373,
+          "sha256": "0026de8e3e93a6610fd803fea985c1cc0b78138437bc9c0624bb908190c00a34",
+          "route_a_raw": 510,
+          "route_a_code": 0,
+          "route_a_prose": 121,
+          "route_b_raw": 510,
+          "route_b_code": 0,
+          "route_b_prose": 121,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 938345,
+          "sha256": "0026eedd5e4de0da35101723491cd9bea3fcb9e0f60fe2a0fb4c27f3e5f23d1e",
+          "route_a_raw": 339,
+          "route_a_code": 0,
+          "route_a_prose": 90,
+          "route_b_raw": 339,
+          "route_b_code": 0,
+          "route_b_prose": 90,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1407190,
+          "sha256": "00273625443f92207f55876f1a93f472c5d6c3c8ddca7503f727bf7dc01f2857",
+          "route_a_raw": 100,
+          "route_a_code": 0,
+          "route_a_prose": 22,
+          "route_b_raw": 100,
+          "route_b_code": 0,
+          "route_b_prose": 22,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 36523,
+          "sha256": "0027b24623852f45eff7d9d8ef43360aeaded6e549d6142bbde1ea1ae73aee57",
+          "route_a_raw": 132,
+          "route_a_code": 0,
+          "route_a_prose": 28,
+          "route_b_raw": 132,
+          "route_b_code": 0,
+          "route_b_prose": 28,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1474021,
+          "sha256": "00283c3db375c7e9a5133149af201450526de0808f4cd4c60096a78ec5efdea1",
+          "route_a_raw": 195,
+          "route_a_code": 0,
+          "route_a_prose": 40,
+          "route_b_raw": 195,
+          "route_b_code": 0,
+          "route_b_prose": 40,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1081437,
+          "sha256": "002961012e76d8871759d19b6746ecc2ebcfbb0238628773b7ee6370f5e4bea3",
+          "route_a_raw": 1969,
+          "route_a_code": 1556,
+          "route_a_prose": 97,
+          "route_b_raw": 1969,
+          "route_b_code": 1556,
+          "route_b_prose": 97,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1405925,
+          "sha256": "002b3eb3c27aafe41776e5af589f3ad064a9eb87b0ffffc1703b371fd242363e",
+          "route_a_raw": 321,
+          "route_a_code": 0,
+          "route_a_prose": 30,
+          "route_b_raw": 321,
+          "route_b_code": 0,
+          "route_b_prose": 30,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1347039,
+          "sha256": "002bc543f10074a48bbf027560022507fe2dc9c07cc62f3c0abc3032e5afa06a",
+          "route_a_raw": 294,
+          "route_a_code": 0,
+          "route_a_prose": 63,
+          "route_b_raw": 294,
+          "route_b_code": 0,
+          "route_b_prose": 63,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 278549,
+          "sha256": "002c44e1406b2e9c20adc7b8a9db7b1615609688d1f046864e752c240705f058",
+          "route_a_raw": 311,
+          "route_a_code": 0,
+          "route_a_prose": 59,
+          "route_b_raw": 311,
+          "route_b_code": 0,
+          "route_b_prose": 59,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 946946,
+          "sha256": "002c4cda33b65163144abe722d28e0534533400168a001bc4e37605b8ba08e88",
+          "route_a_raw": 605,
+          "route_a_code": 448,
+          "route_a_prose": 36,
+          "route_b_raw": 605,
+          "route_b_code": 448,
+          "route_b_prose": 36,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 898718,
+          "sha256": "002ce62b744524f6e46f0414d228546ba6f00f7b21773d9092ee69cda1754db5",
+          "route_a_raw": 623,
+          "route_a_code": 571,
+          "route_a_prose": 12,
+          "route_b_raw": 623,
+          "route_b_code": 0,
+          "route_b_prose": 94,
+          "agree": false,
+          "raw_delta": 0,
+          "code_delta": -571,
+          "prose_delta": 82,
+          "error": null
+        },
+        {
+          "qid": 560960,
+          "sha256": "002db9972a21db61533b07a118dbd503a9a5f4de6cd4d565839fd0214e9c7274",
+          "route_a_raw": 308,
+          "route_a_code": 0,
+          "route_a_prose": 69,
+          "route_b_raw": 308,
+          "route_b_code": 0,
+          "route_b_prose": 69,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1082749,
+          "sha256": "002de246b7eef97c5f8bbc413bfad9052e0dbe0a319b42ce6259d06db0f975cb",
+          "route_a_raw": 297,
+          "route_a_code": 0,
+          "route_a_prose": 68,
+          "route_b_raw": 297,
+          "route_b_code": 0,
+          "route_b_prose": 68,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 544940,
+          "sha256": "002e2c6eec45591ab382d78322fcf03a475fb3e6ec3a3caa53ce1ff51fcb9931",
+          "route_a_raw": 722,
+          "route_a_code": 0,
+          "route_a_prose": 148,
+          "route_b_raw": 722,
+          "route_b_code": 0,
+          "route_b_prose": 148,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1148234,
+          "sha256": "002e43c884f5bdc6d1a430bb03b743e0a95190692ccae4d968a75f399321c3f1",
+          "route_a_raw": 236,
+          "route_a_code": 0,
+          "route_a_prose": 55,
+          "route_b_raw": 236,
+          "route_b_code": 0,
+          "route_b_prose": 55,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 579898,
+          "sha256": "002f44216d2e017b350ed65f034949d75982cae8995d3e90509dca1b2bacc3bb",
+          "route_a_raw": 221,
+          "route_a_code": 0,
+          "route_a_prose": 55,
+          "route_b_raw": 221,
+          "route_b_code": 0,
+          "route_b_prose": 55,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 551656,
+          "sha256": "002f726a5be7302362cfc43e9ac3c492901720c835d86b19546ca019a9f759cb",
+          "route_a_raw": 513,
+          "route_a_code": 0,
+          "route_a_prose": 99,
+          "route_b_raw": 513,
+          "route_b_code": 0,
+          "route_b_prose": 99,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1356380,
+          "sha256": "002fd2c4a589b826e73ff6c8550f4dea52061cffd878d444668c8cd98faf8c8a",
+          "route_a_raw": 388,
+          "route_a_code": 0,
+          "route_a_prose": 94,
+          "route_b_raw": 388,
+          "route_b_code": 0,
+          "route_b_prose": 94,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 861818,
+          "sha256": "002fe9835f7967888d54a888e04e98ce260148f37cbcfd56d38589ff567b4384",
+          "route_a_raw": 174,
+          "route_a_code": 0,
+          "route_a_prose": 44,
+          "route_b_raw": 174,
+          "route_b_code": 0,
+          "route_b_prose": 44,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 492746,
+          "sha256": "002fec9857ee684345fa1465bc586017c0e680f01988bac1ec3a95fdc8b738d0",
+          "route_a_raw": 579,
+          "route_a_code": 0,
+          "route_a_prose": 116,
+          "route_b_raw": 579,
+          "route_b_code": 0,
+          "route_b_prose": 116,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 93924,
+          "sha256": "003054a3ef0bd9920b6e52802a8e5d7d9b8fba10eb0e91d944c2d25e93de626b",
+          "route_a_raw": 339,
+          "route_a_code": 0,
+          "route_a_prose": 75,
+          "route_b_raw": 339,
+          "route_b_code": 0,
+          "route_b_prose": 75,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 694244,
+          "sha256": "00308ecc7f4196e7c4fcda10ff80f7814af0e058b8d07298a79dec822c02476e",
+          "route_a_raw": 182,
+          "route_a_code": 0,
+          "route_a_prose": 37,
+          "route_b_raw": 182,
+          "route_b_code": 0,
+          "route_b_prose": 37,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1419862,
+          "sha256": "003092b10c9e1d352efe3a9a81b60cf2c8564a02659ea8ec1552d4ee2d24304a",
+          "route_a_raw": 388,
+          "route_a_code": 0,
+          "route_a_prose": 76,
+          "route_b_raw": 388,
+          "route_b_code": 0,
+          "route_b_prose": 76,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 405783,
+          "sha256": "0030dd2fd9db69850035a30e4f6d5e40568ecc07db3e923b451b55b7f872bf4e",
+          "route_a_raw": 614,
+          "route_a_code": 0,
+          "route_a_prose": 138,
+          "route_b_raw": 614,
+          "route_b_code": 0,
+          "route_b_prose": 138,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 657631,
+          "sha256": "00312f563a7fea27233f33a499ffd95760d197e582adffa8e422ed9f039bec91",
+          "route_a_raw": 163,
+          "route_a_code": 0,
+          "route_a_prose": 31,
+          "route_b_raw": 163,
+          "route_b_code": 0,
+          "route_b_prose": 31,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1367109,
+          "sha256": "0031a31dd7ec87441096a46a6e59f7b71f7db232575dd9ca34203bb1b695c4cf",
+          "route_a_raw": 513,
+          "route_a_code": 0,
+          "route_a_prose": 108,
+          "route_b_raw": 513,
+          "route_b_code": 0,
+          "route_b_prose": 108,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 459300,
+          "sha256": "0032430c4e4b36e02f12988a086243734c69d9c03df2702a5597fe8c55e8e607",
+          "route_a_raw": 459,
+          "route_a_code": 0,
+          "route_a_prose": 97,
+          "route_b_raw": 459,
+          "route_b_code": 0,
+          "route_b_prose": 97,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 654317,
+          "sha256": "0032494cd234698aa20384d4617d4bd7f0a0945e46d859183444e13365ac844b",
+          "route_a_raw": 267,
+          "route_a_code": 0,
+          "route_a_prose": 56,
+          "route_b_raw": 267,
+          "route_b_code": 0,
+          "route_b_prose": 56,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 977242,
+          "sha256": "00325e71446db131b0db7af21699d201730947772f6c98bf57a28a3afb5c7384",
+          "route_a_raw": 288,
+          "route_a_code": 0,
+          "route_a_prose": 67,
+          "route_b_raw": 288,
+          "route_b_code": 0,
+          "route_b_prose": 67,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 393765,
+          "sha256": "003276af785b97fb6cfa1f2ece66bfcc1e256d4d23652d585b2ad759ef2fae28",
+          "route_a_raw": 123,
+          "route_a_code": 0,
+          "route_a_prose": 30,
+          "route_b_raw": 123,
+          "route_b_code": 0,
+          "route_b_prose": 30,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 487698,
+          "sha256": "00329219ce605eb39c476ca4f25adbb8dbe47123116cda02f486412e3a7fe40c",
+          "route_a_raw": 857,
+          "route_a_code": 364,
+          "route_a_prose": 94,
+          "route_b_raw": 857,
+          "route_b_code": 364,
+          "route_b_prose": 94,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1357802,
+          "sha256": "003299e00a6ceb09fb73e150190139abde2bc096bd9731519a4bf798b6a35ad7",
+          "route_a_raw": 2294,
+          "route_a_code": 263,
+          "route_a_prose": 343,
+          "route_b_raw": 2294,
+          "route_b_code": 263,
+          "route_b_prose": 343,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 154533,
+          "sha256": "0032e714d7a912cf4f782d2fbbfe2568bf59ccd6eada879b46b4549437899d17",
+          "route_a_raw": 119,
+          "route_a_code": 0,
+          "route_a_prose": 28,
+          "route_b_raw": 119,
+          "route_b_code": 0,
+          "route_b_prose": 28,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 761300,
+          "sha256": "00337857d325c20bb5c2935769d493f4c43fec5d66ca317fdfb82b7b5e3323a9",
+          "route_a_raw": 252,
+          "route_a_code": 41,
+          "route_a_prose": 47,
+          "route_b_raw": 252,
+          "route_b_code": 41,
+          "route_b_prose": 47,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 718381,
+          "sha256": "0033a627e0225659d58fecab0e1e53f257e782e3e1241657f47944c6d2083792",
+          "route_a_raw": 488,
+          "route_a_code": 0,
+          "route_a_prose": 110,
+          "route_b_raw": 488,
+          "route_b_code": 0,
+          "route_b_prose": 110,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 232495,
+          "sha256": "0035ae6116516b85c42a490a87092766983c4f2197d77fc3ab7b6e009f64022a",
+          "route_a_raw": 163,
+          "route_a_code": 0,
+          "route_a_prose": 40,
+          "route_b_raw": 163,
+          "route_b_code": 0,
+          "route_b_prose": 40,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1150989,
+          "sha256": "0035d0802940b0b7db72e6a54eb4a993bc342cc72defcd4fbc402d82ed8865c9",
+          "route_a_raw": 6029,
+          "route_a_code": 5769,
+          "route_a_prose": 58,
+          "route_b_raw": 6029,
+          "route_b_code": 5769,
+          "route_b_prose": 58,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1033017,
+          "sha256": "0035ebd63991e74f6abdb267eaa29742bee62e9585a1e5d4b19a48a9303859fa",
+          "route_a_raw": 773,
+          "route_a_code": 392,
+          "route_a_prose": 82,
+          "route_b_raw": 773,
+          "route_b_code": 392,
+          "route_b_prose": 82,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 392180,
+          "sha256": "00363f6722d7c3297e9ddf46ec88920cf1b74174f23c56bf5aed8c3da178bde2",
+          "route_a_raw": 963,
+          "route_a_code": 0,
+          "route_a_prose": 214,
+          "route_b_raw": 963,
+          "route_b_code": 0,
+          "route_b_prose": 214,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 329915,
+          "sha256": "00365c1fed72d93ee3bc34f4308d0a6b95d29f1623d0363b168bd711a9bcff66",
+          "route_a_raw": 425,
+          "route_a_code": 0,
+          "route_a_prose": 86,
+          "route_b_raw": 425,
+          "route_b_code": 0,
+          "route_b_prose": 86,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 366001,
+          "sha256": "00368cfcc93c7b10478afdb1ee72f379502612cce7ac4e46aec3fbef7319655a",
+          "route_a_raw": 597,
+          "route_a_code": 147,
+          "route_a_prose": 111,
+          "route_b_raw": 597,
+          "route_b_code": 147,
+          "route_b_prose": 111,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 952265,
+          "sha256": "0036a82d15b126675d741d5bbfcd4f9dfcdb59f44a2fc491e14df1b7db6e874a",
+          "route_a_raw": 1116,
+          "route_a_code": 0,
+          "route_a_prose": 222,
+          "route_b_raw": 1116,
+          "route_b_code": 0,
+          "route_b_prose": 222,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 835335,
+          "sha256": "0037823204bc54a7d40840f63c053f9ceeca933af3b0a393f34dc04cd29e3f1b",
+          "route_a_raw": 596,
+          "route_a_code": 0,
+          "route_a_prose": 128,
+          "route_b_raw": 596,
+          "route_b_code": 0,
+          "route_b_prose": 128,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 682807,
+          "sha256": "0038825e2b6eb9aa2d913102393bc88be291fa77af84c55b87537f8df48d2eb1",
+          "route_a_raw": 387,
+          "route_a_code": 0,
+          "route_a_prose": 84,
+          "route_b_raw": 387,
+          "route_b_code": 0,
+          "route_b_prose": 84,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1113326,
+          "sha256": "0038f1fca96f60ef1b5aa789f000f060ad15b6495efbb5ab56deaee568260abd",
+          "route_a_raw": 771,
+          "route_a_code": 0,
+          "route_a_prose": 166,
+          "route_b_raw": 771,
+          "route_b_code": 0,
+          "route_b_prose": 166,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 97429,
+          "sha256": "00393ea4824d6b74e5508e571fb605e5deb12ec5e3bc9d2ebc29094406867d88",
+          "route_a_raw": 244,
+          "route_a_code": 0,
+          "route_a_prose": 58,
+          "route_b_raw": 244,
+          "route_b_code": 0,
+          "route_b_prose": 58,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 50309,
+          "sha256": "00394446c8623ed3b4ce0599d4cb1a5af4f6a340ccad453bbe2ca89ee478c740",
+          "route_a_raw": 76,
+          "route_a_code": 0,
+          "route_a_prose": 21,
+          "route_b_raw": 76,
+          "route_b_code": 0,
+          "route_b_prose": 21,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1487897,
+          "sha256": "00394c6c89c72ad51f2e275ada556369a2ff45eecdc88553606021a58439ce53",
+          "route_a_raw": 407,
+          "route_a_code": 0,
+          "route_a_prose": 93,
+          "route_b_raw": 407,
+          "route_b_code": 0,
+          "route_b_prose": 93,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1475970,
+          "sha256": "00397fef51063e6fd4a6ae56b2ab6e1220eb75654250dae1d1dcacb6611e510e",
+          "route_a_raw": 293,
+          "route_a_code": 119,
+          "route_a_prose": 34,
+          "route_b_raw": 293,
+          "route_b_code": 119,
+          "route_b_prose": 34,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1132252,
+          "sha256": "0039d6549133bac861375f3e85966177d52a76869d99265e1d61b3bcd108b70c",
+          "route_a_raw": 770,
+          "route_a_code": 0,
+          "route_a_prose": 147,
+          "route_b_raw": 770,
+          "route_b_code": 0,
+          "route_b_prose": 147,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1249906,
+          "sha256": "0039d81e3b9f1225e915630a43b4584cb2e1cdf520bea83bf0d91dd6986a971e",
+          "route_a_raw": 614,
+          "route_a_code": 0,
+          "route_a_prose": 145,
+          "route_b_raw": 614,
+          "route_b_code": 0,
+          "route_b_prose": 145,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1003266,
+          "sha256": "003c03d9aaeee76cf26353bf363b90c0a9b411a620c4a5625db39783a2d44d3e",
+          "route_a_raw": 172,
+          "route_a_code": 0,
+          "route_a_prose": 35,
+          "route_b_raw": 172,
+          "route_b_code": 0,
+          "route_b_prose": 35,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1062626,
+          "sha256": "003c10dc0a42352f52d81f4a4188be3d2238cf514154e7b2193d197b8b2eacc3",
+          "route_a_raw": 3700,
+          "route_a_code": 3543,
+          "route_a_prose": 38,
+          "route_b_raw": 3700,
+          "route_b_code": 3543,
+          "route_b_prose": 38,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1250803,
+          "sha256": "003c87dfd2948b68dc11c858d2ffc36cb3ea4fc15b82ec5c74d13140991225eb",
+          "route_a_raw": 420,
+          "route_a_code": 0,
+          "route_a_prose": 98,
+          "route_b_raw": 420,
+          "route_b_code": 0,
+          "route_b_prose": 98,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 401700,
+          "sha256": "003c9c85a7893ef09e35039100d36a12b9b9e3b9305cceb989ce074c76709fdc",
+          "route_a_raw": 272,
+          "route_a_code": 0,
+          "route_a_prose": 66,
+          "route_b_raw": 272,
+          "route_b_code": 0,
+          "route_b_prose": 66,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 54321,
+          "sha256": "003cc51d36ca1e5fc0a6cee65c6dfc3b17ebca5e5ec23f1beca3bda5ef5db925",
+          "route_a_raw": 481,
+          "route_a_code": 0,
+          "route_a_prose": 114,
+          "route_b_raw": 481,
+          "route_b_code": 0,
+          "route_b_prose": 114,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 701207,
+          "sha256": "003ccdd6b00927224e9fb8a340fe4cdcb1a4222fef5a039a532510c7f1eabb49",
+          "route_a_raw": 320,
+          "route_a_code": 0,
+          "route_a_prose": 76,
+          "route_b_raw": 320,
+          "route_b_code": 0,
+          "route_b_prose": 76,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1456329,
+          "sha256": "003d149cd45e602951331ddb8d75fdf66af49cfa22859ba50bb866012b6bb6c8",
+          "route_a_raw": 403,
+          "route_a_code": 0,
+          "route_a_prose": 91,
+          "route_b_raw": 409,
+          "route_b_code": 0,
+          "route_b_prose": 94,
+          "agree": false,
+          "raw_delta": 6,
+          "code_delta": 0,
+          "prose_delta": 3,
+          "error": null
+        },
+        {
+          "qid": 1256725,
+          "sha256": "003d261405f330bd883bbcab91f722d32b7059b0ca9e093d680e3033733b24c7",
+          "route_a_raw": 503,
+          "route_a_code": 0,
+          "route_a_prose": 123,
+          "route_b_raw": 503,
+          "route_b_code": 0,
+          "route_b_prose": 123,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 67500,
+          "sha256": "003d630dea56209ea25bea1c432c3f7a8acc512acd4e8a9fb4d4edfd308f0c04",
+          "route_a_raw": 97,
+          "route_a_code": 0,
+          "route_a_prose": 17,
+          "route_b_raw": 97,
+          "route_b_code": 0,
+          "route_b_prose": 17,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 703162,
+          "sha256": "003e652a919713d31ea8581fe91e760089242095bc5481fb9c9b54a2881d5e8a",
+          "route_a_raw": 182,
+          "route_a_code": 0,
+          "route_a_prose": 39,
+          "route_b_raw": 182,
+          "route_b_code": 0,
+          "route_b_prose": 39,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 551278,
+          "sha256": "003e6e27127aab78dd397cca06ea5ca9ee1e53f3ad86953992426bb619959dd5",
+          "route_a_raw": 108,
+          "route_a_code": 0,
+          "route_a_prose": 25,
+          "route_b_raw": 108,
+          "route_b_code": 0,
+          "route_b_prose": 25,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 251019,
+          "sha256": "003f47a1b049cd26a242f6c73821dba03ac1c2b52277782cfe71919a8851c4c9",
+          "route_a_raw": 256,
+          "route_a_code": 0,
+          "route_a_prose": 64,
+          "route_b_raw": 256,
+          "route_b_code": 0,
+          "route_b_prose": 64,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1291355,
+          "sha256": "0040bd92675613cea680d3e59cab11e0073b902a7991b0d383da16dfb0f9cbdc",
+          "route_a_raw": 832,
+          "route_a_code": 544,
+          "route_a_prose": 61,
+          "route_b_raw": 832,
+          "route_b_code": 544,
+          "route_b_prose": 61,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1336651,
+          "sha256": "0040ea2cd321cfea22c206a968c764c2bd32468e5e785a4d7d210c6f8df8351a",
+          "route_a_raw": 117,
+          "route_a_code": 0,
+          "route_a_prose": 25,
+          "route_b_raw": 117,
+          "route_b_code": 0,
+          "route_b_prose": 25,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1476878,
+          "sha256": "00410d1eba330a5def2b6af6278ef393f0b2caf0b97ac9a899c69f7e082b1940",
+          "route_a_raw": 291,
+          "route_a_code": 205,
+          "route_a_prose": 20,
+          "route_b_raw": 291,
+          "route_b_code": 205,
+          "route_b_prose": 20,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 21952,
+          "sha256": "004150137c606252e4aa7e6d60eeee53f8af96aad82feac2d3b3e7dd455b9f2d",
+          "route_a_raw": 223,
+          "route_a_code": 0,
+          "route_a_prose": 48,
+          "route_b_raw": 223,
+          "route_b_code": 0,
+          "route_b_prose": 48,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1224364,
+          "sha256": "004152c96b0548d54bd7db2fe2de153335984355c05b0eb35d45569153652b7d",
+          "route_a_raw": 220,
+          "route_a_code": 0,
+          "route_a_prose": 41,
+          "route_b_raw": 220,
+          "route_b_code": 0,
+          "route_b_prose": 41,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1481169,
+          "sha256": "004178bd2dd270297ed91b78bcecac8612fcd18c57f9ece0e93eb1cd654e8940",
+          "route_a_raw": 426,
+          "route_a_code": 0,
+          "route_a_prose": 94,
+          "route_b_raw": 426,
+          "route_b_code": 0,
+          "route_b_prose": 94,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 548305,
+          "sha256": "00421f64fd11d32a4d4c6494da2196a42ce3172787ffc8912348573927acabdb",
+          "route_a_raw": 827,
+          "route_a_code": 0,
+          "route_a_prose": 205,
+          "route_b_raw": 827,
+          "route_b_code": 0,
+          "route_b_prose": 205,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 490951,
+          "sha256": "004239509afc6f66d4554d5624559c17ad97a95545ca78b2be8be3fecaf4076c",
+          "route_a_raw": 1935,
+          "route_a_code": 1585,
+          "route_a_prose": 66,
+          "route_b_raw": 1935,
+          "route_b_code": 1585,
+          "route_b_prose": 66,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 279864,
+          "sha256": "004280deb51009cda8ea37d6ea006e92858599906ed01923e32bae62cfec50d0",
+          "route_a_raw": 489,
+          "route_a_code": 0,
+          "route_a_prose": 122,
+          "route_b_raw": 489,
+          "route_b_code": 0,
+          "route_b_prose": 122,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1149424,
+          "sha256": "00428b03b2d78d8aba08172fe03dce06f0ed4bc01c79972a546e588969fb362c",
+          "route_a_raw": 737,
+          "route_a_code": 0,
+          "route_a_prose": 176,
+          "route_b_raw": 737,
+          "route_b_code": 0,
+          "route_b_prose": 176,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1219422,
+          "sha256": "0042ba34143bbbc5ba2dffe15cbeae412b713a4364025a2dc9398623e79368d0",
+          "route_a_raw": 672,
+          "route_a_code": 0,
+          "route_a_prose": 144,
+          "route_b_raw": 672,
+          "route_b_code": 0,
+          "route_b_prose": 144,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 152743,
+          "sha256": "0042cbd19b744e6d3e7d2521997e6108b6489df2a65d2bded4936dc273b1a086",
+          "route_a_raw": 1385,
+          "route_a_code": 1076,
+          "route_a_prose": 64,
+          "route_b_raw": 1385,
+          "route_b_code": 1076,
+          "route_b_prose": 64,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1458551,
+          "sha256": "00430e86677bc080a92668970c10d198324e6f7aa4ed0c465cd553829330c4ff",
+          "route_a_raw": 548,
+          "route_a_code": 0,
+          "route_a_prose": 108,
+          "route_b_raw": 548,
+          "route_b_code": 0,
+          "route_b_prose": 108,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 215143,
+          "sha256": "0043160e45bdff9d5aa63be9c68ca33fb7d17219307c174f2fc3a783aaf7673d",
+          "route_a_raw": 798,
+          "route_a_code": 0,
+          "route_a_prose": 175,
+          "route_b_raw": 798,
+          "route_b_code": 0,
+          "route_b_prose": 175,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 918419,
+          "sha256": "00432190e333cb6f1332bc6746ed6d8f7d0a50d01dc6880f543a94b54298b843",
+          "route_a_raw": 1478,
+          "route_a_code": 1326,
+          "route_a_prose": 28,
+          "route_b_raw": 1478,
+          "route_b_code": 1326,
+          "route_b_prose": 28,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 1405075,
+          "sha256": "0044e17d29c02782553281cf43520ae5a6bdd60f44b10fde5e57d818d5a7d4e3",
+          "route_a_raw": 609,
+          "route_a_code": 144,
+          "route_a_prose": 102,
+          "route_b_raw": 609,
+          "route_b_code": 144,
+          "route_b_prose": 102,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 283949,
+          "sha256": "0046b3672de5b19930439f56843016c065f8f1e003c10989006aeabd295e9bc0",
+          "route_a_raw": 281,
+          "route_a_code": 0,
+          "route_a_prose": 55,
+          "route_b_raw": 281,
+          "route_b_code": 0,
+          "route_b_prose": 55,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 289158,
+          "sha256": "0046c9faceb7ca99313dfdec2637c5f7e42c7aba8aad522bfb0ae45676358680",
+          "route_a_raw": 2868,
+          "route_a_code": 2083,
+          "route_a_prose": 172,
+          "route_b_raw": 2868,
+          "route_b_code": 2083,
+          "route_b_prose": 172,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 344479,
+          "sha256": "0047781c7fbc28c342a222b1247af5c074eac4e254de02e470ad04792cbe5085",
+          "route_a_raw": 928,
+          "route_a_code": 0,
+          "route_a_prose": 201,
+          "route_b_raw": 928,
+          "route_b_code": 0,
+          "route_b_prose": 201,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        },
+        {
+          "qid": 280507,
+          "sha256": "0048eee8b78a20b35e854217a0ea8c5c803dc7a2fd72ba1259654cf8a708d118",
+          "route_a_raw": 49,
+          "route_a_code": 0,
+          "route_a_prose": 14,
+          "route_b_raw": 49,
+          "route_b_code": 0,
+          "route_b_prose": 14,
+          "agree": true,
+          "raw_delta": 0,
+          "code_delta": 0,
+          "prose_delta": 0,
+          "error": null
+        }
+      ]
+    },
+    "observed_statistics": {
+      "all_topic": 0.0,
+      "close_topic": 0.0,
+      "metadata": 0.0,
+      "sign": "weekend minus weekday",
+      "definition": "unweighted median over strata (each stratum one vote) of paired weekend-minus-weekday code-share differences"
+    },
+    "permutation_summaries": {
+      "all_topic": {
+        "draws": 10000,
+        "observed": 0.0,
+        "null_median": 0.0,
+        "null_p025": 0.0,
+        "null_p975": 0.0,
+        "null_min": 0.0,
+        "null_max": 0.0,
+        "null_mean": 0.0,
+        "null_interval_half_width": 0.0,
+        "tail_low_count": 10000,
+        "tail_low_fraction": 1.0,
+        "tail_high_count": 10000,
+        "tail_high_fraction": 1.0,
+        "observed_inside_null_2_5_97_5_interval": true,
+        "observed_below_null_p025": false,
+        "observed_above_null_p975": false,
+        "available": true,
+        "set_name": "all_topic",
+        "n_strata": 24084,
+        "enum_comb_threshold": 252,
+        "stored_diffs_count": 109173,
+        "n_small_strata": 23864,
+        "n_large_strata": 220,
+        "elapsed_seconds": 87.7422227859497,
+        "resumed_from_draw": 0,
+        "resumed": false,
+        "null_draws_array_path_relative": "results/permutation_null_statistics.npz",
+        "progress_checkpoint_relative": "checkpoints/perm_progress/null_all_topic",
+        "statistic_definition": "unweighted median over strata of (median weekend code share - median weekday code share)",
+        "rng_order": "per set: per draw: small-L enumeration groups ascending L, then large (n,k) groups ascending (n,k); strata lists sorted by (owner, tag)"
+      },
+      "close_topic": {
+        "draws": 10000,
+        "observed": 0.0,
+        "null_median": 0.0,
+        "null_p025": 0.0,
+        "null_p975": 0.0,
+        "null_min": 0.0,
+        "null_max": 0.0,
+        "null_mean": 0.0,
+        "null_interval_half_width": 0.0,
+        "tail_low_count": 10000,
+        "tail_low_fraction": 1.0,
+        "tail_high_count": 10000,
+        "tail_high_fraction": 1.0,
+        "observed_inside_null_2_5_97_5_interval": true,
+        "observed_below_null_p025": false,
+        "observed_above_null_p975": false,
+        "available": true,
+        "set_name": "close_topic",
+        "n_strata": 7962,
+        "enum_comb_threshold": 252,
+        "stored_diffs_count": 27443,
+        "n_small_strata": 7921,
+        "n_large_strata": 41,
+        "elapsed_seconds": 22.09202480316162,
+        "resumed_from_draw": 0,
+        "resumed": false,
+        "null_draws_array_path_relative": "results/permutation_null_statistics.npz",
+        "progress_checkpoint_relative": "checkpoints/perm_progress/null_close_topic",
+        "statistic_definition": "unweighted median over strata of (median weekend code share - median weekday code share)",
+        "rng_order": "per set: per draw: small-L enumeration groups ascending L, then large (n,k) groups ascending (n,k); strata lists sorted by (owner, tag)"
+      },
+      "metadata": {
+        "draws": 10000,
+        "observed": 0.0,
+        "null_median": 0.0,
+        "null_p025": 0.0,
+        "null_p975": 0.0,
+        "null_min": 0.0,
+        "null_max": 0.0,
+        "null_mean": 0.0,
+        "null_interval_half_width": 0.0,
+        "tail_low_count": 10000,
+        "tail_low_fraction": 1.0,
+        "tail_high_count": 10000,
+        "tail_high_fraction": 1.0,
+        "observed_inside_null_2_5_97_5_interval": true,
+        "observed_below_null_p025": false,
+        "observed_above_null_p975": false,
+        "available": true,
+        "set_name": "metadata",
+        "n_strata": 7102,
+        "enum_comb_threshold": 252,
+        "stored_diffs_count": 50542,
+        "n_small_strata": 6903,
+        "n_large_strata": 199,
+        "elapsed_seconds": 68.63981342315674,
+        "resumed_from_draw": 0,
+        "resumed": false,
+        "null_draws_array_path_relative": "results/permutation_null_statistics.npz",
+        "progress_checkpoint_relative": "checkpoints/perm_progress/null_metadata",
+        "statistic_definition": "descriptive only; unweighted median over release-version metadata strata of paired code-share diff",
+        "rng_order": "per set: per draw: small-L enumeration groups ascending L, then large (n,k) groups ascending (n,k); strata lists sorted by (owner, tag)",
+        "descriptive_only": true,
+        "counts_toward_hypothesis_support": false
+      }
+    },
+    "checked_pair_strata": {
+      "checked_question_ids": [
+        1509657,
+        1509701
+      ],
+      "dump_question_presence": {
+        "1509657": {
+          "present_in_pinned_snapshot": false,
+          "n_matching_rows": 0
+        },
+        "1509701": {
+          "present_in_pinned_snapshot": false,
+          "n_matching_rows": 0
+        }
+      },
+      "both_checked_questions_present_in_dump": false,
+      "shared_tags_of_checked_pair_in_dump": null,
+      "shared_topic_tags_of_checked_pair_in_dump": null,
+      "topic_tag_partition_of_checked_pair_in_dump": null,
+      "metadata_tag_partition_of_checked_pair_in_dump": null,
+      "required_strata_owner_217641_tags_22_04_and_kubuntu": {
+        "217641|22.04": {
+          "owner": 217641,
+          "tag": "22.04",
+          "tag_class_by_taxonomy": "metadata",
+          "qualified_stratum_exists_in_dump": true,
+          "n_total": 3,
+          "n_weekday": 2,
+          "n_weekend": 1,
+          "weekday_median_share": 0.0,
+          "weekend_median_share": 0.0,
+          "paired_diff_share": 0.0,
+          "sorted_metadata_strata_index": 2930,
+          "sorted_topic_strata_index": null
+        },
+        "217641|kubuntu": {
+          "owner": 217641,
+          "tag": "kubuntu",
+          "tag_class_by_taxonomy": "metadata",
+          "qualified_stratum_exists_in_dump": true,
+          "n_total": 23,
+          "n_weekday": 18,
+          "n_weekend": 5,
+          "weekday_median_share": 0.0,
+          "weekend_median_share": 0.0,
+          "paired_diff_share": 0.0,
+          "sorted_metadata_strata_index": 2931,
+          "sorted_topic_strata_index": null
+        }
+      },
+      "both_metadata_strata_exist_in_dump": true,
+      "required_strata_metadata_class_by_taxonomy": true,
+      "metadata_strata_placement_sorted_index": {
+        "217641|22.04": 2930,
+        "217641|kubuntu": 2931
+      },
+      "topic_strata_containing_both_checked_qids": {
+        "evaluable_in_dump": false,
+        "count": 0,
+        "reason": "checked questions 1509657/1509701 absent from pinned snapshot"
+      },
+      "metadata_strata_containing_both_checked_qids": {
+        "evaluable_in_dump": false,
+        "count": 0,
+        "reason": "checked questions 1509657/1509701 absent from pinned snapshot"
+      },
+      "external_live_api_diagnostic": {
+        "role": "external_live_api_diagnostic_only_not_used_in_gate_or_verdict",
+        "source": "Stack Exchange API /2.3/questions/1509657;1509701?site=askubuntu&filter=withbody (queried during preparation)",
+        "owner_user_id": 217641,
+        "questions": {
+          "1509657": {
+            "creation_date_unix": 1712358659,
+            "creation_utc": "2024-04-05T23:10:59.000Z",
+            "day_label": "weekday",
+            "tags": [
+              "22.04",
+              "kubuntu",
+              "kde",
+              "plasma"
+            ],
+            "live_body_measure": {
+              "raw_chars": 504,
+              "code_chars": 146,
+              "outside_chars": 358,
+              "prose_words": 72,
+              "code_share": 0.2896825396825397
+            }
+          },
+          "1509701": {
+            "creation_date_unix": 1712423280,
+            "creation_utc": "2024-04-06T17:08:00.000Z",
+            "day_label": "weekend",
+            "tags": [
+              "networking",
+              "22.04",
+              "kubuntu",
+              "network-manager",
+              "internet"
+            ],
+            "live_body_measure": {
+              "raw_chars": 584,
+              "code_chars": 0,
+              "outside_chars": 584,
+              "prose_words": 114,
+              "code_share": 0.0
+            }
+          }
+        },
+        "shared_tags": [
+          "22.04",
+          "kubuntu"
+        ],
+        "shared_metadata_tags": [
+          "22.04",
+          "kubuntu"
+        ],
+        "shared_topic_tags": []
+      }
+    },
+    "gates_structured": {
+      "data_provenance": {
+        "value": {
+          "mode": "pinned_archive",
+          "archive_verified": true,
+          "archive_actual_bytes": 1071610861,
+          "archive_sha1_match": true,
+          "archive_md5_match": true
+        },
+        "limit": "pinned archive 1071610861 bytes, sha1 15102a3bfa4578cd67ed34df8952ed5064184c7a, metadata mtime 1712475834",
+        "status": "pass"
+      },
+      "tag_taxonomy_exactly_one_class": {
+        "value": true,
+        "limit": "every lowercased tag matches exactly one of release-version metadata (numeric/codename/flavor) or topic",
+        "status": "pass"
+      },
+      "question_count_gate": {
+        "value": {
+          "actual": 414451,
+          "expected": 408150
+        },
+        "limit": "actual == 408150",
+        "status": "fail"
+      },
+      "calibration_q1509657": {
+        "value": {
+          "found_in_snapshot": false,
+          "pass": false,
+          "computed": null,
+          "target": {
+            "owner": 217641,
+            "day_label": "weekday",
+            "raw_chars": 504,
+            "code_chars": 146,
+            "outside_chars": 358,
+            "prose_words": 72,
+            "share_rounded_3dp": 0.29
+          }
+        },
+        "limit": "found in snapshot; owner=217641 day=weekday raw=504 code=146 outside=358 prose=72 share_rounded=0.29",
+        "status": "fail"
+      },
+      "calibration_q1509701": {
+        "value": {
+          "found_in_snapshot": false,
+          "pass": false,
+          "computed": null,
+          "target": {
+            "owner": 217641,
+            "day_label": "weekend",
+            "raw_chars": 584,
+            "code_chars": 0,
+            "outside_chars": 584,
+            "prose_words": 114,
+            "share_rounded_3dp": 0.0
+          }
+        },
+        "limit": "found in snapshot; owner=217641 day=weekend raw=584 code=0 outside=584 prose=114 share_rounded=0.0",
+        "status": "fail"
+      },
+      "calibration_gate_overall": {
+        "value": false,
+        "limit": "both calibration questions found in snapshot and all exact targets match",
+        "status": "fail"
+      },
+      "parser_audit_gate": {
+        "value": {
+          "audited_n": 200,
+          "agreements": 194,
+          "disagreements": 6,
+          "errors": 0,
+          "single_body_revision_candidates": 194770,
+          "tolerances": {
+            "code_chars": 2,
+            "raw_chars": 2,
+            "prose_words": 1
+          }
+        },
+        "limit": "at least 190 of 200 hash-ordered candidates agree (code/raw tol 2 chars, prose tol 1 word)",
+        "status": "pass"
+      },
+      "n_topic_strata_gate": {
+        "value": 24084,
+        "limit": ">= 300 topic-tag strata",
+        "status": "pass"
+      },
+      "n_close_topic_strata_gate": {
+        "value": 7962,
+        "limit": ">= 300 temporally close topic-tag strata",
+        "status": "pass"
+      },
+      "tail_low_all_topic_rule": {
+        "value": {
+          "tail_low_fraction": 1.0,
+          "tail_low_count": 10000
+        },
+        "limit": "tail_low_fraction < 0.025",
+        "status": "fail"
+      },
+      "tail_low_close_topic_rule": {
+        "value": {
+          "tail_low_fraction": 1.0,
+          "tail_low_count": 10000
+        },
+        "limit": "tail_low_fraction < 0.025",
+        "status": "fail"
+      },
+      "magnitude_all_topic_rule": {
+        "value": 0.0,
+        "limit": "observed <= -0.02",
+        "status": "fail"
+      },
+      "magnitude_close_topic_rule": {
+        "value": 0.0,
+        "limit": "observed <= -0.02",
+        "status": "fail"
+      },
+      "opposite_sign_all_topic_rule": {
+        "value": {
+          "observed": 0.0,
+          "tail_high_fraction": 1.0
+        },
+        "limit": "observed >= +0.02 and tail_high_fraction < 0.025",
+        "status": "fail"
+      },
+      "opposite_sign_close_topic_rule": {
+        "value": {
+          "observed": 0.0,
+          "tail_high_fraction": 1.0
+        },
+        "limit": "observed >= +0.02 and tail_high_fraction < 0.025",
+        "status": "fail"
+      },
+      "observed_inside_null_interval_all_topic": {
+        "value": true,
+        "limit": "null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass)",
+        "status": "informational"
+      },
+      "observed_inside_null_interval_close_topic": {
+        "value": true,
+        "limit": "null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass)",
+        "status": "informational"
+      },
+      "observed_inside_null_interval_metadata": {
+        "value": true,
+        "limit": "null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass)",
+        "status": "informational"
+      },
+      "release_version_metadata_strata_role": {
+        "value": "descriptive_only",
+        "limit": "metadata strata paired differences never count toward hypothesis support",
+        "status": "informational"
+      },
+      "gates_ok": {
+        "value": false,
+        "limit": "calibration_pass AND parser_audit_pass AND question_count_match",
+        "status": "fail"
+      },
+      "strata_count_gates_ok": {
+        "value": true,
+        "limit": "n_topic >= 300 AND n_close_topic >= 300",
+        "status": "pass"
+      },
+      "verdict_rule_outcome": {
+        "value": "cannot_tell",
+        "limit": "cannot_tell if gates fail or strata<300; supports_beyond_random_labels if both lower tails<0.025 and both observed<=-0.02; against_opposite_sign if both observed>=+0.02 and both upper tails<0.025; else no_difference",
+        "status": "applied"
+      },
+      "support_claim_stopped": {
+        "value": true,
+        "limit": "true when verdict cannot_tell from gate/strata-count failure; support claims stop",
+        "status": "applied"
+      },
+      "measure_invariant_validation": {
+        "value": true,
+        "limit": "raw==code+outside; 0<=code<=raw; share finite in [0,1] when raw>0 and NaN when raw==0",
+        "status": "pass"
+      },
+      "null_array_validation": {
+        "value": true,
+        "limit": "all three sets: null length == draws (10000), finite, tail counts match count<=observed/count>=observed, percentiles ordered",
+        "status": "pass"
+      },
+      "permutation_determinism_subset_check": {
+        "value": true,
+        "limit": "two identical seeded reruns on a fixed first topic-strata subset give identical null arrays",
+        "status": "pass"
+      },
+      "sample_fingerprint_valid": {
+        "value": true,
+        "limit": "64-hex SHA-256 of sorted frozen question Ids joined by newline",
+        "status": "pass"
+      }
+    },
+    "gate_lines": [
+      "data_provenance: value={\"archive_actual_bytes\":1071610861,\"archive_md5_match\":true,\"archive_sha1_match\":true,\"archive_verified\":true,\"mode\":\"pinned_archive\"}; limit=pinned archive 1071610861 bytes, sha1 15102a3bfa4578cd67ed34df8952ed5064184c7a, metadata mtime 1712475834; status=pass",
+      "tag_taxonomy_exactly_one_class: value=true; limit=every lowercased tag matches exactly one of release-version metadata (numeric/codename/flavor) or topic; status=pass",
+      "question_count_gate: value={\"actual\":414451,\"expected\":408150}; limit=actual == 408150; status=fail",
+      "calibration_q1509657: value={\"computed\":null,\"found_in_snapshot\":false,\"pass\":false,\"target\":{\"code_chars\":146,\"day_label\":\"weekday\",\"outside_chars\":358,\"owner\":217641,\"prose_words\":72,\"raw_chars\":504,\"share_rounded_3dp\":0.29}}; limit=found in snapshot; owner=217641 day=weekday raw=504 code=146 outside=358 prose=72 share_rounded=0.29; status=fail",
+      "calibration_q1509701: value={\"computed\":null,\"found_in_snapshot\":false,\"pass\":false,\"target\":{\"code_chars\":0,\"day_label\":\"weekend\",\"outside_chars\":584,\"owner\":217641,\"prose_words\":114,\"raw_chars\":584,\"share_rounded_3dp\":0.0}}; limit=found in snapshot; owner=217641 day=weekend raw=584 code=0 outside=584 prose=114 share_rounded=0.0; status=fail",
+      "calibration_gate_overall: value=false; limit=both calibration questions found in snapshot and all exact targets match; status=fail",
+      "parser_audit_gate: value={\"agreements\":194,\"audited_n\":200,\"disagreements\":6,\"errors\":0,\"single_body_revision_candidates\":194770,\"tolerances\":{\"code_chars\":2,\"prose_words\":1,\"raw_chars\":2}}; limit=at least 190 of 200 hash-ordered candidates agree (code/raw tol 2 chars, prose tol 1 word); status=pass",
+      "n_topic_strata_gate: value=24084; limit=>= 300 topic-tag strata; status=pass",
+      "n_close_topic_strata_gate: value=7962; limit=>= 300 temporally close topic-tag strata; status=pass",
+      "tail_low_all_topic_rule: value={\"tail_low_count\":10000,\"tail_low_fraction\":1.0}; limit=tail_low_fraction < 0.025; status=fail",
+      "tail_low_close_topic_rule: value={\"tail_low_count\":10000,\"tail_low_fraction\":1.0}; limit=tail_low_fraction < 0.025; status=fail",
+      "magnitude_all_topic_rule: value=0.0; limit=observed <= -0.02; status=fail",
+      "magnitude_close_topic_rule: value=0.0; limit=observed <= -0.02; status=fail",
+      "opposite_sign_all_topic_rule: value={\"observed\":0.0,\"tail_high_fraction\":1.0}; limit=observed >= +0.02 and tail_high_fraction < 0.025; status=fail",
+      "opposite_sign_close_topic_rule: value={\"observed\":0.0,\"tail_high_fraction\":1.0}; limit=observed >= +0.02 and tail_high_fraction < 0.025; status=fail",
+      "observed_inside_null_interval_all_topic: value=true; limit=null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass); status=informational",
+      "observed_inside_null_interval_close_topic: value=true; limit=null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass); status=informational",
+      "observed_inside_null_interval_metadata: value=true; limit=null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass); status=informational",
+      "release_version_metadata_strata_role: value=\"descriptive_only\"; limit=metadata strata paired differences never count toward hypothesis support; status=informational",
+      "gates_ok: value=false; limit=calibration_pass AND parser_audit_pass AND question_count_match; status=fail",
+      "strata_count_gates_ok: value=true; limit=n_topic >= 300 AND n_close_topic >= 300; status=pass",
+      "verdict_rule_outcome: value=\"cannot_tell\"; limit=cannot_tell if gates fail or strata<300; supports_beyond_random_labels if both lower tails<0.025 and both observed<=-0.02; against_opposite_sign if both observed>=+0.02 and both upper tails<0.025; else no_difference; status=applied",
+      "support_claim_stopped: value=true; limit=true when verdict cannot_tell from gate/strata-count failure; support claims stop; status=applied",
+      "measure_invariant_validation: value=true; limit=raw==code+outside; 0<=code<=raw; share finite in [0,1] when raw>0 and NaN when raw==0; status=pass",
+      "null_array_validation: value=true; limit=all three sets: null length == draws (10000), finite, tail counts match count<=observed/count>=observed, percentiles ordered; status=pass",
+      "permutation_determinism_subset_check: value=true; limit=two identical seeded reruns on a fixed first topic-strata subset give identical null arrays; status=pass",
+      "sample_fingerprint_valid: value=true; limit=64-hex SHA-256 of sorted frozen question Ids joined by newline; status=pass"
+    ],
+    "verdict": {
+      "verdict": "cannot_tell",
+      "reason": "calibration gate failed (questions absent or values mismatch); question count 414451 != expected 408150",
+      "support_claim_stopped": true,
+      "component_checks": {
+        "gates_ok": false,
+        "calibration_pass": false,
+        "parser_audit_pass": true,
+        "question_count_match": false,
+        "n_topic_strata_ge_min": true,
+        "n_close_topic_strata_ge_min": true,
+        "low_tail_rule_ok": false,
+        "magnitude_rule_ok": false,
+        "opposite_sign_rule_ok": false,
+        "metadata_never_supports_hypothesis": true,
+        "metadata_verdict_role": "descriptive_only",
+        "stop_rule_applied": "verdict cannot_tell because gates failed; support claims stopped",
+        "observed_inside_null_2_5_97_5_interval": {
+          "all_topic": true,
+          "close_topic": true,
+          "metadata": true
+        }
+      },
+      "thresholds": {
+        "min_strata": 300,
+        "tail_threshold": 0.025,
+        "code_share_magnitude_threshold": -0.02,
+        "one_sided_lower_tail_rule": "tail_low_fraction < 0.025 for both all-topic and close-topic statistics",
+        "magnitude_rule": "observed <= -0.02 for both all-topic and close-topic statistics",
+        "opposite_sign_rule": "observed >= +0.02 with tail_high_fraction < 0.025 for both",
+        "metadata_rule": "release-version metadata strata are descriptive only and never support the hypothesis"
+      }
+    },
+    "component_checks": {
+      "gates_ok": false,
+      "calibration_pass": false,
+      "parser_audit_pass": true,
+      "question_count_match": false,
+      "n_topic_strata_ge_min": true,
+      "n_close_topic_strata_ge_min": true,
+      "low_tail_rule_ok": false,
+      "magnitude_rule_ok": false,
+      "opposite_sign_rule_ok": false,
+      "metadata_never_supports_hypothesis": true,
+      "metadata_verdict_role": "descriptive_only",
+      "stop_rule_applied": "verdict cannot_tell because gates failed; support claims stopped",
+      "observed_inside_null_2_5_97_5_interval": {
+        "all_topic": true,
+        "close_topic": true,
+        "metadata": true
+      }
+    },
+    "scope_limitations": [
+      "single public Q&A site (Ask Ubuntu) and one pinned archive snapshot; no cross-site generalization",
+      "UTC calendar day boundaries; weekend = Saturday/Sunday and weekday = Monday-Friday with no timezone adjustment",
+      "comparison lives inside (OwnerUserId, tag) strata; unweighted median over strata gives each stratum one vote",
+      "prolific accounts contribute many strata and OwnerUserId dependence is not resampled; no pooled contrast, account-cluster bootstrap interval, or half-width check is computed here (those belong to the sibling paired artifact)",
+      "permutation null is conditional weekday/weekend label reassignment keeping stratum n and weekday count k fixed; it is not a causal model or an independent-question bootstrap",
+      "null percentiles are randomization-tail diagnostics, not confidence intervals for the observed contrast",
+      "raw chars count non-whitespace visible characters after stripping HTML/fence lines; code chars are non-whitespace inside <pre>; prose words are whitespace tokens outside <pre>; code share undefined when raw=0",
+      "release-version metadata strata (numeric versions, codenames, flavors) are descriptive only and never support the hypothesis",
+      "pinned dump gate failures: calibration questions 1509657/1509701 are absent and the question count is 414,451 not 408,150; verdict cannot_tell"
+    ],
+    "deviations": [
+      {
+        "id": "tags_attribute_format_adaptation",
+        "plan_pseudocode": "regex <([^<>]+)> over the Posts Tags attribute",
+        "observed_dump": "Tags attribute is pipe-delimited, e.g. |power-management|notification|",
+        "action": "parse_tags_attr splits on '|' first, falls back to <tag> regex if no pipe, otherwise a single token; lowercases/deduplicates; taxonomy unchanged",
+        "facts": {
+          "tags_pipe_format_questions": 414451,
+          "tags_angle_format_questions": 0,
+          "tags_empty_questions": 0
+        },
+        "why_required": "the plan's angle-bracket regex would parse zero tags from this dump"
+      },
+      {
+        "id": "question_count_mismatch",
+        "expected_question_count": 408150,
+        "actual_question_count": 414451,
+        "difference_actual_minus_expected": 6301,
+        "snapshot_filter": {
+          "snapshot_epoch": 1712475834,
+          "snapshot_utc": "2024-04-07T07:43:54Z",
+          "n_questions_filtered_out_by_snapshot": 0,
+          "min_creation_utc": "2009-01-08T07:47:55.393Z",
+          "max_creation_utc": "2024-03-31T23:33:06.157Z",
+          "min_qid": 1,
+          "max_qid": 1509153
+        },
+        "action": "no rows altered or fabricated; actual count 414,451 is used in the question-count gate, which fails against the planned 408,150"
+      },
+      {
+        "id": "calibration_questions_absent_from_pinned_snapshot",
+        "missing_qids_in_snapshot": [
+          1509657,
+          1509701
+        ],
+        "dump_max_question_id": 1509153,
+        "action": "calibration gate fails because both qids are not in the snapshot; no external body is used to fabricate calibration rows or measures",
+        "external_live_api_diagnostic_only": {
+          "source": "Stack Exchange API withbody query during preparation (not the pinned dump; not used in gate, measures, or verdict)",
+          "q1509657": {
+            "creation_unix": 1712358659,
+            "day_label": "weekday",
+            "owner": 217641,
+            "tags": [
+              "22.04",
+              "kubuntu",
+              "kde",
+              "plasma"
+            ],
+            "live_body_measure": {
+              "raw": 504,
+              "code": 146,
+              "outside": 358,
+              "prose": 72,
+              "share": 0.2896825396825397
+            }
+          },
+          "q1509701": {
+            "creation_unix": 1712423280,
+            "day_label": "weekend",
+            "owner": 217641,
+            "tags": [
+              "networking",
+              "22.04",
+              "kubuntu",
+              "network-manager",
+              "internet"
+            ],
+            "live_body_measure": {
+              "raw": 584,
+              "code": 0,
+              "outside": 584,
+              "prose": 114,
+              "share": 0.0
+            }
+          }
+        }
+      },
+      {
+        "id": "post_gate_descriptive_diagnostics_continued",
+        "protocol_gates_ok": false,
+        "action": "calibration and question-count gates failed before strata/null computation; descriptive strata placement and permutation diagnostics were nevertheless computed after the failure for Phase 11 deliverable completeness, but the verdict rule is pinned to cannot_tell and support claims are stopped",
+        "why": "deviation from a strict stop-on-mismatch testing plan; no support claim is made and metadata strata remain descriptive only"
+      },
+      {
+        "id": "sample_fingerprint_uses_actual_sample",
+        "actual_sample_question_count": 414451,
+        "planned_count": 408150,
+        "action": "metadata.sample_fingerprint is SHA-256 over the actual frozen question Ids (sorted ascending, joined by newline), not over a hypothetical 408,150-row sample"
+      }
+    ],
+    "diagnostics": {
+      "measure_chunks": [
+        {
+          "start": 0,
+          "end": 20000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 7.37
+        },
+        {
+          "start": 20000,
+          "end": 40000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 7.55
+        },
+        {
+          "start": 40000,
+          "end": 60000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 9.59
+        },
+        {
+          "start": 60000,
+          "end": 80000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 8.57
+        },
+        {
+          "start": 80000,
+          "end": 100000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 10.62
+        },
+        {
+          "start": 100000,
+          "end": 120000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 9.87
+        },
+        {
+          "start": 120000,
+          "end": 140000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 9.06
+        },
+        {
+          "start": 140000,
+          "end": 160000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 10.63
+        },
+        {
+          "start": 160000,
+          "end": 180000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 11.64
+        },
+        {
+          "start": 180000,
+          "end": 200000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 10.59
+        },
+        {
+          "start": 200000,
+          "end": 220000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 10.49
+        },
+        {
+          "start": 220000,
+          "end": 240000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 10.48
+        },
+        {
+          "start": 240000,
+          "end": 260000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 11.49
+        },
+        {
+          "start": 260000,
+          "end": 280000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 11.3
+        },
+        {
+          "start": 280000,
+          "end": 300000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 11.49
+        },
+        {
+          "start": 300000,
+          "end": 320000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 10.42
+        },
+        {
+          "start": 320000,
+          "end": 340000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 11.21
+        },
+        {
+          "start": 340000,
+          "end": 360000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 11.33
+        },
+        {
+          "start": 360000,
+          "end": 380000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 12.03
+        },
+        {
+          "start": 380000,
+          "end": 400000,
+          "rows": 20000,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 11.98
+        },
+        {
+          "start": 400000,
+          "end": 414451,
+          "rows": 14451,
+          "cached": false,
+          "measure_errors": 0,
+          "elapsed_seconds": 8.08
+        }
+      ],
+      "measure_chunks_computed": 21,
+      "measure_chunks_cached": 0,
+      "measure_error_rows_first50": [],
+      "measure_invariant_validation": {
+        "n_rows": 414451,
+        "raw_equals_code_plus_outside_violations": 0,
+        "code_gt_raw_violations": 0,
+        "negative_count_violations": 0,
+        "defined_share_not_finite_violations": 0,
+        "share_outside_0_1_violations": 0,
+        "undefined_share_not_nan_violations": 0,
+        "raw_zero_count": 5,
+        "measure_error_count": 0,
+        "fallback_flag_count": 0,
+        "qid_duplicate_count": 0,
+        "all_count_invariants_ok": true
+      },
+      "null_summary_validation": {
+        "all_ok": true,
+        "draws": 10000,
+        "per_set": {
+          "all_topic": {
+            "available": true,
+            "length": 10000,
+            "length_equals_draws": true,
+            "all_finite": true,
+            "observed_finite": true,
+            "tail_low_count_matches": true,
+            "tail_high_count_matches": true,
+            "tail_low_fraction_matches": true,
+            "tail_high_fraction_matches": true,
+            "percentiles_ordered": true,
+            "null_min_le_p025_le_p975_le_max": true,
+            "ok": true
+          },
+          "close_topic": {
+            "available": true,
+            "length": 10000,
+            "length_equals_draws": true,
+            "all_finite": true,
+            "observed_finite": true,
+            "tail_low_count_matches": true,
+            "tail_high_count_matches": true,
+            "tail_low_fraction_matches": true,
+            "tail_high_fraction_matches": true,
+            "percentiles_ordered": true,
+            "null_min_le_p025_le_p975_le_max": true,
+            "ok": true
+          },
+          "metadata": {
+            "available": true,
+            "length": 10000,
+            "length_equals_draws": true,
+            "all_finite": true,
+            "observed_finite": true,
+            "tail_low_count_matches": true,
+            "tail_high_count_matches": true,
+            "tail_low_fraction_matches": true,
+            "tail_high_fraction_matches": true,
+            "percentiles_ordered": true,
+            "null_min_le_p025_le_p975_le_max": true,
+            "ok": true
+          }
+        }
+      },
+      "determinism_subset_check": {
+        "available": true,
+        "ok": true,
+        "subset_size": 200,
+        "subset_draws": 25,
+        "seed": 20261229,
+        "first_run_null_head": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "second_run_null_head": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "note": "two identical seeded reruns on the first topic strata subset must match exactly"
+      },
+      "taxonomy_audit": {
+        "all_ok": true,
+        "n_codenames": 43,
+        "n_flavors": 18,
+        "numeric_regex": "^[0-9]{2}\\.[0-9]{2}(\\.[0-9]+)?$",
+        "results": {
+          "numeric_versions_metadata": {
+            "ok": true,
+            "n": 5,
+            "classes": {
+              "22.04": "metadata",
+              "22.04.1": "metadata",
+              "20.04": "metadata",
+              "18.04": "metadata",
+              "24.10": "metadata"
+            }
+          },
+          "numeric_non_metadata": {
+            "ok": true,
+            "n": 5,
+            "classes": {
+              "22.4": "topic",
+              "2204": "topic",
+              "4.04": "topic",
+              "022.04": "topic",
+              "22.04-beta": "topic"
+            }
+          },
+          "codenames_metadata": {
+            "ok": true,
+            "n": 43,
+            "classes": {
+              "artful": "metadata",
+              "bionic": "metadata",
+              "breezy": "metadata",
+              "cosmic": "metadata",
+              "dapper": "metadata",
+              "disco": "metadata",
+              "edgy": "metadata",
+              "eoan": "metadata",
+              "feisty": "metadata",
+              "focal": "metadata",
+              "groovy": "metadata",
+              "gutsy": "metadata",
+              "hardy": "metadata",
+              "hirsute": "metadata",
+              "hoary": "metadata",
+              "impish": "metadata",
+              "intrepid": "metadata",
+              "jammy": "metadata",
+              "jaunty": "metadata",
+              "karmic": "metadata",
+              "kinetic": "metadata",
+              "lucid": "metadata",
+              "lunar": "metadata",
+              "mantic": "metadata",
+              "maverick": "metadata",
+              "natty": "metadata",
+              "noble": "metadata",
+              "oneiric": "metadata",
+              "oracular": "metadata",
+              "plucky": "metadata",
+              "precise": "metadata",
+              "quantal": "metadata",
+              "questing": "metadata",
+              "raring": "metadata",
+              "saucy": "metadata",
+              "trusty": "metadata",
+              "utopic": "metadata",
+              "vivid": "metadata",
+              "warty": "metadata",
+              "wily": "metadata",
+              "xenial": "metadata",
+              "yakkety": "metadata",
+              "zesty": "metadata"
+            }
+          },
+          "flavors_metadata": {
+            "ok": true,
+            "n": 18,
+            "classes": {
+              "budgie": "metadata",
+              "edubuntu": "metadata",
+              "elementary-os": "metadata",
+              "kubuntu": "metadata",
+              "kylin": "metadata",
+              "lts": "metadata",
+              "lubuntu": "metadata",
+              "ubuntu": "metadata",
+              "ubuntu-budgie": "metadata",
+              "ubuntu-core": "metadata",
+              "ubuntu-desktop": "metadata",
+              "ubuntu-gnome": "metadata",
+              "ubuntu-kylin": "metadata",
+              "ubuntu-mate": "metadata",
+              "ubuntu-server": "metadata",
+              "ubuntu-studio": "metadata",
+              "ubuntu-touch": "metadata",
+              "xubuntu": "metadata"
+            }
+          },
+          "topic_examples": {
+            "ok": true,
+            "n": 7,
+            "classes": {
+              "kde": "topic",
+              "plasma": "topic",
+              "networking": "topic",
+              "network-manager": "topic",
+              "internet": "topic",
+              "apt": "topic",
+              "bash": "topic"
+            }
+          }
+        }
+      },
+      "external_live_api_diagnostic": {
+        "role": "external_live_api_diagnostic_only_not_used_in_gate_or_verdict",
+        "source": "Stack Exchange API /2.3/questions/1509657;1509701?site=askubuntu&filter=withbody (queried during preparation)",
+        "owner_user_id": 217641,
+        "questions": {
+          "1509657": {
+            "creation_date_unix": 1712358659,
+            "creation_utc": "2024-04-05T23:10:59.000Z",
+            "day_label": "weekday",
+            "tags": [
+              "22.04",
+              "kubuntu",
+              "kde",
+              "plasma"
+            ],
+            "live_body_measure": {
+              "raw_chars": 504,
+              "code_chars": 146,
+              "outside_chars": 358,
+              "prose_words": 72,
+              "code_share": 0.2896825396825397
+            }
+          },
+          "1509701": {
+            "creation_date_unix": 1712423280,
+            "creation_utc": "2024-04-06T17:08:00.000Z",
+            "day_label": "weekend",
+            "tags": [
+              "networking",
+              "22.04",
+              "kubuntu",
+              "network-manager",
+              "internet"
+            ],
+            "live_body_measure": {
+              "raw_chars": 584,
+              "code_chars": 0,
+              "outside_chars": 584,
+              "prose_words": 114,
+              "code_share": 0.0
+            }
+          }
+        },
+        "shared_tags": [
+          "22.04",
+          "kubuntu"
+        ],
+        "shared_metadata_tags": [
+          "22.04",
+          "kubuntu"
+        ],
+        "shared_topic_tags": []
+      },
+      "strata_summary_rows_count": 31186
+    },
+    "environment": {
+      "compute_profile": "cpu_basic container (CPU-only, no GPU)",
+      "python_version": "3.12.14",
+      "platform": "Linux 6.8.0-155-generic x86_64",
+      "cpu_quota_cpus": 2,
+      "cpu_cgroup_info": {
+        "cpu.max": [
+          "200000",
+          "100000"
+        ],
+        "quota_cpus": 2
+      },
+      "cpu_affinity_count": 112,
+      "container_ram_limit_bytes": 17179869184,
+      "container_ram_limit_gb": 17.18,
+      "process_ram_cap_bytes": 12884901888,
+      "resource_limits_record": {
+        "ram_cap_bytes": 12884901888,
+        "ram_cap_gb": 12.88,
+        "cpu_limit_seconds": 14400,
+        "rlmit_as_set": true,
+        "rlmit_cpu_set": true
+      },
+      "package_versions": {
+        "numpy": "2.6.0",
+        "pandas": "3.1.2",
+        "pyarrow": "27.0.0",
+        "Markdown": "3.11.5",
+        "py7zr": "1.1.5",
+        "loguru": "0.8.0",
+        "psutil": "7.2.2"
+      },
+      "markdown_extension": "fenced_code",
+      "python_markdown_rendering_rule": "markdown.markdown(text, extensions=['fenced_code'])"
+    },
+    "runtime": {
+      "phase_timings_seconds": {
+        "parse_posts": 32.58,
+        "parse_posthistory": 59.4,
+        "measure": 217.64,
+        "calibration": 0.0,
+        "parser_audit": 0.86,
+        "strata_and_permutation_null": 187.38,
+        "validations_and_determinism": 0.33
+      },
+      "total_elapsed_seconds": 502.34,
+      "peak_rss_gb": 1.57,
+      "rss_after_phases_gb": {
+        "after_parse_posts": 0.882,
+        "after_parse_posthistory": 1.341,
+        "after_measure": 1.527,
+        "after_text_release": 1.499,
+        "after_strata_and_null": 1.57,
+        "after_validation": 1.57
+      },
+      "process_pid": 2345,
+      "wall_clock_utc_start": "2026-12-29T14:45:04Z",
+      "wall_clock_utc_end": "2026-12-29T14:53:26Z"
+    },
+    "outputs": {
+      "full_method_out_json": "results/full_method_out.json",
+      "question_measures_parquet": "results/question_measures.parquet",
+      "strata_summary_csv": "results/strata_summary.csv",
+      "parser_audit_csv": "results/parser_audit.csv",
+      "permutation_null_statistics_npz": "results/permutation_null_statistics.npz",
+      "checkpoints_dir": "checkpoints/ (regenerable intermediates; not read by downstream verdict)",
+      "test_outputs_dir": "tests/test_outputs/ (synthetic fixture test run only, not full-run artifacts)"
+    },
+    "sample_fingerprint": "5ac4545df98080757704004bbd9b9e78b01f33a5e5f0b22cde41326a822edec9",
+    "gates": {
+      "data_provenance": {
+        "value": {
+          "mode": "pinned_archive",
+          "archive_verified": true,
+          "archive_actual_bytes": 1071610861,
+          "archive_sha1_match": true,
+          "archive_md5_match": true
+        },
+        "limit": "pinned archive 1071610861 bytes, sha1 15102a3bfa4578cd67ed34df8952ed5064184c7a, metadata mtime 1712475834",
+        "status": "pass"
+      },
+      "tag_taxonomy_exactly_one_class": {
+        "value": true,
+        "limit": "every lowercased tag matches exactly one of release-version metadata (numeric/codename/flavor) or topic",
+        "status": "pass"
+      },
+      "question_count_gate": {
+        "value": {
+          "actual": 414451,
+          "expected": 408150
+        },
+        "limit": "actual == 408150",
+        "status": "fail"
+      },
+      "calibration_q1509657": {
+        "value": {
+          "found_in_snapshot": false,
+          "pass": false,
+          "computed": null,
+          "target": {
+            "owner": 217641,
+            "day_label": "weekday",
+            "raw_chars": 504,
+            "code_chars": 146,
+            "outside_chars": 358,
+            "prose_words": 72,
+            "share_rounded_3dp": 0.29
+          }
+        },
+        "limit": "found in snapshot; owner=217641 day=weekday raw=504 code=146 outside=358 prose=72 share_rounded=0.29",
+        "status": "fail"
+      },
+      "calibration_q1509701": {
+        "value": {
+          "found_in_snapshot": false,
+          "pass": false,
+          "computed": null,
+          "target": {
+            "owner": 217641,
+            "day_label": "weekend",
+            "raw_chars": 584,
+            "code_chars": 0,
+            "outside_chars": 584,
+            "prose_words": 114,
+            "share_rounded_3dp": 0.0
+          }
+        },
+        "limit": "found in snapshot; owner=217641 day=weekend raw=584 code=0 outside=584 prose=114 share_rounded=0.0",
+        "status": "fail"
+      },
+      "calibration_gate_overall": {
+        "value": false,
+        "limit": "both calibration questions found in snapshot and all exact targets match",
+        "status": "fail"
+      },
+      "parser_audit_gate": {
+        "value": {
+          "audited_n": 200,
+          "agreements": 194,
+          "disagreements": 6,
+          "errors": 0,
+          "single_body_revision_candidates": 194770,
+          "tolerances": {
+            "code_chars": 2,
+            "raw_chars": 2,
+            "prose_words": 1
+          }
+        },
+        "limit": "at least 190 of 200 hash-ordered candidates agree (code/raw tol 2 chars, prose tol 1 word)",
+        "status": "pass"
+      },
+      "n_topic_strata_gate": {
+        "value": 24084,
+        "limit": ">= 300 topic-tag strata",
+        "status": "pass"
+      },
+      "n_close_topic_strata_gate": {
+        "value": 7962,
+        "limit": ">= 300 temporally close topic-tag strata",
+        "status": "pass"
+      },
+      "tail_low_all_topic_rule": {
+        "value": {
+          "tail_low_fraction": 1.0,
+          "tail_low_count": 10000
+        },
+        "limit": "tail_low_fraction < 0.025",
+        "status": "fail"
+      },
+      "tail_low_close_topic_rule": {
+        "value": {
+          "tail_low_fraction": 1.0,
+          "tail_low_count": 10000
+        },
+        "limit": "tail_low_fraction < 0.025",
+        "status": "fail"
+      },
+      "magnitude_all_topic_rule": {
+        "value": 0.0,
+        "limit": "observed <= -0.02",
+        "status": "fail"
+      },
+      "magnitude_close_topic_rule": {
+        "value": 0.0,
+        "limit": "observed <= -0.02",
+        "status": "fail"
+      },
+      "opposite_sign_all_topic_rule": {
+        "value": {
+          "observed": 0.0,
+          "tail_high_fraction": 1.0
+        },
+        "limit": "observed >= +0.02 and tail_high_fraction < 0.025",
+        "status": "fail"
+      },
+      "opposite_sign_close_topic_rule": {
+        "value": {
+          "observed": 0.0,
+          "tail_high_fraction": 1.0
+        },
+        "limit": "observed >= +0.02 and tail_high_fraction < 0.025",
+        "status": "fail"
+      },
+      "observed_inside_null_interval_all_topic": {
+        "value": true,
+        "limit": "null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass)",
+        "status": "informational"
+      },
+      "observed_inside_null_interval_close_topic": {
+        "value": true,
+        "limit": "null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass)",
+        "status": "informational"
+      },
+      "observed_inside_null_interval_metadata": {
+        "value": true,
+        "limit": "null 2.5%-97.5% interval containment (informational; a contained observed value means no difference only when gates pass)",
+        "status": "informational"
+      },
+      "release_version_metadata_strata_role": {
+        "value": "descriptive_only",
+        "limit": "metadata strata paired differences never count toward hypothesis support",
+        "status": "informational"
+      },
+      "gates_ok": {
+        "value": false,
+        "limit": "calibration_pass AND parser_audit_pass AND question_count_match",
+        "status": "fail"
+      },
+      "strata_count_gates_ok": {
+        "value": true,
+        "limit": "n_topic >= 300 AND n_close_topic >= 300",
+        "status": "pass"
+      },
+      "verdict_rule_outcome": {
+        "value": "cannot_tell",
+        "limit": "cannot_tell if gates fail or strata<300; supports_beyond_random_labels if both lower tails<0.025 and both observed<=-0.02; against_opposite_sign if both observed>=+0.02 and both upper tails<0.025; else no_difference",
+        "status": "applied"
+      },
+      "support_claim_stopped": {
+        "value": true,
+        "limit": "true when verdict cannot_tell from gate/strata-count failure; support claims stop",
+        "status": "applied"
+      },
+      "measure_invariant_validation": {
+        "value": true,
+        "limit": "raw==code+outside; 0<=code<=raw; share finite in [0,1] when raw>0 and NaN when raw==0",
+        "status": "pass"
+      },
+      "null_array_validation": {
+        "value": true,
+        "limit": "all three sets: null length == draws (10000), finite, tail counts match count<=observed/count>=observed, percentiles ordered",
+        "status": "pass"
+      },
+      "permutation_determinism_subset_check": {
+        "value": true,
+        "limit": "two identical seeded reruns on a fixed first topic-strata subset give identical null arrays",
+        "status": "pass"
+      },
+      "sample_fingerprint_valid": {
+        "value": true,
+        "limit": "64-hex SHA-256 of sorted frozen question Ids joined by newline",
+        "status": "pass"
+      }
+    },
+    "method_notes": "This design pairs weekend and weekday questions posted by the same Ask Ubuntu user under the same topic tag. It tests whether weekend code share falls below weekday code share beyond what conditional within-stratum label permutation produces. The source is a pinned Archive.org snapshot of askubuntu.com.7z (1,071,610,861 bytes, SHA-1 15102a3bfa4578cd67ed34df8952ed5064184c7a, metadata epoch 2024-04-07). Parsing yielded 414,451 questions spanning 2009-01-08 to 2024-03-31. Body text was routed by revision count. The 194,770 single-revision questions used Posts.Body HTML, and the 219,681 multi-revision questions used rendered Initial Body Markdown via Python-Markdown fenced_code. Zero fallbacks and zero measure errors occurred. All 414,451 questions had pipe-delimited tags rather than the planned angle-bracket format (tags_attribute_format_adaptation), yielding 1,162,642 tag memberships across 3,162 distinct tags. After removing 7,516 owner-missing and zero-raw-length questions, 406,930 eligible questions formed 1,012,523 owner-tag keys.\n\nStrata are (OwnerUserId, tag) pairs with one vote each. Topic strata total 24,084, close-topic strata (opposite-day-label question within 14 days required) total 7,962, and metadata strata (descriptive only, covering 40 release and flavor tags) total 7,102. The permutation null ran 10,000 draws with seed 20261229. Strata with C(n,k) at most 252 were enumerated exactly, and larger strata were grouped for vectorized sampling from a single NumPy Generator stream. Parser audit passed 194 of 200 samples, above the 190 threshold, with tolerances of 2 characters for raw and code and 1 word for prose. Determinism validation re-ran 25 draws over the first 200 topic strata and produced identical results. The sample fingerprint (SHA-256 5ac4545d...) hashes the actual 414,451 frozen IDs rather than the planned count (sample_fingerprint_uses_actual_sample).\n\nGates failed, forcing a cannot_tell verdict. Both calibration question IDs (1509657 and 1509701) are absent from the pinned dump (calibration_questions_absent_from_pinned_snapshot), so the calibration gate fails. The actual 414,451 questions exceed the planned 408,150 (question_count_mismatch), so the count gate fails. Strata and null diagnostics were still computed for deliverable completeness (post_gate_descriptive_diagnostics_continued), but no support or no-difference claim follows. Scope is limited to a single Ask Ubuntu snapshot with UTC day boundaries and one stratum per owner-tag pair. Owner dependence is not resampled, and the permutation percentiles are tail diagnostics rather than confidence intervals. Pooled contrasts and account-cluster bootstrap intervals belong to a sibling paired artifact. Metadata strata are descriptive only and never enter the verdict.\n",
+    "summary": "The verdict is cannot_tell because gates failed, and all support claims stopped. The calibration gate failed because both calibration questions (IDs 1509657 and 1509701) are absent from the pinned Ask Ubuntu snapshot. The count gate failed because actual filtered questions totaled 414,451 against a planned 408,150, a surplus of 6,301 rows with no rows fabricated or removed. Parser audit passed at 194 of 200 within tolerance, above the 190 threshold.\n\nDescriptive diagnostics were computed after the gate failure for deliverable completeness but do not enter the verdict. The observed unweighted median of paired differences (weekend minus weekday median code share per stratum) is 0.0 across all three stratum sets. Those sets contain 24,084 topic, 7,962 close-topic, and 7,102 metadata strata, totaling 31,186 strata of which 14,615 show nonzero paired differences. The 10,000-draw permutation null (seed 20261229) returns median, mean, minimum, maximum, and 2.5th/97.5th percentiles all equal to 0.0 for every set. These are permutation-tail diagnostics, not confidence intervals. Five deviations are on record. All tags were pipe-delimited rather than angle-bracketed (tags_attribute_format_adaptation). The actual question count of 414,451 exceeded the planned 408,150 (question_count_mismatch). Both calibration question IDs are absent from the pinned dump (calibration_questions_absent_from_pinned_snapshot). Strata and null diagnostics were computed past the gate failure for deliverable completeness (post_gate_descriptive_diagnostics_continued). The SHA-256 sample fingerprint hashes the actual 414,451 frozen IDs rather than the planned count (sample_fingerprint_uses_actual_sample). The deliverable record includes the full JSON artifact with 64 example records, a 414,451-row question parquet, 31,186-row strata CSV, 200-row parser audit CSV, and permutation NPZ arrays.",
+    "upload_ignore_regexes": [
+      "(^|/)scratch/",
+      "(^|/)checkpoints/",
+      "(^|/)\\.venv/",
+      "(^|/)__pycache__/",
+      "(^|/)tests/test_checkpoints/"
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "Internet Archive stackexchange/askubuntu.com.7z (snapshot 1712475834); parsed Ask Ubuntu question table",
+      "examples": [
+        {
+          "input": "Is the weekend code-share fall among the same asker's same-topic-tag questions beyond what random weekday/weekend label reassignment produces, both across all topic-tag strata and inside temporally close topic-tag strata?",
+          "output": "{\"n_close_topic_strata\":7962,\"n_topic_strata\":24084,\"reason\":\"calibration gate failed (questions absent or values mismatch); question count 414451 != expected 408150\",\"verdict\":\"cannot_tell\"}",
+          "metadata_statistic": "verdict",
+          "predict_permutation_verdict": "cannot_tell"
+        },
+        {
+          "input": "Within-stratum weekday/weekend label-permutation null for the all_topic topic-tag statistic (or descriptive release-version metadata statistic).",
+          "output": "{\"n_strata\":24084,\"null_median\":0.0,\"null_p025\":0.0,\"null_p975\":0.0,\"observed\":0.0,\"tail_high_fraction\":1.0,\"tail_low_count\":10000,\"tail_low_fraction\":1.0}",
+          "metadata_statistic": "all_topic",
+          "predict_observed_median_paired_code_share_diff": "0.000000",
+          "predict_null_median": "0.000000",
+          "predict_tail_low_fraction": "1.000000"
+        },
+        {
+          "input": "Within-stratum weekday/weekend label-permutation null for the close_topic topic-tag statistic (or descriptive release-version metadata statistic).",
+          "output": "{\"n_strata\":7962,\"null_median\":0.0,\"null_p025\":0.0,\"null_p975\":0.0,\"observed\":0.0,\"tail_high_fraction\":1.0,\"tail_low_count\":10000,\"tail_low_fraction\":1.0}",
+          "metadata_statistic": "close_topic",
+          "predict_observed_median_paired_code_share_diff": "0.000000",
+          "predict_null_median": "0.000000",
+          "predict_tail_low_fraction": "1.000000"
+        },
+        {
+          "input": "Within-stratum weekday/weekend label-permutation null for the metadata topic-tag statistic (or descriptive release-version metadata statistic).",
+          "output": "{\"n_strata\":7102,\"null_median\":0.0,\"null_p025\":0.0,\"null_p975\":0.0,\"observed\":0.0,\"tail_high_fraction\":1.0,\"tail_low_count\":10000,\"tail_low_fraction\":1.0}",
+          "metadata_statistic": "metadata",
+          "predict_observed_median_paired_code_share_diff": "0.000000",
+          "predict_null_median": "0.000000",
+          "predict_tail_low_fraction": "1.000000"
+        },
+        {
+          "input": "Calibration gate: questions 1509657 (weekday, owner 217641) and 1509701 (weekend, same owner) must reproduce exact central measures.",
+          "output": "{\"calibration_pass\":false,\"missing_qids_in_snapshot\":[1509657,1509701],\"per_question\":{\"1509657\":{\"found_in_snapshot\":false,\"pass\":false},\"1509701\":{\"found_in_snapshot\":false,\"pass\":false}}}",
+          "metadata_statistic": "calibration_gate",
+          "predict_calibration_pass": "false"
+        },
+        {
+          "input": "Parser audit: 200 single-body-revision questions ordered by SHA-256('20261229:<qid>'), HTML route vs rendered Markdown route; at least 190 agree.",
+          "output": "{\"agreements\":194,\"audit_min_agree\":190,\"audited_n\":200,\"disagreements\":6,\"errors\":0,\"parser_audit_pass\":true,\"tolerances\":{\"code_chars\":2,\"prose_words\":1,\"raw_chars\":2}}",
+          "metadata_statistic": "parser_audit_gate",
+          "predict_parser_audit_pass": "true"
+        },
+        {
+          "input": "Question-count gate: filtered Posts rows with PostTypeId=1 and CreationDate<1712475834 must equal 408,150.",
+          "output": "{\"question_count_actual\":414451,\"question_count_expected\":408150,\"question_count_match\":false}",
+          "metadata_statistic": "question_count_gate",
+          "predict_question_count_match": "false"
+        },
+        {
+          "input": "Strata counts and checked-pair stratum placement.",
+          "output": "{\"checked_pair_both_metadata_strata_exist\":true,\"checked_pair_strata_placement_sorted_metadata_index\":{\"217641|22.04\":2930,\"217641|kubuntu\":2931},\"distinct_owners_topic\":9723,\"distinct_topic_tags\":1421,\"n_close_topic_strata\":7962,\"n_metadata_strata\":7102,\"n_topic_strata\":24084}",
+          "metadata_statistic": "strata_counts_and_checked_pair"
+        },
+        {
+          "input": "Full Posts parsing, snapshot filtering, and required-field completeness.",
+          "output": "{\"body_missing_questions\":0,\"creation_date_parse_errors\":0,\"n_post_rows_total\":945111,\"n_question_rows_before_snapshot_filter\":414451,\"n_questions_filtered_out_by_snapshot\":0,\"n_questions_kept\":414451,\"owner_missing_questions\":7516,\"owner_nonpositive_questions\":0,\"post_type_counts\":{\"1\":414451,\"2\":523728,\"3\":6,\"4\":3410,\"5\":3410,\"6\":101,\"7\":5},\"tags_angle_format_questions\":0,\"tags_empty_questions\":0,\"tags_pipe_format_questions\":414451}",
+          "metadata_statistic": "parsed_posts_and_completeness"
+        },
+        {
+          "input": "PostHistory body-revision coverage and question text-measure routes.",
+          "output": "{\"body_revision_rows_type2\":414451,\"body_revision_rows_type5\":399690,\"body_revision_rows_type8\":1682,\"fallback_flag_count\":0,\"measure_error_count\":0,\"measure_route_counts\":{\"posts_body_single_body_revision\":194770,\"rendered_initial_markdown\":219681},\"measure_rows\":414451,\"posthistory_rows_matching_kept_questions\":815823,\"posthistory_rows_total\":3092126,\"questions_body_revisions_multiple\":219681,\"questions_multi_or_other_without_type2\":0,\"questions_single_body_revision_type2\":194770,\"questions_with_type2_row\":414451,\"questions_with_zero_body_rev_rows\":0}",
+          "metadata_statistic": "posthistory_and_measure_routes"
+        },
+        {
+          "input": "Complete gate-check status tally across provenance, counts, calibration, parser audit, strata, rules, and validations.",
+          "output": "{\"applied_gate_names\":[\"support_claim_stopped\",\"verdict_rule_outcome\"],\"failed_gate_names\":[\"calibration_gate_overall\",\"calibration_q1509657\",\"calibration_q1509701\",\"gates_ok\",\"magnitude_all_topic_rule\",\"magnitude_close_topic_rule\",\"opposite_sign_all_topic_rule\",\"opposite_sign_close_topic_rule\",\"question_count_gate\",\"tail_low_all_topic_rule\",\"tail_low_close_topic_rule\"],\"gates_ok\":false,\"n_gates\":27,\"status_counts\":{\"applied\":2,\"fail\":11,\"informational\":4,\"pass\":10}}",
+          "metadata_statistic": "gate_status_tally"
+        },
+        {
+          "input": "Archive provenance and extraction-size verification for the pinned dump inputs.",
+          "output": "{\"archive_verification\":{\"actual_bytes\":1071610861,\"archive_path\":\"scratch/download/askubuntu.com.7z\",\"exists\":true,\"expected_bytes\":1071610861,\"expected_md5\":\"eb73b916968b8580e10f208941991eb3\",\"expected_sha1\":\"15102a3bfa4578cd67ed34df8952ed5064184c7a\",\"md5\":\"eb73b916968b8580e10f208941991eb3\",\"md5_match\":true,\"metadata_mtime_epoch\":1712475834,\"ok\":true,\"sha1\":\"15102a3bfa4578cd67ed34df8952ed5064184c7a\",\"sha1_match\":true,\"size_match\":true,\"source_url\":\"https://archive.org/download/stackexchange/askubuntu.com.7z\",\"verify_seconds\":3.54},\"extraction_errors\":[],\"extraction_member_sizes\":{\"PostHistory.xml\":2900187244,\"Posts.xml\":1400891844},\"mode\":\"pinned_archive\",\"source_ok\":true}",
+          "metadata_statistic": "data_provenance"
+        },
+        {
+          "input": "Qualified strata eligibility diagnostics over the full kept question table.",
+          "output": "{\"close_window_seconds\":1209600,\"distinct_owners_all_qualified_strata\":12444,\"distinct_tags_all_qualified_strata\":1461,\"distinct_tags_all_questions\":3162,\"eligible_questions_with_owner_and_raw_gt0\":406930,\"owner_tag_keys_total\":1012523,\"qualified_close_topic_strata\":7962,\"qualified_metadata_strata\":7102,\"qualified_strata_total\":31186,\"qualified_topic_strata\":24084,\"tag_memberships_total_questions\":1162642}",
+          "metadata_statistic": "strata_eligibility_diagnostics"
+        },
+        {
+          "input": "Checked-pair stratum placement: required (owner 217641, tags 22.04 and kubuntu) metadata strata.",
+          "output": "{\"both_checked_questions_present_in_dump\":false,\"both_metadata_strata_exist_in_dump\":true,\"metadata_strata_containing_both_checked_qids\":{\"count\":0,\"evaluable_in_dump\":false,\"reason\":\"checked questions 1509657/1509701 absent from pinned snapshot\"},\"metadata_strata_placement_sorted_index\":{\"217641|22.04\":2930,\"217641|kubuntu\":2931},\"required_strata\":{\"217641|22.04\":{\"n_total\":3,\"n_weekday\":2,\"n_weekend\":1,\"owner\":217641,\"paired_diff_share\":0.0,\"qualified_stratum_exists_in_dump\":true,\"sorted_metadata_strata_index\":2930,\"sorted_topic_strata_index\":null,\"tag\":\"22.04\",\"tag_class_by_taxonomy\":\"metadata\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0},\"217641|kubuntu\":{\"n_total\":23,\"n_weekday\":18,\"n_weekend\":5,\"owner\":217641,\"paired_diff_share\":0.0,\"qualified_stratum_exists_in_dump\":true,\"sorted_metadata_strata_index\":2931,\"sorted_topic_strata_index\":null,\"tag\":\"kubuntu\",\"tag_class_by_taxonomy\":\"metadata\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}},\"required_strata_metadata_class_by_taxonomy\":true,\"topic_strata_containing_both_checked_qids\":{\"count\":0,\"evaluable_in_dump\":false,\"reason\":\"checked questions 1509657/1509701 absent from pinned snapshot\"}}",
+          "metadata_statistic": "checked_pair_strata_detail"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 4 and tag apt (tag class topic); evenly spaced sorted strata-summary row index 0 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":3,\"n_weekday\":1,\"n_weekend\":2,\"owner\":4,\"paired_diff_share\":0.0,\"tag\":\"apt\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_0"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 1684 and tag 10.10 (tag class metadata); evenly spaced sorted strata-summary row index 636 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":1684,\"paired_diff_share\":0.17233560090702948,\"tag\":\"10.10\",\"tag_class\":\"metadata\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.17233560090702948}",
+          "metadata_statistic": "strata_summary_row_636"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 3756 and tag unetbootin (tag class topic); evenly spaced sorted strata-summary row index 1273 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":3756,\"paired_diff_share\":0.0,\"tag\":\"unetbootin\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_1273"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 6689 and tag software-installation (tag class topic); evenly spaced sorted strata-summary row index 1909 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":6689,\"paired_diff_share\":0.0,\"tag\":\"software-installation\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_1909"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 10446 and tag pulseaudio (tag class topic); evenly spaced sorted strata-summary row index 2546 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":10446,\"paired_diff_share\":0.0,\"tag\":\"pulseaudio\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_2546"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 15058 and tag indicator (tag class topic); evenly spaced sorted strata-summary row index 3182 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":5,\"n_weekday\":3,\"n_weekend\":2,\"owner\":15058,\"paired_diff_share\":0.23039215686274508,\"tag\":\"indicator\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.23039215686274508}",
+          "metadata_statistic": "strata_summary_row_3182"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 19874 and tag nautilus (tag class topic); evenly spaced sorted strata-summary row index 3819 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":3,\"n_weekday\":1,\"n_weekend\":2,\"owner\":19874,\"paired_diff_share\":0.0,\"tag\":\"nautilus\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_3819"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 24949 and tag grub2 (tag class topic); evenly spaced sorted strata-summary row index 4455 in the 31186-row full table.",
+          "output": "{\"close_n_total\":2,\"close_n_weekday\":1,\"close_n_weekend\":1,\"close_paired_diff_share\":0.0,\"close_qualifies\":true,\"close_weekday_median_share\":0.0,\"close_weekend_median_share\":0.0,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":24949,\"paired_diff_share\":0.0,\"tag\":\"grub2\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_4455"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 29595 and tag 16.04 (tag class metadata); evenly spaced sorted strata-summary row index 5091 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":3,\"n_weekday\":2,\"n_weekend\":1,\"owner\":29595,\"paired_diff_share\":-0.6785114031579415,\"tag\":\"16.04\",\"tag_class\":\"metadata\",\"weekday_median_share\":0.7118447364912748,\"weekend_median_share\":0.03333333333333333}",
+          "metadata_statistic": "strata_summary_row_5091"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 36515 and tag apt (tag class topic); evenly spaced sorted strata-summary row index 5728 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":3,\"n_weekday\":2,\"n_weekend\":1,\"owner\":36515,\"paired_diff_share\":0.0,\"tag\":\"apt\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_5728"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 44738 and tag wine (tag class topic); evenly spaced sorted strata-summary row index 6364 in the 31186-row full table.",
+          "output": "{\"close_n_total\":3,\"close_n_weekday\":2,\"close_n_weekend\":1,\"close_paired_diff_share\":0.0,\"close_qualifies\":true,\"close_weekday_median_share\":0.0,\"close_weekend_median_share\":0.0,\"n_total\":3,\"n_weekday\":2,\"n_weekend\":1,\"owner\":44738,\"paired_diff_share\":0.0,\"tag\":\"wine\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_6364"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 51928 and tag nvidia (tag class topic); evenly spaced sorted strata-summary row index 7001 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":7,\"n_weekday\":4,\"n_weekend\":3,\"owner\":51928,\"paired_diff_share\":0.0,\"tag\":\"nvidia\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_7001"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 63880 and tag 12.04 (tag class metadata); evenly spaced sorted strata-summary row index 7637 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":4,\"n_weekday\":1,\"n_weekend\":3,\"owner\":63880,\"paired_diff_share\":0.0,\"tag\":\"12.04\",\"tag_class\":\"metadata\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_7637"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 74738 and tag keyboard-layout (tag class topic); evenly spaced sorted strata-summary row index 8274 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":74738,\"paired_diff_share\":0.0,\"tag\":\"keyboard-layout\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_8274"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 86007 and tag 13.04 (tag class metadata); evenly spaced sorted strata-summary row index 8910 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":86007,\"paired_diff_share\":0.0,\"tag\":\"13.04\",\"tag_class\":\"metadata\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_8910"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 101734 and tag mount (tag class topic); evenly spaced sorted strata-summary row index 9546 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":101734,\"paired_diff_share\":-0.4897435897435897,\"tag\":\"mount\",\"tag_class\":\"topic\",\"weekday_median_share\":0.4897435897435897,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_9546"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 117380 and tag apt (tag class topic); evenly spaced sorted strata-summary row index 10183 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":117380,\"paired_diff_share\":0.9707412862052037,\"tag\":\"apt\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.9707412862052037}",
+          "metadata_statistic": "strata_summary_row_10183"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 136381 and tag internet (tag class topic); evenly spaced sorted strata-summary row index 10819 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":136381,\"paired_diff_share\":0.2217920353982301,\"tag\":\"internet\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.2217920353982301}",
+          "metadata_statistic": "strata_summary_row_10819"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 152215 and tag 13.04 (tag class metadata); evenly spaced sorted strata-summary row index 11456 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":152215,\"paired_diff_share\":0.0,\"tag\":\"13.04\",\"tag_class\":\"metadata\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_11456"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 165324 and tag video-conversion (tag class topic); evenly spaced sorted strata-summary row index 12092 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":3,\"n_weekday\":2,\"n_weekend\":1,\"owner\":165324,\"paired_diff_share\":0.9864521591871296,\"tag\":\"video-conversion\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.9864521591871296}",
+          "metadata_statistic": "strata_summary_row_12092"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 181205 and tag manpage (tag class topic); evenly spaced sorted strata-summary row index 12729 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":4,\"n_weekday\":3,\"n_weekend\":1,\"owner\":181205,\"paired_diff_share\":0.0,\"tag\":\"manpage\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_12729"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 198231 and tag steam (tag class topic); evenly spaced sorted strata-summary row index 13365 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":198231,\"paired_diff_share\":0.0,\"tag\":\"steam\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_13365"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 223857 and tag windows (tag class topic); evenly spaced sorted strata-summary row index 14001 in the 31186-row full table.",
+          "output": "{\"close_n_total\":2,\"close_n_weekday\":1,\"close_n_weekend\":1,\"close_paired_diff_share\":0.0,\"close_qualifies\":true,\"close_weekday_median_share\":0.0,\"close_weekend_median_share\":0.0,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":223857,\"paired_diff_share\":0.0,\"tag\":\"windows\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_14001"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 242381 and tag ati (tag class topic); evenly spaced sorted strata-summary row index 14638 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":3,\"n_weekday\":1,\"n_weekend\":2,\"owner\":242381,\"paired_diff_share\":0.0,\"tag\":\"ati\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_14638"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 260677 and tag permissions (tag class topic); evenly spaced sorted strata-summary row index 15274 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":260677,\"paired_diff_share\":0.8289772727272727,\"tag\":\"permissions\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.8289772727272727}",
+          "metadata_statistic": "strata_summary_row_15274"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 283064 and tag sshd (tag class topic); evenly spaced sorted strata-summary row index 15911 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":283064,\"paired_diff_share\":0.0,\"tag\":\"sshd\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_15911"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 307664 and tag systemd (tag class topic); evenly spaced sorted strata-summary row index 16547 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":4,\"n_weekday\":3,\"n_weekend\":1,\"owner\":307664,\"paired_diff_share\":0.05607779578606159,\"tag\":\"systemd\",\"tag_class\":\"topic\",\"weekday_median_share\":0.2,\"weekend_median_share\":0.2560777957860616}",
+          "metadata_statistic": "strata_summary_row_16547"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 338346 and tag 22.04 (tag class metadata); evenly spaced sorted strata-summary row index 17184 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":5,\"n_weekday\":4,\"n_weekend\":1,\"owner\":338346,\"paired_diff_share\":0.280474505893567,\"tag\":\"22.04\",\"tag_class\":\"metadata\",\"weekday_median_share\":0.4235449825351784,\"weekend_median_share\":0.7040194884287454}",
+          "metadata_statistic": "strata_summary_row_17184"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 364609 and tag image-processing (tag class topic); evenly spaced sorted strata-summary row index 17820 in the 31186-row full table.",
+          "output": "{\"close_n_total\":2,\"close_n_weekday\":1,\"close_n_weekend\":1,\"close_paired_diff_share\":0.0,\"close_qualifies\":true,\"close_weekday_median_share\":0.0,\"close_weekend_median_share\":0.0,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":364609,\"paired_diff_share\":0.0,\"tag\":\"image-processing\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_17820"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 389674 and tag boot (tag class topic); evenly spaced sorted strata-summary row index 18456 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":389674,\"paired_diff_share\":0.0,\"tag\":\"boot\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_18456"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 412083 and tag bash (tag class topic); evenly spaced sorted strata-summary row index 19093 in the 31186-row full table.",
+          "output": "{\"close_n_total\":2,\"close_n_weekday\":1,\"close_n_weekend\":1,\"close_paired_diff_share\":-0.49870354364736386,\"close_qualifies\":true,\"close_weekday_median_share\":0.49870354364736386,\"close_weekend_median_share\":0.0,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":412083,\"paired_diff_share\":-0.49870354364736386,\"tag\":\"bash\",\"tag_class\":\"topic\",\"weekday_median_share\":0.49870354364736386,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_19093"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 435006 and tag kubuntu (tag class metadata); evenly spaced sorted strata-summary row index 19729 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":3,\"n_weekday\":2,\"n_weekend\":1,\"owner\":435006,\"paired_diff_share\":0.0,\"tag\":\"kubuntu\",\"tag_class\":\"metadata\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_19729"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 467123 and tag lubuntu (tag class metadata); evenly spaced sorted strata-summary row index 20366 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":467123,\"paired_diff_share\":0.1509433962264151,\"tag\":\"lubuntu\",\"tag_class\":\"metadata\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.1509433962264151}",
+          "metadata_statistic": "strata_summary_row_20366"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 498354 and tag networking (tag class topic); evenly spaced sorted strata-summary row index 21002 in the 31186-row full table.",
+          "output": "{\"close_n_total\":2,\"close_n_weekday\":1,\"close_n_weekend\":1,\"close_paired_diff_share\":-0.3723608445297505,\"close_qualifies\":true,\"close_weekday_median_share\":0.3723608445297505,\"close_weekend_median_share\":0.0,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":498354,\"paired_diff_share\":-0.3723608445297505,\"tag\":\"networking\",\"tag_class\":\"topic\",\"weekday_median_share\":0.3723608445297505,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_21002"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 533741 and tag updates (tag class topic); evenly spaced sorted strata-summary row index 21639 in the 31186-row full table.",
+          "output": "{\"close_n_total\":2,\"close_n_weekday\":1,\"close_n_weekend\":1,\"close_paired_diff_share\":0.0,\"close_qualifies\":true,\"close_weekday_median_share\":0.0,\"close_weekend_median_share\":0.0,\"n_total\":3,\"n_weekday\":1,\"n_weekend\":2,\"owner\":533741,\"paired_diff_share\":0.0,\"tag\":\"updates\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_21639"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 565196 and tag permissions (tag class topic); evenly spaced sorted strata-summary row index 22275 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":565196,\"paired_diff_share\":0.056508714596949894,\"tag\":\"permissions\",\"tag_class\":\"topic\",\"weekday_median_share\":0.19117647058823528,\"weekend_median_share\":0.24768518518518517}",
+          "metadata_statistic": "strata_summary_row_22275"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 597062 and tag boot (tag class topic); evenly spaced sorted strata-summary row index 22911 in the 31186-row full table.",
+          "output": "{\"close_n_total\":3,\"close_n_weekday\":2,\"close_n_weekend\":1,\"close_paired_diff_share\":0.0,\"close_qualifies\":true,\"close_weekday_median_share\":0.0,\"close_weekend_median_share\":0.0,\"n_total\":3,\"n_weekday\":2,\"n_weekend\":1,\"owner\":597062,\"paired_diff_share\":0.0,\"tag\":\"boot\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_22911"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 626979 and tag login (tag class topic); evenly spaced sorted strata-summary row index 23548 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":626979,\"paired_diff_share\":0.0,\"tag\":\"login\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_23548"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 662701 and tag ssh (tag class topic); evenly spaced sorted strata-summary row index 24184 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":662701,\"paired_diff_share\":0.0,\"tag\":\"ssh\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_24184"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 714989 and tag 16.04 (tag class metadata); evenly spaced sorted strata-summary row index 24821 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":714989,\"paired_diff_share\":-0.4225181598062954,\"tag\":\"16.04\",\"tag_class\":\"metadata\",\"weekday_median_share\":0.4225181598062954,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_24821"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 760367 and tag mount (tag class topic); evenly spaced sorted strata-summary row index 25457 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":3,\"n_weekday\":2,\"n_weekend\":1,\"owner\":760367,\"paired_diff_share\":-0.3518687329079307,\"tag\":\"mount\",\"tag_class\":\"topic\",\"weekday_median_share\":0.3518687329079307,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_25457"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 816715 and tag xubuntu (tag class metadata); evenly spaced sorted strata-summary row index 26094 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":4,\"n_weekday\":3,\"n_weekend\":1,\"owner\":816715,\"paired_diff_share\":0.0,\"tag\":\"xubuntu\",\"tag_class\":\"metadata\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_26094"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 855322 and tag kernel (tag class topic); evenly spaced sorted strata-summary row index 26730 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":855322,\"paired_diff_share\":-0.20283411008943192,\"tag\":\"kernel\",\"tag_class\":\"topic\",\"weekday_median_share\":0.6498929336188437,\"weekend_median_share\":0.4470588235294118}",
+          "metadata_statistic": "strata_summary_row_26730"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 920066 and tag sound (tag class topic); evenly spaced sorted strata-summary row index 27366 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":3,\"n_weekday\":2,\"n_weekend\":1,\"owner\":920066,\"paired_diff_share\":0.0,\"tag\":\"sound\",\"tag_class\":\"topic\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_27366"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 978227 and tag 20.04 (tag class metadata); evenly spaced sorted strata-summary row index 28003 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":4,\"n_weekday\":1,\"n_weekend\":3,\"owner\":978227,\"paired_diff_share\":0.0,\"tag\":\"20.04\",\"tag_class\":\"metadata\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_28003"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 1045269 and tag 21.10 (tag class metadata); evenly spaced sorted strata-summary row index 28639 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":1045269,\"paired_diff_share\":0.0,\"tag\":\"21.10\",\"tag_class\":\"metadata\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_28639"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 1114805 and tag 20.04 (tag class metadata); evenly spaced sorted strata-summary row index 29276 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":3,\"n_weekday\":2,\"n_weekend\":1,\"owner\":1114805,\"paired_diff_share\":0.0,\"tag\":\"20.04\",\"tag_class\":\"metadata\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_29276"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 1202345 and tag python (tag class topic); evenly spaced sorted strata-summary row index 29912 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":1202345,\"paired_diff_share\":-0.31456953642384106,\"tag\":\"python\",\"tag_class\":\"topic\",\"weekday_median_share\":0.31456953642384106,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_29912"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 1583882 and tag command-line (tag class topic); evenly spaced sorted strata-summary row index 30549 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":4,\"n_weekday\":3,\"n_weekend\":1,\"owner\":1583882,\"paired_diff_share\":-0.5465796542575105,\"tag\":\"command-line\",\"tag_class\":\"topic\",\"weekday_median_share\":0.8268156424581006,\"weekend_median_share\":0.28023598820059}",
+          "metadata_statistic": "strata_summary_row_30549"
+        },
+        {
+          "input": "Measured owner-tag stratum owner 1777475 and tag 23.10 (tag class metadata); evenly spaced sorted strata-summary row index 31185 in the 31186-row full table.",
+          "output": "{\"close_qualifies\":false,\"n_total\":2,\"n_weekday\":1,\"n_weekend\":1,\"owner\":1777475,\"paired_diff_share\":0.0,\"tag\":\"23.10\",\"tag_class\":\"metadata\",\"weekday_median_share\":0.0,\"weekend_median_share\":0.0}",
+          "metadata_statistic": "strata_summary_row_31185"
+        }
+      ]
+    }
+  ]
+}
