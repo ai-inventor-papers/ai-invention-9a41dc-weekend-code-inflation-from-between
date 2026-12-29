@@ -1,0 +1,5 @@
+entries:
+  - path: checkpoints/
+    delete: regenerable
+    source: ".venv/bin/python -I method.py"
+    reason: "Stage checkpoints (~107 MB total: npz arrays, gzipped pickle text, bootstrap draws) are rebuilt deterministically from the scratch dump by rerunning the full pipeline; results/ and full_method_out.json are retained deliverables."

@@ -1,0 +1,1570 @@
+{
+  "script": "results/independent_audit.py",
+  "root_anchor": "Path(__file__).resolve().parents[1]",
+  "inputs": [
+    "results/question_measures.csv.gz",
+    "checkpoints/stage4_boot.npz",
+    "results/parser_audit.json",
+    "results/calibration.json",
+    "checkpoints/stage1_summary.json",
+    "scratch/meta/ia_meta.json",
+    "scratch/askubuntu.com.7z"
+  ],
+  "comparison_targets": [
+    "results/quantile_profile.json",
+    "results/quantile_table.csv",
+    "results/tail_summary.csv"
+  ],
+  "checks_total": 223,
+  "checks_failed": 0,
+  "all_checks_passed": true,
+  "failures": [],
+  "checks": [
+    {
+      "name": "eligible CSV rows",
+      "recomputed": 414451,
+      "expected": 414451,
+      "match": true
+    },
+    {
+      "name": "unique question ids",
+      "recomputed": 414451,
+      "expected": 414451,
+      "match": true
+    },
+    {
+      "name": "weekday rows",
+      "recomputed": 309157,
+      "expected": 309157,
+      "match": true
+    },
+    {
+      "name": "weekend rows",
+      "recomputed": 105294,
+      "expected": 105294,
+      "match": true
+    },
+    {
+      "name": "weekday+weekend rows",
+      "recomputed": 414451,
+      "expected": 414451,
+      "match": true
+    },
+    {
+      "name": "fallback rows",
+      "recomputed": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "name": "raw-zero rows",
+      "recomputed": 5,
+      "expected": 5,
+      "match": true
+    },
+    {
+      "name": "route counts",
+      "recomputed": {
+        "markdown": 219681,
+        "html": 194770
+      },
+      "expected": {
+        "html": 194770,
+        "markdown": 219681
+      },
+      "match": true
+    },
+    {
+      "name": "population fingerprint",
+      "recomputed": "5ac4545df98080757704004bbd9b9e78b01f33a5e5f0b22cde41326a822edec9",
+      "expected": "5ac4545df98080757704004bbd9b9e78b01f33a5e5f0b22cde41326a822edec9",
+      "match": true
+    },
+    {
+      "name": "raw_characters bootstrap shape",
+      "recomputed": [
+        10000,
+        6
+      ],
+      "expected": [
+        10000,
+        6
+      ],
+      "match": true
+    },
+    {
+      "name": "code_block_characters bootstrap shape",
+      "recomputed": [
+        10000,
+        6
+      ],
+      "expected": [
+        10000,
+        6
+      ],
+      "match": true
+    },
+    {
+      "name": "raw_characters 10% weekday quantile",
+      "recomputed": 150.0,
+      "expected": 150.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 10% weekend quantile",
+      "recomputed": 148.0,
+      "expected": 148.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 10% gap",
+      "recomputed": -2.0,
+      "expected": -2.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 10% CI low",
+      "recomputed": -3.0,
+      "expected": -3.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 10% CI high",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 10% half-width",
+      "recomputed": 1.5,
+      "expected": 1.5,
+      "match": true
+    },
+    {
+      "name": "raw_characters 10% excludes zero",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "raw_characters 10% profile gap",
+      "recomputed": -2.0,
+      "expected": -2.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 25% weekday quantile",
+      "recomputed": 239.0,
+      "expected": 239.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 25% weekend quantile",
+      "recomputed": 236.0,
+      "expected": 236.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 25% gap",
+      "recomputed": -3.0,
+      "expected": -3.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 25% CI low",
+      "recomputed": -5.0,
+      "expected": -5.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 25% CI high",
+      "recomputed": -1.0,
+      "expected": -1.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 25% half-width",
+      "recomputed": 2.0,
+      "expected": 2.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 25% excludes zero",
+      "recomputed": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "name": "raw_characters 25% profile gap",
+      "recomputed": -3.0,
+      "expected": -3.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 50% weekday quantile",
+      "recomputed": 408.0,
+      "expected": 408.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 50% weekend quantile",
+      "recomputed": 402.0,
+      "expected": 402.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 50% gap",
+      "recomputed": -6.0,
+      "expected": -6.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 50% CI low",
+      "recomputed": -9.0,
+      "expected": -9.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 50% CI high",
+      "recomputed": -3.0,
+      "expected": -3.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 50% half-width",
+      "recomputed": 3.0,
+      "expected": 3.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 50% excludes zero",
+      "recomputed": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "name": "raw_characters 50% profile gap",
+      "recomputed": -6.0,
+      "expected": -6.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 75% weekday quantile",
+      "recomputed": 720.0,
+      "expected": 720.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 75% weekend quantile",
+      "recomputed": 717.0,
+      "expected": 717.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 75% gap",
+      "recomputed": -3.0,
+      "expected": -3.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 75% CI low",
+      "recomputed": -10.0,
+      "expected": -10.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 75% CI high",
+      "recomputed": 3.0,
+      "expected": 3.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 75% half-width",
+      "recomputed": 6.5,
+      "expected": 6.5,
+      "match": true
+    },
+    {
+      "name": "raw_characters 75% excludes zero",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "raw_characters 75% profile gap",
+      "recomputed": -3.0,
+      "expected": -3.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 90% weekday quantile",
+      "recomputed": 1341.0,
+      "expected": 1341.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 90% weekend quantile",
+      "recomputed": 1337.0,
+      "expected": 1337.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 90% gap",
+      "recomputed": -4.0,
+      "expected": -4.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 90% CI low",
+      "recomputed": -22.0,
+      "expected": -22.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 90% CI high",
+      "recomputed": 14.0,
+      "expected": 14.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 90% half-width",
+      "recomputed": 18.0,
+      "expected": 18.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 90% excludes zero",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "raw_characters 90% profile gap",
+      "recomputed": -4.0,
+      "expected": -4.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters 99% weekday quantile",
+      "recomputed": 6176.44,
+      "expected": 6176.44,
+      "match": true
+    },
+    {
+      "name": "raw_characters 99% weekend quantile",
+      "recomputed": 6021.07,
+      "expected": 6021.07,
+      "match": true
+    },
+    {
+      "name": "raw_characters 99% gap",
+      "recomputed": -155.37,
+      "expected": -155.37,
+      "match": true
+    },
+    {
+      "name": "raw_characters 99% CI low",
+      "recomputed": -504.29375,
+      "expected": -504.29375,
+      "match": true
+    },
+    {
+      "name": "raw_characters 99% CI high",
+      "recomputed": 140.7075,
+      "expected": 140.7075,
+      "match": true
+    },
+    {
+      "name": "raw_characters 99% half-width",
+      "recomputed": 322.500625,
+      "expected": 322.500625,
+      "match": true
+    },
+    {
+      "name": "raw_characters 99% excludes zero",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "raw_characters 99% profile gap",
+      "recomputed": -155.37,
+      "expected": -155.37,
+      "match": true
+    },
+    {
+      "name": "raw_characters weekday_mean (tail_summary.csv)",
+      "recomputed": 726.1079,
+      "expected": 726.1079,
+      "match": true
+    },
+    {
+      "name": "raw_characters weekend_mean (tail_summary.csv)",
+      "recomputed": 715.989487,
+      "expected": 715.989487,
+      "match": true
+    },
+    {
+      "name": "raw_characters mean_gap (tail_summary.csv)",
+      "recomputed": -10.118413,
+      "expected": -10.118413,
+      "match": true
+    },
+    {
+      "name": "raw_characters weekday_trimmed10_mean (tail_summary.csv)",
+      "recomputed": 484.056917,
+      "expected": 484.056917,
+      "match": true
+    },
+    {
+      "name": "raw_characters weekend_trimmed10_mean (tail_summary.csv)",
+      "recomputed": 480.698834,
+      "expected": 480.698834,
+      "match": true
+    },
+    {
+      "name": "raw_characters trimmed10_gap (tail_summary.csv)",
+      "recomputed": -3.358082,
+      "expected": -3.358082,
+      "match": true
+    },
+    {
+      "name": "raw_characters weekday_top1_share (tail_summary.csv)",
+      "recomputed": 0.156592,
+      "expected": 0.156592,
+      "match": true
+    },
+    {
+      "name": "raw_characters weekend_top1_share (tail_summary.csv)",
+      "recomputed": 0.152913,
+      "expected": 0.152913,
+      "match": true
+    },
+    {
+      "name": "raw_characters weekday_mean_drop_top1 (tail_summary.csv)",
+      "recomputed": 618.590079,
+      "expected": 618.590079,
+      "match": true
+    },
+    {
+      "name": "raw_characters weekend_mean_drop_top1 (tail_summary.csv)",
+      "recomputed": 612.626494,
+      "expected": 612.626494,
+      "match": true
+    },
+    {
+      "name": "raw_characters mean_drop_top1_gap (tail_summary.csv)",
+      "recomputed": -5.963584,
+      "expected": -5.963584,
+      "match": true
+    },
+    {
+      "name": "raw_characters top1_contrib_gap (tail_summary.csv)",
+      "recomputed": -4.218793,
+      "expected": -4.218793,
+      "match": true
+    },
+    {
+      "name": "raw_characters top1_gap_fraction (tail_summary.csv)",
+      "recomputed": 0.416942,
+      "expected": 0.416942,
+      "match": true
+    },
+    {
+      "name": "raw_characters top1_count_weekday (tail_summary.csv)",
+      "recomputed": 3091.0,
+      "expected": 3091.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters top1_count_weekend (tail_summary.csv)",
+      "recomputed": 1052.0,
+      "expected": 1052.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters weekday_q99 (tail_summary.csv)",
+      "recomputed": 6176.44,
+      "expected": 6176.44,
+      "match": true
+    },
+    {
+      "name": "raw_characters weekend_count_above_weekday_q99 (tail_summary.csv)",
+      "recomputed": 1012.0,
+      "expected": 1012.0,
+      "match": true
+    },
+    {
+      "name": "raw_characters weekend_proportion_above_weekday_q99 (tail_summary.csv)",
+      "recomputed": 0.009611,
+      "expected": 0.009611,
+      "match": true
+    },
+    {
+      "name": "raw_characters expected_count_under_equal_distribution (tail_summary.csv)",
+      "recomputed": 1052.94,
+      "expected": 1052.94,
+      "match": true
+    },
+    {
+      "name": "raw_characters observed_to_expected_ratio (tail_summary.csv)",
+      "recomputed": 0.961118,
+      "expected": 0.961118,
+      "match": true
+    },
+    {
+      "name": "raw_characters weekday n",
+      "recomputed": 309157,
+      "expected": 309157,
+      "match": true
+    },
+    {
+      "name": "raw_characters weekend n",
+      "recomputed": 105294,
+      "expected": 105294,
+      "match": true
+    },
+    {
+      "name": "raw_characters mean gap",
+      "recomputed": -10.118413,
+      "expected": -10.118413,
+      "match": true
+    },
+    {
+      "name": "raw_characters trimmed gap",
+      "recomputed": -3.358082,
+      "expected": -3.358082,
+      "match": true
+    },
+    {
+      "name": "raw_characters drop-top1 mean gap",
+      "recomputed": -5.963584,
+      "expected": -5.963584,
+      "match": true
+    },
+    {
+      "name": "raw_characters top-1 contribution gap",
+      "recomputed": -4.218793,
+      "expected": -4.218793,
+      "match": true
+    },
+    {
+      "name": "raw_characters top-1 gap fraction",
+      "recomputed": 0.416942,
+      "expected": 0.416942,
+      "match": true
+    },
+    {
+      "name": "raw_characters weekend above weekday Q99 count",
+      "recomputed": 1012,
+      "expected": 1012,
+      "match": true
+    },
+    {
+      "name": "raw_characters exceedance proportion",
+      "recomputed": 0.009611,
+      "expected": 0.009611,
+      "match": true
+    },
+    {
+      "name": "raw_characters expected count",
+      "recomputed": 1052.94,
+      "expected": 1052.94,
+      "match": true
+    },
+    {
+      "name": "raw_characters observed/expected ratio",
+      "recomputed": 0.961118,
+      "expected": 0.961118,
+      "match": true
+    },
+    {
+      "name": "raw_characters classification",
+      "recomputed": "mixed/partial",
+      "expected": "mixed/partial",
+      "match": true
+    },
+    {
+      "name": "raw_characters Q50 verdict",
+      "recomputed": "no difference",
+      "expected": "no difference",
+      "match": true
+    },
+    {
+      "name": "raw_characters Q25 verdict",
+      "recomputed": "no difference",
+      "expected": "no difference",
+      "match": true
+    },
+    {
+      "name": "raw_characters condition broad_q",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "raw_characters condition mean_not_top1_dominated",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "raw_characters condition broad_full",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "raw_characters condition tail_only_quantile_rule",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "raw_characters condition tail_only_setup_rule",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "raw_characters condition top1_collapsed_mean_gap",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "raw_characters condition tail_driven_setup_rule",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "raw_characters condition lower_four_gaps_not_above_threshold",
+      "recomputed": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "name": "raw_characters condition all_quantile_gaps_within_abs_threshold",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "raw_characters supplementary verdicts",
+      "recomputed": {
+        "10%": "no difference",
+        "25%": "no difference",
+        "50%": "no difference",
+        "75%": "no difference",
+        "90%": "no difference",
+        "99%": "no difference"
+      },
+      "expected": {
+        "10%": "no difference",
+        "25%": "no difference",
+        "50%": "no difference",
+        "75%": "no difference",
+        "90%": "no difference",
+        "99%": "no difference"
+      },
+      "match": true
+    },
+    {
+      "name": "code_block_characters 10% weekday quantile",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 10% weekend quantile",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 10% gap",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 10% CI low",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 10% CI high",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 10% half-width",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 10% excludes zero",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 10% profile gap",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 25% weekday quantile",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 25% weekend quantile",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 25% gap",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 25% CI low",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 25% CI high",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 25% half-width",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 25% excludes zero",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 25% profile gap",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 50% weekday quantile",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 50% weekend quantile",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 50% gap",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 50% CI low",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 50% CI high",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 50% half-width",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 50% excludes zero",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 50% profile gap",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 75% weekday quantile",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 75% weekend quantile",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 75% gap",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 75% CI low",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 75% CI high",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 75% half-width",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 75% excludes zero",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 75% profile gap",
+      "recomputed": 0.0,
+      "expected": 0.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 90% weekday quantile",
+      "recomputed": 465.0,
+      "expected": 465.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 90% weekend quantile",
+      "recomputed": 439.0,
+      "expected": 439.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 90% gap",
+      "recomputed": -26.0,
+      "expected": -26.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 90% CI low",
+      "recomputed": -42.0,
+      "expected": -42.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 90% CI high",
+      "recomputed": -10.0,
+      "expected": -10.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 90% half-width",
+      "recomputed": 16.0,
+      "expected": 16.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 90% excludes zero",
+      "recomputed": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 90% profile gap",
+      "recomputed": -26.0,
+      "expected": -26.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 99% weekday quantile",
+      "recomputed": 4590.0,
+      "expected": 4590.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 99% weekend quantile",
+      "recomputed": 4386.07,
+      "expected": 4386.07,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 99% gap",
+      "recomputed": -203.93,
+      "expected": -203.93,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 99% CI low",
+      "recomputed": -429.3235,
+      "expected": -429.3235,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 99% CI high",
+      "recomputed": 21.83575,
+      "expected": 21.83575,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 99% half-width",
+      "recomputed": 225.579625,
+      "expected": 225.579625,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 99% excludes zero",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "code_block_characters 99% profile gap",
+      "recomputed": -203.93,
+      "expected": -203.93,
+      "match": true
+    },
+    {
+      "name": "code_block_characters weekday_mean (tail_summary.csv)",
+      "recomputed": 243.076081,
+      "expected": 243.076081,
+      "match": true
+    },
+    {
+      "name": "code_block_characters weekend_mean (tail_summary.csv)",
+      "recomputed": 233.448288,
+      "expected": 233.448288,
+      "match": true
+    },
+    {
+      "name": "code_block_characters mean_gap (tail_summary.csv)",
+      "recomputed": -9.627793,
+      "expected": -9.627793,
+      "match": true
+    },
+    {
+      "name": "code_block_characters weekday_trimmed10_mean (tail_summary.csv)",
+      "recomputed": 30.931051,
+      "expected": 30.931051,
+      "match": true
+    },
+    {
+      "name": "code_block_characters weekend_trimmed10_mean (tail_summary.csv)",
+      "recomputed": 27.109431,
+      "expected": 27.109431,
+      "match": true
+    },
+    {
+      "name": "code_block_characters trimmed10_gap (tail_summary.csv)",
+      "recomputed": -3.82162,
+      "expected": -3.82162,
+      "match": true
+    },
+    {
+      "name": "code_block_characters weekday_top1_share (tail_summary.csv)",
+      "recomputed": 0.389685,
+      "expected": 0.389685,
+      "match": true
+    },
+    {
+      "name": "code_block_characters weekend_top1_share (tail_summary.csv)",
+      "recomputed": 0.39356,
+      "expected": 0.39356,
+      "match": true
+    },
+    {
+      "name": "code_block_characters weekday_mean_drop_top1 (tail_summary.csv)",
+      "recomputed": 149.851169,
+      "expected": 149.851169,
+      "match": true
+    },
+    {
+      "name": "code_block_characters weekend_mean_drop_top1 (tail_summary.csv)",
+      "recomputed": 143.001103,
+      "expected": 143.001103,
+      "match": true
+    },
+    {
+      "name": "code_block_characters mean_drop_top1_gap (tail_summary.csv)",
+      "recomputed": -6.850066,
+      "expected": -6.850066,
+      "match": true
+    },
+    {
+      "name": "code_block_characters top1_contrib_gap (tail_summary.csv)",
+      "recomputed": -2.847228,
+      "expected": -2.847228,
+      "match": true
+    },
+    {
+      "name": "code_block_characters top1_gap_fraction (tail_summary.csv)",
+      "recomputed": 0.29573,
+      "expected": 0.29573,
+      "match": true
+    },
+    {
+      "name": "code_block_characters top1_count_weekday (tail_summary.csv)",
+      "recomputed": 3091.0,
+      "expected": 3091.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters top1_count_weekend (tail_summary.csv)",
+      "recomputed": 1052.0,
+      "expected": 1052.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters weekday_q99 (tail_summary.csv)",
+      "recomputed": 4590.0,
+      "expected": 4590.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters weekend_count_above_weekday_q99 (tail_summary.csv)",
+      "recomputed": 990.0,
+      "expected": 990.0,
+      "match": true
+    },
+    {
+      "name": "code_block_characters weekend_proportion_above_weekday_q99 (tail_summary.csv)",
+      "recomputed": 0.009402,
+      "expected": 0.009402,
+      "match": true
+    },
+    {
+      "name": "code_block_characters expected_count_under_equal_distribution (tail_summary.csv)",
+      "recomputed": 1052.94,
+      "expected": 1052.94,
+      "match": true
+    },
+    {
+      "name": "code_block_characters observed_to_expected_ratio (tail_summary.csv)",
+      "recomputed": 0.940225,
+      "expected": 0.940225,
+      "match": true
+    },
+    {
+      "name": "code_block_characters weekday n",
+      "recomputed": 309157,
+      "expected": 309157,
+      "match": true
+    },
+    {
+      "name": "code_block_characters weekend n",
+      "recomputed": 105294,
+      "expected": 105294,
+      "match": true
+    },
+    {
+      "name": "code_block_characters mean gap",
+      "recomputed": -9.627793,
+      "expected": -9.627793,
+      "match": true
+    },
+    {
+      "name": "code_block_characters trimmed gap",
+      "recomputed": -3.82162,
+      "expected": -3.82162,
+      "match": true
+    },
+    {
+      "name": "code_block_characters drop-top1 mean gap",
+      "recomputed": -6.850066,
+      "expected": -6.850066,
+      "match": true
+    },
+    {
+      "name": "code_block_characters top-1 contribution gap",
+      "recomputed": -2.847228,
+      "expected": -2.847228,
+      "match": true
+    },
+    {
+      "name": "code_block_characters top-1 gap fraction",
+      "recomputed": 0.29573,
+      "expected": 0.29573,
+      "match": true
+    },
+    {
+      "name": "code_block_characters weekend above weekday Q99 count",
+      "recomputed": 990,
+      "expected": 990,
+      "match": true
+    },
+    {
+      "name": "code_block_characters exceedance proportion",
+      "recomputed": 0.009402,
+      "expected": 0.009402,
+      "match": true
+    },
+    {
+      "name": "code_block_characters expected count",
+      "recomputed": 1052.94,
+      "expected": 1052.94,
+      "match": true
+    },
+    {
+      "name": "code_block_characters observed/expected ratio",
+      "recomputed": 0.940225,
+      "expected": 0.940225,
+      "match": true
+    },
+    {
+      "name": "code_block_characters classification",
+      "recomputed": "mixed/partial",
+      "expected": "mixed/partial",
+      "match": true
+    },
+    {
+      "name": "code_block_characters Q50 verdict",
+      "recomputed": "no difference",
+      "expected": "no difference",
+      "match": true
+    },
+    {
+      "name": "code_block_characters Q25 verdict",
+      "recomputed": "no difference",
+      "expected": "no difference",
+      "match": true
+    },
+    {
+      "name": "code_block_characters condition broad_q",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "code_block_characters condition mean_not_top1_dominated",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "code_block_characters condition broad_full",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "code_block_characters condition tail_only_quantile_rule",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "code_block_characters condition tail_only_setup_rule",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "code_block_characters condition top1_collapsed_mean_gap",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "code_block_characters condition tail_driven_setup_rule",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "code_block_characters condition lower_four_gaps_not_above_threshold",
+      "recomputed": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "name": "code_block_characters condition all_quantile_gaps_within_abs_threshold",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "code_block_characters supplementary verdicts",
+      "recomputed": {
+        "10%": "no difference",
+        "25%": "no difference",
+        "50%": "no difference",
+        "75%": "no difference",
+        "90%": "decided negative",
+        "99%": "no difference"
+      },
+      "expected": {
+        "10%": "no difference",
+        "25%": "no difference",
+        "50%": "no difference",
+        "75%": "no difference",
+        "90%": "decided negative",
+        "99%": "no difference"
+      },
+      "match": true
+    },
+    {
+      "name": "required half-width values",
+      "recomputed": {
+        "raw_characters Q25": 2.0,
+        "raw_characters Q50": 3.0,
+        "code_block_characters Q25": 0.0,
+        "code_block_characters Q50": 0.0
+      },
+      "expected": {
+        "raw_characters Q25": 2.0,
+        "raw_characters Q50": 3.0,
+        "code_block_characters Q25": 0.0,
+        "code_block_characters Q50": 0.0
+      },
+      "match": true
+    },
+    {
+      "name": "day-count floor gate",
+      "recomputed": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "name": "required interval half-width gate",
+      "recomputed": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "name": "per-measure classes",
+      "recomputed": [
+        "mixed/partial",
+        "mixed/partial"
+      ],
+      "expected": [
+        "mixed/partial",
+        "mixed/partial"
+      ],
+      "match": true
+    },
+    {
+      "name": "overall descriptive classification",
+      "recomputed": "mixed/partial: raw=mixed/partial; code-block=mixed/partial",
+      "expected": "mixed/partial: raw=mixed/partial; code-block=mixed/partial",
+      "match": true
+    },
+    {
+      "name": "audit rows compared",
+      "recomputed": 200,
+      "expected": 200,
+      "match": true
+    },
+    {
+      "name": "audit agreement count",
+      "recomputed": 194,
+      "expected": 194,
+      "match": true
+    },
+    {
+      "name": "audit mismatch ids",
+      "recomputed": [
+        898718,
+        1068664,
+        1071847,
+        1334171,
+        1404105,
+        1456329
+      ],
+      "expected": [
+        898718,
+        1068664,
+        1071847,
+        1334171,
+        1404105,
+        1456329
+      ],
+      "match": true
+    },
+    {
+      "name": "parser audit gate",
+      "recomputed": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "name": "parser audit sample fingerprint",
+      "recomputed": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+      "expected": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+      "match": true
+    },
+    {
+      "name": "profile sample fingerprint",
+      "recomputed": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+      "expected": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+      "match": true
+    },
+    {
+      "name": "calibration archive questions absent",
+      "recomputed": true,
+      "expected": {
+        "1509657": false,
+        "1509701": false
+      },
+      "match": true
+    },
+    {
+      "name": "calibration gate passed",
+      "recomputed": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "live diagnostic canonical exact",
+      "recomputed": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "name": "live diagnostic all variants exact",
+      "recomputed": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "name": "stage1 checked ids found",
+      "recomputed": {
+        "1509657": false,
+        "1509701": false
+      },
+      "expected": {
+        "1509657": false,
+        "1509701": false
+      },
+      "match": true
+    },
+    {
+      "name": "stage1 max question id",
+      "recomputed": 1509153,
+      "expected": 1509153,
+      "match": true
+    },
+    {
+      "name": "stage1 latest creation date",
+      "recomputed": "2024-03-31",
+      "expected": "2024-03-31",
+      "match": true
+    },
+    {
+      "name": "question-count integrity flag",
+      "recomputed": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "name": "archive byte size",
+      "recomputed": 1071610861,
+      "expected": 1071610861,
+      "match": true
+    },
+    {
+      "name": "archive md5",
+      "recomputed": "eb73b916968b8580e10f208941991eb3",
+      "expected": "eb73b916968b8580e10f208941991eb3",
+      "match": true
+    },
+    {
+      "name": "archive sha1",
+      "recomputed": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+      "expected": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+      "match": true
+    },
+    {
+      "name": "archive IA mtime",
+      "recomputed": 1712475834,
+      "expected": 1712475834,
+      "match": true
+    },
+    {
+      "name": "archive IA subject",
+      "recomputed": "Stack Exchange Data Dump - 2024-04-02",
+      "expected": "Stack Exchange Data Dump - 2024-04-02",
+      "match": true
+    },
+    {
+      "name": "archive checksum values",
+      "recomputed": {
+        "size": 1071610861,
+        "md5": "eb73b916968b8580e10f208941991eb3",
+        "sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a"
+      },
+      "expected": {
+        "size": 1071610861,
+        "md5": "eb73b916968b8580e10f208941991eb3",
+        "sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a"
+      },
+      "match": true
+    },
+    {
+      "name": "protocol verdict",
+      "recomputed": "cannot tell",
+      "expected": "cannot tell",
+      "match": true
+    },
+    {
+      "name": "profile verdict",
+      "recomputed": "cannot tell",
+      "expected": "cannot tell",
+      "match": true
+    },
+    {
+      "name": "profile verdict status",
+      "recomputed": "cannot tell",
+      "expected": "cannot tell",
+      "match": true
+    }
+  ],
+  "headline_values_recomputed": {
+    "eligible_questions": 414451,
+    "weekday_questions": 309157,
+    "weekend_questions": 105294,
+    "raw_weekday_quantiles": [
+      150.0,
+      239.0,
+      408.0,
+      720.0,
+      1341.0,
+      6176.440000000002
+    ],
+    "raw_weekend_quantiles": [
+      148.0,
+      236.0,
+      402.0,
+      717.0,
+      1337.0,
+      6021.069999999992
+    ],
+    "raw_gaps": [
+      -2.0,
+      -3.0,
+      -6.0,
+      -3.0,
+      -4.0,
+      -155.3700000000099
+    ],
+    "code_block_weekday_quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      465.0,
+      4590.0
+    ],
+    "code_block_weekend_quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      439.0,
+      4386.069999999992
+    ],
+    "code_block_gaps": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -26.0,
+      -203.93000000000757
+    ],
+    "raw_ci_low": [
+      -3.0,
+      -5.0,
+      -9.0,
+      -10.0,
+      -22.0,
+      -504.293750000052
+    ],
+    "raw_ci_high": [
+      0.0,
+      -1.0,
+      -3.0,
+      3.0,
+      14.0,
+      140.70749999998287
+    ],
+    "raw_half_width": [
+      1.5,
+      2.0,
+      3.0,
+      6.5,
+      18.0,
+      322.5006250000174
+    ],
+    "code_block_ci_low": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -42.0,
+      -429.32350000000804
+    ],
+    "code_block_ci_high": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -10.0,
+      21.83574999992065
+    ],
+    "code_block_half_width": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      16.0,
+      225.57962499996435
+    ],
+    "raw_exceedance_count": 1012,
+    "code_block_exceedance_count": 990,
+    "parser_audit_agree": 194,
+    "parser_audit_rows": 200,
+    "verdict": "cannot tell",
+    "overall_classification": "mixed/partial: raw=mixed/partial; code-block=mixed/partial",
+    "required_half_widths": {
+      "raw_characters Q25": 2.0,
+      "raw_characters Q50": 3.0,
+      "code_block_characters Q25": 0.0,
+      "code_block_characters Q50": 0.0
+    },
+    "population_fingerprint": "5ac4545df98080757704004bbd9b9e78b01f33a5e5f0b22cde41326a822edec9",
+    "sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d"
+  }
+}

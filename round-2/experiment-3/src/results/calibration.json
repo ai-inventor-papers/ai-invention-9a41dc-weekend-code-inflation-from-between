@@ -1,0 +1,234 @@
+{
+  "targets": {
+    "1509657": {
+      "owner": 217641,
+      "weekend": false,
+      "date": "2024-04-05",
+      "code": 146,
+      "raw": 504,
+      "outside": 358,
+      "prose": 72,
+      "share": 0.29
+    },
+    "1509701": {
+      "owner": 217641,
+      "weekend": true,
+      "date": "2024-04-06",
+      "code": 0,
+      "raw": 584,
+      "outside": 584,
+      "prose": 114,
+      "share": 0.0
+    }
+  },
+  "route_requirement": "html for both checked questions",
+  "archive": {
+    "questions_present": {
+      "1509657": false,
+      "1509701": false
+    },
+    "inspection": {
+      "1509657": {
+        "present_in_archive": false,
+        "owner": null,
+        "weekday": null,
+        "weekend": null,
+        "utc_date": null,
+        "epoch": null,
+        "owner_matches_expected": false,
+        "weekday_matches_expected": false,
+        "date_matches_expected": false,
+        "route": null,
+        "route_is_html": false,
+        "expected": {
+          "owner": 217641,
+          "weekend": false,
+          "date": "2024-04-05",
+          "code": 146,
+          "raw": 504,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.29
+        },
+        "observed_canonical": null,
+        "variants": {}
+      },
+      "1509701": {
+        "present_in_archive": false,
+        "owner": null,
+        "weekday": null,
+        "weekend": null,
+        "utc_date": null,
+        "epoch": null,
+        "owner_matches_expected": false,
+        "weekday_matches_expected": false,
+        "date_matches_expected": false,
+        "route": null,
+        "route_is_html": false,
+        "expected": {
+          "owner": 217641,
+          "weekend": true,
+          "date": "2024-04-06",
+          "code": 0,
+          "raw": 584,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        },
+        "observed_canonical": null,
+        "variants": {}
+      }
+    },
+    "metadata_ok": false,
+    "route_ok": false,
+    "bodies_available": false,
+    "variant_that_matches_both": null
+  },
+  "diagnostic_live_api": {
+    "available": true,
+    "items": {
+      "1509657": {
+        "present": true,
+        "creation_epoch": 1712358659.0,
+        "utc_date": "2024-04-05",
+        "weekday": true,
+        "weekend": false,
+        "owner_user_id": 217641,
+        "tags": [
+          "22.04",
+          "kubuntu",
+          "kde",
+          "plasma"
+        ],
+        "body_length": 665,
+        "tags_match_protocol": true,
+        "variants": {
+          "regex_block": {
+            "raw": 504,
+            "code": 146,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.29,
+            "matches_expected": true
+          },
+          "regex_tight": {
+            "raw": 504,
+            "code": 146,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.29,
+            "matches_expected": true
+          },
+          "regex_br_space": {
+            "raw": 504,
+            "code": 146,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.29,
+            "matches_expected": true
+          },
+          "regex_block_drop_fence_raw": {
+            "raw": 504,
+            "code": 146,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.29,
+            "matches_expected": true
+          },
+          "htmlparser_block": {
+            "raw": 504,
+            "code": 146,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.29,
+            "matches_expected": true
+          }
+        },
+        "canonical": {
+          "raw": 504,
+          "code": 146,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.29,
+          "matches_expected": true
+        }
+      },
+      "1509701": {
+        "present": true,
+        "creation_epoch": 1712423280.0,
+        "utc_date": "2024-04-06",
+        "weekday": false,
+        "weekend": true,
+        "owner_user_id": 217641,
+        "tags": [
+          "networking",
+          "22.04",
+          "kubuntu",
+          "network-manager",
+          "internet"
+        ],
+        "body_length": 816,
+        "tags_match_protocol": true,
+        "variants": {
+          "regex_block": {
+            "raw": 584,
+            "code": 0,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0,
+            "matches_expected": true
+          },
+          "regex_tight": {
+            "raw": 584,
+            "code": 0,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0,
+            "matches_expected": true
+          },
+          "regex_br_space": {
+            "raw": 584,
+            "code": 0,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0,
+            "matches_expected": true
+          },
+          "regex_block_drop_fence_raw": {
+            "raw": 584,
+            "code": 0,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0,
+            "matches_expected": true
+          },
+          "htmlparser_block": {
+            "raw": 584,
+            "code": 0,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0,
+            "matches_expected": true
+          }
+        },
+        "canonical": {
+          "raw": 584,
+          "code": 0,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0,
+          "matches_expected": true
+        }
+      }
+    },
+    "variant_matches_both": "regex_block",
+    "all_variants_match": true,
+    "canonical_matches_expected": true
+  },
+  "frozen_variant": "regex_block",
+  "calibration_passed": false,
+  "calibration_failed": true,
+  "failure_reasons": [
+    "checked questions absent from archived Posts.xml/PostHistory.xml: [1509657, 1509701] (archive max question id 1509153, latest creation date 2024-03-31)"
+  ]
+}

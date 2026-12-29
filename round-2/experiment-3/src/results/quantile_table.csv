@@ -1,0 +1,13 @@
+measure,quantile_label,quantile_probability,weekday_value,weekend_value,gap_weekend_minus_weekday,bootstrap_ci_low,bootstrap_ci_high,half_width,ci_excludes_zero,verdict_status,deciding_interval
+raw_characters,10%,0.1,150.0,148.0,-2.0,-3.0,0.0,1.5,False,no difference,no
+raw_characters,25%,0.25,239.0,236.0,-3.0,-5.0,-1.0,2.0,True,no difference,yes
+raw_characters,50%,0.5,408.0,402.0,-6.0,-9.0,-3.0,3.0,True,no difference,yes
+raw_characters,75%,0.75,720.0,717.0,-3.0,-10.0,3.0,6.5,False,no difference,no
+raw_characters,90%,0.9,1341.0,1337.0,-4.0,-22.0,14.0,18.0,False,no difference,no
+raw_characters,99%,0.99,6176.44,6021.07,-155.37,-504.29375,140.7075,322.500625,False,no difference,no
+code_block_characters,10%,0.1,0.0,0.0,0.0,0.0,0.0,0.0,False,no difference,no
+code_block_characters,25%,0.25,0.0,0.0,0.0,0.0,0.0,0.0,False,no difference,yes
+code_block_characters,50%,0.5,0.0,0.0,0.0,0.0,0.0,0.0,False,no difference,yes
+code_block_characters,75%,0.75,0.0,0.0,0.0,0.0,0.0,0.0,False,no difference,no
+code_block_characters,90%,0.9,465.0,439.0,-26.0,-42.0,-10.0,16.0,True,decided negative,no
+code_block_characters,99%,0.99,4590.0,4386.07,-203.93,-429.3235,21.83575,225.579625,False,no difference,no

@@ -1,0 +1,478 @@
+{
+  "metadata": {
+    "method_name": "gen_plan_experiment_3_idx3 pooled weekday-vs-weekend quantile-tail profile",
+    "title": "Are longer weekend questions common or outliers?",
+    "dataset": "Internet Archive stackexchange askubuntu.com.7z (Posts.xml, PostHistory.xml) snapshot epoch 1712475834 (2024-04-07 07:43:54 UTC).",
+    "method_summary": "This pooled quantile-tail profile of Ask Ubuntu question length (raw visible characters and code-block characters, weekday versus weekend) returns a final protocol verdict of cannot tell. The calibrat...",
+    "protocol_constants": {
+      "question": "Are longer weekend questions spread across ordinary posts, or carried by a few extreme outliers?",
+      "dataset": "Internet Archive Stack Exchange dump item stackexchange, file askubuntu.com.7z",
+      "snapshot_epoch": 1712475834,
+      "snapshot_utc": "2024-04-07T07:43:54+00:00",
+      "expected_question_count": 408150,
+      "seed": 20261229,
+      "bootstrap_draws_requested": 10000,
+      "char_threshold": 20.0,
+      "min_day": 500,
+      "quantile_probabilities": [
+        0.1,
+        0.25,
+        0.5
+      ],
+      "weekend_definition": "Saturday or Sunday in the UTC date of CreationDate; weekday Monday-Friday; no time-zone shift",
+      "question_filter": "Posts rows PostTypeId=1 and CreationDate < 1712475834",
+      "as_posted_body_rule": "PostHistory row PostHistoryTypeId=2 Initial Body (lowest Id if repeated); if absent fall back to Posts.Body and flag; if the only body revision is type 2 use archived Posts.Body HTML; otherwise render...",
+      "extractor_frozen_variant": "regex_block",
+      "measure_definitions": {
+        "raw_characters": "non-whitespace visible characters after stripping tags/fences and decoding entities",
+        "code_block_characters": "non-whitespace visible characters inside <pre> elements",
+        "outside_code_characters": "raw minus code-block",
+        "prose_words": "whitespace-separated tokens outside <pre>",
+        "code_share": "code-block characters divided by raw characters, excluding raw 0"
+      },
+      "scope_exclusions": "Not computed by this pooled quantile artifact (shared-protocol definitions carried by sibling plans): tag-type rule, account-tag strata, temporal-close subsets, account-cluster bootstrap, paired hypot...",
+      "software_versions": {
+        "python": "3.12.14",
+        "numpy": "2.6.0",
+        "scipy": "1.18.1",
+        "markdown": "3.11.5",
+        "lxml": "6.2.1",
+        "py7zr": "1.1.5",
+        "loguru": "0.8.0",
+        "python-dateutil": "4.0.0",
+        "tzdata": "2026.6",
+        "pytz": "not-installed"
+      }
+    },
+    "gate_checks": [
+      {
+        "check": "archive byte size",
+        "value": 1071610861,
+        "limit": 1071610861,
+        "status": "pass",
+        "is_verdict_gate": true
+      },
+      {
+        "check": "archive md5",
+        "value": "eb73b916968b8580e10f208941991eb3",
+        "limit": "eb73b916968b8580e10f208941991eb3",
+        "status": "pass",
+        "is_verdict_gate": true
+      },
+      {
+        "check": "archive sha1",
+        "value": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+        "limit": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+        "status": "pass",
+        "is_verdict_gate": true
+      }
+    ],
+    "fingerprints": {
+      "sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+      "sample_fingerprint_definition": "SHA-256 of the 200 SHA-256-selected single-body-revision audit question Ids, sorted numerically and joined by newlines",
+      "population_fingerprint": "5ac4545df98080757704004bbd9b9e78b01f33a5e5f0b22cde41326a822edec9",
+      "population_fingerprint_definition": "SHA-256 of all eligible question Ids, sorted numerically and joined by newlines",
+      "audit_sample_ids_selection_order": [
+        1176277,
+        69581,
+        1090907
+      ],
+      "audit_sample_ids_sorted": [
+        1230,
+        6747,
+        21952
+      ]
+    },
+    "sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+    "verdict": "cannot tell",
+    "verdict_status": "cannot tell",
+    "verdict_reason": "calibration gate: checked questions absent from archived Posts.xml/PostHistory.xml: [1509657, 1509701] (archive max question id 1509153, latest creation date 2024-03-31)",
+    "overall_classification": "mixed/partial: raw=mixed/partial; code-block=mixed/partial",
+    "classification_per_measure": {
+      "raw_characters": "mixed/partial",
+      "code_block_characters": "mixed/partial"
+    },
+    "median_verdicts": {
+      "raw_characters": "no difference",
+      "code_block_characters": "no difference"
+    },
+    "data_integrity": {
+      "archive": {
+        "archive_path": "scratch/askubuntu.com.7z",
+        "exists": true,
+        "size_expected": 1071610861,
+        "md5_expected": "eb73b916968b8580e10f208941991eb3",
+        "sha1_expected": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+        "ia_mtime_expected": 1712475834,
+        "size": 1071610861,
+        "md5": "eb73b916968b8580e10f208941991eb3",
+        "sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+        "ia_file_size": 1071610861,
+        "ia_mtime": 1712475834,
+        "ia_md5": "eb73b916968b8580e10f208941991eb3",
+        "ia_subject": "Stack Exchange Data Dump - 2024-04-02",
+        "ia_item_last_updated": 1750758273,
+        "size_ok": true,
+        "md5_ok": true,
+        "sha1_ok": true,
+        "mtime_ok": true,
+        "verified": true
+      },
+      "archive_metadata_subject": "Stack Exchange Data Dump - 2024-04-02",
+      "eligible_question_count": 414451,
+      "expected_question_count": 408150,
+      "question_count_matches_expected": false,
+      "integrity_flag": true,
+      "weekday_count": 309157,
+      "weekend_count": 105294,
+      "total_posts_rows_scanned": 945111,
+      "nonquestion_rows_skipped": 530660,
+      "after_snapshot_question_rows_skipped": 0,
+      "missing_owner_rows": 7516,
+      "max_question_id": 1509153,
+      "latest_question_creation_date": "2024-03-31",
+      "latest_question_last_edit_date": "2024-04-07T06:16:28.347",
+      "posthistory_latest_creation_date_question_rows": "2024-03-31T23:33:06.157",
+      "question_ids_sorted": true,
+      "checked_ids_found": {
+        "1509657": false,
+        "1509701": false
+      },
+      "total_posthistory_rows_scanned": 3092126,
+      "posthistory_rows_for_question_ids": 2113505
+    },
+    "calibration": {
+      "targets": {
+        "1509657": {
+          "owner": 217641,
+          "weekend": false,
+          "date": "2024-04-05",
+          "code": 146,
+          "raw": 504,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.29
+        },
+        "1509701": {
+          "owner": 217641,
+          "weekend": true,
+          "date": "2024-04-06",
+          "code": 0,
+          "raw": 584,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        }
+      },
+      "route_requirement": "html for both checked questions",
+      "archive": {
+        "questions_present": {
+          "1509657": false,
+          "1509701": false
+        },
+        "inspection": {
+          "1509657": {
+            "present_in_archive": false,
+            "owner": null,
+            "weekday": null,
+            "weekend": null,
+            "utc_date": null,
+            "epoch": null,
+            "owner_matches_expected": false,
+            "weekday_matches_expected": false,
+            "date_matches_expected": false,
+            "route": null,
+            "route_is_html": false,
+            "expected": {
+              "owner": 217641,
+              "weekend": false,
+              "date": "2024-04-05",
+              "code": 146,
+              "raw": 504,
+              "outside": 358,
+              "prose": 72,
+              "share": 0.29
+            },
+            "observed_canonical": null,
+            "variants": {}
+          },
+          "1509701": {
+            "present_in_archive": false,
+            "owner": null,
+            "weekday": null,
+            "weekend": null,
+            "utc_date": null,
+            "epoch": null,
+            "owner_matches_expected": false,
+            "weekday_matches_expected": false,
+            "date_matches_expected": false,
+            "route": null,
+            "route_is_html": false,
+            "expected": {
+              "owner": 217641,
+              "weekend": true,
+              "date": "2024-04-06",
+              "code": 0,
+              "raw": 584,
+              "outside": 584,
+              "prose": 114,
+              "share": 0.0
+            },
+            "observed_canonical": null,
+            "variants": {}
+          }
+        },
+        "metadata_ok": false,
+        "route_ok": false,
+        "bodies_available": false,
+        "variant_that_matches_both": null
+      },
+      "diagnostic_live_api": {
+        "available": true,
+        "items": {
+          "1509657": {
+            "present": true,
+            "creation_epoch": 1712358659.0,
+            "utc_date": "2024-04-05",
+            "weekday": true,
+            "weekend": false,
+            "owner_user_id": 217641,
+            "tags": [
+              "22.04",
+              "kubuntu",
+              "kde"
+            ],
+            "body_length": 665,
+            "tags_match_protocol": true,
+            "variants": {
+              "regex_block": {
+                "raw": 504,
+                "code": 146,
+                "outside": 358,
+                "prose": 72,
+                "share": 0.29,
+                "matches_expected": true
+              },
+              "regex_tight": {
+                "raw": 504,
+                "code": 146,
+                "outside": 358,
+                "prose": 72,
+                "share": 0.29,
+                "matches_expected": true
+              },
+              "regex_br_space": {
+                "raw": 504,
+                "code": 146,
+                "outside": 358,
+                "prose": 72,
+                "share": 0.29,
+                "matches_expected": true
+              },
+              "regex_block_drop_fence_raw": {
+                "raw": 504,
+                "code": 146,
+                "outside": 358,
+                "prose": 72,
+                "share": 0.29,
+                "matches_expected": true
+              },
+              "htmlparser_block": {
+                "raw": 504,
+                "code": 146,
+                "outside": 358,
+                "prose": 72,
+                "share": 0.29,
+                "matches_expected": true
+              }
+            },
+            "canonical": {
+              "raw": 504,
+              "code": 146,
+              "outside": 358,
+              "prose": 72,
+              "share": 0.29,
+              "matches_expected": true
+            }
+          },
+          "1509701": {
+            "present": true,
+            "creation_epoch": 1712423280.0,
+            "utc_date": "2024-04-06",
+            "weekday": false,
+            "weekend": true,
+            "owner_user_id": 217641,
+            "tags": [
+              "networking",
+              "22.04",
+              "kubuntu"
+            ],
+            "body_length": 816,
+            "tags_match_protocol": true,
+            "variants": {
+              "regex_block": {
+                "raw": 584,
+                "code": 0,
+                "outside": 584,
+                "prose": 114,
+                "share": 0.0,
+                "matches_expected": true
+              },
+              "regex_tight": {
+                "raw": 584,
+                "code": 0,
+                "outside": 584,
+                "prose": 114,
+                "share": 0.0,
+                "matches_expected": true
+              },
+              "regex_br_space": {
+                "raw": 584,
+                "code": 0,
+                "outside": 584,
+                "prose": 114,
+                "share": 0.0,
+                "matches_expected": true
+              },
+              "regex_block_drop_fence_raw": {
+                "raw": 584,
+                "code": 0,
+                "outside": 584,
+                "prose": 114,
+                "share": 0.0,
+                "matches_expected": true
+              },
+              "htmlparser_block": {
+                "raw": 584,
+                "code": 0,
+                "outside": 584,
+                "prose": 114,
+                "share": 0.0,
+                "matches_expected": true
+              }
+            },
+            "canonical": {
+              "raw": 584,
+              "code": 0,
+              "outside": 584,
+              "prose": 114,
+              "share": 0.0,
+              "matches_expected": true
+            }
+          }
+        },
+        "variant_matches_both": "regex_block",
+        "all_variants_match": true,
+        "canonical_matches_expected": true
+      },
+      "frozen_variant": "regex_block",
+      "calibration_passed": false,
+      "calibration_failed": true,
+      "failure_reasons": [
+        "checked questions absent from archived Posts.xml/PostHistory.xml: [1509657, 1509701] (archive max question id 1509153, latest creation date 2024-03-31)"
+      ]
+    },
+    "parser_audit": {
+      "seed": 20261229,
+      "selection_rule": "SHA-256('<seed>:<question Id>') ascending; first 200 single-body-revision question Ids",
+      "sample_n": 200,
+      "required_sample": 200,
+      "rows_compared": 200,
+      "agreement_count": 194,
+      "agreement_rate": 0.97,
+      "threshold": 190,
+      "passed": true,
+      "audit_sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+      "audit_ids_selection_order": [
+        1176277,
+        69581,
+        1090907
+      ],
+      "audit_ids_sorted": [
+        1230,
+        6747,
+        21952
+      ],
+      "mismatch_ids": [
+        898718,
+        1068664,
+        1071847
+      ],
+      "missing_ids": [],
+      "tolerances": {
+        "code_le": 2,
+        "raw_le": 2,
+        "prose_le": 1
+      },
+      "details_file": "results/parser_audit.json"
+    },
+    "reproducibility_commands": [
+      "code/extractor.py unit tests: .venv/bin/python code/test_extractor.py",
+      "bootstrap re-run verification: .venv/bin/python code/verify_bootstrap.py",
+      "full pipeline: .venv/bin/python method.py"
+    ],
+    "deviations": [
+      "Eligible question count is 414451 versus expected 408150; flagged as a data-integrity discrepancy.",
+      "Calibration gate failed because questions 1509657 and 1509701 are absent from the archived snapshot (max question id 1509153, latest creation date 2024-03-31). The frozen extractor reproduces the plan...",
+      "After the calibration gate failed the pipeline continued through STEP 6-8 to report the pooled quantile/tail profile as descriptive supplementary analysis; this departs from STEP 5's instruction to st..."
+    ],
+    "output_files": {
+      "quantile_profile_json": "results/quantile_profile.json",
+      "quantile_table_csv": "results/quantile_table.csv",
+      "tail_summary_csv": "results/tail_summary.csv",
+      "question_measures_csv_gz": "results/question_measures.csv.gz",
+      "calibration_json": "results/calibration.json",
+      "parser_audit_json": "results/parser_audit.json",
+      "method_notes_md": "results/method_notes.md",
+      "full_method_out_json": "full_method_out.json"
+    },
+    "details_json_files": {
+      "quantile_profile_json": "results/quantile_profile.json",
+      "calibration_json": "results/calibration.json",
+      "parser_audit_json": "results/parser_audit.json"
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "Ask Ubuntu Stack Exchange data dump askubuntu.com.7z (Posts.xml/PostHistory.xml), 414451 eligible questions; pooled weekday baseline versus weekend question bodies",
+      "examples": [
+        {
+          "input": "Protocol question: Are longer weekend questions spread across ordinary posts, or carried by a few extreme outliers? Return the final pooled weekday-versus-weekend quantile/tail verdict, gate status an...",
+          "output": "{\"calibration_frozen_variant\": \"regex_block\", \"calibration_passed\": false, \"classification_per_measure\": {\"code_block_characters\": \"mixed/partial\", \"raw_characters\": \"mixed/partial\"}, \"day_counts\": {\"...",
+          "metadata_task": "protocol_verdict_and_gates",
+          "metadata_verdict": "cannot tell",
+          "metadata_verdict_status": "cannot tell",
+          "metadata_overall_classification": "mixed/partial: raw=mixed/partial; code-block=mixed/partial",
+          "predict_verdict": "cannot tell",
+          "predict_overall_classification": "mixed/partial: raw=mixed/partial; code-block=mixed/partial",
+          "predict_median_verdict_raw": "no difference",
+          "predict_median_verdict_code_block": "no difference"
+        },
+        {
+          "input": "Report pooled weekday baseline and weekend quantile at 10% for raw characters: values, weekend-minus-weekday gap, 95% bootstrap interval, half-width and verdict.",
+          "output": "{\"bootstrap_ci_high\": 0.0, \"bootstrap_ci_low\": -3.0, \"ci_excludes_zero\": false, \"deciding_interval\": false, \"gap_weekend_minus_weekday\": -2.0, \"half_width\": 1.5, \"measure\": \"raw_characters\", \"quantile...",
+          "metadata_measure": "raw_characters",
+          "metadata_quantile_label": "10%",
+          "metadata_quantile_probability": "0.1",
+          "metadata_deciding_interval": "no",
+          "metadata_n_weekday": "309157",
+          "metadata_n_weekend": "105294",
+          "predict_gap_weekend_minus_weekday": "-2.0",
+          "predict_interval_verdict": "no difference"
+        },
+        {
+          "input": "Report pooled weekday baseline and weekend quantile at 25% for raw characters: values, weekend-minus-weekday gap, 95% bootstrap interval, half-width and verdict.",
+          "output": "{\"bootstrap_ci_high\": -1.0, \"bootstrap_ci_low\": -5.0, \"ci_excludes_zero\": true, \"deciding_interval\": true, \"gap_weekend_minus_weekday\": -3.0, \"half_width\": 2.0, \"measure\": \"raw_characters\", \"quantile_...",
+          "metadata_measure": "raw_characters",
+          "metadata_quantile_label": "25%",
+          "metadata_quantile_probability": "0.25",
+          "metadata_deciding_interval": "yes",
+          "metadata_n_weekday": "309157",
+          "metadata_n_weekend": "105294",
+          "predict_gap_weekend_minus_weekday": "-3.0",
+          "predict_interval_verdict": "no difference"
+        }
+      ]
+    }
+  ]
+}

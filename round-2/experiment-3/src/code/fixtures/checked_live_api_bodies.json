@@ -1,0 +1,50 @@
+{
+ "source": "Stack Exchange API 2.3 questions/1509657;1509701 site=askubuntu filter=withbody (fetched 2026-12-29)",
+ "items": [
+  {
+   "question_id": 1509657,
+   "creation_date": 1712358659,
+   "owner": {
+    "account_id": 1741603,
+    "reputation": 789,
+    "user_id": 217641,
+    "user_type": "registered",
+    "accept_rate": 67,
+    "profile_image": "https://www.gravatar.com/avatar/71827032ba1a3342c77c1c232f26f3ae?s=256&d=identicon&r=PG",
+    "display_name": "SaidbakR",
+    "link": "https://askubuntu.com/users/217641/saidbakr"
+   },
+   "tags": [
+    "22.04",
+    "kubuntu",
+    "kde",
+    "plasma"
+   ],
+   "title": "Kubuntu default cursor size does not works during boot",
+   "body": "<p>In Kubuntu 22.04, I have cursor icon set called <strong>Volantes Cursors</strong> I succeeded to make it system's default cursor. i.e. it rendered before login in the SDDM. However, during login, I noticed for a while, it becomes smaller in size. The default size, I have chosen 32 px, for it.</p>\n<p>The <code>/usr/share/icons/default/index.theme</code> settings are below:</p>\n<pre><code>[Icon Theme]\nName=Volantes Cursors\nComment=design by varlesh\nInherits=volantes_cursors\nSize=32\nMinSize=32\nDialogDefault=32\nDesktopDefault=32\nToolbarDefault=32\n</code></pre>\n<p>What is the missing of these configurations that makes it rendered in size less than 32 px?</p>\n"
+  },
+  {
+   "question_id": 1509701,
+   "creation_date": 1712423280,
+   "owner": {
+    "account_id": 1741603,
+    "reputation": 789,
+    "user_id": 217641,
+    "user_type": "registered",
+    "accept_rate": 67,
+    "profile_image": "https://www.gravatar.com/avatar/71827032ba1a3342c77c1c232f26f3ae?s=256&d=identicon&r=PG",
+    "display_name": "SaidbakR",
+    "link": "https://askubuntu.com/users/217641/saidbakr"
+   },
+   "tags": [
+    "networking",
+    "22.04",
+    "kubuntu",
+    "network-manager",
+    "internet"
+   ],
+   "title": "Connecting to two different networks simultaneously using two network adapters to access Internet",
+   "body": "<h4>Description</h4>\n<ol>\n<li>I have two wifi adapters, each one is connected two a different network, while each network is connected to the Internet.</li>\n<li>The two networks have the same network mask and my computer has the same IP on each. i.e. <code>255.255.255.0</code> default gateway <code>192.168.1.1</code> IP <code>192.168.1.20</code></li>\n<li>I use Kubuntu 22.04</li>\n</ol>\n<h4>Requirement</h4>\n<p>I need my computer to get Internet access via the two networks simultaneously. In other words, like happened in download managers apps, it could able to use multiple connections via the two networks at the same time.</p>\n<h4>Question</h4>\n<p>Does it possible? To make the network manager to work as a router that utilize the multiple Internet connections simultaneously to get better download speed!</p>\n"
+  }
+ ]
+}
