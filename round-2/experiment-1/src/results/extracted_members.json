@@ -1,0 +1,75 @@
+{
+  "archive": {
+    "path": "scratch/download/askubuntu.com.7z (deleted after extraction)",
+    "sha256": "59632526b760472f0345347d30f478975a5a3c88206598d1420bb69b9ae5df4e",
+    "size": 1071610861
+  },
+  "members": [
+    {
+      "filename": "Badges.xml",
+      "uncompressed": 233553682,
+      "compressed": 141068963,
+      "is_directory": false,
+      "creationtime": "2024-04-07 06:51:36.368956+00:00"
+    },
+    {
+      "filename": "Comments.xml",
+      "uncompressed": 428662138,
+      "compressed": null,
+      "is_directory": false,
+      "creationtime": "2024-04-07 06:51:22.440775+00:00"
+    },
+    {
+      "filename": "PostHistory.xml",
+      "uncompressed": 2900187244,
+      "compressed": 495228410,
+      "is_directory": false,
+      "creationtime": "2024-04-07 06:50:02.616765+00:00"
+    },
+    {
+      "filename": "PostLinks.xml",
+      "uncompressed": 26086907,
+      "compressed": 4396357,
+      "is_directory": false,
+      "creationtime": "2024-04-07 06:51:01.229158+00:00"
+    },
+    {
+      "filename": "Posts.xml",
+      "uncompressed": 1400891844,
+      "compressed": 305388040,
+      "is_directory": false,
+      "creationtime": "2024-04-07 06:50:55.598381+00:00"
+    },
+    {
+      "filename": "Tags.xml",
+      "uncompressed": 270390,
+      "compressed": 125528740,
+      "is_directory": false,
+      "creationtime": "2024-04-07 06:52:22.803460+00:00"
+    },
+    {
+      "filename": "Users.xml",
+      "uncompressed": 446868523,
+      "compressed": null,
+      "is_directory": false,
+      "creationtime": "2024-04-07 06:52:20.924553+00:00"
+    },
+    {
+      "filename": "Votes.xml",
+      "uncompressed": 464116625,
+      "compressed": null,
+      "is_directory": false,
+      "creationtime": "2024-04-07 06:52:00.384769+00:00"
+    }
+  ],
+  "extracted": {
+    "Posts.xml": {
+      "size": 1400891844,
+      "sha256": "59e3c17aa0db587a5a7d3f0ce11e185bbafa44b56f5271e230402c83641fdbb9"
+    },
+    "PostHistory.xml": {
+      "size": 2900187244,
+      "sha256": "5bf681722821120b6d8858d8063a4ae57d09dabcfc0c3aaae40fd4294fb5ec51"
+    }
+  }
+}

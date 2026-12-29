@@ -1,0 +1,125 @@
+{
+  "protocol_expected": {
+    "checked_questions": {
+      "1509657": {
+        "weekday": "Friday 2024-04-05",
+        "owner": 217641,
+        "tags": [
+          "22.04",
+          "kde",
+          "kubuntu",
+          "plasma"
+        ],
+        "expected_measures": {
+          "code": 146,
+          "raw": 504,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.29
+        }
+      },
+      "1509701": {
+        "weekend": "Saturday 2024-04-06",
+        "owner": 217641,
+        "tags": [
+          "22.04",
+          "internet",
+          "kubuntu",
+          "network-manager",
+          "networking"
+        ],
+        "expected_measures": {
+          "code": 0,
+          "raw": 584,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        }
+      }
+    },
+    "shared_tags_sorted": [
+      "22.04",
+      "kubuntu"
+    ],
+    "shared_tags_class": {
+      "22.04": "metadata",
+      "kubuntu": "metadata"
+    },
+    "protocol_named_qualifying_metadata_strata_containing_both": [
+      {
+        "owner_user_id": 217641,
+        "tag": "22.04",
+        "tag_class": "metadata"
+      },
+      {
+        "owner_user_id": 217641,
+        "tag": "kubuntu",
+        "tag_class": "metadata"
+      }
+    ],
+    "topic_tag_strata_containing_both_count": 0,
+    "pair_level_weekend_minus_weekday_expected": {
+      "raw": 80,
+      "code": -146,
+      "outside": 226,
+      "prose": 42,
+      "share": -0.289683,
+      "share_rounded_phrase": "-0.290"
+    }
+  },
+  "observed_in_pinned_archive": {
+    "checked_question_ids_found": {
+      "1509657": false,
+      "1509701": false
+    },
+    "checked_questions_found_count": 0,
+    "protocol_named_strata_containing_both_checked_questions_count": 0,
+    "topic_tag_strata_containing_both_checked_questions_count": 0,
+    "observation_reason": "checked question ids are absent from the pinned archive; no stratum can contain both",
+    "owner_tag_strata_observed": {
+      "owner_id": 217641,
+      "owner_questions_count": 0,
+      "tags_probed": [
+        "22.04",
+        "kubuntu"
+      ],
+      "strata": {
+        "22.04": {
+          "tag": "22.04",
+          "tag_present_in_vocab": true,
+          "tag_class": "metadata",
+          "qualifying": false,
+          "contains_checked_question_ids": [],
+          "n_wd": 0,
+          "n_we": 0,
+          "n_wd_share": 0,
+          "n_we_share": 0,
+          "question_ids": []
+        },
+        "kubuntu": {
+          "tag": "kubuntu",
+          "tag_present_in_vocab": true,
+          "tag_class": "metadata",
+          "qualifying": false,
+          "contains_checked_question_ids": [],
+          "n_wd": 0,
+          "n_we": 0,
+          "n_wd_share": 0,
+          "n_we_share": 0,
+          "question_ids": []
+        }
+      },
+      "owner_question_ids_present_checked_pair": {
+        "1509657": false,
+        "1509701": false
+      }
+    }
+  },
+  "live_api_body_probe_non_corpus_diagnostic": {
+    "label": "live Stack Exchange API body download for the two checked ids; diagnostic for counting convention only, never corpus or gate input",
+    "both_reproduce_expected_under_block_only": null,
+    "source": null,
+    "fetched_items": null,
+    "reference_file": "results/calibration_live_api_probe.json"
+  }
+}

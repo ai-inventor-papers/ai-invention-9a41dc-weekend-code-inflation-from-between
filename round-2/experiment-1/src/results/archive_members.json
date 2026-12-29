@@ -1,0 +1,58 @@
+[
+  {
+    "filename": "Badges.xml",
+    "uncompressed": 233553682,
+    "compressed": 141068963,
+    "is_directory": false,
+    "creationtime": "2024-04-07 06:51:36.368956+00:00"
+  },
+  {
+    "filename": "Comments.xml",
+    "uncompressed": 428662138,
+    "compressed": null,
+    "is_directory": false,
+    "creationtime": "2024-04-07 06:51:22.440775+00:00"
+  },
+  {
+    "filename": "PostHistory.xml",
+    "uncompressed": 2900187244,
+    "compressed": 495228410,
+    "is_directory": false,
+    "creationtime": "2024-04-07 06:50:02.616765+00:00"
+  },
+  {
+    "filename": "PostLinks.xml",
+    "uncompressed": 26086907,
+    "compressed": 4396357,
+    "is_directory": false,
+    "creationtime": "2024-04-07 06:51:01.229158+00:00"
+  },
+  {
+    "filename": "Posts.xml",
+    "uncompressed": 1400891844,
+    "compressed": 305388040,
+    "is_directory": false,
+    "creationtime": "2024-04-07 06:50:55.598381+00:00"
+  },
+  {
+    "filename": "Tags.xml",
+    "uncompressed": 270390,
+    "compressed": 125528740,
+    "is_directory": false,
+    "creationtime": "2024-04-07 06:52:22.803460+00:00"
+  },
+  {
+    "filename": "Users.xml",
+    "uncompressed": 446868523,
+    "compressed": null,
+    "is_directory": false,
+    "creationtime": "2024-04-07 06:52:20.924553+00:00"
+  },
+  {
+    "filename": "Votes.xml",
+    "uncompressed": 464116625,
+    "compressed": null,
+    "is_directory": false,
+    "creationtime": "2024-04-07 06:52:00.384769+00:00"
+  }
+]

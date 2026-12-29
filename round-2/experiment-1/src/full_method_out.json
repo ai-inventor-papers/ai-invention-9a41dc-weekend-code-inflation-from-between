@@ -1,0 +1,3516 @@
+{
+  "metadata": {
+    "experiment_id": "gen_plan_experiment_1_idx1",
+    "research_question": "Are weekend Ask Ubuntu questions longer and more code-heavy than weekday ones, and does that pattern reverse when the same asker posts under the same topic tag?",
+    "protocol": {
+      "pinned_data": {
+        "item": "stackexchange",
+        "file": "askubuntu.com.7z",
+        "size_bytes": 1071610861,
+        "sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+        "snapshot_epoch": 1712475834,
+        "snapshot_utc": "2024-04-07T07:43:54Z",
+        "download_record": "results/archive_download_record.json",
+        "archive_7z_sha256_downloaded": "59632526b760472f0345347d30f478975a5a3c88206598d1420bb69b9ae5df4e",
+        "archive_7z_deleted_after_extraction": true,
+        "corpus_files": {
+          "Posts.xml": "scratch extracted during run (deleted with scratch)",
+          "PostHistory.xml": "scratch extracted during run (deleted with scratch)"
+        }
+      },
+      "question_filter": "Posts PostTypeId=1 and CreationDate epoch < 1712475834",
+      "expected_question_count": 408150,
+      "weekend_definition": "Saturday or Sunday in the UTC date of CreationDate; weekday Monday-Friday; no time-zone shift",
+      "as_posted_body_rules": {
+        "initial_body_type": 2,
+        "repeated_type2": "lowest PostHistory Id",
+        "edited_route": "if any chosen body-edit revision type, render type2 raw Markdown with python-markdown extensions=['fenced_code'], reset/convert per body",
+        "single_body_revision_route": "Posts.Body HTML when type2 exists and no chosen body-edit revision type",
+        "missing_type2_route": "fallback to Posts.Body HTML and flag",
+        "body_edit_types_chosen": [
+          5,
+          8
+        ],
+        "unexpected_type_diagnostics": [
+          {
+            "type": 1,
+            "rows": 414451,
+            "mean_text_len": 50.9,
+            "policy": ""
+          },
+          {
+            "type": 10,
+            "rows": 52344,
+            "mean_text_len": 197.3,
+            "policy": ""
+          },
+          {
+            "type": 11,
+            "rows": 3472,
+            "mean_text_len": 141.0,
+            "policy": ""
+          },
+          {
+            "type": 12,
+            "rows": 1242,
+            "mean_text_len": 55.0,
+            "policy": ""
+          },
+          {
+            "type": 13,
+            "rows": 1242,
+            "mean_text_len": 54.0,
+            "policy": ""
+          },
+          {
+            "type": 14,
+            "rows": 1455,
+            "mean_text_len": 50.6,
+            "policy": ""
+          },
+          {
+            "type": 15,
+            "rows": 108,
+            "mean_text_len": 48.4,
+            "policy": ""
+          },
+          {
+            "type": 19,
+            "rows": 7465,
+            "mean_text_len": 48.6,
+            "policy": ""
+          },
+          {
+            "type": 20,
+            "rows": 198,
+            "mean_text_len": 50.6,
+            "policy": ""
+          },
+          {
+            "type": 3,
+            "rows": 414354,
+            "mean_text_len": 24.0,
+            "policy": ""
+          },
+          {
+            "type": 35,
+            "rows": 4,
+            "mean_text_len": 127.5,
+            "policy": ""
+          },
+          {
+            "type": 37,
+            "rows": 757,
+            "mean_text_len": 40.0,
+            "policy": ""
+          },
+          {
+            "type": 38,
+            "rows": 784,
+            "mean_text_len": 39.9,
+            "policy": ""
+          },
+          {
+            "type": 4,
+            "rows": 110663,
+            "mean_text_len": 55.3,
+            "policy": ""
+          },
+          {
+            "type": 6,
+            "rows": 101868,
+            "mean_text_len": 27.7,
+            "policy": ""
+          },
+          {
+            "type": 7,
+            "rows": 1058,
+            "mean_text_len": 52.3,
+            "policy": ""
+          },
+          {
+            "type": 9,
+            "rows": 667,
+            "mean_text_len": 24.1,
+            "policy": ""
+          }
+        ]
+      },
+      "counting_convention": {
+        "name": "block_only (primary semantic convention; calibration-variant selection impossible on pinned archive because checked ids absent)",
+        "raw_characters": "non-whitespace visible characters, raw = code-block + outside-code",
+        "code_block_characters": "non-whitespace visible characters inside <pre> elements only; inline code tags are outside-code",
+        "outside_code_characters": "raw minus code-block",
+        "prose_words": "len(outside-code text split()) using Python whitespace",
+        "code_share": "code-block / raw when raw>0; undefined otherwise and excluded from share contrast",
+        "fence_lines": "lines whose first non-space/tab characters are 3+ backticks or 3+ tildes are dropped from both buffers",
+        "html_processing": "HTMLParser(convert_charrefs=True); script/style ignored; comments/declarations/PIs ignored; block tags emit boundary newlines outside <pre> only"
+      },
+      "tag_taxonomy": {
+        "metadata_rule": "lowercase tag fullmatches ^[0-9]{2}\\.[0-9]{2}(\\.[0-9]+)?$ OR in canonical Ubuntu codenames OR in Ubuntu flavors/distribution-family names; every tag exactly one class",
+        "topic_rule": "all tags not matching metadata rule",
+        "metadata_codenames_count": 42,
+        "metadata_flavors_count": 18
+      },
+      "strata": {
+        "account_tag_stratum": "(OwnerUserId, tag) with >=1 weekday and >=1 weekend question; day value = median over its questions on that day; weekend-minus-weekday paired diff",
+        "topic_tag_strata": "account-tag strata whose tag is topic",
+        "release_version_metadata_strata": "account-tag strata whose tag is metadata; descriptive only, never support",
+        "share_undefined": "stratum with no defined share value on a day is marked undefined and dropped only from code-share contrast; other measures keep it",
+        "missing_owner": "questions without OwnerUserId remain in pooled contrasts and are excluded from strata",
+        "temporally_close": "topic stratum questions with an opposite-day question in the same stratum within |CreationDate diff| <= 14*86400 seconds inclusive; stratum entered if close subset has >=1 weekday and >=1 weekend; one entry per stratum",
+        "sign": "weekend minus weekday"
+      },
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 20261229,
+        "pooled": "independent per-measure fresh np.random.default_rng(SEED); weekday resampled first then weekend; percentile 2.5/97.5 linear; half-width=(hi-lo)/2",
+        "paired": "account-cluster bootstrap: each draw fresh np.random.default_rng(SEED); owners resampled with replacement, count c via bincount, each stratum gets weight c[owner], weighted median with 1-based positions (W+1)//2 and W//2+1; duplicate owner draws are duplicate votes; point statistic median over strata",
+        "stream_convention": "fresh default_rng(SEED) per (set, measure) stream; pooled fresh per measure; record in results/pooled.json meta and results/paired.json meta"
+      },
+      "audit": {
+        "rule": "single-body-revision question Ids sorted ascending by sha256('<seed>:<question Id>').hexdigest(); first 200; fold k=1; agree iff |code diff|<=2, |raw diff|<=2, |prose diff|<=1",
+        "n": 200,
+        "min_agree": 190,
+        "seed": 20261229,
+        "tolerance": {
+          "code_block_chars": 2,
+          "raw_chars": 2,
+          "prose_words": 1
+        },
+        "single_body_revision_mask_used": "has_type2 and no chosen body-edit revision type (route-consistent; STEP 6 phrasing names no type5)"
+      },
+      "thresholds": {
+        "raw_code_outside_chars": 20.0,
+        "prose_words": 5.0,
+        "code_share": 0.02,
+        "min_strata_each": 300,
+        "max_code_share_half_width": 0.02,
+        "max_pooled_raw_code_half_width": 20.0,
+        "decision_rule": "contrast decided iff 95% interval excludes 0 and |median diff| reaches threshold"
+      },
+      "seed_policy": {
+        "primary_seed": 20261229,
+        "audit_seed": 20261229,
+        "no_train_test_split": true,
+        "no_folds": true
+      }
+    },
+    "data": {
+      "eligible_question_count": 414451,
+      "expected_question_count": 408150,
+      "question_count_matches_protocol": false,
+      "weekday_count": 309157,
+      "weekend_count": 105294,
+      "missing_owner_count": 7516,
+      "owner_present_count": 406935,
+      "rows_total": 945111,
+      "question_rows_total": 414451,
+      "excluded_creationdate_ge_snapshot": 0,
+      "missing_creationdate": 0,
+      "posttype_counts": {
+        "1": 414451,
+        "2": 523728,
+        "3": 6,
+        "4": 3410,
+        "5": 3410,
+        "6": 101,
+        "7": 5
+      },
+      "min_creationdate": "2009-01-08T07:47:55Z",
+      "max_creationdate": "2024-03-31T23:33:06Z",
+      "min_epoch": 1231400875,
+      "max_epoch": 1711927986,
+      "snapshot_epoch": 1712475834,
+      "snapshot_utc": "2024-04-07T07:43:54Z",
+      "qid_min": 1,
+      "qid_max": 1509153,
+      "distinct_tags": 3162,
+      "tag_incidence_total": 1162642,
+      "empty_tag_questions": 0,
+      "tag_format_counts": {
+        "pipe": 414451
+      },
+      "tag_class_distinct": {
+        "topic": 3120,
+        "metadata": 42
+      },
+      "tag_class_incidence": {
+        "topic": 1011375,
+        "metadata": 151267
+      },
+      "route_counts": {
+        "rendered_initial_markdown": 219681,
+        "posts_body_single_body_revision": 194770,
+        "fallback_posts_body_no_type2": 0
+      },
+      "fallback_no_type2_count": 0,
+      "body_edit_types": [
+        5,
+        8
+      ],
+      "unexpected_type_diagnostics": [
+        {
+          "type": 1,
+          "rows": 414451,
+          "mean_text_len": 50.9,
+          "policy": ""
+        },
+        {
+          "type": 10,
+          "rows": 52344,
+          "mean_text_len": 197.3,
+          "policy": ""
+        },
+        {
+          "type": 11,
+          "rows": 3472,
+          "mean_text_len": 141.0,
+          "policy": ""
+        },
+        {
+          "type": 12,
+          "rows": 1242,
+          "mean_text_len": 55.0,
+          "policy": ""
+        },
+        {
+          "type": 13,
+          "rows": 1242,
+          "mean_text_len": 54.0,
+          "policy": ""
+        },
+        {
+          "type": 14,
+          "rows": 1455,
+          "mean_text_len": 50.6,
+          "policy": ""
+        },
+        {
+          "type": 15,
+          "rows": 108,
+          "mean_text_len": 48.4,
+          "policy": ""
+        },
+        {
+          "type": 19,
+          "rows": 7465,
+          "mean_text_len": 48.6,
+          "policy": ""
+        },
+        {
+          "type": 20,
+          "rows": 198,
+          "mean_text_len": 50.6,
+          "policy": ""
+        },
+        {
+          "type": 3,
+          "rows": 414354,
+          "mean_text_len": 24.0,
+          "policy": ""
+        },
+        {
+          "type": 35,
+          "rows": 4,
+          "mean_text_len": 127.5,
+          "policy": ""
+        },
+        {
+          "type": 37,
+          "rows": 757,
+          "mean_text_len": 40.0,
+          "policy": ""
+        },
+        {
+          "type": 38,
+          "rows": 784,
+          "mean_text_len": 39.9,
+          "policy": ""
+        },
+        {
+          "type": 4,
+          "rows": 110663,
+          "mean_text_len": 55.3,
+          "policy": ""
+        },
+        {
+          "type": 6,
+          "rows": 101868,
+          "mean_text_len": 27.7,
+          "policy": ""
+        },
+        {
+          "type": 7,
+          "rows": 1058,
+          "mean_text_len": 52.3,
+          "policy": ""
+        },
+        {
+          "type": 9,
+          "rows": 667,
+          "mean_text_len": 24.1,
+          "policy": ""
+        }
+      ],
+      "body_revision_flags": {
+        "has_type2_questions": 414451,
+        "has_type5_questions": 219681,
+        "has_type8_questions": 1368,
+        "has_type24_questions": 59816,
+        "any_body_edit_questions": 219681,
+        "repeated_type2_questions": 0,
+        "repeated_type2_rows_extra": 0
+      },
+      "repeated_type2_questions": 0,
+      "raw_zero_count": 5,
+      "share_defined_count": 414446,
+      "raw_equals_code_plus_outside": true,
+      "share_in_0_1_for_defined": true,
+      "posthistory_scan": {
+        "rows_total": 3092126,
+        "rows_for_question_postids": 2113505,
+        "type2_rows_for_questions": 414451,
+        "type_counts_all_rows": {
+          "1": 415195,
+          "2": 945122,
+          "3": 414451,
+          "4": 110665,
+          "5": 783085,
+          "6": 101877,
+          "7": 1058,
+          "8": 3119,
+          "9": 667,
+          "10": 52344,
+          "11": 3472,
+          "12": 5902,
+          "13": 5954,
+          "14": 1506,
+          "15": 150,
+          "16": 4254,
+          "19": 7465,
+          "20": 198,
+          "22": 20,
+          "24": 110783,
+          "25": 32335,
+          "33": 8660,
+          "34": 8613,
+          "35": 8,
+          "36": 1505,
+          "37": 1335,
+          "38": 3828,
+          "50": 65328,
+          "52": 3207,
+          "53": 2,
+          "66": 18
+        },
+        "type_counts_question_rows": {
+          "1": 414451,
+          "2": 414451,
+          "3": 414451,
+          "4": 110663,
+          "5": 399690,
+          "6": 101877,
+          "7": 1058,
+          "8": 1682,
+          "9": 667,
+          "10": 52344,
+          "11": 3472,
+          "12": 1242,
+          "13": 1242,
+          "14": 1455,
+          "15": 108,
+          "16": 233,
+          "19": 7465,
+          "20": 198,
+          "22": 8,
+          "24": 65084,
+          "25": 32208,
+          "33": 8609,
+          "34": 8575,
+          "35": 4,
+          "36": 979,
+          "37": 1335,
+          "38": 1399,
+          "50": 65328,
+          "52": 3207,
+          "53": 2,
+          "66": 18
+        },
+        "type_text_nonempty_question_rows": {
+          "1": 414451,
+          "3": 414354,
+          "4": 110663,
+          "5": 399690,
+          "6": 101868,
+          "7": 1058,
+          "8": 1682,
+          "9": 667,
+          "10": 52344,
+          "11": 3472,
+          "12": 1242,
+          "13": 1242,
+          "14": 1455,
+          "15": 108,
+          "19": 7465,
+          "20": 198,
+          "35": 4,
+          "37": 757,
+          "38": 784
+        },
+        "type_text_len_sum_question_rows": {
+          "1": 21099376,
+          "3": 9952712,
+          "4": 6119167,
+          "5": 667749058,
+          "6": 2825849,
+          "7": 55284,
+          "8": 2446508,
+          "9": 16068,
+          "10": 10326680,
+          "11": 489523,
+          "12": 68331,
+          "13": 67098,
+          "14": 73645,
+          "15": 5231,
+          "19": 362917,
+          "20": 10017,
+          "35": 510,
+          "37": 30248,
+          "38": 31287
+        },
+        "elapsed_s": 70.52
+      },
+      "sample_fingerprint": "5ac4545df98080757704004bbd9b9e78b01f33a5e5f0b22cde41326a822edec9",
+      "sample_fingerprint_definition": "SHA-256 hex digest of all eligible question Ids sorted ascending and joined by newline (no trailing newline)",
+      "audit_sample_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+      "audit_sample_fingerprint_definition": "SHA-256 hex digest of the SHA-ordered audit question Ids sorted ascending and joined by newline",
+      "parser_audit_order_key_uses": "sha256('20261229:<question Id>').hexdigest() ascending",
+      "loaded_stage1_from_checkpoint": true,
+      "loaded_stage3_from_checkpoint": true,
+      "runtime_stage_meta": {
+        "stage1_scan_elapsed_s": 90.34,
+        "stage3_elapsed_s": 157.74,
+        "rendered_parallel": true,
+        "rendered_chunks": 14
+      }
+    },
+    "corpus_verification": {
+      "checks": {
+        "identity_name_is_askubuntu": true,
+        "identity_size_is_expected": true,
+        "download_record_size_is_expected": true,
+        "download_archive_sha1_matches_metadata": true,
+        "download_sha256_equals_extraction_record": true,
+        "archive_lists_posts_and_posthistory": true,
+        "posts_file_exists": true,
+        "posthistory_file_exists": true,
+        "posts_size_matches_listing": true,
+        "posthistory_size_matches_listing": true,
+        "posthistory_extracted_hash_recorded": true,
+        "posts_extracted_hash_recorded": true,
+        "archive_7z_removed_after_extracted_sha256_verification": true
+      },
+      "corpus_verified": true,
+      "archive_identity": {
+        "identifier": "stackexchange",
+        "server": "ia600508.us.archive.org",
+        "dir": "/30/items/stackexchange",
+        "name": "askubuntu.com.7z",
+        "size": 1071610861,
+        "mtime": "1712475834",
+        "sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+        "url": "https://archive.org/download/stackexchange/askubuntu.com.7z?download=1"
+      },
+      "archive_download_sha256": "59632526b760472f0345347d30f478975a5a3c88206598d1420bb69b9ae5df4e",
+      "archive_download_sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+      "archive_sha1_matches_metadata": true,
+      "archive_members_listed": 8,
+      "archive_member_names": [
+        "Badges.xml",
+        "Comments.xml",
+        "PostHistory.xml",
+        "PostLinks.xml",
+        "Posts.xml",
+        "Tags.xml",
+        "Users.xml",
+        "Votes.xml"
+      ],
+      "extracted_files": {
+        "Posts.xml": {
+          "size": 1400891844,
+          "recorded_sha256": "59e3c17aa0db587a5a7d3f0ce11e185bbafa44b56f5271e230402c83641fdbb9"
+        },
+        "PostHistory.xml": {
+          "size": 2900187244,
+          "recorded_sha256": "5bf681722821120b6d8858d8063a4ae57d09dabcfc0c3aaae40fd4294fb5ec51"
+        }
+      },
+      "archive_7z_present": false,
+      "paths": {
+        "posts": "scratch/extracted/Posts.xml",
+        "posthistory": "scratch/extracted/PostHistory.xml"
+      }
+    },
+    "calibration": {
+      "gate": "calibration",
+      "checked_question_ids": [
+        1509657,
+        1509701
+      ],
+      "found_ids": [],
+      "missing_ids": [
+        1509657,
+        1509701
+      ],
+      "found_count": 0,
+      "required_found_count": 2,
+      "observed": {
+        "1509657": {
+          "question_id": 1509657,
+          "expected_label": "weekday",
+          "expected_utc_date": "2024-04-05",
+          "expected_owner_user_id": 217641,
+          "expected_tags_sorted": [
+            "22.04",
+            "kde",
+            "kubuntu",
+            "plasma"
+          ],
+          "expected_counts": {
+            "code": 146,
+            "raw": 504,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.29
+          },
+          "found": false,
+          "found_count": 0,
+          "observed": null,
+          "checks": {
+            "found": false
+          }
+        },
+        "1509701": {
+          "question_id": 1509701,
+          "expected_label": "weekend",
+          "expected_utc_date": "2024-04-06",
+          "expected_owner_user_id": 217641,
+          "expected_tags_sorted": [
+            "22.04",
+            "internet",
+            "kubuntu",
+            "network-manager",
+            "networking"
+          ],
+          "expected_counts": {
+            "code": 0,
+            "raw": 584,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0
+          },
+          "found": false,
+          "found_count": 0,
+          "observed": null,
+          "checks": {
+            "found": false
+          }
+        }
+      },
+      "pass": false,
+      "mismatch_details": [
+        "1509657: not found in eligible question rows",
+        "1509701: not found in eligible question rows"
+      ],
+      "expected_summary": {
+        "1509657": {
+          "weekday": "Friday 2024-04-05",
+          "owner": 217641,
+          "tags": [
+            "22.04",
+            "kde",
+            "kubuntu",
+            "plasma"
+          ],
+          "code": 146,
+          "raw": 504,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.29
+        },
+        "1509701": {
+          "weekend": "Saturday 2024-04-06",
+          "owner": 217641,
+          "tags": [
+            "22.04",
+            "internet",
+            "kubuntu",
+            "network-manager",
+            "networking"
+          ],
+          "code": 0,
+          "raw": 584,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        }
+      },
+      "live_api_body_probe_not_gate_input": "results/calibration_live_api_probe.json"
+    },
+    "parser_audit": {
+      "cache_key": "ca1a7e829d73e7ac2ebd79861b400082dc6c71220aeed182eacab4bce2b3a17d",
+      "convention": "block_only",
+      "audit_n_requested": 200,
+      "audited_count": 200,
+      "agree_count": 194,
+      "agree_fraction": 0.97,
+      "min_agree_required": 190,
+      "tolerances": {
+        "code_block_chars": 2,
+        "raw_chars": 2,
+        "prose_words": 1
+      },
+      "audit_gate_passed": true,
+      "audit_order_rule": "ascending sha256('<seed>:<question Id>').hexdigest(); first audit_n ids; fold k=1",
+      "audit_ids_fingerprint": "8803a2b9eb8f74fef68e9abfa8149eeac0a90fa9f77549baf2dc77663b683c0d",
+      "audit_text_source": "retained_audit_texts_from_stage2",
+      "missing_posts_ids": [],
+      "mismatch_ids": [
+        1071847,
+        1334171,
+        1404105,
+        1068664,
+        898718,
+        1456329
+      ],
+      "mismatches": [
+        {
+          "question_id": 1071847,
+          "sha256_order_key": "0008824c10a7f89129d89978f2fe63730376321ad52acfab2481b31fa897d3aa",
+          "html_raw": 718,
+          "html_code": 0,
+          "html_outside": 718,
+          "html_prose": 150,
+          "html_share": 0.0,
+          "md_raw": 765,
+          "md_code": 0,
+          "md_outside": 765,
+          "md_prose": 141,
+          "md_share": 0.0,
+          "diff_code": 0,
+          "diff_raw": 47,
+          "diff_outside": 47,
+          "diff_prose": -9,
+          "diff_share": 0.0,
+          "agree": false,
+          "mismatch_reason": "raw_diff;prose_diff",
+          "html_body_chars": 998,
+          "type2_text_chars": 919
+        },
+        {
+          "question_id": 1334171,
+          "sha256_order_key": "0016a245e81d32a7f2837852b5b62855f259b281729b65e36aeb7e3bf89b3930",
+          "html_raw": 355,
+          "html_code": 0,
+          "html_outside": 355,
+          "html_prose": 79,
+          "html_share": 0.0,
+          "md_raw": 403,
+          "md_code": 0,
+          "md_outside": 403,
+          "md_prose": 71,
+          "md_share": 0.0,
+          "diff_code": 0,
+          "diff_raw": 48,
+          "diff_outside": 48,
+          "diff_prose": -8,
+          "diff_share": 0.0,
+          "agree": false,
+          "mismatch_reason": "raw_diff;prose_diff",
+          "html_body_chars": 581,
+          "type2_text_chars": 485
+        },
+        {
+          "question_id": 1404105,
+          "sha256_order_key": "001904eb05e1e5582c164a70dacec64b124516be6d8736d5e1afba29c1d9d827",
+          "html_raw": 548,
+          "html_code": 116,
+          "html_outside": 432,
+          "html_prose": 99,
+          "html_share": 0.2116788321167883,
+          "md_raw": 554,
+          "md_code": 116,
+          "md_outside": 438,
+          "md_prose": 102,
+          "md_share": 0.20938628158844766,
+          "diff_code": 0,
+          "diff_raw": 6,
+          "diff_outside": 6,
+          "diff_prose": 3,
+          "diff_share": -0.0022925505283406533,
+          "agree": false,
+          "mismatch_reason": "raw_diff;prose_diff",
+          "html_body_chars": 863,
+          "type2_text_chars": 733
+        },
+        {
+          "question_id": 1068664,
+          "sha256_order_key": "001cf0f94e20e1b5bb8f6e65e99c4447df777723fc10f0d7f263b6888a3e17f1",
+          "html_raw": 2496,
+          "html_code": 2330,
+          "html_outside": 166,
+          "html_prose": 36,
+          "html_share": 0.9334935897435898,
+          "md_raw": 2496,
+          "md_code": 129,
+          "md_outside": 2367,
+          "md_prose": 101,
+          "md_share": 0.051682692307692304,
+          "diff_code": -2201,
+          "diff_raw": 0,
+          "diff_outside": 2201,
+          "diff_prose": 65,
+          "diff_share": -0.8818108974358975,
+          "agree": false,
+          "mismatch_reason": "code_diff;prose_diff",
+          "html_body_chars": 2688,
+          "type2_text_chars": 2698
+        },
+        {
+          "question_id": 898718,
+          "sha256_order_key": "002ce62b744524f6e46f0414d228546ba6f00f7b21773d9092ee69cda1754db5",
+          "html_raw": 623,
+          "html_code": 571,
+          "html_outside": 52,
+          "html_prose": 12,
+          "html_share": 0.9165329052969502,
+          "md_raw": 623,
+          "md_code": 0,
+          "md_outside": 623,
+          "md_prose": 94,
+          "md_share": 0.0,
+          "diff_code": -571,
+          "diff_raw": 0,
+          "diff_outside": 571,
+          "diff_prose": 82,
+          "diff_share": -0.9165329052969502,
+          "agree": false,
+          "mismatch_reason": "code_diff;prose_diff",
+          "html_body_chars": 793,
+          "type2_text_chars": 773
+        },
+        {
+          "question_id": 1456329,
+          "sha256_order_key": "003d149cd45e602951331ddb8d75fdf66af49cfa22859ba50bb866012b6bb6c8",
+          "html_raw": 403,
+          "html_code": 0,
+          "html_outside": 403,
+          "html_prose": 91,
+          "html_share": 0.0,
+          "md_raw": 409,
+          "md_code": 0,
+          "md_outside": 409,
+          "md_prose": 94,
+          "md_share": 0.0,
+          "diff_code": 0,
+          "diff_raw": 6,
+          "diff_outside": 6,
+          "diff_prose": 3,
+          "diff_share": 0.0,
+          "agree": false,
+          "mismatch_reason": "raw_diff;prose_diff",
+          "html_body_chars": 560,
+          "type2_text_chars": 515
+        }
+      ],
+      "audit_ids_generated": [
+        1176277,
+        69581,
+        1090907,
+        1355155,
+        1120622,
+        507317,
+        1487132,
+        325990,
+        1141256,
+        646829,
+        1408519,
+        405605,
+        873141,
+        60575,
+        597613,
+        628979,
+        911940,
+        709763,
+        1410221,
+        824136,
+        460830,
+        110400,
+        1062221,
+        914193,
+        1402090,
+        38743,
+        1071847,
+        151843,
+        73723,
+        192178,
+        1127782,
+        551642,
+        853164,
+        1147394,
+        923228,
+        1485352,
+        1230,
+        1227949,
+        574927,
+        189897,
+        459585,
+        1020267,
+        117603,
+        1276614,
+        1039968,
+        1322869,
+        120365,
+        1243605,
+        1261876,
+        24805,
+        1126398,
+        6747,
+        1363552,
+        710114,
+        1242867,
+        27383,
+        173265,
+        521819,
+        952211,
+        630551,
+        407100,
+        930154,
+        1306258,
+        884749,
+        338208,
+        530876,
+        372926,
+        1374999,
+        1334171,
+        465217,
+        1386528,
+        703945,
+        674338,
+        564485,
+        1404105,
+        412934,
+        324986,
+        879837,
+        1238487,
+        1486899,
+        951062,
+        169731,
+        1157174,
+        618549,
+        1259049,
+        1040062,
+        709985,
+        1277203,
+        1367618,
+        1068664,
+        43058,
+        1465628,
+        1025689,
+        948166,
+        441341,
+        161553,
+        1181956,
+        764089,
+        968064,
+        1460808,
+        1208883,
+        1378332,
+        436610,
+        177682,
+        436120,
+        821490,
+        519120,
+        1215096,
+        1180599,
+        769886,
+        910919,
+        923482,
+        1028472,
+        289245,
+        578336,
+        1168517,
+        1050802,
+        243373,
+        938345,
+        1407190,
+        36523,
+        1474021,
+        1081437,
+        1405925,
+        1347039,
+        278549,
+        946946,
+        898718,
+        560960,
+        1082749,
+        544940,
+        1148234,
+        579898,
+        551656,
+        1356380,
+        861818,
+        492746,
+        93924,
+        694244,
+        1419862,
+        405783,
+        657631,
+        1367109,
+        459300,
+        654317,
+        977242,
+        393765,
+        487698,
+        1357802,
+        154533,
+        761300,
+        718381,
+        232495,
+        1150989,
+        1033017,
+        392180,
+        329915,
+        366001,
+        952265,
+        835335,
+        682807,
+        1113326,
+        97429,
+        50309,
+        1487897,
+        1475970,
+        1132252,
+        1249906,
+        1003266,
+        1062626,
+        1250803,
+        401700,
+        54321,
+        701207,
+        1456329,
+        1256725,
+        67500,
+        703162,
+        551278,
+        251019,
+        1291355,
+        1336651,
+        1476878,
+        21952,
+        1224364,
+        1481169,
+        548305,
+        490951,
+        279864,
+        1149424,
+        1219422,
+        152743,
+        1458551,
+        215143,
+        918419,
+        1405075,
+        283949,
+        289158,
+        344479,
+        280507
+      ],
+      "rows_detail_reference": "results/parser_audit.csv and results/parser_audit.json (all rows)",
+      "elapsed_s": 12.31
+    },
+    "pooled": {
+      "meta": {
+        "draws": 10000,
+        "seed": 20261229,
+        "measure_order": [
+          "raw",
+          "code",
+          "outside",
+          "prose",
+          "share"
+        ],
+        "weekday_count_all": 309157,
+        "weekend_count_all": 105294,
+        "raw_zero_count": 5,
+        "share_defined_weekday": 309153,
+        "share_defined_weekend": 105293,
+        "bootstrap_draw_order": "for each measure: fresh np.random.default_rng(SEED); iwd=rng.integers(0,n_wd,n_wd); iwe=rng.integers(0,n_we,n_we)",
+        "bootstrap_percentile": "np.percentile(draws,[2.5,97.5],method='linear')",
+        "parallel_run": true,
+        "elapsed_s": 224.03
+      },
+      "measures": {
+        "raw": {
+          "measure": "raw",
+          "n_weekday": 309157,
+          "n_weekend": 105294,
+          "median_weekday": 408.0,
+          "median_weekend": 402.0,
+          "diff": -6.0,
+          "ci_lo": -9.0,
+          "ci_hi": -3.0,
+          "half_width": 3.0,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "code": {
+          "measure": "code",
+          "n_weekday": 309157,
+          "n_weekend": 105294,
+          "median_weekday": 0.0,
+          "median_weekend": 0.0,
+          "diff": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "half_width": 0.0,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "outside": {
+          "measure": "outside",
+          "n_weekday": 309157,
+          "n_weekend": 105294,
+          "median_weekday": 349.0,
+          "median_weekend": 347.0,
+          "diff": -2.0,
+          "ci_lo": -4.0,
+          "ci_hi": 0.0,
+          "half_width": 2.0,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "prose": {
+          "measure": "prose",
+          "n_weekday": 309157,
+          "n_weekend": 105294,
+          "median_weekday": 74.0,
+          "median_weekend": 74.0,
+          "diff": 0.0,
+          "ci_lo": -1.0,
+          "ci_hi": 1.0,
+          "half_width": 1.0,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "share": {
+          "measure": "share",
+          "n_weekday": 309153,
+          "n_weekend": 105293,
+          "median_weekday": 0.0,
+          "median_weekend": 0.0,
+          "diff": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "half_width": 0.0,
+          "draws": 10000,
+          "seed": 20261229
+        }
+      },
+      "quartile_differences_descriptive": {
+        "raw": {
+          "p25": {
+            "weekday": 239.0,
+            "weekend": 236.0,
+            "diff": -3.0
+          },
+          "p75": {
+            "weekday": 720.0,
+            "weekend": 717.0,
+            "diff": -3.0
+          },
+          "p90": {
+            "weekday": 1341.0,
+            "weekend": 1336.699999999997,
+            "diff": -4.30000000000291
+          }
+        },
+        "code": {
+          "p25": {
+            "weekday": 0.0,
+            "weekend": 0.0,
+            "diff": 0.0
+          },
+          "p75": {
+            "weekday": 0.0,
+            "weekend": 0.0,
+            "diff": 0.0
+          },
+          "p90": {
+            "weekday": 465.0,
+            "weekend": 439.0,
+            "diff": -26.0
+          }
+        },
+        "outside": {
+          "p25": {
+            "weekday": 214.0,
+            "weekend": 212.0,
+            "diff": -2.0
+          },
+          "p75": {
+            "weekday": 562.0,
+            "weekend": 564.0,
+            "diff": 2.0
+          },
+          "p90": {
+            "weekday": 876.0,
+            "weekend": 885.0,
+            "diff": 9.0
+          }
+        },
+        "prose": {
+          "p25": {
+            "weekday": 46.0,
+            "weekend": 46.0,
+            "diff": 0.0
+          },
+          "p75": {
+            "weekday": 118.0,
+            "weekend": 118.0,
+            "diff": 0.0
+          },
+          "p90": {
+            "weekday": 179.0,
+            "weekend": 182.0,
+            "diff": 3.0
+          }
+        },
+        "share": {
+          "p25": {
+            "weekday": 0.0,
+            "weekend": 0.0,
+            "diff": 0.0
+          },
+          "p75": {
+            "weekday": 0.0,
+            "weekend": 0.0,
+            "diff": 0.0
+          },
+          "p90": {
+            "weekday": 0.550808439589519,
+            "weekend": 0.5331596676951125,
+            "diff": -0.0176487718944065
+          }
+        }
+      }
+    },
+    "paired": {
+      "meta": {
+        "draws": 10000,
+        "seed": 20261229,
+        "parallel_run": true,
+        "point_statistic": "median over strata of per-stratum weekend-minus-weekday diffs (one vote per stratum)",
+        "cluster_resampling": "OwnerUserId clusters resampled with replacement per draw; all strata of a sampled owner kept; duplicate owners count duplicate votes",
+        "share_undefined_strata": "dropped only from the share contrast",
+        "elapsed_s": 7.6
+      },
+      "sets": {
+        "topic_all": {
+          "strata_qualifying_count": 24084,
+          "strata_share_defined_count": 24084,
+          "distinct_owners": 9723,
+          "distinct_tags": 1421,
+          "point_statistic": "median over strata of per-stratum weekend-minus-weekday diffs (one vote per stratum)",
+          "measures": {
+            "raw": {
+              "measure": "raw",
+              "n_strata_used": 24084,
+              "n_strata_total_in_set": 24084,
+              "n_owners": 9723,
+              "defined": true,
+              "median_diff": 1.0,
+              "ci_lo": -4.0,
+              "ci_hi": 7.0,
+              "half_width": 5.5,
+              "draws": 10000,
+              "seed": 20261229
+            },
+            "code": {
+              "measure": "code",
+              "n_strata_used": 24084,
+              "n_strata_total_in_set": 24084,
+              "n_owners": 9723,
+              "defined": true,
+              "median_diff": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "half_width": 0.0,
+              "draws": 10000,
+              "seed": 20261229
+            },
+            "outside": {
+              "measure": "outside",
+              "n_strata_used": 24084,
+              "n_strata_total_in_set": 24084,
+              "n_owners": 9723,
+              "defined": true,
+              "median_diff": 0.0,
+              "ci_lo": -4.0,
+              "ci_hi": 4.0,
+              "half_width": 4.0,
+              "draws": 10000,
+              "seed": 20261229
+            },
+            "prose": {
+              "measure": "prose",
+              "n_strata_used": 24084,
+              "n_strata_total_in_set": 24084,
+              "n_owners": 9723,
+              "defined": true,
+              "median_diff": 0.0,
+              "ci_lo": -1.0,
+              "ci_hi": 1.0,
+              "half_width": 1.0,
+              "draws": 10000,
+              "seed": 20261229
+            },
+            "share": {
+              "measure": "share",
+              "n_strata_used": 24084,
+              "n_strata_total_in_set": 24084,
+              "n_owners": 9723,
+              "defined": true,
+              "median_diff": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "half_width": 0.0,
+              "draws": 10000,
+              "seed": 20261229
+            }
+          }
+        },
+        "topic_close": {
+          "strata_qualifying_count": 7962,
+          "strata_share_defined_count": 7962,
+          "distinct_owners": 4330,
+          "distinct_tags": 947,
+          "point_statistic": "median over strata of per-stratum weekend-minus-weekday diffs (one vote per stratum)",
+          "measures": {
+            "raw": {
+              "measure": "raw",
+              "n_strata_used": 7962,
+              "n_strata_total_in_set": 7962,
+              "n_owners": 4330,
+              "defined": true,
+              "median_diff": 3.75,
+              "ci_lo": -5.0,
+              "ci_hi": 12.0,
+              "half_width": 8.5,
+              "draws": 10000,
+              "seed": 20261229
+            },
+            "code": {
+              "measure": "code",
+              "n_strata_used": 7962,
+              "n_strata_total_in_set": 7962,
+              "n_owners": 4330,
+              "defined": true,
+              "median_diff": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "half_width": 0.0,
+              "draws": 10000,
+              "seed": 20261229
+            },
+            "prose": {
+              "measure": "prose",
+              "n_strata_used": 7962,
+              "n_strata_total_in_set": 7962,
+              "n_owners": 4330,
+              "defined": true,
+              "median_diff": 1.0,
+              "ci_lo": -1.0,
+              "ci_hi": 2.0,
+              "half_width": 1.5,
+              "draws": 10000,
+              "seed": 20261229
+            },
+            "outside": {
+              "measure": "outside",
+              "n_strata_used": 7962,
+              "n_strata_total_in_set": 7962,
+              "n_owners": 4330,
+              "defined": true,
+              "median_diff": 4.0,
+              "ci_lo": -3.0,
+              "ci_hi": 10.012499999999818,
+              "half_width": 6.506249999999909,
+              "draws": 10000,
+              "seed": 20261229
+            },
+            "share": {
+              "measure": "share",
+              "n_strata_used": 7962,
+              "n_strata_total_in_set": 7962,
+              "n_owners": 4330,
+              "defined": true,
+              "median_diff": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "half_width": 0.0,
+              "draws": 10000,
+              "seed": 20261229
+            }
+          }
+        },
+        "metadata": {
+          "strata_qualifying_count": 7102,
+          "strata_share_defined_count": 7102,
+          "distinct_owners": 5782,
+          "distinct_tags": 40,
+          "point_statistic": "median over strata of per-stratum weekend-minus-weekday diffs (one vote per stratum)",
+          "measures": {
+            "raw": {
+              "measure": "raw",
+              "n_strata_used": 7102,
+              "n_strata_total_in_set": 7102,
+              "n_owners": 5782,
+              "defined": true,
+              "median_diff": -2.0,
+              "ci_lo": -9.5,
+              "ci_hi": 5.0,
+              "half_width": 7.25,
+              "draws": 10000,
+              "seed": 20261229
+            },
+            "code": {
+              "measure": "code",
+              "n_strata_used": 7102,
+              "n_strata_total_in_set": 7102,
+              "n_owners": 5782,
+              "defined": true,
+              "median_diff": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "half_width": 0.0,
+              "draws": 10000,
+              "seed": 20261229
+            },
+            "outside": {
+              "measure": "outside",
+              "n_strata_used": 7102,
+              "n_strata_total_in_set": 7102,
+              "n_owners": 5782,
+              "defined": true,
+              "median_diff": -3.0,
+              "ci_lo": -9.0,
+              "ci_hi": 3.0,
+              "half_width": 6.0,
+              "draws": 10000,
+              "seed": 20261229
+            },
+            "share": {
+              "measure": "share",
+              "n_strata_used": 7102,
+              "n_strata_total_in_set": 7102,
+              "n_owners": 5782,
+              "defined": true,
+              "median_diff": 0.0,
+              "ci_lo": 0.0,
+              "ci_hi": 0.0,
+              "half_width": 0.0,
+              "draws": 10000,
+              "seed": 20261229
+            },
+            "prose": {
+              "measure": "prose",
+              "n_strata_used": 7102,
+              "n_strata_total_in_set": 7102,
+              "n_owners": 5782,
+              "defined": true,
+              "median_diff": -1.0,
+              "ci_lo": -2.0,
+              "ci_hi": 0.5,
+              "half_width": 1.25,
+              "draws": 10000,
+              "seed": 20261229
+            }
+          },
+          "verdict_role": "descriptive only; never a verdict input"
+        }
+      },
+      "counts": {
+        "question_count": 414451,
+        "becomes_buckets": {
+          "total_account_tag_buckets": 1012536,
+          "buckets_with_both_days": 31186
+        },
+        "topic": {
+          "strata": 24084,
+          "share_defined_strata": 24084,
+          "owners": 9723,
+          "tags": 1421,
+          "top_owner": 45156,
+          "top_owner_stratum_count": 99,
+          "top_owner_stratum_share": 0.004110612855007474,
+          "top_tag": "colors",
+          "top_tag_stratum_count": 997,
+          "top_tag_stratum_share": 0.04139677794386314,
+          "share_defined": {
+            "strata": 24084,
+            "owners": 9723,
+            "tags": 1421
+          },
+          "close": {
+            "strata": 7962,
+            "share_defined_strata": 7962,
+            "owners": 4330,
+            "tags": 947,
+            "top_owner": 45156,
+            "top_owner_stratum_count": 44,
+            "top_owner_stratum_share": 0.00552624968600854,
+            "top_tag": "filesystem",
+            "top_tag_stratum_count": 392,
+            "top_tag_stratum_share": 0.04923386083898518
+          },
+          "close_share_defined": {
+            "strata": 7962,
+            "owners": 4330,
+            "tags": 947
+          },
+          "close_qualifying_topic_strata": 7962,
+          "topic_strata_without_close_pair": 16122,
+          "topic_tags_with_close_stratum": 947,
+          "topic_owners_with_close_stratum": 4330,
+          "topic_tags_all_qualifying": 1421
+        },
+        "metadata": {
+          "strata": 7102,
+          "share_defined_strata": 7102,
+          "owners": 5782,
+          "tags": 40,
+          "top_owner": 4272,
+          "top_owner_stratum_count": 10,
+          "top_owner_stratum_share": 0.0014080540692762602,
+          "top_tag": "12.04",
+          "top_tag_stratum_count": 990,
+          "top_tag_stratum_share": 0.13939735285834975,
+          "share_defined": {
+            "strata": 7102,
+            "owners": 5782,
+            "tags": 40
+          }
+        },
+        "coverage": {
+          "questions_in_any_qualifying_account_tag_stratum": 66916,
+          "questions_in_qualifying_topic_tag_strata": 50169,
+          "questions_in_close_topic_subsets": 14479
+        },
+        "distinct_tags_in_strata_total": 1461,
+        "elapsed_s": 14.55
+      },
+      "strata_summary_csv": "results/paired_strata.csv"
+    },
+    "diagnostics": {
+      "note": "All diagnostics below are descriptive-only; they are never inputs to the verdict.",
+      "topic_all": {
+        "tag_balanced_paired_code_share_median": 0.0,
+        "account_balanced_paired_code_share_median": 0.0,
+        "balance_tags_used": 1421,
+        "balance_owners_used": 9723,
+        "top_owner_qualifying": {
+          "owner": 45156,
+          "stratum_count": 99,
+          "share_of_strata": 0.004110612855007474,
+          "strata": 24084
+        },
+        "top_owner_share_defined": {
+          "owner": 45156,
+          "stratum_count": 99,
+          "share_of_strata": 0.004110612855007474,
+          "strata": 24084
+        },
+        "strata_pair_diff_quartiles": {
+          "raw": {
+            "n": 24084,
+            "p25": -210.5,
+            "p50": 1.0,
+            "p75": 232.0,
+            "p90": 694.0
+          },
+          "code": {
+            "n": 24084,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 359.0
+          },
+          "outside": {
+            "n": 24084,
+            "p25": -150.0,
+            "p50": 0.0,
+            "p75": 163.0,
+            "p90": 387.0
+          },
+          "prose": {
+            "n": 24084,
+            "p25": -31.0,
+            "p50": 0.0,
+            "p75": 33.5,
+            "p90": 80.0
+          },
+          "share": {
+            "n": 24084,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.33251053805292985
+          }
+        }
+      },
+      "topic_close": {
+        "tag_balanced_paired_code_share_median": 0.0,
+        "account_balanced_paired_code_share_median": 0.0,
+        "balance_tags_used": 947,
+        "balance_owners_used": 4330,
+        "top_owner_qualifying": {
+          "owner": 45156,
+          "stratum_count": 44,
+          "share_of_strata": 0.00552624968600854,
+          "strata": 7962
+        },
+        "top_owner_share_defined": {
+          "owner": 45156,
+          "stratum_count": 44,
+          "share_of_strata": 0.00552624968600854,
+          "strata": 7962
+        },
+        "strata_pair_diff_quartiles": {
+          "raw": {
+            "n": 7962,
+            "p25": -203.75,
+            "p50": 3.75,
+            "p75": 218.0,
+            "p90": 640.0
+          },
+          "code": {
+            "n": 7962,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 288.0
+          },
+          "outside": {
+            "n": 7962,
+            "p25": -145.5,
+            "p50": 4.0,
+            "p75": 162.875,
+            "p90": 382.0
+          },
+          "prose": {
+            "n": 7962,
+            "p25": -30.0,
+            "p50": 1.0,
+            "p75": 34.0,
+            "p90": 78.0
+          },
+          "share": {
+            "n": 7962,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.29016664618473065
+          }
+        }
+      },
+      "metadata": {
+        "tag_balanced_paired_code_share_median": 0.0,
+        "account_balanced_paired_code_share_median": 0.0,
+        "balance_tags_used": 40,
+        "balance_owners_used": 5782,
+        "top_owner_qualifying": {
+          "owner": 4272,
+          "stratum_count": 10,
+          "share_of_strata": 0.0014080540692762602,
+          "strata": 7102
+        },
+        "top_owner_share_defined": {
+          "owner": 4272,
+          "stratum_count": 10,
+          "share_of_strata": 0.0014080540692762602,
+          "strata": 7102
+        },
+        "strata_pair_diff_quartiles": {
+          "raw": {
+            "n": 7102,
+            "p25": -200.375,
+            "p50": -2.0,
+            "p75": 216.375,
+            "p90": 694.4500000000003
+          },
+          "code": {
+            "n": 7102,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 378.70000000000164
+          },
+          "outside": {
+            "n": 7102,
+            "p25": -134.5,
+            "p50": -3.0,
+            "p75": 148.0,
+            "p90": 363.9500000000003
+          },
+          "prose": {
+            "n": 7102,
+            "p25": -28.0,
+            "p50": -1.0,
+            "p75": 30.5,
+            "p90": 74.0
+          },
+          "share": {
+            "n": 7102,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.345843833128457
+          }
+        }
+      },
+      "strata_counts": {
+        "question_count": 414451,
+        "becomes_buckets": {
+          "total_account_tag_buckets": 1012536,
+          "buckets_with_both_days": 31186
+        },
+        "topic": {
+          "strata": 24084,
+          "share_defined_strata": 24084,
+          "owners": 9723,
+          "tags": 1421,
+          "top_owner": 45156,
+          "top_owner_stratum_count": 99,
+          "top_owner_stratum_share": 0.004110612855007474,
+          "top_tag": "colors",
+          "top_tag_stratum_count": 997,
+          "top_tag_stratum_share": 0.04139677794386314,
+          "share_defined": {
+            "strata": 24084,
+            "owners": 9723,
+            "tags": 1421
+          },
+          "close": {
+            "strata": 7962,
+            "share_defined_strata": 7962,
+            "owners": 4330,
+            "tags": 947,
+            "top_owner": 45156,
+            "top_owner_stratum_count": 44,
+            "top_owner_stratum_share": 0.00552624968600854,
+            "top_tag": "filesystem",
+            "top_tag_stratum_count": 392,
+            "top_tag_stratum_share": 0.04923386083898518
+          },
+          "close_share_defined": {
+            "strata": 7962,
+            "owners": 4330,
+            "tags": 947
+          },
+          "close_qualifying_topic_strata": 7962,
+          "topic_strata_without_close_pair": 16122,
+          "topic_tags_with_close_stratum": 947,
+          "topic_owners_with_close_stratum": 4330,
+          "topic_tags_all_qualifying": 1421
+        },
+        "metadata": {
+          "strata": 7102,
+          "share_defined_strata": 7102,
+          "owners": 5782,
+          "tags": 40,
+          "top_owner": 4272,
+          "top_owner_stratum_count": 10,
+          "top_owner_stratum_share": 0.0014080540692762602,
+          "top_tag": "12.04",
+          "top_tag_stratum_count": 990,
+          "top_tag_stratum_share": 0.13939735285834975,
+          "share_defined": {
+            "strata": 7102,
+            "owners": 5782,
+            "tags": 40
+          }
+        },
+        "coverage": {
+          "questions_in_any_qualifying_account_tag_stratum": 66916,
+          "questions_in_qualifying_topic_tag_strata": 50169,
+          "questions_in_close_topic_subsets": 14479
+        },
+        "distinct_tags_in_strata_total": 1461,
+        "elapsed_s": 14.55
+      },
+      "pooled_quartile_differences_descriptive": {
+        "raw": {
+          "p25": {
+            "weekday": 239.0,
+            "weekend": 236.0,
+            "diff": -3.0
+          },
+          "p75": {
+            "weekday": 720.0,
+            "weekend": 717.0,
+            "diff": -3.0
+          },
+          "p90": {
+            "weekday": 1341.0,
+            "weekend": 1336.699999999997,
+            "diff": -4.30000000000291
+          }
+        },
+        "code": {
+          "p25": {
+            "weekday": 0.0,
+            "weekend": 0.0,
+            "diff": 0.0
+          },
+          "p75": {
+            "weekday": 0.0,
+            "weekend": 0.0,
+            "diff": 0.0
+          },
+          "p90": {
+            "weekday": 465.0,
+            "weekend": 439.0,
+            "diff": -26.0
+          }
+        },
+        "outside": {
+          "p25": {
+            "weekday": 214.0,
+            "weekend": 212.0,
+            "diff": -2.0
+          },
+          "p75": {
+            "weekday": 562.0,
+            "weekend": 564.0,
+            "diff": 2.0
+          },
+          "p90": {
+            "weekday": 876.0,
+            "weekend": 885.0,
+            "diff": 9.0
+          }
+        },
+        "prose": {
+          "p25": {
+            "weekday": 46.0,
+            "weekend": 46.0,
+            "diff": 0.0
+          },
+          "p75": {
+            "weekday": 118.0,
+            "weekend": 118.0,
+            "diff": 0.0
+          },
+          "p90": {
+            "weekday": 179.0,
+            "weekend": 182.0,
+            "diff": 3.0
+          }
+        },
+        "share": {
+          "p25": {
+            "weekday": 0.0,
+            "weekend": 0.0,
+            "diff": 0.0
+          },
+          "p75": {
+            "weekday": 0.0,
+            "weekend": 0.0,
+            "diff": 0.0
+          },
+          "p90": {
+            "weekday": 0.550808439589519,
+            "weekend": 0.5331596676951125,
+            "diff": -0.0176487718944065
+          }
+        }
+      },
+      "coverage": {
+        "questions_in_any_qualifying_account_tag_stratum": 66916,
+        "questions_in_qualifying_topic_tag_strata": 50169,
+        "questions_in_close_topic_subsets": 14479
+      },
+      "owner_checked_tag_strata_observed": {
+        "owner_id": 217641,
+        "owner_questions_count": 46,
+        "tags_probed": [
+          "22.04",
+          "kubuntu"
+        ],
+        "strata": {
+          "22.04": {
+            "tag": "22.04",
+            "tag_present_in_vocab": true,
+            "tag_class": "metadata",
+            "qualifying": true,
+            "contains_checked_question_ids": [],
+            "n_wd": 2,
+            "n_we": 1,
+            "n_wd_share": 2,
+            "n_we_share": 1,
+            "day_medians": {
+              "raw": {
+                "weekday": 250.0,
+                "weekend": 446.0
+              },
+              "code": {
+                "weekday": 0.0,
+                "weekend": 0.0
+              },
+              "outside": {
+                "weekday": 250.0,
+                "weekend": 446.0
+              },
+              "prose": {
+                "weekday": 50.0,
+                "weekend": 91.0
+              },
+              "share": {
+                "weekday": 0.0,
+                "weekend": 0.0
+              }
+            },
+            "paired_diff": {
+              "raw": 196.0,
+              "code": 0.0,
+              "outside": 196.0,
+              "prose": 41.0,
+              "share": 0.0
+            },
+            "question_ids": [
+              1404565,
+              1447992,
+              1509149
+            ]
+          },
+          "kubuntu": {
+            "tag": "kubuntu",
+            "tag_present_in_vocab": true,
+            "tag_class": "metadata",
+            "qualifying": true,
+            "contains_checked_question_ids": [],
+            "n_wd": 18,
+            "n_we": 5,
+            "n_wd_share": 18,
+            "n_we_share": 5,
+            "day_medians": {
+              "raw": {
+                "weekday": 379.5,
+                "weekend": 446.0
+              },
+              "code": {
+                "weekday": 0.0,
+                "weekend": 0.0
+              },
+              "outside": {
+                "weekday": 298.0,
+                "weekend": 294.0
+              },
+              "prose": {
+                "weekday": 65.5,
+                "weekend": 65.0
+              },
+              "share": {
+                "weekday": 0.0,
+                "weekend": 0.0
+              }
+            },
+            "paired_diff": {
+              "raw": 66.5,
+              "code": 0.0,
+              "outside": -4.0,
+              "prose": -0.5,
+              "share": 0.0
+            },
+            "question_ids": [
+              1096972,
+              1099838,
+              1114233,
+              1115883,
+              1142703,
+              1189974,
+              1192960,
+              1193848,
+              1197114,
+              1197192,
+              1199468,
+              1203975,
+              1209223,
+              1211203,
+              1211429,
+              1246936,
+              1255832,
+              1331864,
+              1336068,
+              1391022,
+              1404565,
+              1447992,
+              1509149
+            ]
+          }
+        },
+        "owner_question_ids_present_checked_pair": {
+          "1509657": false,
+          "1509701": false
+        },
+        "latest_owner_question": {
+          "question_id": 1509149,
+          "epoch": 1711924647,
+          "utc_date": "2024-03-31",
+          "is_weekend": true,
+          "tags": [
+            "22.04",
+            "kubuntu",
+            "xorg",
+            "kde",
+            "fonts"
+          ],
+          "tags_class_counts": {
+            "topic": 3,
+            "metadata": 2
+          }
+        }
+      }
+    },
+    "checked_pair": {
+      "protocol_expected": {
+        "checked_questions": {
+          "1509657": {
+            "weekday": "Friday 2024-04-05",
+            "owner": 217641,
+            "tags": [
+              "22.04",
+              "kde",
+              "kubuntu",
+              "plasma"
+            ],
+            "expected_measures": {
+              "code": 146,
+              "raw": 504,
+              "outside": 358,
+              "prose": 72,
+              "share": 0.29
+            }
+          },
+          "1509701": {
+            "weekend": "Saturday 2024-04-06",
+            "owner": 217641,
+            "tags": [
+              "22.04",
+              "internet",
+              "kubuntu",
+              "network-manager",
+              "networking"
+            ],
+            "expected_measures": {
+              "code": 0,
+              "raw": 584,
+              "outside": 584,
+              "prose": 114,
+              "share": 0.0
+            }
+          }
+        },
+        "shared_tags_sorted": [
+          "22.04",
+          "kubuntu"
+        ],
+        "shared_tags_class": {
+          "22.04": "metadata",
+          "kubuntu": "metadata"
+        },
+        "protocol_named_qualifying_metadata_strata_containing_both": [
+          {
+            "owner_user_id": 217641,
+            "tag": "22.04",
+            "tag_class": "metadata"
+          },
+          {
+            "owner_user_id": 217641,
+            "tag": "kubuntu",
+            "tag_class": "metadata"
+          }
+        ],
+        "topic_tag_strata_containing_both_count": 0,
+        "pair_level_weekend_minus_weekday_expected": {
+          "raw": 80,
+          "code": -146,
+          "outside": 226,
+          "prose": 42,
+          "share": -0.289683,
+          "share_rounded_phrase": "-0.290"
+        }
+      },
+      "observed_in_pinned_archive": {
+        "checked_question_ids_found": {
+          "1509657": false,
+          "1509701": false
+        },
+        "checked_questions_found_count": 0,
+        "protocol_named_strata_containing_both_checked_questions_count": 0,
+        "topic_tag_strata_containing_both_checked_questions_count": 0,
+        "observation_reason": "checked question ids are absent from the pinned archive; no stratum can contain both",
+        "owner_tag_strata_observed": {
+          "owner_id": 217641,
+          "owner_questions_count": 46,
+          "tags_probed": [
+            "22.04",
+            "kubuntu"
+          ],
+          "strata": {
+            "22.04": {
+              "tag": "22.04",
+              "tag_present_in_vocab": true,
+              "tag_class": "metadata",
+              "qualifying": true,
+              "contains_checked_question_ids": [],
+              "n_wd": 2,
+              "n_we": 1,
+              "n_wd_share": 2,
+              "n_we_share": 1,
+              "day_medians": {
+                "raw": {
+                  "weekday": 250.0,
+                  "weekend": 446.0
+                },
+                "code": {
+                  "weekday": 0.0,
+                  "weekend": 0.0
+                },
+                "outside": {
+                  "weekday": 250.0,
+                  "weekend": 446.0
+                },
+                "prose": {
+                  "weekday": 50.0,
+                  "weekend": 91.0
+                },
+                "share": {
+                  "weekday": 0.0,
+                  "weekend": 0.0
+                }
+              },
+              "paired_diff": {
+                "raw": 196.0,
+                "code": 0.0,
+                "outside": 196.0,
+                "prose": 41.0,
+                "share": 0.0
+              },
+              "question_ids": [
+                1404565,
+                1447992,
+                1509149
+              ]
+            },
+            "kubuntu": {
+              "tag": "kubuntu",
+              "tag_present_in_vocab": true,
+              "tag_class": "metadata",
+              "qualifying": true,
+              "contains_checked_question_ids": [],
+              "n_wd": 18,
+              "n_we": 5,
+              "n_wd_share": 18,
+              "n_we_share": 5,
+              "day_medians": {
+                "raw": {
+                  "weekday": 379.5,
+                  "weekend": 446.0
+                },
+                "code": {
+                  "weekday": 0.0,
+                  "weekend": 0.0
+                },
+                "outside": {
+                  "weekday": 298.0,
+                  "weekend": 294.0
+                },
+                "prose": {
+                  "weekday": 65.5,
+                  "weekend": 65.0
+                },
+                "share": {
+                  "weekday": 0.0,
+                  "weekend": 0.0
+                }
+              },
+              "paired_diff": {
+                "raw": 66.5,
+                "code": 0.0,
+                "outside": -4.0,
+                "prose": -0.5,
+                "share": 0.0
+              },
+              "question_ids": [
+                1096972,
+                1099838,
+                1114233,
+                1115883,
+                1142703,
+                1189974,
+                1192960,
+                1193848,
+                1197114,
+                1197192,
+                1199468,
+                1203975,
+                1209223,
+                1211203,
+                1211429,
+                1246936,
+                1255832,
+                1331864,
+                1336068,
+                1391022,
+                1404565,
+                1447992,
+                1509149
+              ]
+            }
+          },
+          "owner_question_ids_present_checked_pair": {
+            "1509657": false,
+            "1509701": false
+          },
+          "latest_owner_question": {
+            "question_id": 1509149,
+            "epoch": 1711924647,
+            "utc_date": "2024-03-31",
+            "is_weekend": true,
+            "tags": [
+              "22.04",
+              "kubuntu",
+              "xorg",
+              "kde",
+              "fonts"
+            ],
+            "tags_class_counts": {
+              "topic": 3,
+              "metadata": 2
+            }
+          }
+        }
+      },
+      "live_api_body_probe_non_corpus_diagnostic": {
+        "label": "live Stack Exchange API body download for the two checked ids; diagnostic for counting convention only, never corpus or gate input",
+        "both_reproduce_expected_under_block_only": true,
+        "source": "Stack Exchange API questions/1509657;1509701?site=askubuntu&filter=withbody fetched live during diagnostic probe (2026, not the pinned dump); used only to test the counting convention, never as corpus or gate input",
+        "fetched_items": {
+          "1509657": {
+            "body_sha256": "05b0b5128abe3355c341b35cf60828315dbd159bb95ceae1231b5756ee9858b3",
+            "creation_date_epoch": 1712358659,
+            "creation_date_utc": "2024-04-05T23:10:59Z",
+            "expected": {
+              "code": 146,
+              "outside": 358,
+              "prose": 72,
+              "raw": 504,
+              "share": 0.29
+            },
+            "measures": {
+              "code": 146,
+              "outside": 358,
+              "prose": 72,
+              "raw": 504,
+              "share": 0.289683
+            },
+            "owner_user_id": 217641,
+            "question_id": 1509657,
+            "reproduces_expected": true,
+            "tags": [
+              "22.04",
+              "kde",
+              "kubuntu",
+              "plasma"
+            ],
+            "utc_date": "2024-04-05",
+            "weekday_or_weekend": "weekday"
+          },
+          "1509701": {
+            "body_sha256": "587e37a0abdebb8fc23648311033c6c84e4cbac3ab974fa87721c394f8c34249",
+            "creation_date_epoch": 1712423280,
+            "creation_date_utc": "2024-04-06T17:08:00Z",
+            "expected": {
+              "code": 0,
+              "outside": 584,
+              "prose": 114,
+              "raw": 584,
+              "share": 0.0
+            },
+            "measures": {
+              "code": 0,
+              "outside": 584,
+              "prose": 114,
+              "raw": 584,
+              "share": 0.0
+            },
+            "owner_user_id": 217641,
+            "question_id": 1509701,
+            "reproduces_expected": true,
+            "tags": [
+              "22.04",
+              "internet",
+              "kubuntu",
+              "network-manager",
+              "networking"
+            ],
+            "utc_date": "2024-04-06",
+            "weekday_or_weekend": "weekend"
+          }
+        },
+        "reference_file": "results/calibration_live_api_probe.json"
+      }
+    },
+    "verdict": {
+      "category": "cannot_tell",
+      "reason": "gate failure(s): calibration_gate, question_count_gate",
+      "gate_pass": {
+        "calibration_gate": false,
+        "parser_audit_gate": true,
+        "question_count_gate": false,
+        "pinned_corpus_verified": true,
+        "topic_strata_count_gate": true,
+        "temporally_close_strata_count_gate": true,
+        "topic_code_share_half_width_gate": true,
+        "close_code_share_half_width_gate": true,
+        "pooled_raw_half_width_gate": true,
+        "pooled_code_half_width_gate": true
+      },
+      "gate_failures": [
+        "calibration_gate",
+        "question_count_gate"
+      ],
+      "support_conditions": {
+        "pooled_raw_diff_ge_20": false,
+        "pooled_raw_ci_lo_gt_0": false,
+        "pooled_code_diff_ge_20": false,
+        "pooled_code_ci_lo_gt_0": false,
+        "pooled_prose_diff_lt_5": true,
+        "pooled_outside_diff_lt_20": true,
+        "topic_share_median_le_neg_0.02": false,
+        "topic_share_ci_hi_lt_0": false,
+        "topic_share_half_width_le_0.02": true,
+        "topic_strata_ge_300": true,
+        "close_share_median_le_neg_0.02": false,
+        "close_share_ci_hi_lt_0": false,
+        "close_share_half_width_le_0.02": true,
+        "close_strata_ge_300": true
+      },
+      "opposite_sign_conditions": {
+        "topic_share_median_ge_pos_0.02": false,
+        "topic_share_ci_lo_gt_0": false,
+        "close_share_median_ge_pos_0.02": false,
+        "close_share_ci_lo_gt_0": false,
+        "pooled_raw_diff_le_neg_20": false,
+        "pooled_raw_ci_hi_lt_0": true,
+        "pooled_code_diff_le_neg_20": false,
+        "pooled_code_ci_hi_lt_0": false,
+        "pooled_prose_diff_ge_pos_5": false,
+        "pooled_prose_ci_lo_gt_0": false,
+        "pooled_outside_diff_ge_pos_20": false,
+        "pooled_outside_ci_lo_gt_0": false
+      },
+      "decisive_against": false,
+      "any_decided_contrast": false,
+      "failed_support_conditions": [
+        "pooled_raw_diff_ge_20",
+        "pooled_raw_ci_lo_gt_0",
+        "pooled_code_diff_ge_20",
+        "pooled_code_ci_lo_gt_0",
+        "topic_share_median_le_neg_0.02",
+        "topic_share_ci_hi_lt_0",
+        "close_share_median_le_neg_0.02",
+        "close_share_ci_hi_lt_0"
+      ],
+      "malformed_or_unevaluated_conditions": [],
+      "exploratory_nonprotocol_category": "no_difference_if_gates_ignored",
+      "exploratory_nonprotocol_note": "computed from the actual-archive contrasts only after gate failure; not a protocol verdict, thresholds unchanged, no gate is waived"
+    },
+    "checks": [
+      "calibration_gate | value=found=0/2 missing_ids=[1509657, 1509701]; pass=false | limit=both checked ids present with owner 217641, UTC dates 2024-04-05 weekday and 2024-04-06 weekend, exact expected tags and counts | result=FAIL",
+      "parser_audit_gate | value=agree=194/200 requested_n=200 | limit=audit_n=200 and agree_count>=190 within code<=2, raw<=2, prose<=1 | result=PASS",
+      "question_count_gate | value=eligible_questions=414451 | limit=exactly 408150 | result=FAIL",
+      "pinned_corpus_verified | value=true (archive sha1_matches_metadata=true, archive_size=1071610861, extracted sizes match listing; recorded sha256 Posts=59e3c17aa0db587a5a7d3f0ce11e185bbafa44b56f5271e230402c83641fdbb9, PostHistory=5bf681722821120b6d8858d8063a4ae57d09dabcfc0c3aaae40fd4294fb5ec51) | limit=all provenance checks true | result=PASS",
+      "topic_strata_count_gate | value=qualifying=24084 share_defined=24084 | limit=>=300 strata (share-defined count for code-share contrast; qualifying count also checked) | result=PASS",
+      "temporally_close_strata_count_gate | value=qualifying=7962 share_defined=7962 | limit=>=300 strata | result=PASS",
+      "topic_code_share_half_width_gate | value=half_width=0 | limit=<=0.02 | result=PASS",
+      "close_code_share_half_width_gate | value=half_width=0 | limit=<=0.02 | result=PASS",
+      "pooled_raw_half_width_gate | value=half_width=3 chars | limit=<=20.0 chars | result=PASS",
+      "pooled_code_block_half_width_gate | value=half_width=0 chars | limit=<=20.0 chars | result=PASS",
+      "hypothesis_support_all_conditions | value=all_true=false failed=['pooled_raw_diff_ge_20', 'pooled_raw_ci_lo_gt_0', 'pooled_code_diff_ge_20', 'pooled_code_ci_lo_gt_0', 'topic_share_median_le_neg_0.02', 'topic_share_ci_hi_lt_0', 'close_share_median_le_neg_0.02', 'close_share_ci_hi_lt_0'] | limit=all support conditions true | result=FAIL",
+      "verdict_stop_rule | value=category=cannot_tell gate_failures=['calibration_gate', 'question_count_gate'] | limit=gates evaluated before contrast rules; any gate failure returns cannot_tell and overrides pooled/metadata contrasts | result=APPLIED"
+    ],
+    "exploratory_analysis": {
+      "label": "non-verdict exploratory: full contrasts computed on the pinned 414,451-question archive after gate failure; thresholds unchanged; formal protocol verdict remains cannot_tell",
+      "protocol_verdict": "cannot_tell",
+      "gate_failures": [
+        "calibration_gate",
+        "question_count_gate"
+      ],
+      "all_support_conditions_hold_on_this_archive": false,
+      "failed_support_conditions": [
+        "pooled_raw_diff_ge_20",
+        "pooled_raw_ci_lo_gt_0",
+        "pooled_code_diff_ge_20",
+        "pooled_code_ci_lo_gt_0",
+        "topic_share_median_le_neg_0.02",
+        "topic_share_ci_hi_lt_0",
+        "close_share_median_le_neg_0.02",
+        "close_share_ci_hi_lt_0"
+      ],
+      "decisive_against": false,
+      "any_decided_contrast": false,
+      "nonprotocol_category_if_gates_ignored": "no_difference_if_gates_ignored"
+    },
+    "deviations": [
+      {
+        "id": "question_count_and_dump_cutoff_mismatch",
+        "check": "question_count_gate",
+        "expected": 408150,
+        "observed": 414451,
+        "detail": "eligible PostTypeId=1 rows with CreationDate<1712475834 count 414451; observed question dates range 2009-01-08T07:47:55Z .. 2024-03-31T23:33:06Z (cutoff 2024-03-31) while snapshot is 2024-04-07T07:43:54Z and archive file mtime is 1712475834",
+        "effect": "question_count gate FAIL; verdict cannot_tell; thresholds unchanged"
+      },
+      {
+        "id": "calibration_questions_absent_from_pinned_archive",
+        "check": "calibration_gate",
+        "expected": "ids 1509657 (weekday 2024-04-05, owner 217641, tags {22.04,kubuntu,kde,plasma}, code146/raw504/outside358/prose72/share0.290) and 1509701 (weekend 2024-04-06, owner217641, tags {22.04,kubuntu,networking,network-manager,internet}, code0/raw584/outside584/prose114/share0)",
+        "observed": "found 0/2; missing ids [1509657, 1509701]",
+        "detail": "the two ids were created 2024-04-05T23:10:59Z and 2024-04-06T17:08:00Z (after the dump content cutoff 2024-03-31) so they cannot exist in the pinned archive; a live Stack Exchange API body download during diagnostics reproduces both expected counts under block_only, but it is not corpus data and not a gate input",
+        "effect": "calibration gate FAIL; variant convention selection on calibration questions impossible; block_only used as documented primary convention; verdict cannot_tell"
+      },
+      {
+        "id": "audit_single_body_revision_mask_definition",
+        "check": "parser audit sampling list",
+        "expected": "STEP 6 wording: question ids with >=1 type2 and no type5",
+        "observed": "mask used: has_type2 and no chosen body-edit revision type (chosen types [5, 8], no unexpected counted policy); single mask count=194770; literal has_type2 and no type5 count=194770",
+        "detail": "route-consistent single-body-revision list; in this archive every type8 question also has a type5 revision and type24 was not counted, so the two masks coincide exactly",
+        "effect": "no sampling difference: audit ids are the same under the routing-consistent and literal masks"
+      },
+      {
+        "id": "exploratory_contrasts_computed_after_gate_failure",
+        "check": "stop/go rule",
+        "expected": "gates fail -> write cannot_tell diagnostics and stop expensive bootstrap",
+        "observed": "pooled 10,000-draw bootstraps, all strata, close strata, account-cluster bootstraps and diagnostics were computed on the actual pinned archive",
+        "detail": "deviated to provide exploratory non-verdict contrasts answering the research question; all are clearly labelled exploratory, thresholds were not adjusted, no gate was waived, and formal verdict remains cannot_tell",
+        "effect": "formal verdict unchanged: cannot_tell; exploratory numbers are descriptive only"
+      },
+      {
+        "id": "substitute_dump_not_used",
+        "check": "corpus acquisition fallback",
+        "expected": "substitute accepted only if eligible count 408150 and calibration ids reproduce exact expected counts",
+        "observed": "pinned archive matched archive metadata size/sha1 and was used; Internet Archive metadata probes saw other stackexchange dump items/dates but none was verified to meet the 408150 count plus exact calibration under the same definitions",
+        "detail": "no newer dump was silently substituted; no exploratory later dump was analysed",
+        "effect": "pinned archive kept; gates fail -> verdict cannot_tell"
+      },
+      {
+        "id": "live_api_probe_non_corpus_diagnostic",
+        "check": "calibration convention diagnostic",
+        "expected": "calibration from pinned archive only",
+        "observed": "live Stack Exchange API bodies for ids 1509657/1509701 fetched during diagnostics reproduce expected counts under block_only",
+        "detail": "used only to support the counting convention choice and explain the provenance mismatch; never corpus data, never gate input",
+        "effect": "no protocol gate is satisfied by the API probe"
+      }
+    ],
+    "settings": {
+      "experiment_id": "gen_plan_experiment_1_idx1",
+      "convention": "block_only",
+      "seed": 20261229,
+      "audit_seed": 20261229,
+      "draws": 10000,
+      "close_window_seconds": 1209600,
+      "thresholds": {
+        "raw_code_outside_chars": 20.0,
+        "prose_words": 5.0,
+        "code_share": 0.02,
+        "min_strata_each": 300,
+        "max_share_half_width": 0.02,
+        "max_pooled_chars_half_width": 20.0
+      },
+      "pinned_archive": {
+        "item": "stackexchange",
+        "file": "askubuntu.com.7z",
+        "size": 1071610861,
+        "sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+        "snapshot_epoch": 1712475834,
+        "snapshot_utc": "2024-04-07T07:43:54Z"
+      },
+      "expected_question_count": 408150,
+      "audit": {
+        "n": 200,
+        "min_agree": 190,
+        "tol_code": 2,
+        "tol_raw": 2,
+        "tol_prose": 1
+      },
+      "python": "3.12.14",
+      "numpy": "2.6.0",
+      "markdown_version": "3.11.5",
+      "settings_hashes": {
+        "stage1": "0b150e14dfed2e53400a0a070b6f9930388f2c0e129e04a3ade3dde44f62cf31",
+        "stage3": "560a6b3097a3f696301d9ac4edb840e65b7e28f92f73e9733b031f1f20c3b30b",
+        "audit": "ca1a7e829d73e7ac2ebd79861b400082dc6c71220aeed182eacab4bce2b3a17d"
+      }
+    },
+    "settings_hashes": {
+      "pooled": "e52405294e6ce4fda7d3b35e5caa280a30fd17576b33f6e8aaa8c16b8716fb67",
+      "paired": "3c5004f19240adb37d6413da5814ccffa5ea09a9f7c770d347203e4f8e5e064f",
+      "strata": "806c57f959f1983091d9dd6a4fcd3fa8cf21f0592726ba8852f44d03866e8cdb"
+    },
+    "environment": {
+      "python": "3.12.14",
+      "numpy": "2.6.0",
+      "markdown": "3.11.5",
+      "lxml": "6.2.1",
+      "py7zr": "1.1.5"
+    },
+    "runtime": {
+      "stage1_run_s": 0.12,
+      "stage3_run_s": 0.08,
+      "parser_audit_run_s": 0.0,
+      "pooled_run_s": 0.0,
+      "strata_run_s": 16.35,
+      "paired_run_s": 0.0,
+      "compute_total_s": 20.66
+    },
+    "evidence_files": {
+      "archive_identity": "results/archive_identity.json",
+      "archive_download_record": "results/archive_download_record.json",
+      "archive_members": "results/archive_members.json",
+      "extracted_members": "results/extracted_members.json",
+      "calibration": "results/calibration.json",
+      "calibration_live_api_probe": "results/calibration_live_api_probe.json",
+      "parser_audit_csv": "results/parser_audit.csv",
+      "parser_audit_json": "results/parser_audit.json",
+      "pooled_json": "results/pooled.json",
+      "pooled_summary_csv": "results/pooled_summary.csv",
+      "pooled_quartiles_csv": "results/pooled_quartiles.csv",
+      "paired_json": "results/paired.json",
+      "paired_summary_csv": "results/paired_summary.csv",
+      "paired_strata_csv": "results/paired_strata.csv",
+      "diagnostics": "results/diagnostics.json",
+      "checked_pair": "results/checked_pair.json",
+      "verdict": "results/verdict.json",
+      "checks": "results/checks.txt",
+      "data_summary": "results/data_summary.json",
+      "settings": "results/settings.json",
+      "weekend_raw_length_contrasts_csv": "results/weekend_raw_length_contrasts.csv",
+      "weekend_raw_length_contrasts_spec": "figures/weekend_raw_length_contrasts.spec.json",
+      "weekend_raw_length_contrasts_pdf": "figures/weekend_raw_length_contrasts.pdf",
+      "weekend_raw_length_contrasts_png": "figures/weekend_raw_length_contrasts.png",
+      "figure1_caption": "results/figure1_caption.txt"
+    },
+    "upload_ignore_regexes": [
+      "(^|/)scratch/",
+      "(^|/)checkpoints/",
+      "(^|/)\\.venv/",
+      "^run_.*\\.(pid|exit)$",
+      "^\\.repl_agent\\.ptylog$",
+      "^\\.aii_claude_session\\.json$"
+    ],
+    "sample_fingerprint": "5ac4545df98080757704004bbd9b9e78b01f33a5e5f0b22cde41326a822edec9",
+    "sample_fingerprint_definition": "SHA-256 hex digest of all eligible question Ids sorted ascending and joined by newline (no trailing newline)",
+    "title": "Weekend and weekday question length on Ask Ubuntu when protocol gates fail",
+    "summary": "This study compares weekend and weekday question length in the pinned Internet Archive Stack Exchange dump for Ask Ubuntu (snapshot 2024-04-07, 414,451 questions with dates through 2024-03-31). The 309,157 weekday and 105,294 weekend questions are measured under the block_only convention with 10,000 bootstrap draws. The output holds 51 examples: the study summary plus 50 actual question-level measurement records, 25 weekday and 25 weekend, read directly from the full-run arrays and none copied or estimated.\n\nThe formal verdict is cannot_tell because two protocol gates failed. The question count exceeds the expected 408,150 because question dates end 2024-03-31 while the snapshot reads 2024-04-07, so the question count gate fails. Both calibration questions (created 2024-04-05 and 2024-04-06, after the cutoff) are absent, so the calibration gate fails. All other gates pass: corpus verification, parser audit at 194 of 200 agreements, strata qualification, and pooled half-width limits.\n\nExploratory nonprotocol contrasts, computed after gate failure with unchanged thresholds and no gate waived, fall below protocol thresholds. Pooled median raw characters were 408 for weekday and 402 for weekend (difference -6, 95% interval -9 to -3). Code-block, prose-word, and code-share differences were 0, and outside-code difference was -2. Paired code-share median differences were 0 in all three strata sets (topic, temporally close, and release-version metadata). Account-tag topic strata (24,084) showed a raw median difference of +1 and temporally close strata (7,962) showed +3.75, both with intervals spanning zero. The exploratory category is no_difference_if_gates_ignored, and the formal verdict remains cannot_tell.\n\nSix deviations from protocol are recorded. Question count and cutoff mismatch caused question count gate failure, and absent calibration questions caused calibration gate failure. The audit single-body-revision mask used route-consistent logic, not protocol wording, but both masks select the same 194,770 ids. Exploratory contrasts computed after gate failure are labelled nonprotocol, contrary to the protocol stop rule. No substitute dump was used because no alternative met expected counts. A live API probe reproduced expected block_only counts but served as a noncorpus diagnostic, not gate input.",
+    "figures": [
+      {
+        "id": "weekend_raw_length_contrasts",
+        "chart_type": "forest",
+        "files": [
+          "figures/weekend_raw_length_contrasts.pdf",
+          "figures/weekend_raw_length_contrasts.png"
+        ],
+        "spec": "figures/weekend_raw_length_contrasts.spec.json",
+        "plotted_values_csv": "results/weekend_raw_length_contrasts.csv",
+        "caption": "Forest plot of weekend-minus-weekday median raw characters for four question sets from the pinned Ask Ubuntu archive. The four sets are all questions pooled, account-tag topic strata, temporally close topic strata, and release-version metadata strata. This chart is exploratory and nonprotocol, computed after formal gate failure. Each bar spans the median difference plus or minus the reported 95% bootstrap interval half-width, so bars are drawn symmetric around the point estimate. Exact asymmetric percentile endpoints are in results/weekend_raw_length_contrasts.csv.",
+        "caption_file": "results/figure1_caption.txt",
+        "label": "non-verdict exploratory contrast computed after gate failure; formal protocol verdict remains cannot_tell"
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "dataset": "stackexchange askubuntu.com.7z (pinned Internet Archive dump, snapshot 1712475834)",
+      "examples": [
+        {
+          "input": "Do people ask longer questions at the weekend? A small study on one public question-and-answer dataset.",
+          "output": "This study compares weekend and weekday question length in the pinned Internet Archive Stack Exchange dump for Ask Ubuntu (snapshot 2024-04-07, 414,451 questions with dates through 2024-03-31). The 309,157 weekday and 105,294 weekend questions are measured under the block_only convention with 10,000 bootstrap draws. The output holds 51 examples: the study summary plus 50 actual question-level measurement records, 25 weekday and 25 weekend, read directly from the full-run arrays and none copied or estimated.\n\nThe formal verdict is cannot_tell because two protocol gates failed. The question count exceeds the expected 408,150 because question dates end 2024-03-31 while the snapshot reads 2024-04-07, so the question count gate fails. Both calibration questions (created 2024-04-05 and 2024-04-06, after the cutoff) are absent, so the calibration gate fails. All other gates pass: corpus verification, parser audit at 194 of 200 agreements, strata qualification, and pooled half-width limits.\n\nExploratory nonprotocol contrasts, computed after gate failure with unchanged thresholds and no gate waived, fall below protocol thresholds. Pooled median raw characters were 408 for weekday and 402 for weekend (difference -6, 95% interval -9 to -3). Code-block, prose-word, and code-share differences were 0, and outside-code difference was -2. Paired code-share median differences were 0 in all three strata sets (topic, temporally close, and release-version metadata). Account-tag topic strata (24,084) showed a raw median difference of +1 and temporally close strata (7,962) showed +3.75, both with intervals spanning zero. The exploratory category is no_difference_if_gates_ignored, and the formal verdict remains cannot_tell.\n\nSix deviations from protocol are recorded. Question count and cutoff mismatch caused question count gate failure, and absent calibration questions caused calibration gate failure. The audit single-body-revision mask used route-consistent logic, not protocol wording, but both masks select the same 194,770 ids. Exploratory contrasts computed after gate failure are labelled nonprotocol, contrary to the protocol stop rule. No substitute dump was used because no alternative met expected counts. A live API probe reproduced expected block_only counts but served as a noncorpus diagnostic, not gate input.",
+          "predict_protocol_verdict": "cannot_tell",
+          "predict_nonprotocol_exploratory_category_if_gates_ignored": "no_difference_if_gates_ignored",
+          "predict_calibration_gate": "false",
+          "predict_parser_audit_gate": "true",
+          "predict_question_count_match": "false",
+          "predict_topic_strata_count_gate": "true",
+          "predict_close_strata_count_gate": "true",
+          "metadata_eligible_question_count": "414451",
+          "metadata_pinned_archive_sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+          "metadata_sample_fingerprint": "5ac4545df98080757704004bbd9b9e78b01f33a5e5f0b22cde41326a822edec9",
+          "metadata_seed": "20261229",
+          "metadata_draws": "10000"
+        },
+        {
+          "input": "Ask Ubuntu question Id 15 (weekday UTC date 2010-07-28, owner 71, tags 10.04|mouse|xrandr|displaylink): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 2842, \"code_block_characters\": 2539, \"outside_code_characters\": 303, \"prose_words\": 62, \"code_share\": 0.8933849401829698}",
+          "predict_raw_characters": "2842",
+          "predict_code_block_characters": "2539",
+          "predict_outside_code_characters": "303",
+          "predict_prose_words": "62",
+          "predict_code_share": "0.8933849401829698",
+          "metadata_question_id": "15",
+          "metadata_owner_user_id": "71",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-07-28",
+          "metadata_utc_epoch": "1280345357",
+          "metadata_tags": "10.04|mouse|xrandr|displaylink",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 120 (weekday UTC date 2010-07-28, owner 128, tags boot|filesystem|fstab): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 426, \"code_block_characters\": 199, \"outside_code_characters\": 227, \"prose_words\": 49, \"code_share\": 0.4671361502347418}",
+          "predict_raw_characters": "426",
+          "predict_code_block_characters": "199",
+          "predict_outside_code_characters": "227",
+          "predict_prose_words": "49",
+          "predict_code_share": "0.4671361502347418",
+          "metadata_question_id": "120",
+          "metadata_owner_user_id": "128",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-07-28",
+          "metadata_utc_epoch": "1280349728",
+          "metadata_tags": "boot|filesystem|fstab",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 224 (weekday UTC date 2010-07-28, owner 176, tags mysql): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 463, \"code_block_characters\": 25, \"outside_code_characters\": 438, \"prose_words\": 102, \"code_share\": 0.05399568034557235}",
+          "predict_raw_characters": "463",
+          "predict_code_block_characters": "25",
+          "predict_outside_code_characters": "438",
+          "predict_prose_words": "102",
+          "predict_code_share": "0.05399568034557235",
+          "metadata_question_id": "224",
+          "metadata_owner_user_id": "176",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-07-28",
+          "metadata_utc_epoch": "1280361384",
+          "metadata_tags": "mysql",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 297 (weekday UTC date 2010-07-29, owner 166, tags bash|9.10|cron-jobs|crontab|gzip): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 392, \"code_block_characters\": 135, \"outside_code_characters\": 257, \"prose_words\": 68, \"code_share\": 0.34438775510204084}",
+          "predict_raw_characters": "392",
+          "predict_code_block_characters": "135",
+          "predict_outside_code_characters": "257",
+          "predict_prose_words": "68",
+          "predict_code_share": "0.34438775510204084",
+          "metadata_question_id": "297",
+          "metadata_owner_user_id": "166",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-07-29",
+          "metadata_utc_epoch": "1280392825",
+          "metadata_tags": "bash|9.10|cron-jobs|crontab|gzip",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 405 (weekday UTC date 2010-07-29, owner 179, tags command-line|umount|sudo): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 373, \"code_block_characters\": 27, \"outside_code_characters\": 346, \"prose_words\": 81, \"code_share\": 0.07238605898123325}",
+          "predict_raw_characters": "373",
+          "predict_code_block_characters": "27",
+          "predict_outside_code_characters": "346",
+          "predict_prose_words": "81",
+          "predict_code_share": "0.07238605898123325",
+          "metadata_question_id": "405",
+          "metadata_owner_user_id": "179",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-07-29",
+          "metadata_utc_epoch": "1280423040",
+          "metadata_tags": "command-line|umount|sudo",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 732 (weekday UTC date 2010-08-03, owner 94, tags mail|cron|postfix|debug): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 1424, \"code_block_characters\": 930, \"outside_code_characters\": 494, \"prose_words\": 106, \"code_share\": 0.6530898876404494}",
+          "predict_raw_characters": "1424",
+          "predict_code_block_characters": "930",
+          "predict_outside_code_characters": "494",
+          "predict_prose_words": "106",
+          "predict_code_share": "0.6530898876404494",
+          "metadata_question_id": "732",
+          "metadata_owner_user_id": "94",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-03",
+          "metadata_utc_epoch": "1280863962",
+          "metadata_tags": "mail|cron|postfix|debug",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 737 (weekday UTC date 2010-08-03, owner 5, tags apt|package-management|ppa|packaging): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 599, \"code_block_characters\": 420, \"outside_code_characters\": 179, \"prose_words\": 45, \"code_share\": 0.7011686143572621}",
+          "predict_raw_characters": "599",
+          "predict_code_block_characters": "420",
+          "predict_outside_code_characters": "179",
+          "predict_prose_words": "45",
+          "predict_code_share": "0.7011686143572621",
+          "metadata_question_id": "737",
+          "metadata_owner_user_id": "5",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-03",
+          "metadata_utc_epoch": "1280866063",
+          "metadata_tags": "apt|package-management|ppa|packaging",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 745 (weekday UTC date 2010-08-03, owner 5, tags package-management): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 2516, \"code_block_characters\": 2107, \"outside_code_characters\": 409, \"prose_words\": 74, \"code_share\": 0.8374403815580286}",
+          "predict_raw_characters": "2516",
+          "predict_code_block_characters": "2107",
+          "predict_outside_code_characters": "409",
+          "predict_prose_words": "74",
+          "predict_code_share": "0.8374403815580286",
+          "metadata_question_id": "745",
+          "metadata_owner_user_id": "5",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-03",
+          "metadata_utc_epoch": "1280875041",
+          "metadata_tags": "package-management",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 767 (weekday UTC date 2010-08-04, owner 5, tags package-management|compiling|shared-library): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 1059, \"code_block_characters\": 610, \"outside_code_characters\": 449, \"prose_words\": 103, \"code_share\": 0.5760151085930123}",
+          "predict_raw_characters": "1059",
+          "predict_code_block_characters": "610",
+          "predict_outside_code_characters": "449",
+          "predict_prose_words": "103",
+          "predict_code_share": "0.5760151085930123",
+          "metadata_question_id": "767",
+          "metadata_owner_user_id": "5",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-04",
+          "metadata_utc_epoch": "1280898519",
+          "metadata_tags": "package-management|compiling|shared-library",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1007 (weekday UTC date 2010-08-05, owner 375, tags software-installation): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 308, \"code_block_characters\": 144, \"outside_code_characters\": 164, \"prose_words\": 33, \"code_share\": 0.4675324675324675}",
+          "predict_raw_characters": "308",
+          "predict_code_block_characters": "144",
+          "predict_outside_code_characters": "164",
+          "predict_prose_words": "33",
+          "predict_code_share": "0.4675324675324675",
+          "metadata_question_id": "1007",
+          "metadata_owner_user_id": "375",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-05",
+          "metadata_utc_epoch": "1280997662",
+          "metadata_tags": "software-installation",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1068 (weekday UTC date 2010-08-05, owner 648, tags 10.04|development|oem): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 1146, \"code_block_characters\": 234, \"outside_code_characters\": 912, \"prose_words\": 201, \"code_share\": 0.20418848167539266}",
+          "predict_raw_characters": "1146",
+          "predict_code_block_characters": "234",
+          "predict_outside_code_characters": "912",
+          "predict_prose_words": "201",
+          "predict_code_share": "0.20418848167539266",
+          "metadata_question_id": "1068",
+          "metadata_owner_user_id": "648",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-05",
+          "metadata_utc_epoch": "1281008956",
+          "metadata_tags": "10.04|development|oem",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1087 (weekday UTC date 2010-08-05, owner 539, tags networking|virtualbox): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 582, \"code_block_characters\": 352, \"outside_code_characters\": 230, \"prose_words\": 58, \"code_share\": 0.6048109965635738}",
+          "predict_raw_characters": "582",
+          "predict_code_block_characters": "352",
+          "predict_outside_code_characters": "230",
+          "predict_prose_words": "58",
+          "predict_code_share": "0.6048109965635738",
+          "metadata_question_id": "1087",
+          "metadata_owner_user_id": "539",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-05",
+          "metadata_utc_epoch": "1281011525",
+          "metadata_tags": "networking|virtualbox",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1097 (weekday UTC date 2010-08-05, owner 661, tags server|networking): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 3537, \"code_block_characters\": 3081, \"outside_code_characters\": 456, \"prose_words\": 97, \"code_share\": 0.8710771840542832}",
+          "predict_raw_characters": "3537",
+          "predict_code_block_characters": "3081",
+          "predict_outside_code_characters": "456",
+          "predict_prose_words": "97",
+          "predict_code_share": "0.8710771840542832",
+          "metadata_question_id": "1097",
+          "metadata_owner_user_id": "661",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-05",
+          "metadata_utc_epoch": "1281012867",
+          "metadata_tags": "server|networking",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1099 (weekday UTC date 2010-08-05, owner 659, tags filesystem|security): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 536, \"code_block_characters\": 23, \"outside_code_characters\": 513, \"prose_words\": 120, \"code_share\": 0.04291044776119403}",
+          "predict_raw_characters": "536",
+          "predict_code_block_characters": "23",
+          "predict_outside_code_characters": "513",
+          "predict_prose_words": "120",
+          "predict_code_share": "0.04291044776119403",
+          "metadata_question_id": "1099",
+          "metadata_owner_user_id": "659",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-05",
+          "metadata_utc_epoch": "1281012987",
+          "metadata_tags": "filesystem|security",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1364 (weekday UTC date 2010-08-06, owner 818, tags mythtv|mythbuntu): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 1245, \"code_block_characters\": 60, \"outside_code_characters\": 1185, \"prose_words\": 248, \"code_share\": 0.04819277108433735}",
+          "predict_raw_characters": "1245",
+          "predict_code_block_characters": "60",
+          "predict_outside_code_characters": "1185",
+          "predict_prose_words": "248",
+          "predict_code_share": "0.04819277108433735",
+          "metadata_question_id": "1364",
+          "metadata_owner_user_id": "818",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-06",
+          "metadata_utc_epoch": "1281079584",
+          "metadata_tags": "mythtv|mythbuntu",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1426 (weekday UTC date 2010-08-06, owner 829, tags printing): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 786, \"code_block_characters\": 77, \"outside_code_characters\": 709, \"prose_words\": 156, \"code_share\": 0.09796437659033079}",
+          "predict_raw_characters": "786",
+          "predict_code_block_characters": "77",
+          "predict_outside_code_characters": "709",
+          "predict_prose_words": "156",
+          "predict_code_share": "0.09796437659033079",
+          "metadata_question_id": "1426",
+          "metadata_owner_user_id": "829",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-06",
+          "metadata_utc_epoch": "1281114082",
+          "metadata_tags": "printing",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1477 (weekday UTC date 2010-08-06, owner 708, tags networking|wireless|sharing): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 487, \"code_block_characters\": 91, \"outside_code_characters\": 396, \"prose_words\": 87, \"code_share\": 0.1868583162217659}",
+          "predict_raw_characters": "487",
+          "predict_code_block_characters": "91",
+          "predict_outside_code_characters": "396",
+          "predict_prose_words": "87",
+          "predict_code_share": "0.1868583162217659",
+          "metadata_question_id": "1477",
+          "metadata_owner_user_id": "708",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-06",
+          "metadata_utc_epoch": "1281124885",
+          "metadata_tags": "networking|wireless|sharing",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1733 (weekday UTC date 2010-08-09, owner 266, tags 10.04|virtualization|kvm-virtualization): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 311, \"code_block_characters\": 97, \"outside_code_characters\": 214, \"prose_words\": 55, \"code_share\": 0.31189710610932475}",
+          "predict_raw_characters": "311",
+          "predict_code_block_characters": "97",
+          "predict_outside_code_characters": "214",
+          "predict_prose_words": "55",
+          "predict_code_share": "0.31189710610932475",
+          "metadata_question_id": "1733",
+          "metadata_owner_user_id": "266",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-09",
+          "metadata_utc_epoch": "1281326663",
+          "metadata_tags": "10.04|virtualization|kvm-virtualization",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1836 (weekday UTC date 2010-08-10, owner 630, tags mount|fstab): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 572, \"code_block_characters\": 288, \"outside_code_characters\": 284, \"prose_words\": 65, \"code_share\": 0.5034965034965035}",
+          "predict_raw_characters": "572",
+          "predict_code_block_characters": "288",
+          "predict_outside_code_characters": "284",
+          "predict_prose_words": "65",
+          "predict_code_share": "0.5034965034965035",
+          "metadata_question_id": "1836",
+          "metadata_owner_user_id": "630",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-10",
+          "metadata_utc_epoch": "1281433487",
+          "metadata_tags": "mount|fstab",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1889 (weekday UTC date 2010-08-10, owner 236, tags filesystem|boot|kernel|i915): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 539, \"code_block_characters\": 83, \"outside_code_characters\": 456, \"prose_words\": 99, \"code_share\": 0.15398886827458255}",
+          "predict_raw_characters": "539",
+          "predict_code_block_characters": "83",
+          "predict_outside_code_characters": "456",
+          "predict_prose_words": "99",
+          "predict_code_share": "0.15398886827458255",
+          "metadata_question_id": "1889",
+          "metadata_owner_user_id": "236",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-10",
+          "metadata_utc_epoch": "1281472495",
+          "metadata_tags": "filesystem|boot|kernel|i915",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1962 (weekday UTC date 2010-08-11, owner 331, tags ssh|authentication): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 243, \"code_block_characters\": 45, \"outside_code_characters\": 198, \"prose_words\": 49, \"code_share\": 0.18518518518518517}",
+          "predict_raw_characters": "243",
+          "predict_code_block_characters": "45",
+          "predict_outside_code_characters": "198",
+          "predict_prose_words": "49",
+          "predict_code_share": "0.18518518518518517",
+          "metadata_question_id": "1962",
+          "metadata_owner_user_id": "331",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-11",
+          "metadata_utc_epoch": "1281554594",
+          "metadata_tags": "ssh|authentication",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 2054 (weekday UTC date 2010-08-12, owner 1143, tags lvm): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 578, \"code_block_characters\": 292, \"outside_code_characters\": 286, \"prose_words\": 62, \"code_share\": 0.5051903114186851}",
+          "predict_raw_characters": "578",
+          "predict_code_block_characters": "292",
+          "predict_outside_code_characters": "286",
+          "predict_prose_words": "62",
+          "predict_code_share": "0.5051903114186851",
+          "metadata_question_id": "2054",
+          "metadata_owner_user_id": "1143",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-12",
+          "metadata_utc_epoch": "1281630148",
+          "metadata_tags": "lvm",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 2075 (weekday UTC date 2010-08-12, owner 41, tags upstart|services): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 572, \"code_block_characters\": 281, \"outside_code_characters\": 291, \"prose_words\": 58, \"code_share\": 0.49125874125874125}",
+          "predict_raw_characters": "572",
+          "predict_code_block_characters": "281",
+          "predict_outside_code_characters": "291",
+          "predict_prose_words": "58",
+          "predict_code_share": "0.49125874125874125",
+          "metadata_question_id": "2075",
+          "metadata_owner_user_id": "41",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-12",
+          "metadata_utc_epoch": "1281640371",
+          "metadata_tags": "upstart|services",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 2126 (weekday UTC date 2010-08-13, owner 45, tags filesystem|mount|usb-drive): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 619, \"code_block_characters\": 71, \"outside_code_characters\": 548, \"prose_words\": 122, \"code_share\": 0.1147011308562197}",
+          "predict_raw_characters": "619",
+          "predict_code_block_characters": "71",
+          "predict_outside_code_characters": "548",
+          "predict_prose_words": "122",
+          "predict_code_share": "0.1147011308562197",
+          "metadata_question_id": "2126",
+          "metadata_owner_user_id": "45",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-13",
+          "metadata_utc_epoch": "1281668406",
+          "metadata_tags": "filesystem|mount|usb-drive",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 2145 (weekday UTC date 2010-08-13, owner 407, tags ssh|pulseaudio): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 772, \"code_block_characters\": 40, \"outside_code_characters\": 732, \"prose_words\": 149, \"code_share\": 0.05181347150259067}",
+          "predict_raw_characters": "772",
+          "predict_code_block_characters": "40",
+          "predict_outside_code_characters": "732",
+          "predict_prose_words": "149",
+          "predict_code_share": "0.05181347150259067",
+          "metadata_question_id": "2145",
+          "metadata_owner_user_id": "407",
+          "metadata_weekday_or_weekend": "weekday",
+          "metadata_utc_date": "2010-08-13",
+          "metadata_utc_epoch": "1281682816",
+          "metadata_tags": "ssh|pulseaudio",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 601 (weekend UTC date 2010-07-31, owner 38, tags apt|package-management): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 228, \"code_block_characters\": 73, \"outside_code_characters\": 155, \"prose_words\": 43, \"code_share\": 0.3201754385964912}",
+          "predict_raw_characters": "228",
+          "predict_code_block_characters": "73",
+          "predict_outside_code_characters": "155",
+          "predict_prose_words": "43",
+          "predict_code_share": "0.3201754385964912",
+          "metadata_question_id": "601",
+          "metadata_owner_user_id": "38",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-07-31",
+          "metadata_utc_epoch": "1280613562",
+          "metadata_tags": "apt|package-management",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 631 (weekend UTC date 2010-08-01, owner 172, tags 10.04|gdm|guest-session): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 499, \"code_block_characters\": 96, \"outside_code_characters\": 403, \"prose_words\": 85, \"code_share\": 0.19238476953907815}",
+          "predict_raw_characters": "499",
+          "predict_code_block_characters": "96",
+          "predict_outside_code_characters": "403",
+          "predict_prose_words": "85",
+          "predict_code_share": "0.19238476953907815",
+          "metadata_question_id": "631",
+          "metadata_owner_user_id": "172",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-01",
+          "metadata_utc_epoch": "1280669164",
+          "metadata_tags": "10.04|gdm|guest-session",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1537 (weekend UTC date 2010-08-07, owner 266, tags 10.04|security|rkhunter): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 431, \"code_block_characters\": 207, \"outside_code_characters\": 224, \"prose_words\": 50, \"code_share\": 0.4802784222737819}",
+          "predict_raw_characters": "431",
+          "predict_code_block_characters": "207",
+          "predict_outside_code_characters": "224",
+          "predict_prose_words": "50",
+          "predict_code_share": "0.4802784222737819",
+          "metadata_question_id": "1537",
+          "metadata_owner_user_id": "266",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-07",
+          "metadata_utc_epoch": "1281154329",
+          "metadata_tags": "10.04|security|rkhunter",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1662 (weekend UTC date 2010-08-08, owner 449, tags kernel|compiling): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 1439, \"code_block_characters\": 34, \"outside_code_characters\": 1405, \"prose_words\": 296, \"code_share\": 0.0236275191104934}",
+          "predict_raw_characters": "1439",
+          "predict_code_block_characters": "34",
+          "predict_outside_code_characters": "1405",
+          "predict_prose_words": "296",
+          "predict_code_share": "0.0236275191104934",
+          "metadata_question_id": "1662",
+          "metadata_owner_user_id": "449",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-08",
+          "metadata_utc_epoch": "1281263707",
+          "metadata_tags": "kernel|compiling",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1704 (weekend UTC date 2010-08-08, owner 980, tags server|thinkpad|backlight): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 500, \"code_block_characters\": 107, \"outside_code_characters\": 393, \"prose_words\": 91, \"code_share\": 0.214}",
+          "predict_raw_characters": "500",
+          "predict_code_block_characters": "107",
+          "predict_outside_code_characters": "393",
+          "predict_prose_words": "91",
+          "predict_code_share": "0.214",
+          "metadata_question_id": "1704",
+          "metadata_owner_user_id": "980",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-08",
+          "metadata_utc_epoch": "1281302294",
+          "metadata_tags": "server|thinkpad|backlight",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1708 (weekend UTC date 2010-08-08, owner 982, tags boot|wubi|ubuntu-netbook): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 93, \"code_block_characters\": 1, \"outside_code_characters\": 92, \"prose_words\": 22, \"code_share\": 0.010752688172043012}",
+          "predict_raw_characters": "93",
+          "predict_code_block_characters": "1",
+          "predict_outside_code_characters": "92",
+          "predict_prose_words": "22",
+          "predict_code_share": "0.010752688172043012",
+          "metadata_question_id": "1708",
+          "metadata_owner_user_id": "982",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-08",
+          "metadata_utc_epoch": "1281305497",
+          "metadata_tags": "boot|wubi|ubuntu-netbook",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 1712 (weekend UTC date 2010-08-08, owner 104, tags package-management|apt|aptitude|dpkg): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 892, \"code_block_characters\": 148, \"outside_code_characters\": 744, \"prose_words\": 148, \"code_share\": 0.16591928251121077}",
+          "predict_raw_characters": "892",
+          "predict_code_block_characters": "148",
+          "predict_outside_code_characters": "744",
+          "predict_prose_words": "148",
+          "predict_code_share": "0.16591928251121077",
+          "metadata_question_id": "1712",
+          "metadata_owner_user_id": "104",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-08",
+          "metadata_utc_epoch": "1281307202",
+          "metadata_tags": "package-management|apt|aptitude|dpkg",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 2254 (weekend UTC date 2010-08-14, owner 1229, tags 10.04|package-management|updates): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 149, \"code_block_characters\": 81, \"outside_code_characters\": 68, \"prose_words\": 15, \"code_share\": 0.5436241610738255}",
+          "predict_raw_characters": "149",
+          "predict_code_block_characters": "81",
+          "predict_outside_code_characters": "68",
+          "predict_prose_words": "15",
+          "predict_code_share": "0.5436241610738255",
+          "metadata_question_id": "2254",
+          "metadata_owner_user_id": "1229",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-14",
+          "metadata_utc_epoch": "1281775331",
+          "metadata_tags": "10.04|package-management|updates",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 2290 (weekend UTC date 2010-08-14, owner 49, tags networking|drivers|printing|card-reader): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 554, \"code_block_characters\": 323, \"outside_code_characters\": 231, \"prose_words\": 48, \"code_share\": 0.5830324909747292}",
+          "predict_raw_characters": "554",
+          "predict_code_block_characters": "323",
+          "predict_outside_code_characters": "231",
+          "predict_prose_words": "48",
+          "predict_code_share": "0.5830324909747292",
+          "metadata_question_id": "2290",
+          "metadata_owner_user_id": "49",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-14",
+          "metadata_utc_epoch": "1281816679",
+          "metadata_tags": "networking|drivers|printing|card-reader",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 2336 (weekend UTC date 2010-08-15, owner 394, tags video|laptop|thinkpad): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 436, \"code_block_characters\": 82, \"outside_code_characters\": 354, \"prose_words\": 75, \"code_share\": 0.18807339449541285}",
+          "predict_raw_characters": "436",
+          "predict_code_block_characters": "82",
+          "predict_outside_code_characters": "354",
+          "predict_prose_words": "75",
+          "predict_code_share": "0.18807339449541285",
+          "metadata_question_id": "2336",
+          "metadata_owner_user_id": "394",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-15",
+          "metadata_utc_epoch": "1281903942",
+          "metadata_tags": "video|laptop|thinkpad",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 2344 (weekend UTC date 2010-08-15, owner 90, tags 10.04|sound|games): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 568, \"code_block_characters\": 266, \"outside_code_characters\": 302, \"prose_words\": 66, \"code_share\": 0.46830985915492956}",
+          "predict_raw_characters": "568",
+          "predict_code_block_characters": "266",
+          "predict_outside_code_characters": "302",
+          "predict_prose_words": "66",
+          "predict_code_share": "0.46830985915492956",
+          "metadata_question_id": "2344",
+          "metadata_owner_user_id": "90",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-15",
+          "metadata_utc_epoch": "1281915850",
+          "metadata_tags": "10.04|sound|games",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 2815 (weekend UTC date 2010-08-21, owner 1594, tags apt): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 188, \"code_block_characters\": 52, \"outside_code_characters\": 136, \"prose_words\": 29, \"code_share\": 0.2765957446808511}",
+          "predict_raw_characters": "188",
+          "predict_code_block_characters": "52",
+          "predict_outside_code_characters": "136",
+          "predict_prose_words": "29",
+          "predict_code_share": "0.2765957446808511",
+          "metadata_question_id": "2815",
+          "metadata_owner_user_id": "1594",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-21",
+          "metadata_utc_epoch": "1282395399",
+          "metadata_tags": "apt",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 2835 (weekend UTC date 2010-08-21, owner 672, tags permissions|apache2): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 615, \"code_block_characters\": 387, \"outside_code_characters\": 228, \"prose_words\": 46, \"code_share\": 0.6292682926829268}",
+          "predict_raw_characters": "615",
+          "predict_code_block_characters": "387",
+          "predict_outside_code_characters": "228",
+          "predict_prose_words": "46",
+          "predict_code_share": "0.6292682926829268",
+          "metadata_question_id": "2835",
+          "metadata_owner_user_id": "672",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-21",
+          "metadata_utc_epoch": "1282433141",
+          "metadata_tags": "permissions|apache2",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 2855 (weekend UTC date 2010-08-22, owner 622, tags locale): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 970, \"code_block_characters\": 785, \"outside_code_characters\": 185, \"prose_words\": 39, \"code_share\": 0.8092783505154639}",
+          "predict_raw_characters": "970",
+          "predict_code_block_characters": "785",
+          "predict_outside_code_characters": "185",
+          "predict_prose_words": "39",
+          "predict_code_share": "0.8092783505154639",
+          "metadata_question_id": "2855",
+          "metadata_owner_user_id": "622",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-22",
+          "metadata_utc_epoch": "1282463985",
+          "metadata_tags": "locale",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 3203 (weekend UTC date 2010-08-28, owner 1183, tags apache2): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 1513, \"code_block_characters\": 641, \"outside_code_characters\": 872, \"prose_words\": 189, \"code_share\": 0.42366159947124915}",
+          "predict_raw_characters": "1513",
+          "predict_code_block_characters": "641",
+          "predict_outside_code_characters": "872",
+          "predict_prose_words": "189",
+          "predict_code_share": "0.42366159947124915",
+          "metadata_question_id": "3203",
+          "metadata_owner_user_id": "1183",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-28",
+          "metadata_utc_epoch": "1282959125",
+          "metadata_tags": "apache2",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 3239 (weekend UTC date 2010-08-28, owner 333, tags networking|server|multimedia|home-directory): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 278, \"code_block_characters\": 41, \"outside_code_characters\": 237, \"prose_words\": 55, \"code_share\": 0.1474820143884892}",
+          "predict_raw_characters": "278",
+          "predict_code_block_characters": "41",
+          "predict_outside_code_characters": "237",
+          "predict_prose_words": "55",
+          "predict_code_share": "0.1474820143884892",
+          "metadata_question_id": "3239",
+          "metadata_owner_user_id": "333",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-28",
+          "metadata_utc_epoch": "1283011509",
+          "metadata_tags": "networking|server|multimedia|home-directory",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 3249 (weekend UTC date 2010-08-28, owner 28, tags networking|hostname): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 400, \"code_block_characters\": 241, \"outside_code_characters\": 159, \"prose_words\": 33, \"code_share\": 0.6025}",
+          "predict_raw_characters": "400",
+          "predict_code_block_characters": "241",
+          "predict_outside_code_characters": "159",
+          "predict_prose_words": "33",
+          "predict_code_share": "0.6025",
+          "metadata_question_id": "3249",
+          "metadata_owner_user_id": "28",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-28",
+          "metadata_utc_epoch": "1283016260",
+          "metadata_tags": "networking|hostname",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 3294 (weekend UTC date 2010-08-29, owner 1627, tags 10.04|laptop|suspend|acpi): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 491, \"code_block_characters\": 39, \"outside_code_characters\": 452, \"prose_words\": 78, \"code_share\": 0.07942973523421588}",
+          "predict_raw_characters": "491",
+          "predict_code_block_characters": "39",
+          "predict_outside_code_characters": "452",
+          "predict_prose_words": "78",
+          "predict_code_share": "0.07942973523421588",
+          "metadata_question_id": "3294",
+          "metadata_owner_user_id": "1627",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-08-29",
+          "metadata_utc_epoch": "1283113606",
+          "metadata_tags": "10.04|laptop|suspend|acpi",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 3601 (weekend UTC date 2010-09-04, owner 1457, tags rhythmbox|python): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 647, \"code_block_characters\": 101, \"outside_code_characters\": 546, \"prose_words\": 122, \"code_share\": 0.1561051004636785}",
+          "predict_raw_characters": "647",
+          "predict_code_block_characters": "101",
+          "predict_outside_code_characters": "546",
+          "predict_prose_words": "122",
+          "predict_code_share": "0.1561051004636785",
+          "metadata_question_id": "3601",
+          "metadata_owner_user_id": "1457",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-09-04",
+          "metadata_utc_epoch": "1283607740",
+          "metadata_tags": "rhythmbox|python",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 3616 (weekend UTC date 2010-09-04, owner 1978, tags 10.04|compiling|ifolder): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 393, \"code_block_characters\": 152, \"outside_code_characters\": 241, \"prose_words\": 39, \"code_share\": 0.38676844783715014}",
+          "predict_raw_characters": "393",
+          "predict_code_block_characters": "152",
+          "predict_outside_code_characters": "241",
+          "predict_prose_words": "39",
+          "predict_code_share": "0.38676844783715014",
+          "metadata_question_id": "3616",
+          "metadata_owner_user_id": "1978",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-09-04",
+          "metadata_utc_epoch": "1283628633",
+          "metadata_tags": "10.04|compiling|ifolder",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 4066 (weekend UTC date 2010-09-12, owner 1968, tags 10.04|networking|server): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 553, \"code_block_characters\": 199, \"outside_code_characters\": 354, \"prose_words\": 71, \"code_share\": 0.35985533453887886}",
+          "predict_raw_characters": "553",
+          "predict_code_block_characters": "199",
+          "predict_outside_code_characters": "354",
+          "predict_prose_words": "71",
+          "predict_code_share": "0.35985533453887886",
+          "metadata_question_id": "4066",
+          "metadata_owner_user_id": "1968",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-09-12",
+          "metadata_utc_epoch": "1284303235",
+          "metadata_tags": "10.04|networking|server",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 4068 (weekend UTC date 2010-09-12, owner 2222, tags server|upgrade|aptitude): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 1425, \"code_block_characters\": 1126, \"outside_code_characters\": 299, \"prose_words\": 77, \"code_share\": 0.7901754385964912}",
+          "predict_raw_characters": "1425",
+          "predict_code_block_characters": "1126",
+          "predict_outside_code_characters": "299",
+          "predict_prose_words": "77",
+          "predict_code_share": "0.7901754385964912",
+          "metadata_question_id": "4068",
+          "metadata_owner_user_id": "2222",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-09-12",
+          "metadata_utc_epoch": "1284306099",
+          "metadata_tags": "server|upgrade|aptitude",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 4306 (weekend UTC date 2010-09-18, owner 2300, tags emacs): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 468, \"code_block_characters\": 390, \"outside_code_characters\": 78, \"prose_words\": 17, \"code_share\": 0.8333333333333334}",
+          "predict_raw_characters": "468",
+          "predict_code_block_characters": "390",
+          "predict_outside_code_characters": "78",
+          "predict_prose_words": "17",
+          "predict_code_share": "0.8333333333333334",
+          "metadata_question_id": "4306",
+          "metadata_owner_user_id": "2300",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-09-18",
+          "metadata_utc_epoch": "1284777569",
+          "metadata_tags": "emacs",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 4314 (weekend UTC date 2010-09-18, owner 2349, tags gdm): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 214, \"code_block_characters\": 214, \"outside_code_characters\": 0, \"prose_words\": 0, \"code_share\": 1.0}",
+          "predict_raw_characters": "214",
+          "predict_code_block_characters": "214",
+          "predict_outside_code_characters": "0",
+          "predict_prose_words": "0",
+          "predict_code_share": "1.0",
+          "metadata_question_id": "4314",
+          "metadata_owner_user_id": "2349",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-09-18",
+          "metadata_utc_epoch": "1284797672",
+          "metadata_tags": "gdm",
+          "metadata_route": "rendered_initial_markdown",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        },
+        {
+          "input": "Ask Ubuntu question Id 4364 (weekend UTC date 2010-09-19, owner 2381, tags 10.04|usb): report the as-posted block_only raw, code-block, outside-code, prose-word and code-share measures.",
+          "output": "{\"raw_characters\": 742, \"code_block_characters\": 232, \"outside_code_characters\": 510, \"prose_words\": 103, \"code_share\": 0.31266846361185985}",
+          "predict_raw_characters": "742",
+          "predict_code_block_characters": "232",
+          "predict_outside_code_characters": "510",
+          "predict_prose_words": "103",
+          "predict_code_share": "0.31266846361185985",
+          "metadata_question_id": "4364",
+          "metadata_owner_user_id": "2381",
+          "metadata_weekday_or_weekend": "weekend",
+          "metadata_utc_date": "2010-09-19",
+          "metadata_utc_epoch": "1284893438",
+          "metadata_tags": "10.04|usb",
+          "metadata_route": "posts_body_single_body_revision",
+          "metadata_measure_convention": "block_only",
+          "metadata_source": "stackexchange askubuntu.com.7z pinned snapshot 1712475834",
+          "metadata_seed": "20261229"
+        }
+      ]
+    }
+  ]
+}

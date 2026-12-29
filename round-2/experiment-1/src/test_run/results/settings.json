@@ -1,0 +1,38 @@
+{
+  "experiment_id": "gen_plan_experiment_1_idx1",
+  "convention": "block_only",
+  "seed": 20261229,
+  "audit_seed": 20261229,
+  "draws": 100,
+  "close_window_seconds": 1209600,
+  "thresholds": {
+    "raw_code_outside_chars": 20.0,
+    "prose_words": 5.0,
+    "code_share": 0.02,
+    "min_strata_each": 300,
+    "max_share_half_width": 0.02,
+    "max_pooled_chars_half_width": 20.0
+  },
+  "pinned_archive": {
+    "item": "stackexchange",
+    "file": "askubuntu.com.7z",
+    "size": 1071610861,
+    "sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+    "snapshot_epoch": 1712475834,
+    "snapshot_utc": "2024-04-07T07:43:54Z"
+  },
+  "expected_question_count": 408150,
+  "audit": {
+    "n": 200,
+    "min_agree": 190,
+    "tol_code": 2,
+    "tol_raw": 2,
+    "tol_prose": 1
+  },
+  "python": "3.12.14",
+  "numpy": "2.6.0",
+  "markdown_version": "3.11.5",
+  "settings_hashes": {
+    "stage1": "80a57c310c839148670ccc149a3d10f01e5d008241e661b354700a64003a2982"
+  }
+}

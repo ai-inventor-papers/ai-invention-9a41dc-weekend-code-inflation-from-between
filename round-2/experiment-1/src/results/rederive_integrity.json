@@ -1,0 +1,24 @@
+{
+  "route_counts": {
+    "fallback_no_type2": 0,
+    "posts_body_single_body_revision": 194770,
+    "rendered_initial_markdown": 219681
+  },
+  "audit_single_mask_route_consistent": 194770,
+  "audit_literal_type2_no_type5_mask": 194770,
+  "audit_masks_identical": true,
+  "flags": {
+    "has_type2": 414451,
+    "has_edit": 219681,
+    "has_type5": 219681,
+    "has_type8": 1368,
+    "has_type24": 59816,
+    "repeated_type2_questions": 0
+  },
+  "raw_zero": 5,
+  "share_defined": 414446,
+  "extracted_sha256": {
+    "Posts.xml": "59e3c17aa0db587a5a7d3f0ce11e185bbafa44b56f5271e230402c83641fdbb9",
+    "PostHistory.xml": "5bf681722821120b6d8858d8063a4ae57d09dabcfc0c3aaae40fd4294fb5ec51"
+  }
+}

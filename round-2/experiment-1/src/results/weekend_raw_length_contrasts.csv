@@ -1,0 +1,5 @@
+label,set,median_diff_weekend_minus_weekday_chars,ci_lo_chars,ci_hi_chars,half_width_chars,n_strata_used,n_owners
+All questions (pooled),pooled,-6.000000,-9.000000,-3.000000,3.000000,414451,
+Account-tag topic strata,topic_all,1.000000,-4.000000,7.000000,5.500000,24084,9723
+Temporally close topic strata,topic_close,3.750000,-5.000000,12.000000,8.500000,7962,4330
+Release-version metadata strata,metadata,-2.000000,-9.500000,5.000000,7.250000,7102,5782

@@ -1,0 +1,14 @@
+{
+  "identifier": "stackexchange",
+  "server": "ia600508.us.archive.org",
+  "dir": "/30/items/stackexchange",
+  "name": "askubuntu.com.7z",
+  "size": 1071610861,
+  "mtime": "1712475834",
+  "sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+  "url": "https://archive.org/download/stackexchange/askubuntu.com.7z?download=1",
+  "downloaded_sha256": "59632526b760472f0345347d30f478975a5a3c88206598d1420bb69b9ae5df4e",
+  "downloaded_sha1": "15102a3bfa4578cd67ed34df8952ed5064184c7a",
+  "sha1_matches_archive_metadata": true,
+  "sha256_matches_pre_known": null
+}

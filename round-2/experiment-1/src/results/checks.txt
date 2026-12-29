@@ -1,0 +1,12 @@
+calibration_gate | value=found=0/2 missing_ids=[1509657, 1509701]; pass=false | limit=both checked ids present with owner 217641, UTC dates 2024-04-05 weekday and 2024-04-06 weekend, exact expected tags and counts | result=FAIL
+parser_audit_gate | value=agree=194/200 requested_n=200 | limit=audit_n=200 and agree_count>=190 within code<=2, raw<=2, prose<=1 | result=PASS
+question_count_gate | value=eligible_questions=414451 | limit=exactly 408150 | result=FAIL
+pinned_corpus_verified | value=true (archive sha1_matches_metadata=true, archive_size=1071610861, extracted sizes match listing; recorded sha256 Posts=59e3c17aa0db587a5a7d3f0ce11e185bbafa44b56f5271e230402c83641fdbb9, PostHistory=5bf681722821120b6d8858d8063a4ae57d09dabcfc0c3aaae40fd4294fb5ec51) | limit=all provenance checks true | result=PASS
+topic_strata_count_gate | value=qualifying=24084 share_defined=24084 | limit=>=300 strata (share-defined count for code-share contrast; qualifying count also checked) | result=PASS
+temporally_close_strata_count_gate | value=qualifying=7962 share_defined=7962 | limit=>=300 strata | result=PASS
+topic_code_share_half_width_gate | value=half_width=0 | limit=<=0.02 | result=PASS
+close_code_share_half_width_gate | value=half_width=0 | limit=<=0.02 | result=PASS
+pooled_raw_half_width_gate | value=half_width=3 chars | limit=<=20.0 chars | result=PASS
+pooled_code_block_half_width_gate | value=half_width=0 chars | limit=<=20.0 chars | result=PASS
+hypothesis_support_all_conditions | value=all_true=false failed=['pooled_raw_diff_ge_20', 'pooled_raw_ci_lo_gt_0', 'pooled_code_diff_ge_20', 'pooled_code_ci_lo_gt_0', 'topic_share_median_le_neg_0.02', 'topic_share_ci_hi_lt_0', 'close_share_median_le_neg_0.02', 'close_share_ci_hi_lt_0'] | limit=all support conditions true | result=FAIL
+verdict_stop_rule | value=category=cannot_tell gate_failures=['calibration_gate', 'question_count_gate'] | limit=gates evaluated before contrast rules; any gate failure returns cannot_tell and overrides pooled/metadata contrasts | result=APPLIED

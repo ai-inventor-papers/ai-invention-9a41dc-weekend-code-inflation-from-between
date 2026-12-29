@@ -1,0 +1,35 @@
+{
+  "type": "forest",
+  "title": "Weekend compared with weekday question length",
+  "xlabel": "Weekend minus weekday median (visible characters)",
+  "error_label": "95% range around each dot",
+  "sides": [
+    "shorter",
+    "longer"
+  ],
+  "null_line": 0.0,
+  "categories": [
+    "All questions",
+    "Same asker and keyword tag",
+    "Same keyword tag within 14 days",
+    "Ubuntu version tags"
+  ],
+  "series": [
+    {
+      "label": "Weekend minus weekday median",
+      "values": [
+        -6.0,
+        1.0,
+        3.75,
+        -2.0
+      ],
+      "errors": [
+        3.0,
+        5.5,
+        8.5,
+        7.25
+      ]
+    }
+  ],
+  "show_title": true
+}

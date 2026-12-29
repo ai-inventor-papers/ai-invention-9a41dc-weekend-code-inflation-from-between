@@ -1,0 +1,7 @@
+entries:
+  - path: checkpoints/
+    delete: regenerable
+    source: "bash restore.sh"
+  - path: test_run/checkpoints/
+    delete: regenerable
+    source: ".venv/bin/python method.py --smoke"

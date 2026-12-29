@@ -1,0 +1,178 @@
+{
+  "cache_key": "e52405294e6ce4fda7d3b35e5caa280a30fd17576b33f6e8aaa8c16b8716fb67",
+  "convention": "block_only",
+  "meta": {
+    "draws": 10000,
+    "seed": 20261229,
+    "measure_order": [
+      "raw",
+      "code",
+      "outside",
+      "prose",
+      "share"
+    ],
+    "weekday_count_all": 309157,
+    "weekend_count_all": 105294,
+    "raw_zero_count": 5,
+    "share_defined_weekday": 309153,
+    "share_defined_weekend": 105293,
+    "bootstrap_draw_order": "for each measure: fresh np.random.default_rng(SEED); iwd=rng.integers(0,n_wd,n_wd); iwe=rng.integers(0,n_we,n_we)",
+    "bootstrap_percentile": "np.percentile(draws,[2.5,97.5],method='linear')",
+    "parallel_run": true,
+    "elapsed_s": 224.03
+  },
+  "measures": {
+    "raw": {
+      "measure": "raw",
+      "n_weekday": 309157,
+      "n_weekend": 105294,
+      "median_weekday": 408.0,
+      "median_weekend": 402.0,
+      "diff": -6.0,
+      "ci_lo": -9.0,
+      "ci_hi": -3.0,
+      "half_width": 3.0,
+      "draws": 10000,
+      "seed": 20261229
+    },
+    "code": {
+      "measure": "code",
+      "n_weekday": 309157,
+      "n_weekend": 105294,
+      "median_weekday": 0.0,
+      "median_weekend": 0.0,
+      "diff": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "half_width": 0.0,
+      "draws": 10000,
+      "seed": 20261229
+    },
+    "outside": {
+      "measure": "outside",
+      "n_weekday": 309157,
+      "n_weekend": 105294,
+      "median_weekday": 349.0,
+      "median_weekend": 347.0,
+      "diff": -2.0,
+      "ci_lo": -4.0,
+      "ci_hi": 0.0,
+      "half_width": 2.0,
+      "draws": 10000,
+      "seed": 20261229
+    },
+    "prose": {
+      "measure": "prose",
+      "n_weekday": 309157,
+      "n_weekend": 105294,
+      "median_weekday": 74.0,
+      "median_weekend": 74.0,
+      "diff": 0.0,
+      "ci_lo": -1.0,
+      "ci_hi": 1.0,
+      "half_width": 1.0,
+      "draws": 10000,
+      "seed": 20261229
+    },
+    "share": {
+      "measure": "share",
+      "n_weekday": 309153,
+      "n_weekend": 105293,
+      "median_weekday": 0.0,
+      "median_weekend": 0.0,
+      "diff": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "half_width": 0.0,
+      "draws": 10000,
+      "seed": 20261229
+    }
+  },
+  "quartile_differences_descriptive": {
+    "raw": {
+      "p25": {
+        "weekday": 239.0,
+        "weekend": 236.0,
+        "diff": -3.0
+      },
+      "p75": {
+        "weekday": 720.0,
+        "weekend": 717.0,
+        "diff": -3.0
+      },
+      "p90": {
+        "weekday": 1341.0,
+        "weekend": 1336.699999999997,
+        "diff": -4.30000000000291
+      }
+    },
+    "code": {
+      "p25": {
+        "weekday": 0.0,
+        "weekend": 0.0,
+        "diff": 0.0
+      },
+      "p75": {
+        "weekday": 0.0,
+        "weekend": 0.0,
+        "diff": 0.0
+      },
+      "p90": {
+        "weekday": 465.0,
+        "weekend": 439.0,
+        "diff": -26.0
+      }
+    },
+    "outside": {
+      "p25": {
+        "weekday": 214.0,
+        "weekend": 212.0,
+        "diff": -2.0
+      },
+      "p75": {
+        "weekday": 562.0,
+        "weekend": 564.0,
+        "diff": 2.0
+      },
+      "p90": {
+        "weekday": 876.0,
+        "weekend": 885.0,
+        "diff": 9.0
+      }
+    },
+    "prose": {
+      "p25": {
+        "weekday": 46.0,
+        "weekend": 46.0,
+        "diff": 0.0
+      },
+      "p75": {
+        "weekday": 118.0,
+        "weekend": 118.0,
+        "diff": 0.0
+      },
+      "p90": {
+        "weekday": 179.0,
+        "weekend": 182.0,
+        "diff": 3.0
+      }
+    },
+    "share": {
+      "p25": {
+        "weekday": 0.0,
+        "weekend": 0.0,
+        "diff": 0.0
+      },
+      "p75": {
+        "weekday": 0.0,
+        "weekend": 0.0,
+        "diff": 0.0
+      },
+      "p90": {
+        "weekday": 0.550808439589519,
+        "weekend": 0.5331596676951125,
+        "diff": -0.0176487718944065
+      }
+    }
+  }
+}

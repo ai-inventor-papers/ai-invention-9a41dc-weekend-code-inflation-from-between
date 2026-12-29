@@ -1,0 +1,107 @@
+{
+  "eligible_question_count": 300,
+  "expected_question_count": 408150,
+  "question_count_matches_protocol": false,
+  "weekday_count": 207,
+  "weekend_count": 93,
+  "missing_owner_count": 14,
+  "owner_present_count": 286,
+  "rows_total": 300,
+  "question_rows_total": 300,
+  "excluded_creationdate_ge_snapshot": 0,
+  "missing_creationdate": 0,
+  "posttype_counts": {
+    "1": 300
+  },
+  "min_creationdate": "2024-03-01T05:32:53Z",
+  "max_creationdate": "2024-04-06T23:22:40Z",
+  "min_epoch": 1709271173,
+  "max_epoch": 1712445760,
+  "snapshot_epoch": 1712475834,
+  "snapshot_utc": "2024-04-07T07:43:54Z",
+  "qid_min": 900000,
+  "qid_max": 900299,
+  "distinct_tags": 10,
+  "tag_incidence_total": 375,
+  "empty_tag_questions": 0,
+  "tag_format_counts": {
+    "pipe": 300
+  },
+  "tag_class_distinct": {
+    "topic": 6,
+    "metadata": 4
+  },
+  "tag_class_incidence": {
+    "topic": 300,
+    "metadata": 75
+  },
+  "route_counts": {
+    "rendered_initial_markdown": 56,
+    "posts_body_single_body_revision": 226,
+    "fallback_posts_body_no_type2": 18
+  },
+  "fallback_no_type2_count": 18,
+  "body_edit_types": [
+    5,
+    8
+  ],
+  "unexpected_type_diagnostics": [
+    {
+      "type": 3,
+      "rows": 18,
+      "mean_text_len": 9.6,
+      "policy": ""
+    }
+  ],
+  "body_revision_flags": {
+    "has_type2_questions": 282,
+    "has_type5_questions": 56,
+    "has_type8_questions": 0,
+    "has_type24_questions": 0,
+    "any_body_edit_questions": 56,
+    "repeated_type2_questions": 0,
+    "repeated_type2_rows_extra": 0
+  },
+  "repeated_type2_questions": 0,
+  "raw_zero_count": 0,
+  "share_defined_count": 300,
+  "raw_equals_code_plus_outside": true,
+  "share_in_0_1_for_defined": true,
+  "posthistory_scan": {
+    "rows_total": 356,
+    "rows_for_question_postids": 356,
+    "type2_rows_for_questions": 282,
+    "type_counts_all_rows": {
+      "2": 282,
+      "3": 18,
+      "5": 56
+    },
+    "type_counts_question_rows": {
+      "2": 282,
+      "3": 18,
+      "5": 56
+    },
+    "type_text_nonempty_question_rows": {
+      "3": 18,
+      "5": 56
+    },
+    "type_text_len_sum_question_rows": {
+      "3": 173,
+      "5": 11088
+    },
+    "elapsed_s": 0.0
+  },
+  "sample_fingerprint": "e7ec7548ab4f813ba783310656c366e9fc74fe41713e42fc606164932c01784a",
+  "sample_fingerprint_definition": "SHA-256 hex digest of all eligible question Ids sorted ascending and joined by newline (no trailing newline)",
+  "audit_sample_fingerprint": "84bc1b127fa7c84419440d761bb752d6e969b8bff8587bc638d81b980e4d8fb8",
+  "audit_sample_fingerprint_definition": "SHA-256 hex digest of the SHA-ordered audit question Ids sorted ascending and joined by newline",
+  "parser_audit_order_key_uses": "sha256('20261229:<question Id>').hexdigest() ascending",
+  "loaded_stage1_from_checkpoint": false,
+  "loaded_stage3_from_checkpoint": false,
+  "runtime_stage_meta": {
+    "stage1_scan_elapsed_s": 0.02,
+    "stage3_elapsed_s": 0.32,
+    "rendered_parallel": true,
+    "rendered_chunks": 1
+  }
+}

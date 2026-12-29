@@ -1,0 +1,68 @@
+{
+  "both_reproduce_expected": true,
+  "convention": "block_only",
+  "fetched_items": {
+    "1509657": {
+      "body_sha256": "05b0b5128abe3355c341b35cf60828315dbd159bb95ceae1231b5756ee9858b3",
+      "creation_date_epoch": 1712358659,
+      "creation_date_utc": "2024-04-05T23:10:59Z",
+      "expected": {
+        "code": 146,
+        "outside": 358,
+        "prose": 72,
+        "raw": 504,
+        "share": 0.29
+      },
+      "measures": {
+        "code": 146,
+        "outside": 358,
+        "prose": 72,
+        "raw": 504,
+        "share": 0.289683
+      },
+      "owner_user_id": 217641,
+      "question_id": 1509657,
+      "reproduces_expected": true,
+      "tags": [
+        "22.04",
+        "kde",
+        "kubuntu",
+        "plasma"
+      ],
+      "utc_date": "2024-04-05",
+      "weekday_or_weekend": "weekday"
+    },
+    "1509701": {
+      "body_sha256": "587e37a0abdebb8fc23648311033c6c84e4cbac3ab974fa87721c394f8c34249",
+      "creation_date_epoch": 1712423280,
+      "creation_date_utc": "2024-04-06T17:08:00Z",
+      "expected": {
+        "code": 0,
+        "outside": 584,
+        "prose": 114,
+        "raw": 584,
+        "share": 0.0
+      },
+      "measures": {
+        "code": 0,
+        "outside": 584,
+        "prose": 114,
+        "raw": 584,
+        "share": 0.0
+      },
+      "owner_user_id": 217641,
+      "question_id": 1509701,
+      "reproduces_expected": true,
+      "tags": [
+        "22.04",
+        "internet",
+        "kubuntu",
+        "network-manager",
+        "networking"
+      ],
+      "utc_date": "2024-04-06",
+      "weekday_or_weekend": "weekend"
+    }
+  },
+  "source": "Stack Exchange API questions/1509657;1509701?site=askubuntu&filter=withbody fetched live during diagnostic probe (2026, not the pinned dump); used only to test the counting convention, never as corpus or gate input"
+}

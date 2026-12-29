@@ -1,0 +1,65 @@
+{
+  "category": "cannot_tell",
+  "reason": "gate failure(s): calibration_gate, question_count_gate",
+  "gate_pass": {
+    "calibration_gate": false,
+    "parser_audit_gate": true,
+    "question_count_gate": false,
+    "pinned_corpus_verified": true,
+    "topic_strata_count_gate": true,
+    "temporally_close_strata_count_gate": true,
+    "topic_code_share_half_width_gate": true,
+    "close_code_share_half_width_gate": true,
+    "pooled_raw_half_width_gate": true,
+    "pooled_code_half_width_gate": true
+  },
+  "gate_failures": [
+    "calibration_gate",
+    "question_count_gate"
+  ],
+  "support_conditions": {
+    "pooled_raw_diff_ge_20": false,
+    "pooled_raw_ci_lo_gt_0": false,
+    "pooled_code_diff_ge_20": false,
+    "pooled_code_ci_lo_gt_0": false,
+    "pooled_prose_diff_lt_5": true,
+    "pooled_outside_diff_lt_20": true,
+    "topic_share_median_le_neg_0.02": false,
+    "topic_share_ci_hi_lt_0": false,
+    "topic_share_half_width_le_0.02": true,
+    "topic_strata_ge_300": true,
+    "close_share_median_le_neg_0.02": false,
+    "close_share_ci_hi_lt_0": false,
+    "close_share_half_width_le_0.02": true,
+    "close_strata_ge_300": true
+  },
+  "opposite_sign_conditions": {
+    "topic_share_median_ge_pos_0.02": false,
+    "topic_share_ci_lo_gt_0": false,
+    "close_share_median_ge_pos_0.02": false,
+    "close_share_ci_lo_gt_0": false,
+    "pooled_raw_diff_le_neg_20": false,
+    "pooled_raw_ci_hi_lt_0": true,
+    "pooled_code_diff_le_neg_20": false,
+    "pooled_code_ci_hi_lt_0": false,
+    "pooled_prose_diff_ge_pos_5": false,
+    "pooled_prose_ci_lo_gt_0": false,
+    "pooled_outside_diff_ge_pos_20": false,
+    "pooled_outside_ci_lo_gt_0": false
+  },
+  "decisive_against": false,
+  "any_decided_contrast": false,
+  "failed_support_conditions": [
+    "pooled_raw_diff_ge_20",
+    "pooled_raw_ci_lo_gt_0",
+    "pooled_code_diff_ge_20",
+    "pooled_code_ci_lo_gt_0",
+    "topic_share_median_le_neg_0.02",
+    "topic_share_ci_hi_lt_0",
+    "close_share_median_le_neg_0.02",
+    "close_share_ci_hi_lt_0"
+  ],
+  "malformed_or_unevaluated_conditions": [],
+  "exploratory_nonprotocol_category": "no_difference_if_gates_ignored",
+  "exploratory_nonprotocol_note": "computed from the actual-archive contrasts only after gate failure; not a protocol verdict, thresholds unchanged, no gate is waived"
+}

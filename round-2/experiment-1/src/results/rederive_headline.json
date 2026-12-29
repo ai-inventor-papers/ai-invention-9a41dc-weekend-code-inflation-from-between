@@ -1,0 +1,198 @@
+{
+  "seed": 20261229,
+  "draws": 10000,
+  "inputs": [
+    "checkpoints/stage1_posts.npz",
+    "checkpoints/stage3_final.npz",
+    "results/paired_strata.csv",
+    "results/parser_audit.csv"
+  ],
+  "pooled": {
+    "counts": {
+      "questions": 414451,
+      "weekday": 309157,
+      "weekend": 105294,
+      "raw_zero": 5
+    },
+    "measures": {
+      "raw": {
+        "median_weekday": 408.0,
+        "median_weekend": 402.0,
+        "diff": -6.0,
+        "ci_lo": -9.0,
+        "ci_hi": -3.0,
+        "half_width": 3.0
+      },
+      "code": {
+        "median_weekday": 0.0,
+        "median_weekend": 0.0,
+        "diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "half_width": 0.0
+      },
+      "outside": {
+        "median_weekday": 349.0,
+        "median_weekend": 347.0,
+        "diff": -2.0
+      },
+      "prose": {
+        "median_weekday": 74.0,
+        "median_weekend": 74.0,
+        "diff": 0.0
+      },
+      "share": {
+        "median_weekday": 0.0,
+        "median_weekend": 0.0,
+        "diff": 0.0
+      }
+    }
+  },
+  "paired": {
+    "topic_all": {
+      "n_strata": 24084,
+      "n_owners": 9723,
+      "n_tags": 1421,
+      "measures": {
+        "raw": {
+          "n_strata_used": 24084,
+          "median_diff": 1.0,
+          "ci_lo": -4.0,
+          "ci_hi": 7.0,
+          "half_width": 5.5
+        },
+        "code": {
+          "n_strata_used": 24084,
+          "median_diff": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "half_width": 0.0
+        },
+        "outside": {
+          "n_strata_used": 24084,
+          "median_diff": 0.0,
+          "ci_lo": -4.0,
+          "ci_hi": 4.0,
+          "half_width": 4.0
+        },
+        "prose": {
+          "n_strata_used": 24084,
+          "median_diff": 0.0,
+          "ci_lo": -1.0,
+          "ci_hi": 1.0,
+          "half_width": 1.0
+        },
+        "share": {
+          "n_strata_used": 24084,
+          "median_diff": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "half_width": 0.0
+        }
+      }
+    },
+    "topic_close": {
+      "n_strata": 7962,
+      "n_owners": 4330,
+      "n_tags": 947,
+      "measures": {
+        "raw": {
+          "n_strata_used": 7962,
+          "median_diff": 3.75,
+          "ci_lo": -5.0,
+          "ci_hi": 12.0,
+          "half_width": 8.5
+        },
+        "code": {
+          "n_strata_used": 7962,
+          "median_diff": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "half_width": 0.0
+        },
+        "outside": {
+          "n_strata_used": 7962,
+          "median_diff": 4.0,
+          "ci_lo": -3.0,
+          "ci_hi": 10.012499999999818,
+          "half_width": 6.506249999999909
+        },
+        "prose": {
+          "n_strata_used": 7962,
+          "median_diff": 1.0,
+          "ci_lo": -1.0,
+          "ci_hi": 2.0,
+          "half_width": 1.5
+        },
+        "share": {
+          "n_strata_used": 7962,
+          "median_diff": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "half_width": 0.0
+        }
+      }
+    },
+    "metadata": {
+      "n_strata": 7102,
+      "n_owners": 5782,
+      "n_tags": 40,
+      "measures": {
+        "raw": {
+          "n_strata_used": 7102,
+          "median_diff": -2.0,
+          "ci_lo": -9.5,
+          "ci_hi": 5.0,
+          "half_width": 7.25
+        },
+        "code": {
+          "n_strata_used": 7102,
+          "median_diff": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "half_width": 0.0
+        },
+        "outside": {
+          "n_strata_used": 7102,
+          "median_diff": -3.0,
+          "ci_lo": -9.0,
+          "ci_hi": 3.0,
+          "half_width": 6.0
+        },
+        "prose": {
+          "n_strata_used": 7102,
+          "median_diff": -1.0,
+          "ci_lo": -2.0,
+          "ci_hi": 0.5,
+          "half_width": 1.25
+        },
+        "share": {
+          "n_strata_used": 7102,
+          "median_diff": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "half_width": 0.0
+        }
+      }
+    }
+  },
+  "audit_recount": {
+    "rows": 200,
+    "agree": 194
+  },
+  "calibration_ids_present": {
+    "1509657": false,
+    "1509701": false
+  },
+  "placebo_shuffled_labels_raw": {
+    "permutation_seed": 20261230,
+    "shuffled_labels_raw_diff": 0.0,
+    "shuffled_labels_ci": [
+      -3.0,
+      3.0
+    ],
+    "shuffled_labels_half_width": 3.0,
+    "second_permutation_diff": 0.0
+  },
+  "elapsed_s": 280.38
+}

@@ -1,0 +1,1 @@
+Smoke-fixture validation run only: the pipeline executed Posts scan, PostHistory join/render, calibration gate, parser audit, pooled bootstrap, account-tag strata, account-cluster bootstrap, diagnostics, verdict checks and schema-shaped output on synthetic fixture questions. This is not the protocol result.
