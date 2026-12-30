@@ -131,7 +131,7 @@ Expected: `test_run/full_method_out_test.json` (160,350 bytes after checkout-pat
 Render the main forest figure from the committed spec. `chart_gen.py` is an aii-fig-gen skill script, so its command names the script by its full skill path:
 
 ```bash
-./.venv/bin/python /ai-inventor/.claude/skills/aii-fig-gen/charts/scripts/chart_gen.py \
+./.venv/bin/python ../../../tools/aii-fig-gen/charts/scripts/chart_gen.py \
   --spec figures/weekend_raw_length_contrasts.spec.json \
   --out figures/weekend_raw_length_contrasts
 ```
@@ -141,7 +141,7 @@ This writes `figures/weekend_raw_length_contrasts.pdf` and `.png` from `results/
 Render the slide card from `card/figure_spec.json`:
 
 ```bash
-./.venv/bin/python /ai-inventor/.claude/skills/aii-fig-gen/charts/scripts/chart_gen.py \
+./.venv/bin/python ../../../tools/aii-fig-gen/charts/scripts/chart_gen.py \
   --card --spec card/figure_spec.json --out card/figure
 ```
 
@@ -162,13 +162,13 @@ Expected output file: `results/rederive_headline.json`, with `all_published_head
 Generate the mini and preview renditions from the full output. These commands name the aii-json script by its full skill path as required:
 
 ```bash
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_preview.py \
+python3 ../../../tools/aii-json/scripts/aii_json_format_mini_preview.py \
   --format exp_gen_sol_out --input full_method_out.json
 
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_validate_schema.py \
+python3 ../../../tools/aii-json/scripts/aii_json_validate_schema.py \
   --format exp_gen_sol_out --file full_method_out.json
 
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_validate_schema.py \
+python3 ../../../tools/aii-json/scripts/aii_json_validate_schema.py \
   --format exp_gen_sol_out --file test_run/full_method_out_test.json
 ```
 
@@ -219,8 +219,8 @@ The following are cheap checks that do not repeat the archive sweep:
 ```bash
 grep -E '^(count_gate|calibration_gate|parser_audit_gate|strata_count_gate|paired_interval_gate|sweep_completeness|sweep_gate_conjunction|formal_vs_exploratory_labeling)' results/checks.txt
 ./.venv/bin/python src/smoke_harness.py
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_validate_schema.py --format exp_gen_sol_out --file full_method_out.json
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_validate_schema.py --format exp_gen_sol_out --file test_run/full_method_out_test.json
+python3 ../../../tools/aii-json/scripts/aii_json_validate_schema.py --format exp_gen_sol_out --file full_method_out.json
+python3 ../../../tools/aii-json/scripts/aii_json_validate_schema.py --format exp_gen_sol_out --file test_run/full_method_out_test.json
 ```
 
 Expected gate lines are the five shown above plus `sweep_completeness` PASS (10 of 10 verified and calibrated), `sweep_gate_conjunction` FAIL_NO_QUALIFYING_RELEASE, and `formal_vs_exploratory_labeling` APPLIED. The smoke harness took 16.0 seconds in the original recorded run and 1.89 seconds in the final recheck, and both schema checks passed. No command in this list modifies the production numeric results. The larger sweep and re-derivation commands are deterministic given the fixed seeds, archive metadata hashes, and the pinned environment; they are described in sections 3 and 6 above and were run once against the final files during the recorded session.
