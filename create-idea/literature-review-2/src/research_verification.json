@@ -1,0 +1,18 @@
+{
+  "valid": true,
+  "file_errors": [],
+  "schema_errors": [],
+  "content_warnings": [],
+  "files_found": {
+    "research_out.json": {
+      "exists": true,
+      "path": "research_out.json",
+      "source_count": 5,
+      "size": 10666
+    }
+  },
+  "source_count": 5,
+  "checked_at": "2026-12-29T05:08:00.809700+00:00",
+  "passage_check_scope": "Case/whitespace-normalized text occurrence at the page read (fetch_url when set), with archive fallback. Not claim entailment, locator verification, or author/year verification. status=error means unverified, not a misquotation; status=not_checked means the checker did not answer, which is not a verdict on the source.",
+  "passages": []
+}
