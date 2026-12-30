@@ -1,0 +1,425 @@
+{
+  "requested_item": "stackexchange_20240630_revised",
+  "resolved_item": "stackexchange_20240630_revised",
+  "processed_at_utc": "2026-12-29T21:56:38Z",
+  "archive_verification": {
+    "metadata_found": true,
+    "metadata_fields_ok": true,
+    "published_after_cutoff": true,
+    "metadata_mtime_after_cutoff_ok": true,
+    "metadata_url": "https://archive.org/metadata/stackexchange_20240630_revised",
+    "metadata_status": 200,
+    "resolved_item": "stackexchange_20240630_revised",
+    "tried_items": [
+      "stackexchange_20240630_revised"
+    ],
+    "file_name": "stackexchange_20240630_revised/askubuntu.com.7z",
+    "size": 1084386457,
+    "sha1": "4adc51ea97b28f7ca407d9a584067020d1d1f440",
+    "mtime_raw": "1724984008",
+    "mtime_epoch": 1724984008,
+    "mtime_utc": "2024-08-30T02:13:28Z",
+    "download_verified": true,
+    "download_failed": false,
+    "download_failure_reason": null,
+    "download_size": 1084386457,
+    "download_sha256": "9a3ca62a9bfa1822edaccb7bb638f20c2458ca0ddfa0cdb1ea00ff6501bde31e",
+    "download_sha1": "4adc51ea97b28f7ca407d9a584067020d1d1f440",
+    "download_sha1_matches_metadata": true,
+    "download_size_matches_metadata": true,
+    "download_chunks_total": 518,
+    "download_chunks_done": 518,
+    "download_bytes_transferred": 1084386457,
+    "download_elapsed_s": 218.64,
+    "download_workers": 96,
+    "download_cycles": [
+      {
+        "cycle": 1,
+        "missing_at_start": 518,
+        "failed_chunks": 0,
+        "transferred_bytes": 1084386457,
+        "elapsed_s": 218.64
+      }
+    ],
+    "download_hash_elapsed_s": 2.22,
+    "head_status": 200,
+    "head_final_url": "https://ia800601.us.archive.org/30/items/stackexchange_20240630_revised/stackexchange_20240630_revised/askubuntu.com.7z",
+    "head_content_length_header": 1084386457,
+    "head_content_length_matches": true,
+    "head_last_modified_header": "Fri, 30 Aug 2024 02:13:28 GMT",
+    "head_last_modified_epoch": 1724984008,
+    "head_last_modified_matches": true,
+    "head_error": null,
+    "extraction_verified": true,
+    "extraction_error": null,
+    "members_count": 10,
+    "member_names": [
+      "Badges.xml",
+      "Comments.xml",
+      "PostHistory.xml",
+      "PostLinks.xml",
+      "Posts.xml",
+      "Tags.xml",
+      "Users.xml",
+      "Votes.xml",
+      "license.txt",
+      "sede-and-data-dump-schema.md"
+    ],
+    "posts_member_name": "Posts.xml",
+    "posthistory_member_name": "PostHistory.xml",
+    "posts_size_uncompressed": 1415751548,
+    "posthistory_size_uncompressed": 2928211276,
+    "posts_size_extracted": 1415751548,
+    "posthistory_size_extracted": 2928211276,
+    "posts_sha256": "6bd5ca930128fe838d802b74dacb92e18547db8a9e401f34ebc7bccc42c2d7fe",
+    "posthistory_sha256": "50b943267ce280dd98acea2a3bfa91cb1f22b5bfa2215c1754864098364dc429",
+    "sizes_match_listing": true,
+    "archive_sha256_recorded_before_deletion": "9a3ca62a9bfa1822edaccb7bb638f20c2458ca0ddfa0cdb1ea00ff6501bde31e",
+    "archive_deleted_after_extraction": true,
+    "extraction_elapsed_s": 50.48,
+    "extraction_hash_elapsed_s": 6.59
+  },
+  "counts": {
+    "rows_total": 949520,
+    "posttype_counts": {
+      "1": 415987,
+      "2": 526591,
+      "3": 6,
+      "4": 3415,
+      "5": 3415,
+      "6": 101,
+      "7": 5
+    },
+    "q_all": 415987,
+    "question_rows_total": 415987,
+    "eligible_question_count": 412383,
+    "delta_vs_expected": 4233,
+    "postcutoff_question_count": 3604,
+    "missing_creationdate": 0,
+    "epoch_eq_cutoff_count": 0,
+    "cutoff": 1712475834,
+    "cutoff_utc": "2024-04-07T07:43:54Z",
+    "boundary_window_seconds": 604800,
+    "q_last7_before_cutoff": 274,
+    "q_first7_after_cutoff": 223,
+    "weekday_count": 307565,
+    "weekend_count": 104818,
+    "missing_owner_count": 7675,
+    "raw_zero_count": 2,
+    "distinct_tags": 3153,
+    "tag_incidence_total": 1155390,
+    "empty_tag_questions": 81,
+    "tag_format_counts": {
+      "angle": 412302,
+      "empty": 81
+    },
+    "min_epoch": 1231400875,
+    "max_epoch": 1712475214,
+    "min_creationdate": "2009-01-08T07:47:55Z",
+    "max_creationdate": "2024-04-07T07:33:34Z",
+    "qid_min": 1,
+    "qid_max": 1509739,
+    "postcutoff_min_epoch": 1712479082,
+    "postcutoff_max_epoch": 1719784853,
+    "artificial_rows_seen": 0,
+    "artificial_question_rows_seen": 0,
+    "artificial_ids_seen": [],
+    "scan_elapsed_s": 94.88
+  },
+  "convention": "block_only",
+  "draws": 10000,
+  "seed": 20261229,
+  "audit_n": 200,
+  "expected_question_count": 408150,
+  "count_gate_pass": false,
+  "status": "count_only_complete",
+  "slice_kind": "count_only",
+  "calibration": {
+    "gate": "calibration",
+    "checked_question_ids": [
+      1509657,
+      1509701
+    ],
+    "found_ids": [
+      1509657,
+      1509701
+    ],
+    "missing_ids": [],
+    "found_count": 2,
+    "required_found_count": 2,
+    "observed": {
+      "1509657": {
+        "question_id": 1509657,
+        "expected_label": "weekday",
+        "expected_utc_date": "2024-04-05",
+        "expected_owner_user_id": 217641,
+        "expected_tags_sorted": [
+          "22.04",
+          "kde",
+          "kubuntu",
+          "plasma"
+        ],
+        "expected_counts": {
+          "code": 146,
+          "raw": 504,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.29
+        },
+        "found": true,
+        "found_count": 1,
+        "observed": {
+          "owner_user_id": 217641,
+          "owner_user_id_raw": "217641",
+          "utc_date": "2024-04-05",
+          "creationtime_utc": "2024-04-05T23:10:59.993",
+          "epoch": 1712358659,
+          "is_weekend": false,
+          "tags_sorted": [
+            "22.04",
+            "kde",
+            "kubuntu",
+            "plasma"
+          ],
+          "tags_raw": "<22.04><kubuntu><kde><plasma>",
+          "route": "posts_body_single_body_revision",
+          "route_code": 1,
+          "fallback_flag": false,
+          "has_type2": true,
+          "has_body_edit": false,
+          "n_type2_rows": 1,
+          "type2_lowest_id": 6796809,
+          "type_ids_present": [
+            1,
+            2,
+            3
+          ],
+          "raw": 504,
+          "code": 146,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.2896825396825397,
+          "share_rounded_3": 0.29,
+          "post_body_html_measures": {
+            "raw": 504,
+            "code": 146,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.2896825396825397
+          },
+          "post_body_html_chars": 665
+        },
+        "checks": {
+          "found": true,
+          "owner_is_217641": true,
+          "utc_date_matches_expected": true,
+          "weekend_label_matches_expected": true,
+          "tags_set_matches_expected": true,
+          "code_matches_expected": true,
+          "raw_matches_expected": true,
+          "outside_matches_expected": true,
+          "prose_matches_expected": true,
+          "share_rounded_3_matches_expected": true
+        },
+        "passed": true,
+        "route": "posts_body_single_body_revision",
+        "route_code": 1
+      },
+      "1509701": {
+        "question_id": 1509701,
+        "expected_label": "weekend",
+        "expected_utc_date": "2024-04-06",
+        "expected_owner_user_id": 217641,
+        "expected_tags_sorted": [
+          "22.04",
+          "internet",
+          "kubuntu",
+          "network-manager",
+          "networking"
+        ],
+        "expected_counts": {
+          "code": 0,
+          "raw": 584,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        },
+        "found": true,
+        "found_count": 1,
+        "observed": {
+          "owner_user_id": 217641,
+          "owner_user_id_raw": "217641",
+          "utc_date": "2024-04-06",
+          "creationtime_utc": "2024-04-06T17:08:00.087",
+          "epoch": 1712423280,
+          "is_weekend": true,
+          "tags_sorted": [
+            "22.04",
+            "internet",
+            "kubuntu",
+            "network-manager",
+            "networking"
+          ],
+          "tags_raw": "<networking><22.04><kubuntu><network-manager><internet>",
+          "route": "posts_body_single_body_revision",
+          "route_code": 1,
+          "fallback_flag": false,
+          "has_type2": true,
+          "has_body_edit": false,
+          "n_type2_rows": 1,
+          "type2_lowest_id": 6797262,
+          "type_ids_present": [
+            1,
+            2,
+            3
+          ],
+          "raw": 584,
+          "code": 0,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0,
+          "share_rounded_3": 0.0,
+          "post_body_html_measures": {
+            "raw": 584,
+            "code": 0,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0
+          },
+          "post_body_html_chars": 816
+        },
+        "checks": {
+          "found": true,
+          "owner_is_217641": true,
+          "utc_date_matches_expected": true,
+          "weekend_label_matches_expected": true,
+          "tags_set_matches_expected": true,
+          "code_matches_expected": true,
+          "raw_matches_expected": true,
+          "outside_matches_expected": true,
+          "prose_matches_expected": true,
+          "share_matches_expected": true
+        },
+        "passed": true,
+        "route": "posts_body_single_body_revision",
+        "route_code": 1
+      }
+    },
+    "pass": true,
+    "mismatch_details": [],
+    "expected_summary": {
+      "1509657": {
+        "weekday": "Friday 2024-04-05",
+        "owner": 217641,
+        "tags": [
+          "22.04",
+          "kde",
+          "kubuntu",
+          "plasma"
+        ],
+        "code": 146,
+        "raw": 504,
+        "outside": 358,
+        "prose": 72,
+        "share": 0.29
+      },
+      "1509701": {
+        "weekend": "Saturday 2024-04-06",
+        "owner": 217641,
+        "tags": [
+          "22.04",
+          "internet",
+          "kubuntu",
+          "network-manager",
+          "networking"
+        ],
+        "code": 0,
+        "raw": 584,
+        "outside": 584,
+        "prose": 114,
+        "share": 0.0
+      }
+    }
+  },
+  "calibration_source": "calibration_only_posthistory_pass_with_posts_body_capture",
+  "calibration_scan": {
+    "meta": {
+      "rows_total": 3108209,
+      "rows_for_calibration_postids": 6,
+      "eligible_question_postids_tracked": 412383,
+      "type24_rows_eligible": 65114,
+      "type24_rows_nonempty": 0,
+      "type24_len_sum": 0,
+      "type24_mean_nonempty_len": 0.0,
+      "type_counts_all_rows": {
+        "1": 416741,
+        "2": 949520,
+        "3": 415987,
+        "4": 111104,
+        "5": 787806,
+        "6": 102288,
+        "7": 1064,
+        "8": 3150,
+        "9": 669,
+        "10": 52456,
+        "11": 3490,
+        "12": 5940,
+        "13": 5992,
+        "14": 1511,
+        "15": 154,
+        "16": 4268,
+        "19": 7508,
+        "20": 198,
+        "22": 20,
+        "24": 111220,
+        "25": 32334,
+        "33": 8713,
+        "34": 8663,
+        "35": 8,
+        "36": 1505,
+        "37": 1335,
+        "38": 3827,
+        "50": 67381,
+        "52": 3337,
+        "53": 2,
+        "66": 18
+      },
+      "elapsed_s": 37.73
+    },
+    "body_edit_types": [
+      5,
+      8
+    ],
+    "unexpected_type_diagnostics": [
+      {
+        "type": 24,
+        "rows_nonempty": 0,
+        "rows_all": 65114,
+        "mean_text_len": 0.0,
+        "policy": "present but text not body-like; not counted as body revision"
+      }
+    ],
+    "type24_rows_eligible": 65114,
+    "type24_rows_nonempty": 0,
+    "type24_len_sum": 0
+  },
+  "near_candidate_failure_reason": null,
+  "audit_summary": null,
+  "analysis": null,
+  "stage1_checkpoint_relpath": null,
+  "stage1_loaded_from_checkpoint": false,
+  "xml_cleanup": {
+    "files_deleted": [
+      {
+        "name": "Posts.xml",
+        "bytes": 1415751548
+      },
+      {
+        "name": "PostHistory.xml",
+        "bytes": 2928211276
+      }
+    ],
+    "bytes_deleted": 4343962824,
+    "dir_removed": true
+  }
+}

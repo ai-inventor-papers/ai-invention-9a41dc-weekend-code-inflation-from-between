@@ -1,0 +1,16 @@
+set,measure,defined,n_strata_used,n_strata_total_in_set,n_owners,median_diff_weekend_minus_weekday,ci_lo,ci_hi,half_width,draws,seed
+topic_all,raw,True,23686,23686,9536,1.5,-3.0,7.0,5.0,10000,20261229
+topic_all,code,True,23686,23686,9536,0.0,0.0,0.0,0.0,10000,20261229
+topic_all,outside,True,23686,23686,9536,0.0,-4.0,4.0,4.0,10000,20261229
+topic_all,prose,True,23686,23686,9536,0.0,-1.0,1.0,1.0,10000,20261229
+topic_all,share,True,23686,23686,9536,0.0,0.0,0.0,0.0,10000,20261229
+topic_close,raw,True,7825,7825,4254,3.0,-5.0,12.0,8.5,10000,20261229
+topic_close,code,True,7825,7825,4254,0.0,0.0,0.0,0.0,10000,20261229
+topic_close,outside,True,7825,7825,4254,3.0,-3.0,10.0,6.5,10000,20261229
+topic_close,prose,True,7825,7825,4254,1.0,-1.0,2.0,1.5,10000,20261229
+topic_close,share,True,7825,7825,4254,0.0,0.0,0.0,0.0,10000,20261229
+metadata,raw,True,7003,7003,5699,-1.5,-9.0,6.0,7.5,10000,20261229
+metadata,code,True,7003,7003,5699,0.0,0.0,0.0,0.0,10000,20261229
+metadata,outside,True,7003,7003,5699,-2.0,-8.0,4.0,6.0,10000,20261229
+metadata,prose,True,7003,7003,5699,-1.0,-2.0,0.5,1.25,10000,20261229
+metadata,share,True,7003,7003,5699,0.0,0.0,0.0,0.0,10000,20261229

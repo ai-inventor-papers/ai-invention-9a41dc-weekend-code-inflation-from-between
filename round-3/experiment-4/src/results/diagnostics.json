@@ -1,0 +1,481 @@
+{
+  "note": "All diagnostics below are descriptive-only; they are never inputs to the verdict.",
+  "topic_all": {
+    "tag_balanced_paired_code_share_median": 0.0,
+    "account_balanced_paired_code_share_median": 0.0,
+    "balance_tags_used": 1409,
+    "balance_owners_used": 9536,
+    "top_owner_qualifying": {
+      "owner": 45156,
+      "stratum_count": 99,
+      "share_of_strata": 0.004179684201638098,
+      "strata": 23686
+    },
+    "top_owner_share_defined": {
+      "owner": 45156,
+      "stratum_count": 99,
+      "share_of_strata": 0.004179684201638098,
+      "strata": 23686
+    },
+    "strata_pair_diff_quartiles": {
+      "raw": {
+        "n": 23686,
+        "p25": -210.0,
+        "p50": 1.5,
+        "p75": 231.0,
+        "p90": 689.5
+      },
+      "code": {
+        "n": 23686,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 355.0
+      },
+      "outside": {
+        "n": 23686,
+        "p25": -150.5,
+        "p50": 0.0,
+        "p75": 163.0,
+        "p90": 386.5
+      },
+      "prose": {
+        "n": 23686,
+        "p25": -31.0,
+        "p50": 0.0,
+        "p75": 33.5,
+        "p90": 80.0
+      },
+      "share": {
+        "n": 23686,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.33218194166974824
+      }
+    }
+  },
+  "topic_close": {
+    "tag_balanced_paired_code_share_median": 0.0,
+    "account_balanced_paired_code_share_median": 0.0,
+    "balance_tags_used": 937,
+    "balance_owners_used": 4254,
+    "top_owner_qualifying": {
+      "owner": 45156,
+      "stratum_count": 44,
+      "share_of_strata": 0.005623003194888179,
+      "strata": 7825
+    },
+    "top_owner_share_defined": {
+      "owner": 45156,
+      "stratum_count": 44,
+      "share_of_strata": 0.005623003194888179,
+      "strata": 7825
+    },
+    "strata_pair_diff_quartiles": {
+      "raw": {
+        "n": 7825,
+        "p25": -204.0,
+        "p50": 3.0,
+        "p75": 215.0,
+        "p90": 636.2000000000007
+      },
+      "code": {
+        "n": 7825,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 284.90000000000055
+      },
+      "outside": {
+        "n": 7825,
+        "p25": -147.0,
+        "p50": 3.0,
+        "p75": 162.0,
+        "p90": 378.3000000000002
+      },
+      "prose": {
+        "n": 7825,
+        "p25": -31.0,
+        "p50": 1.0,
+        "p75": 33.0,
+        "p90": 78.0
+      },
+      "share": {
+        "n": 7825,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.29034534756831315
+      }
+    }
+  },
+  "metadata": {
+    "tag_balanced_paired_code_share_median": 0.0,
+    "account_balanced_paired_code_share_median": 0.0,
+    "balance_tags_used": 40,
+    "balance_owners_used": 5699,
+    "top_owner_qualifying": {
+      "owner": 4272,
+      "stratum_count": 10,
+      "share_of_strata": 0.0014279594459517349,
+      "strata": 7003
+    },
+    "top_owner_share_defined": {
+      "owner": 4272,
+      "stratum_count": 10,
+      "share_of_strata": 0.0014279594459517349,
+      "strata": 7003
+    },
+    "strata_pair_diff_quartiles": {
+      "raw": {
+        "n": 7003,
+        "p25": -201.0,
+        "p50": -1.5,
+        "p75": 216.0,
+        "p90": 692.4000000000001
+      },
+      "code": {
+        "n": 7003,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 374.0000000000009
+      },
+      "outside": {
+        "n": 7003,
+        "p25": -134.5,
+        "p50": -2.0,
+        "p75": 148.0,
+        "p90": 362.0
+      },
+      "prose": {
+        "n": 7003,
+        "p25": -28.0,
+        "p50": -1.0,
+        "p75": 31.0,
+        "p90": 74.0
+      },
+      "share": {
+        "n": 7003,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.3468264260072005
+      }
+    }
+  },
+  "strata_counts": {
+    "question_count": 408157,
+    "becomes_buckets": {
+      "total_account_tag_buckets": 995306,
+      "buckets_with_both_days": 30689
+    },
+    "topic": {
+      "strata": 23686,
+      "share_defined_strata": 23686,
+      "owners": 9536,
+      "tags": 1409,
+      "top_owner": 45156,
+      "top_owner_stratum_count": 99,
+      "top_owner_stratum_share": 0.004179684201638098,
+      "top_tag": "wireless",
+      "top_tag_stratum_count": 994,
+      "top_tag_stratum_share": 0.0419657181457401,
+      "share_defined": {
+        "strata": 23686,
+        "owners": 9536,
+        "tags": 1409
+      },
+      "close": {
+        "strata": 7825,
+        "share_defined_strata": 7825,
+        "owners": 4254,
+        "tags": 937,
+        "top_owner": 45156,
+        "top_owner_stratum_count": 44,
+        "top_owner_stratum_share": 0.005623003194888179,
+        "top_tag": "drivers",
+        "top_tag_stratum_count": 392,
+        "top_tag_stratum_share": 0.05009584664536741
+      },
+      "close_share_defined": {
+        "strata": 7825,
+        "owners": 4254,
+        "tags": 937
+      },
+      "close_qualifying_topic_strata": 7825,
+      "topic_strata_without_close_pair": 15861,
+      "topic_tags_with_close_stratum": 937,
+      "topic_owners_with_close_stratum": 4254,
+      "topic_tags_all_qualifying": 1409
+    },
+    "metadata": {
+      "strata": 7003,
+      "share_defined_strata": 7003,
+      "owners": 5699,
+      "tags": 40,
+      "top_owner": 4272,
+      "top_owner_stratum_count": 10,
+      "top_owner_stratum_share": 0.0014279594459517349,
+      "top_tag": "16.04",
+      "top_tag_stratum_count": 988,
+      "top_tag_stratum_share": 0.1410823932600314,
+      "share_defined": {
+        "strata": 7003,
+        "owners": 5699,
+        "tags": 40
+      }
+    },
+    "coverage": {
+      "questions_in_any_qualifying_account_tag_stratum": 65887,
+      "questions_in_qualifying_topic_tag_strata": 49432,
+      "questions_in_close_topic_subsets": 14272
+    },
+    "distinct_tags_in_strata_total": 1449,
+    "elapsed_s": 10.0
+  },
+  "pooled_quartile_differences_descriptive": {
+    "raw": {
+      "p25": {
+        "weekday": 239.0,
+        "weekend": 236.0,
+        "diff": -3.0
+      },
+      "p75": {
+        "weekday": 718.0,
+        "weekend": 715.0,
+        "diff": -3.0
+      },
+      "p90": {
+        "weekday": 1335.0,
+        "weekend": 1332.0,
+        "diff": -3.0
+      }
+    },
+    "code": {
+      "p25": {
+        "weekday": 0.0,
+        "weekend": 0.0,
+        "diff": 0.0
+      },
+      "p75": {
+        "weekday": 0.0,
+        "weekend": 0.0,
+        "diff": 0.0
+      },
+      "p90": {
+        "weekday": 460.0,
+        "weekend": 437.0,
+        "diff": -23.0
+      }
+    },
+    "outside": {
+      "p25": {
+        "weekday": 213.0,
+        "weekend": 212.0,
+        "diff": -1.0
+      },
+      "p75": {
+        "weekday": 561.0,
+        "weekend": 563.0,
+        "diff": 2.0
+      },
+      "p90": {
+        "weekday": 875.0,
+        "weekend": 884.0,
+        "diff": 9.0
+      }
+    },
+    "prose": {
+      "p25": {
+        "weekday": 46.0,
+        "weekend": 46.0,
+        "diff": 0.0
+      },
+      "p75": {
+        "weekday": 118.0,
+        "weekend": 118.0,
+        "diff": 0.0
+      },
+      "p90": {
+        "weekday": 179.0,
+        "weekend": 181.0,
+        "diff": 2.0
+      }
+    },
+    "share": {
+      "p25": {
+        "weekday": 0.0,
+        "weekend": 0.0,
+        "diff": 0.0
+      },
+      "p75": {
+        "weekday": 0.0,
+        "weekend": 0.0,
+        "diff": 0.0
+      },
+      "p90": {
+        "weekday": 0.5480052079984572,
+        "weekend": 0.5324040767386095,
+        "diff": -0.015601131259847745
+      }
+    }
+  },
+  "coverage": {
+    "questions_in_any_qualifying_account_tag_stratum": 65887,
+    "questions_in_qualifying_topic_tag_strata": 49432,
+    "questions_in_close_topic_subsets": 14272
+  },
+  "owner_checked_tag_strata_observed": {
+    "owner_id": 217641,
+    "owner_questions_count": 48,
+    "tags_probed": [
+      "22.04",
+      "kubuntu"
+    ],
+    "strata": {
+      "22.04": {
+        "tag": "22.04",
+        "tag_present_in_vocab": true,
+        "tag_class": "metadata",
+        "qualifying": true,
+        "contains_checked_question_ids": [
+          "1509657",
+          "1509701"
+        ],
+        "n_wd": 3,
+        "n_we": 2,
+        "n_wd_share": 3,
+        "n_we_share": 2,
+        "day_medians": {
+          "raw": {
+            "weekday": 315.0,
+            "weekend": 521.0
+          },
+          "code": {
+            "weekday": 0.0,
+            "weekend": 0.0
+          },
+          "outside": {
+            "weekday": 315.0,
+            "weekend": 521.0
+          },
+          "prose": {
+            "weekday": 69.0,
+            "weekend": 102.5
+          },
+          "share": {
+            "weekday": 0.0,
+            "weekend": 0.0
+          }
+        },
+        "paired_diff": {
+          "raw": 206.0,
+          "code": 0.0,
+          "outside": 206.0,
+          "prose": 33.5,
+          "share": 0.0
+        },
+        "question_ids": [
+          1404565,
+          1509657,
+          1509701,
+          1509149,
+          1447992
+        ]
+      },
+      "kubuntu": {
+        "tag": "kubuntu",
+        "tag_present_in_vocab": true,
+        "tag_class": "metadata",
+        "qualifying": true,
+        "contains_checked_question_ids": [
+          "1509657",
+          "1509701"
+        ],
+        "n_wd": 19,
+        "n_we": 6,
+        "n_wd_share": 19,
+        "n_we_share": 6,
+        "day_medians": {
+          "raw": {
+            "weekday": 386.0,
+            "weekend": 521.0
+          },
+          "code": {
+            "weekday": 0.0,
+            "weekend": 0.0
+          },
+          "outside": {
+            "weekday": 301.0,
+            "weekend": 299.0
+          },
+          "prose": {
+            "weekday": 67.0,
+            "weekend": 69.0
+          },
+          "share": {
+            "weekday": 0.0,
+            "weekend": 0.0
+          }
+        },
+        "paired_diff": {
+          "raw": 135.0,
+          "code": 0.0,
+          "outside": -2.0,
+          "prose": 2.0,
+          "share": 0.0
+        },
+        "question_ids": [
+          1115883,
+          1192960,
+          1193848,
+          1197114,
+          1199468,
+          1209223,
+          1211203,
+          1246936,
+          1255832,
+          1404565,
+          1197192,
+          1331864,
+          1391022,
+          1509657,
+          1509701,
+          1203975,
+          1189974,
+          1509149,
+          1336068,
+          1211429,
+          1142703,
+          1096972,
+          1099838,
+          1114233,
+          1447992
+        ]
+      }
+    },
+    "owner_question_ids_present_checked_pair": {
+      "1509657": true,
+      "1509701": true
+    },
+    "latest_owner_question": {
+      "question_id": 1509701,
+      "epoch": 1712423280,
+      "utc_date": "2024-04-06",
+      "is_weekend": true,
+      "tags": [
+        "networking",
+        "22.04",
+        "kubuntu",
+        "network-manager",
+        "internet"
+      ],
+      "tags_class_counts": {
+        "topic": 3,
+        "metadata": 2
+      }
+    }
+  }
+}

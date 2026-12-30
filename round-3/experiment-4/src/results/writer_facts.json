@@ -1,0 +1,1625 @@
+{
+  "research_question": "Are weekend Ask Ubuntu questions longer and more code-heavy than weekday ones, and does that pattern reverse when the same asker posts under the same topic tag? (Do people ask longer questions at the weekend?)",
+  "user_request_text": "Do people ask longer questions at the weekend? A small study on one public question-and-answer dataset.",
+  "analyzed_slice_item": "stackexchange_20260930",
+  "analyzed_slice_role": "exploratory_fallback",
+  "analyzed_slice_formal": false,
+  "formal_verdict_category": "cannot_tell",
+  "formal_verdict_reason": "gate failure(s): count_gate",
+  "gate_pass": {
+    "count_gate": false,
+    "calibration_gate": true,
+    "parser_audit_gate": true,
+    "strata_count_gate": true,
+    "paired_interval_gate": true
+  },
+  "gate_failures": [
+    "count_gate"
+  ],
+  "gate_values": {
+    "eligible_question_count": 408157,
+    "expected_question_count": 408150,
+    "calibration_pass": true,
+    "parser_audit_agree_count": 194,
+    "parser_audit_audited_count": 200,
+    "topic_qualifying_strata": 23686,
+    "topic_share_defined_strata": 23686,
+    "close_qualifying_strata": 7825,
+    "close_share_defined_strata": 7825,
+    "topic_share_half_width": 0.0,
+    "close_share_half_width": 0.0
+  },
+  "support_conditions": {
+    "pooled_raw_diff_ge_20": false,
+    "pooled_raw_ci_lo_gt_0": false,
+    "pooled_code_diff_ge_20": false,
+    "pooled_code_ci_lo_gt_0": false,
+    "pooled_prose_diff_lt_5": true,
+    "pooled_outside_diff_lt_20": true,
+    "topic_share_median_le_neg_0.02": false,
+    "topic_share_ci_hi_lt_0": false,
+    "topic_share_half_width_le_0.02": true,
+    "topic_strata_ge_300": true,
+    "close_share_median_le_neg_0.02": false,
+    "close_share_ci_hi_lt_0": false,
+    "close_share_half_width_le_0.02": true,
+    "close_strata_ge_300": true
+  },
+  "opposite_sign_conditions": {
+    "topic_share_median_ge_pos_0.02": false,
+    "topic_share_ci_lo_gt_0": false,
+    "close_share_median_ge_pos_0.02": false,
+    "close_share_ci_lo_gt_0": false,
+    "pooled_raw_diff_le_neg_20": false,
+    "pooled_raw_ci_hi_lt_0": true,
+    "pooled_code_diff_le_neg_20": false,
+    "pooled_code_ci_hi_lt_0": false,
+    "pooled_prose_diff_ge_pos_5": false,
+    "pooled_prose_ci_lo_gt_0": false,
+    "pooled_outside_diff_ge_pos_20": false,
+    "pooled_outside_ci_lo_gt_0": false
+  },
+  "decisive_against": false,
+  "any_decided_contrast": false,
+  "failed_support_conditions": [
+    "pooled_raw_diff_ge_20",
+    "pooled_raw_ci_lo_gt_0",
+    "pooled_code_diff_ge_20",
+    "pooled_code_ci_lo_gt_0",
+    "topic_share_median_le_neg_0.02",
+    "topic_share_ci_hi_lt_0",
+    "close_share_median_le_neg_0.02",
+    "close_share_ci_hi_lt_0"
+  ],
+  "exploratory_nonprotocol_category_if_gates_ignored": "no_difference_if_gates_ignored",
+  "sweep_summary": {
+    "n_releases_requested": 10,
+    "n_releases_checked": 10,
+    "n_archives_verified": 10,
+    "sweep_complete": true,
+    "n_eligible_equal_expected": 0,
+    "eligible_equal_expected_items": [],
+    "n_calibration_pass": 10,
+    "calibration_pass_items": [
+      "stackexchange_20240630_revised",
+      "stackexchange_20240930",
+      "stackexchange_20241231",
+      "stackexchange_20250331",
+      "stackexchange_20250630_rev2",
+      "stackexchange_20250930",
+      "stackexchange_20251231",
+      "stackexchange_20260331",
+      "stackexchange_20260630",
+      "stackexchange_20260930"
+    ],
+    "qualifying_release": null,
+    "gate_conjunction_answer": "no",
+    "unavailable_items": [],
+    "near_candidate_failures": [],
+    "per_release": [
+      {
+        "item": "stackexchange_20240630_revised",
+        "mtime_utc": "2024-08-30T02:13:28Z",
+        "archive_size_bytes": 1084386457,
+        "archive_sha1": "4adc51ea97b28f7ca407d9a584067020d1d1f440",
+        "q_all": 415987,
+        "eligible": 412383,
+        "delta": 4233,
+        "postcutoff": 3604,
+        "missing_creationdate": 0,
+        "q_last7_before_cutoff": 274,
+        "q_first7_after_cutoff": 223,
+        "epoch_eq_cutoff": 0,
+        "weekday_count": 307565,
+        "weekend_count": 104818,
+        "missing_owner_count": 7675,
+        "raw_zero_count": 2,
+        "distinct_tags": 3153,
+        "calibration_pass": true,
+        "calibration_routes": {
+          "1509657": "posts_body_single_body_revision",
+          "1509701": "posts_body_single_body_revision"
+        },
+        "audit_run": false,
+        "audit_agree_count": null,
+        "audit_audited_count": null,
+        "audit_gate_passed": null,
+        "status": "count_only_complete",
+        "qualifying": false,
+        "analyzed": false,
+        "near_candidate_failure_reason": null
+      },
+      {
+        "item": "stackexchange_20240930",
+        "mtime_utc": "2024-10-08T10:05:02Z",
+        "archive_size_bytes": 1097207507,
+        "archive_sha1": "35b58fe3b93213f4dde8d0cd3a084ae954003b3e",
+        "q_all": 419518,
+        "eligible": 411830,
+        "delta": 3680,
+        "postcutoff": 7688,
+        "missing_creationdate": 0,
+        "q_last7_before_cutoff": 274,
+        "q_first7_after_cutoff": 223,
+        "epoch_eq_cutoff": 0,
+        "weekday_count": 307148,
+        "weekend_count": 104682,
+        "missing_owner_count": 7684,
+        "raw_zero_count": 2,
+        "distinct_tags": 3152,
+        "calibration_pass": true,
+        "calibration_routes": {
+          "1509657": "posts_body_single_body_revision",
+          "1509701": "posts_body_single_body_revision"
+        },
+        "audit_run": false,
+        "audit_agree_count": null,
+        "audit_audited_count": null,
+        "audit_gate_passed": null,
+        "status": "count_only_complete",
+        "qualifying": false,
+        "analyzed": false,
+        "near_candidate_failure_reason": null
+      },
+      {
+        "item": "stackexchange_20241231",
+        "mtime_utc": "2025-01-03T22:54:02Z",
+        "archive_size_bytes": 1083546196,
+        "archive_sha1": "f40032e1a4a15b68b42dd60b28a206ff16e127c4",
+        "q_all": 414012,
+        "eligible": 402854,
+        "delta": -5296,
+        "postcutoff": 11158,
+        "missing_creationdate": 0,
+        "q_last7_before_cutoff": 272,
+        "q_first7_after_cutoff": 220,
+        "epoch_eq_cutoff": 0,
+        "weekday_count": 300500,
+        "weekend_count": 102354,
+        "missing_owner_count": 0,
+        "raw_zero_count": 2,
+        "distinct_tags": 3145,
+        "calibration_pass": true,
+        "calibration_routes": {
+          "1509657": "posts_body_single_body_revision",
+          "1509701": "posts_body_single_body_revision"
+        },
+        "audit_run": false,
+        "audit_agree_count": null,
+        "audit_audited_count": null,
+        "audit_gate_passed": null,
+        "status": "count_only_complete",
+        "qualifying": false,
+        "analyzed": false,
+        "near_candidate_failure_reason": null
+      },
+      {
+        "item": "stackexchange_20250331",
+        "mtime_utc": "2025-04-03T00:07:01Z",
+        "archive_size_bytes": 1118050770,
+        "archive_sha1": "589e5fad54799219ca1e1226dece4e49adbfa379",
+        "q_all": 423665,
+        "eligible": 409492,
+        "delta": 1342,
+        "postcutoff": 14173,
+        "missing_creationdate": 0,
+        "q_last7_before_cutoff": 270,
+        "q_first7_after_cutoff": 220,
+        "epoch_eq_cutoff": 0,
+        "weekday_count": 305337,
+        "weekend_count": 104155,
+        "missing_owner_count": 7780,
+        "raw_zero_count": 2,
+        "distinct_tags": 3159,
+        "calibration_pass": true,
+        "calibration_routes": {
+          "1509657": "posts_body_single_body_revision",
+          "1509701": "posts_body_single_body_revision"
+        },
+        "audit_run": false,
+        "audit_agree_count": null,
+        "audit_audited_count": null,
+        "audit_gate_passed": null,
+        "status": "count_only_complete",
+        "qualifying": false,
+        "analyzed": false,
+        "near_candidate_failure_reason": null
+      },
+      {
+        "item": "stackexchange_20250630_rev2",
+        "mtime_utc": "2025-08-01T18:23:58Z",
+        "archive_size_bytes": 1132108838,
+        "archive_sha1": "18f90ba69b359895697fce7b7021516ad4315f6d",
+        "q_all": 424258,
+        "eligible": 409020,
+        "delta": 870,
+        "postcutoff": 15238,
+        "missing_creationdate": 0,
+        "q_last7_before_cutoff": 193,
+        "q_first7_after_cutoff": 165,
+        "epoch_eq_cutoff": 0,
+        "weekday_count": 304994,
+        "weekend_count": 104026,
+        "missing_owner_count": 7852,
+        "raw_zero_count": 2,
+        "distinct_tags": 3158,
+        "calibration_pass": true,
+        "calibration_routes": {
+          "1509657": "posts_body_single_body_revision",
+          "1509701": "posts_body_single_body_revision"
+        },
+        "audit_run": false,
+        "audit_agree_count": null,
+        "audit_audited_count": null,
+        "audit_gate_passed": null,
+        "status": "count_only_complete",
+        "qualifying": false,
+        "analyzed": false,
+        "near_candidate_failure_reason": null
+      },
+      {
+        "item": "stackexchange_20250930",
+        "mtime_utc": "2025-10-03T02:35:10Z",
+        "archive_size_bytes": 1139414424,
+        "archive_sha1": "58d9e621f4f963996698a038b54ccf8cc27af940",
+        "q_all": 425051,
+        "eligible": 408824,
+        "delta": 674,
+        "postcutoff": 16227,
+        "missing_creationdate": 0,
+        "q_last7_before_cutoff": 192,
+        "q_first7_after_cutoff": 164,
+        "epoch_eq_cutoff": 0,
+        "weekday_count": 304840,
+        "weekend_count": 103984,
+        "missing_owner_count": 7969,
+        "raw_zero_count": 2,
+        "distinct_tags": 3159,
+        "calibration_pass": true,
+        "calibration_routes": {
+          "1509657": "posts_body_single_body_revision",
+          "1509701": "posts_body_single_body_revision"
+        },
+        "audit_run": false,
+        "audit_agree_count": null,
+        "audit_audited_count": null,
+        "audit_gate_passed": null,
+        "status": "count_only_complete",
+        "qualifying": false,
+        "analyzed": false,
+        "near_candidate_failure_reason": null
+      },
+      {
+        "item": "stackexchange_20251231",
+        "mtime_utc": "2026-01-06T10:39:11Z",
+        "archive_size_bytes": 1138698466,
+        "archive_sha1": "612720d789637f94d4426aed7c39f7b003a1d391",
+        "q_all": 425076,
+        "eligible": 408637,
+        "delta": 487,
+        "postcutoff": 16439,
+        "missing_creationdate": 0,
+        "q_last7_before_cutoff": 192,
+        "q_first7_after_cutoff": 163,
+        "epoch_eq_cutoff": 0,
+        "weekday_count": 304704,
+        "weekend_count": 103933,
+        "missing_owner_count": 8023,
+        "raw_zero_count": 2,
+        "distinct_tags": 3161,
+        "calibration_pass": true,
+        "calibration_routes": {
+          "1509657": "posts_body_single_body_revision",
+          "1509701": "posts_body_single_body_revision"
+        },
+        "audit_run": false,
+        "audit_agree_count": null,
+        "audit_audited_count": null,
+        "audit_gate_passed": null,
+        "status": "count_only_complete",
+        "qualifying": false,
+        "analyzed": false,
+        "near_candidate_failure_reason": null
+      },
+      {
+        "item": "stackexchange_20260331",
+        "mtime_utc": "2026-04-29T14:19:54Z",
+        "archive_size_bytes": 1142484890,
+        "archive_sha1": "17af501485dcb197b47ad541498cb0e5150148ed",
+        "q_all": 424860,
+        "eligible": 408427,
+        "delta": 277,
+        "postcutoff": 16433,
+        "missing_creationdate": 0,
+        "q_last7_before_cutoff": 191,
+        "q_first7_after_cutoff": 163,
+        "epoch_eq_cutoff": 0,
+        "weekday_count": 304549,
+        "weekend_count": 103878,
+        "missing_owner_count": 8114,
+        "raw_zero_count": 2,
+        "distinct_tags": 3164,
+        "calibration_pass": true,
+        "calibration_routes": {
+          "1509657": "posts_body_single_body_revision",
+          "1509701": "posts_body_single_body_revision"
+        },
+        "audit_run": false,
+        "audit_agree_count": null,
+        "audit_audited_count": null,
+        "audit_gate_passed": null,
+        "status": "count_only_complete",
+        "qualifying": false,
+        "analyzed": false,
+        "near_candidate_failure_reason": null
+      },
+      {
+        "item": "stackexchange_20260630",
+        "mtime_utc": "2026-08-17T23:01:47Z",
+        "archive_size_bytes": 1147225611,
+        "archive_sha1": "fcee189d190de47adf6fc77ffffd00dfb6a6d63d",
+        "q_all": 425387,
+        "eligible": 408283,
+        "delta": 133,
+        "postcutoff": 17104,
+        "missing_creationdate": 0,
+        "q_last7_before_cutoff": 190,
+        "q_first7_after_cutoff": 162,
+        "epoch_eq_cutoff": 0,
+        "weekday_count": 304441,
+        "weekend_count": 103842,
+        "missing_owner_count": 8134,
+        "raw_zero_count": 2,
+        "distinct_tags": 3165,
+        "calibration_pass": true,
+        "calibration_routes": {
+          "1509657": "posts_body_single_body_revision",
+          "1509701": "posts_body_single_body_revision"
+        },
+        "audit_run": false,
+        "audit_agree_count": null,
+        "audit_audited_count": null,
+        "audit_gate_passed": null,
+        "status": "count_only_complete",
+        "qualifying": false,
+        "analyzed": false,
+        "near_candidate_failure_reason": null
+      },
+      {
+        "item": "stackexchange_20260930",
+        "mtime_utc": "2026-10-11T20:34:52Z",
+        "archive_size_bytes": 1150048747,
+        "archive_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+        "q_all": 425349,
+        "eligible": 408157,
+        "delta": 7,
+        "postcutoff": 17192,
+        "missing_creationdate": 0,
+        "q_last7_before_cutoff": 190,
+        "q_first7_after_cutoff": 162,
+        "epoch_eq_cutoff": 0,
+        "weekday_count": 304354,
+        "weekend_count": 103803,
+        "missing_owner_count": 8189,
+        "raw_zero_count": 2,
+        "distinct_tags": 3164,
+        "calibration_pass": true,
+        "calibration_routes": {
+          "1509657": "posts_body_single_body_revision",
+          "1509701": "posts_body_single_body_revision"
+        },
+        "audit_run": true,
+        "audit_agree_count": 194,
+        "audit_audited_count": 200,
+        "audit_gate_passed": true,
+        "status": "exploratory_fallback_analyzed",
+        "qualifying": false,
+        "analyzed": true,
+        "near_candidate_failure_reason": "count gate failed: eligible=408157 != 408150 (delta=7)"
+      }
+    ]
+  },
+  "data_summary": {
+    "slice_item": "stackexchange_20260930",
+    "slice_role": "exploratory_fallback",
+    "eligible_question_count": 408157,
+    "expected_question_count": 408150,
+    "delta_vs_expected": 7,
+    "q_all": 425349,
+    "postcutoff_question_count": 17192,
+    "missing_creationdate": 0,
+    "weekday_count": 304354,
+    "weekend_count": 103803,
+    "missing_owner_count": 8189,
+    "raw_zero_count": 5,
+    "share_defined_count": 408152,
+    "q_last7_before_cutoff": 190,
+    "q_first7_after_cutoff": 162,
+    "epoch_eq_cutoff_count": 0,
+    "boundary_window_seconds": 604800,
+    "min_creationdate": "2009-01-08T07:47:55Z",
+    "max_creationdate": "2024-04-07T07:33:34Z",
+    "min_epoch": 1231400875,
+    "max_epoch": 1712475214,
+    "artificial_rows_seen": 0,
+    "artificial_question_rows_seen": 0,
+    "artificial_ids_seen": [],
+    "distinct_tags": 3164,
+    "tag_incidence_total": 1145217,
+    "tag_class_distinct": {
+      "topic": 3121,
+      "metadata": 43
+    },
+    "tag_class_incidence": {
+      "topic": 995972,
+      "metadata": 149245
+    },
+    "route_counts": {
+      "rendered_initial_markdown": 217973,
+      "posts_body_single_body_revision": 190184,
+      "fallback_posts_body_no_type2": 0
+    },
+    "fallback_no_type2_count": 0,
+    "body_edit_types": [
+      5,
+      8
+    ],
+    "body_revision_flags": {
+      "has_type2_questions": 408157,
+      "has_type5_questions": 217973,
+      "has_type8_questions": 1378,
+      "has_type24_questions": 59755,
+      "any_body_edit_questions": 217973,
+      "repeated_type2_questions": 0,
+      "repeated_type2_rows_extra": 0
+    },
+    "repeated_type2_questions": 0,
+    "repeated_type2_rows": null,
+    "sample_fingerprint": "06d581977a0753eb9302f5b3d961543ebd2c41fbe10ad2be060165a8be39969a",
+    "sample_fingerprint_definition": "SHA-256 hex digest of all eligible question Ids in the analyzed slice sorted ascending and joined by newline (no trailing newline)",
+    "audit_sample_fingerprint": "ecac19e3df62277af1b7fe74d98a56e25e99525a59efc23b51000a8a691386e8",
+    "tag_format_counts": {
+      "angle": 408157
+    },
+    "empty_tag_questions": 0,
+    "posthistory_scan": {
+      "rows_total": 3202472,
+      "rows_for_question_postids": 2109661,
+      "type2_rows_for_questions": 408157,
+      "type_counts_all_rows": {
+        "1": 426161,
+        "2": 972849,
+        "3": 425349,
+        "4": 114931,
+        "5": 814315,
+        "6": 105146,
+        "7": 1095,
+        "8": 3303,
+        "9": 700,
+        "10": 53041,
+        "11": 3582,
+        "12": 6120,
+        "13": 6173,
+        "14": 1556,
+        "15": 188,
+        "16": 4326,
+        "19": 7834,
+        "20": 201,
+        "22": 20,
+        "24": 112720,
+        "25": 32328,
+        "33": 8899,
+        "34": 8845,
+        "35": 9,
+        "36": 1511,
+        "37": 1341,
+        "38": 3834,
+        "50": 81970,
+        "52": 4097,
+        "53": 10,
+        "66": 18
+      },
+      "type_counts_question_rows": {
+        "1": 408157,
+        "2": 408157,
+        "3": 408157,
+        "4": 110927,
+        "5": 397883,
+        "6": 102161,
+        "7": 1063,
+        "8": 1693,
+        "9": 684,
+        "10": 51776,
+        "11": 3489,
+        "12": 1233,
+        "13": 1234,
+        "14": 1463,
+        "15": 111,
+        "16": 233,
+        "19": 7742,
+        "20": 200,
+        "22": 8,
+        "24": 65057,
+        "25": 32202,
+        "33": 8647,
+        "34": 8613,
+        "35": 4,
+        "36": 971,
+        "37": 1339,
+        "38": 1403,
+        "50": 81822,
+        "52": 3212,
+        "53": 2,
+        "66": 18
+      },
+      "type_text_nonempty_question_rows": {
+        "1": 408157,
+        "3": 408060,
+        "4": 110927,
+        "5": 397883,
+        "6": 102152,
+        "7": 1063,
+        "8": 1693,
+        "9": 684,
+        "10": 51776,
+        "11": 3489,
+        "12": 1233,
+        "13": 1234,
+        "14": 1463,
+        "15": 111,
+        "19": 7742,
+        "20": 200,
+        "35": 4,
+        "37": 757,
+        "38": 784
+      },
+      "type_text_len_sum_question_rows": {
+        "1": 20748148,
+        "3": 10500239,
+        "4": 6130740,
+        "5": 665610790,
+        "6": 3032025,
+        "7": 55461,
+        "8": 2482986,
+        "9": 17560,
+        "10": 10173382,
+        "11": 490033,
+        "12": 67430,
+        "13": 66537,
+        "14": 74038,
+        "15": 5368,
+        "19": 376198,
+        "20": 10141,
+        "35": 510,
+        "37": 30248,
+        "38": 31287
+      },
+      "elapsed_s": 35.82
+    },
+    "archive_size": 1150048747,
+    "archive_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+    "archive_mtime_epoch": 1791750892,
+    "archive_mtime_utc": "2026-10-11T20:34:52Z",
+    "archive_download_sha256": "b4b09bbb780b04dfcb2a7938a09c5108126b83afcc84f439454b6ee8e62d7ff6",
+    "archive_download_verified": true,
+    "archive_published_after_cutoff": true,
+    "archive_record_relative": "results/archive_records/stackexchange_20260930.json",
+    "extraction": {
+      "posts_member_name": "Posts.xml",
+      "posthistory_member_name": "PostHistory.xml",
+      "posts_size_uncompressed": 1464654738,
+      "posthistory_size_uncompressed": 3047129812,
+      "posts_size_extracted": 1464654738,
+      "posthistory_size_extracted": 3047129812,
+      "posts_sha256": "02a7e2bfaafc07d329e5e1b0f081632c4bca3031654f022b4881569af3541247",
+      "posthistory_sha256": "b2abadad975946c482b77ac522e557c9490227ae98f35bd5aedf4cbe71c58af5",
+      "sizes_match_listing": true,
+      "members_count": 10
+    },
+    "posts_sha256": null,
+    "posthistory_sha256": null,
+    "posts_size_extracted": null,
+    "posthistory_size_extracted": null
+  },
+  "calibration": {
+    "found_count": 2,
+    "pass": true,
+    "missing_ids": [],
+    "mismatch_details": [],
+    "observed": {
+      "1509657": {
+        "found": true,
+        "passed": true,
+        "route": "posts_body_single_body_revision",
+        "observed": {
+          "owner_user_id": 217641,
+          "utc_date": "2024-04-05",
+          "creationtime_utc": "2024-04-05T23:10:59Z",
+          "epoch": 1712358659,
+          "is_weekend": false,
+          "tags_sorted": [
+            "22.04",
+            "kde",
+            "kubuntu",
+            "plasma"
+          ],
+          "route": "posts_body_single_body_revision",
+          "route_code": 1,
+          "fallback_flag": false,
+          "has_type2": true,
+          "has_body_edit": false,
+          "n_type2_rows": 1,
+          "type2_lowest_id": 6796809,
+          "raw": 504,
+          "code": 146,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.2896825396825397,
+          "share_rounded_3": 0.29
+        }
+      },
+      "1509701": {
+        "found": true,
+        "passed": true,
+        "route": "posts_body_single_body_revision",
+        "observed": {
+          "owner_user_id": 217641,
+          "utc_date": "2024-04-06",
+          "creationtime_utc": "2024-04-06T17:08:00Z",
+          "epoch": 1712423280,
+          "is_weekend": true,
+          "tags_sorted": [
+            "22.04",
+            "internet",
+            "kubuntu",
+            "network-manager",
+            "networking"
+          ],
+          "route": "posts_body_single_body_revision",
+          "route_code": 1,
+          "fallback_flag": false,
+          "has_type2": true,
+          "has_body_edit": false,
+          "n_type2_rows": 1,
+          "type2_lowest_id": 6797262,
+          "raw": 584,
+          "code": 0,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0,
+          "share_rounded_3": 0.0
+        }
+      }
+    }
+  },
+  "parser_audit": {
+    "audited_count": 200,
+    "agree_count": 194,
+    "agree_fraction": 0.97,
+    "min_agree_required": 190,
+    "audit_n_requested": 200,
+    "audit_gate_passed": true,
+    "tolerances": {
+      "code_block_chars": 2,
+      "raw_chars": 2,
+      "prose_words": 1
+    },
+    "mismatch_ids": [
+      1071847,
+      1334171,
+      1404105,
+      1068664,
+      898718,
+      1456329
+    ],
+    "mismatch_count": 6,
+    "audit_ids_fingerprint": "ecac19e3df62277af1b7fe74d98a56e25e99525a59efc23b51000a8a691386e8",
+    "audit_order_rule": "ascending sha256('<seed>:<question Id>').hexdigest(); first audit_n ids; fold k=1",
+    "audit_text_source": "retained_audit_texts_from_stage2",
+    "posts_source": "./scratch/extract/stackexchange_20260930/Posts.xml",
+    "missing_posts_ids": [],
+    "type2_text_missing_ids": []
+  },
+  "pooled": {
+    "meta": {
+      "draws": 10000,
+      "seed": 20261229,
+      "measure_order": [
+        "raw",
+        "code",
+        "outside",
+        "prose",
+        "share"
+      ],
+      "weekday_count_all": 304354,
+      "weekend_count_all": 103803,
+      "raw_zero_count": 5,
+      "share_defined_weekday": 304350,
+      "share_defined_weekend": 103802,
+      "bootstrap_draw_order": "for each measure: fresh np.random.default_rng(SEED); iwd=rng.integers(0,n_wd,n_wd); iwe=rng.integers(0,n_we,n_we)",
+      "bootstrap_percentile": "np.percentile(draws,[2.5,97.5],method='linear')",
+      "parallel_run": true,
+      "elapsed_s": 206.53
+    },
+    "measures": {
+      "raw": {
+        "measure": "raw",
+        "n_weekday": 304354,
+        "n_weekend": 103803,
+        "median_weekday": 407.0,
+        "median_weekend": 402.0,
+        "diff": -5.0,
+        "ci_lo": -9.0,
+        "ci_hi": -3.0,
+        "half_width": 3.0,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "code": {
+        "measure": "code",
+        "n_weekday": 304354,
+        "n_weekend": 103803,
+        "median_weekday": 0.0,
+        "median_weekend": 0.0,
+        "diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "half_width": 0.0,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "outside": {
+        "measure": "outside",
+        "n_weekday": 304354,
+        "n_weekend": 103803,
+        "median_weekday": 349.0,
+        "median_weekend": 347.0,
+        "diff": -2.0,
+        "ci_lo": -4.0,
+        "ci_hi": 0.0,
+        "half_width": 2.0,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "prose": {
+        "measure": "prose",
+        "n_weekday": 304354,
+        "n_weekend": 103803,
+        "median_weekday": 74.0,
+        "median_weekend": 74.0,
+        "diff": 0.0,
+        "ci_lo": -1.0,
+        "ci_hi": 1.0,
+        "half_width": 1.0,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "share": {
+        "measure": "share",
+        "n_weekday": 304350,
+        "n_weekend": 103802,
+        "median_weekday": 0.0,
+        "median_weekend": 0.0,
+        "diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "half_width": 0.0,
+        "draws": 10000,
+        "seed": 20261229
+      }
+    },
+    "quartile_differences_descriptive": {
+      "raw": {
+        "p25": {
+          "weekday": 239.0,
+          "weekend": 236.0,
+          "diff": -3.0
+        },
+        "p75": {
+          "weekday": 718.0,
+          "weekend": 715.0,
+          "diff": -3.0
+        },
+        "p90": {
+          "weekday": 1335.0,
+          "weekend": 1332.0,
+          "diff": -3.0
+        }
+      },
+      "code": {
+        "p25": {
+          "weekday": 0.0,
+          "weekend": 0.0,
+          "diff": 0.0
+        },
+        "p75": {
+          "weekday": 0.0,
+          "weekend": 0.0,
+          "diff": 0.0
+        },
+        "p90": {
+          "weekday": 460.0,
+          "weekend": 437.0,
+          "diff": -23.0
+        }
+      },
+      "outside": {
+        "p25": {
+          "weekday": 213.0,
+          "weekend": 212.0,
+          "diff": -1.0
+        },
+        "p75": {
+          "weekday": 561.0,
+          "weekend": 563.0,
+          "diff": 2.0
+        },
+        "p90": {
+          "weekday": 875.0,
+          "weekend": 884.0,
+          "diff": 9.0
+        }
+      },
+      "prose": {
+        "p25": {
+          "weekday": 46.0,
+          "weekend": 46.0,
+          "diff": 0.0
+        },
+        "p75": {
+          "weekday": 118.0,
+          "weekend": 118.0,
+          "diff": 0.0
+        },
+        "p90": {
+          "weekday": 179.0,
+          "weekend": 181.0,
+          "diff": 2.0
+        }
+      },
+      "share": {
+        "p25": {
+          "weekday": 0.0,
+          "weekend": 0.0,
+          "diff": 0.0
+        },
+        "p75": {
+          "weekday": 0.0,
+          "weekend": 0.0,
+          "diff": 0.0
+        },
+        "p90": {
+          "weekday": 0.5480052079984572,
+          "weekend": 0.5324040767386095,
+          "diff": -0.015601131259847745
+        }
+      }
+    }
+  },
+  "paired": {
+    "meta": {
+      "draws": 10000,
+      "seed": 20261229,
+      "parallel_run": true,
+      "point_statistic": "median over strata of per-stratum weekend-minus-weekday diffs (one vote per stratum)",
+      "cluster_resampling": "OwnerUserId clusters resampled with replacement per draw; all strata of a sampled owner kept; duplicate owners count duplicate votes",
+      "share_undefined_strata": "dropped only from the share contrast",
+      "elapsed_s": 10.04
+    },
+    "sets": {
+      "topic_all": {
+        "raw": {
+          "measure": "raw",
+          "n_strata_used": 23686,
+          "n_strata_total_in_set": 23686,
+          "n_owners": 9536,
+          "defined": true,
+          "median_diff": 1.5,
+          "ci_lo": -3.0,
+          "ci_hi": 7.0,
+          "half_width": 5.0,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "code": {
+          "measure": "code",
+          "n_strata_used": 23686,
+          "n_strata_total_in_set": 23686,
+          "n_owners": 9536,
+          "defined": true,
+          "median_diff": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "half_width": 0.0,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "outside": {
+          "measure": "outside",
+          "n_strata_used": 23686,
+          "n_strata_total_in_set": 23686,
+          "n_owners": 9536,
+          "defined": true,
+          "median_diff": 0.0,
+          "ci_lo": -4.0,
+          "ci_hi": 4.0,
+          "half_width": 4.0,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "prose": {
+          "measure": "prose",
+          "n_strata_used": 23686,
+          "n_strata_total_in_set": 23686,
+          "n_owners": 9536,
+          "defined": true,
+          "median_diff": 0.0,
+          "ci_lo": -1.0,
+          "ci_hi": 1.0,
+          "half_width": 1.0,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "share": {
+          "measure": "share",
+          "n_strata_used": 23686,
+          "n_strata_total_in_set": 23686,
+          "n_owners": 9536,
+          "defined": true,
+          "median_diff": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "half_width": 0.0,
+          "draws": 10000,
+          "seed": 20261229
+        }
+      },
+      "topic_close": {
+        "raw": {
+          "measure": "raw",
+          "n_strata_used": 7825,
+          "n_strata_total_in_set": 7825,
+          "n_owners": 4254,
+          "defined": true,
+          "median_diff": 3.0,
+          "ci_lo": -5.0,
+          "ci_hi": 12.0,
+          "half_width": 8.5,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "code": {
+          "measure": "code",
+          "n_strata_used": 7825,
+          "n_strata_total_in_set": 7825,
+          "n_owners": 4254,
+          "defined": true,
+          "median_diff": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "half_width": 0.0,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "outside": {
+          "measure": "outside",
+          "n_strata_used": 7825,
+          "n_strata_total_in_set": 7825,
+          "n_owners": 4254,
+          "defined": true,
+          "median_diff": 3.0,
+          "ci_lo": -3.0,
+          "ci_hi": 10.0,
+          "half_width": 6.5,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "prose": {
+          "measure": "prose",
+          "n_strata_used": 7825,
+          "n_strata_total_in_set": 7825,
+          "n_owners": 4254,
+          "defined": true,
+          "median_diff": 1.0,
+          "ci_lo": -1.0,
+          "ci_hi": 2.0,
+          "half_width": 1.5,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "share": {
+          "measure": "share",
+          "n_strata_used": 7825,
+          "n_strata_total_in_set": 7825,
+          "n_owners": 4254,
+          "defined": true,
+          "median_diff": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "half_width": 0.0,
+          "draws": 10000,
+          "seed": 20261229
+        }
+      },
+      "metadata": {
+        "raw": {
+          "measure": "raw",
+          "n_strata_used": 7003,
+          "n_strata_total_in_set": 7003,
+          "n_owners": 5699,
+          "defined": true,
+          "median_diff": -1.5,
+          "ci_lo": -9.0,
+          "ci_hi": 6.0,
+          "half_width": 7.5,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "code": {
+          "measure": "code",
+          "n_strata_used": 7003,
+          "n_strata_total_in_set": 7003,
+          "n_owners": 5699,
+          "defined": true,
+          "median_diff": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "half_width": 0.0,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "outside": {
+          "measure": "outside",
+          "n_strata_used": 7003,
+          "n_strata_total_in_set": 7003,
+          "n_owners": 5699,
+          "defined": true,
+          "median_diff": -2.0,
+          "ci_lo": -8.0,
+          "ci_hi": 4.0,
+          "half_width": 6.0,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "prose": {
+          "measure": "prose",
+          "n_strata_used": 7003,
+          "n_strata_total_in_set": 7003,
+          "n_owners": 5699,
+          "defined": true,
+          "median_diff": -1.0,
+          "ci_lo": -2.0,
+          "ci_hi": 0.5,
+          "half_width": 1.25,
+          "draws": 10000,
+          "seed": 20261229
+        },
+        "share": {
+          "measure": "share",
+          "n_strata_used": 7003,
+          "n_strata_total_in_set": 7003,
+          "n_owners": 5699,
+          "defined": true,
+          "median_diff": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "half_width": 0.0,
+          "draws": 10000,
+          "seed": 20261229
+        }
+      }
+    }
+  },
+  "strata_counts": {
+    "question_count": 408157,
+    "becomes_buckets": {
+      "total_account_tag_buckets": 995306,
+      "buckets_with_both_days": 30689
+    },
+    "topic": {
+      "strata": 23686,
+      "share_defined_strata": 23686,
+      "owners": 9536,
+      "tags": 1409,
+      "top_owner": 45156,
+      "top_owner_stratum_count": 99,
+      "top_owner_stratum_share": 0.004179684201638098,
+      "top_tag": "wireless",
+      "top_tag_stratum_count": 994,
+      "top_tag_stratum_share": 0.0419657181457401,
+      "share_defined": {
+        "strata": 23686,
+        "owners": 9536,
+        "tags": 1409
+      },
+      "close": {
+        "strata": 7825,
+        "share_defined_strata": 7825,
+        "owners": 4254,
+        "tags": 937,
+        "top_owner": 45156,
+        "top_owner_stratum_count": 44,
+        "top_owner_stratum_share": 0.005623003194888179,
+        "top_tag": "drivers",
+        "top_tag_stratum_count": 392,
+        "top_tag_stratum_share": 0.05009584664536741
+      },
+      "close_share_defined": {
+        "strata": 7825,
+        "owners": 4254,
+        "tags": 937
+      },
+      "close_qualifying_topic_strata": 7825,
+      "topic_strata_without_close_pair": 15861,
+      "topic_tags_with_close_stratum": 937,
+      "topic_owners_with_close_stratum": 4254,
+      "topic_tags_all_qualifying": 1409
+    },
+    "metadata": {
+      "strata": 7003,
+      "share_defined_strata": 7003,
+      "owners": 5699,
+      "tags": 40,
+      "top_owner": 4272,
+      "top_owner_stratum_count": 10,
+      "top_owner_stratum_share": 0.0014279594459517349,
+      "top_tag": "16.04",
+      "top_tag_stratum_count": 988,
+      "top_tag_stratum_share": 0.1410823932600314,
+      "share_defined": {
+        "strata": 7003,
+        "owners": 5699,
+        "tags": 40
+      }
+    },
+    "coverage": {
+      "questions_in_any_qualifying_account_tag_stratum": 65887,
+      "questions_in_qualifying_topic_tag_strata": 49432,
+      "questions_in_close_topic_subsets": 14272
+    },
+    "distinct_tags_in_strata_total": 1449,
+    "elapsed_s": 10.0
+  },
+  "diagnostics": {
+    "topic_all": {
+      "tag_balanced_paired_code_share_median": 0.0,
+      "account_balanced_paired_code_share_median": 0.0,
+      "balance_tags_used": 1409,
+      "balance_owners_used": 9536,
+      "top_owner_qualifying": {
+        "owner": 45156,
+        "stratum_count": 99,
+        "share_of_strata": 0.004179684201638098,
+        "strata": 23686
+      },
+      "top_owner_share_defined": {
+        "owner": 45156,
+        "stratum_count": 99,
+        "share_of_strata": 0.004179684201638098,
+        "strata": 23686
+      }
+    },
+    "topic_close": {
+      "tag_balanced_paired_code_share_median": 0.0,
+      "account_balanced_paired_code_share_median": 0.0,
+      "balance_tags_used": 937,
+      "balance_owners_used": 4254,
+      "top_owner_qualifying": {
+        "owner": 45156,
+        "stratum_count": 44,
+        "share_of_strata": 0.005623003194888179,
+        "strata": 7825
+      },
+      "top_owner_share_defined": {
+        "owner": 45156,
+        "stratum_count": 44,
+        "share_of_strata": 0.005623003194888179,
+        "strata": 7825
+      }
+    },
+    "metadata": {
+      "tag_balanced_paired_code_share_median": 0.0,
+      "account_balanced_paired_code_share_median": 0.0,
+      "balance_tags_used": 40,
+      "balance_owners_used": 5699,
+      "top_owner_qualifying": {
+        "owner": 4272,
+        "stratum_count": 10,
+        "share_of_strata": 0.0014279594459517349,
+        "strata": 7003
+      },
+      "top_owner_share_defined": {
+        "owner": 4272,
+        "stratum_count": 10,
+        "share_of_strata": 0.0014279594459517349,
+        "strata": 7003
+      }
+    },
+    "coverage": {
+      "questions_in_any_qualifying_account_tag_stratum": 65887,
+      "questions_in_qualifying_topic_tag_strata": 49432,
+      "questions_in_close_topic_subsets": 14272
+    },
+    "owner_checked_tag_strata_observed": {
+      "owner_id": 217641,
+      "owner_questions_count": 48,
+      "tags_probed": [
+        "22.04",
+        "kubuntu"
+      ],
+      "strata": {
+        "22.04": {
+          "tag": "22.04",
+          "tag_present_in_vocab": true,
+          "tag_class": "metadata",
+          "qualifying": true,
+          "contains_checked_question_ids": [
+            "1509657",
+            "1509701"
+          ],
+          "n_wd": 3,
+          "n_we": 2,
+          "n_wd_share": 3,
+          "n_we_share": 2,
+          "day_medians": {
+            "raw": {
+              "weekday": 315.0,
+              "weekend": 521.0
+            },
+            "code": {
+              "weekday": 0.0,
+              "weekend": 0.0
+            },
+            "outside": {
+              "weekday": 315.0,
+              "weekend": 521.0
+            },
+            "prose": {
+              "weekday": 69.0,
+              "weekend": 102.5
+            },
+            "share": {
+              "weekday": 0.0,
+              "weekend": 0.0
+            }
+          },
+          "paired_diff": {
+            "raw": 206.0,
+            "code": 0.0,
+            "outside": 206.0,
+            "prose": 33.5,
+            "share": 0.0
+          },
+          "question_ids": [
+            1404565,
+            1509657,
+            1509701,
+            1509149,
+            1447992
+          ]
+        },
+        "kubuntu": {
+          "tag": "kubuntu",
+          "tag_present_in_vocab": true,
+          "tag_class": "metadata",
+          "qualifying": true,
+          "contains_checked_question_ids": [
+            "1509657",
+            "1509701"
+          ],
+          "n_wd": 19,
+          "n_we": 6,
+          "n_wd_share": 19,
+          "n_we_share": 6,
+          "day_medians": {
+            "raw": {
+              "weekday": 386.0,
+              "weekend": 521.0
+            },
+            "code": {
+              "weekday": 0.0,
+              "weekend": 0.0
+            },
+            "outside": {
+              "weekday": 301.0,
+              "weekend": 299.0
+            },
+            "prose": {
+              "weekday": 67.0,
+              "weekend": 69.0
+            },
+            "share": {
+              "weekday": 0.0,
+              "weekend": 0.0
+            }
+          },
+          "paired_diff": {
+            "raw": 135.0,
+            "code": 0.0,
+            "outside": -2.0,
+            "prose": 2.0,
+            "share": 0.0
+          },
+          "question_ids": [
+            1115883,
+            1192960,
+            1193848,
+            1197114,
+            1199468,
+            1209223,
+            1211203,
+            1246936,
+            1255832,
+            1404565,
+            1197192,
+            1331864,
+            1391022,
+            1509657,
+            1509701,
+            1203975,
+            1189974,
+            1509149,
+            1336068,
+            1211429,
+            1142703,
+            1096972,
+            1099838,
+            1114233,
+            1447992
+          ]
+        }
+      },
+      "owner_question_ids_present_checked_pair": {
+        "1509657": true,
+        "1509701": true
+      },
+      "latest_owner_question": {
+        "question_id": 1509701,
+        "epoch": 1712423280,
+        "utc_date": "2024-04-06",
+        "is_weekend": true,
+        "tags": [
+          "networking",
+          "22.04",
+          "kubuntu",
+          "network-manager",
+          "internet"
+        ],
+        "tags_class_counts": {
+          "topic": 3,
+          "metadata": 2
+        }
+      }
+    }
+  },
+  "checked_pair_observed": {
+    "checked_question_ids_found": {
+      "1509657": true,
+      "1509701": true
+    },
+    "checked_questions_found_count": 2,
+    "protocol_named_strata_containing_both_checked_questions_count": 0,
+    "topic_tag_strata_containing_both_checked_questions_count": 0,
+    "owner_tag_strata_observed": {
+      "owner_id": 217641,
+      "owner_questions_count": 48,
+      "tags_probed": [
+        "22.04",
+        "kubuntu"
+      ],
+      "strata": {
+        "22.04": {
+          "tag": "22.04",
+          "tag_present_in_vocab": true,
+          "tag_class": "metadata",
+          "qualifying": true,
+          "contains_checked_question_ids": [
+            "1509657",
+            "1509701"
+          ],
+          "n_wd": 3,
+          "n_we": 2,
+          "n_wd_share": 3,
+          "n_we_share": 2,
+          "day_medians": {
+            "raw": {
+              "weekday": 315.0,
+              "weekend": 521.0
+            },
+            "code": {
+              "weekday": 0.0,
+              "weekend": 0.0
+            },
+            "outside": {
+              "weekday": 315.0,
+              "weekend": 521.0
+            },
+            "prose": {
+              "weekday": 69.0,
+              "weekend": 102.5
+            },
+            "share": {
+              "weekday": 0.0,
+              "weekend": 0.0
+            }
+          },
+          "paired_diff": {
+            "raw": 206.0,
+            "code": 0.0,
+            "outside": 206.0,
+            "prose": 33.5,
+            "share": 0.0
+          },
+          "question_ids": [
+            1404565,
+            1509657,
+            1509701,
+            1509149,
+            1447992
+          ]
+        },
+        "kubuntu": {
+          "tag": "kubuntu",
+          "tag_present_in_vocab": true,
+          "tag_class": "metadata",
+          "qualifying": true,
+          "contains_checked_question_ids": [
+            "1509657",
+            "1509701"
+          ],
+          "n_wd": 19,
+          "n_we": 6,
+          "n_wd_share": 19,
+          "n_we_share": 6,
+          "day_medians": {
+            "raw": {
+              "weekday": 386.0,
+              "weekend": 521.0
+            },
+            "code": {
+              "weekday": 0.0,
+              "weekend": 0.0
+            },
+            "outside": {
+              "weekday": 301.0,
+              "weekend": 299.0
+            },
+            "prose": {
+              "weekday": 67.0,
+              "weekend": 69.0
+            },
+            "share": {
+              "weekday": 0.0,
+              "weekend": 0.0
+            }
+          },
+          "paired_diff": {
+            "raw": 135.0,
+            "code": 0.0,
+            "outside": -2.0,
+            "prose": 2.0,
+            "share": 0.0
+          },
+          "question_ids": [
+            1115883,
+            1192960,
+            1193848,
+            1197114,
+            1199468,
+            1209223,
+            1211203,
+            1246936,
+            1255832,
+            1404565,
+            1197192,
+            1331864,
+            1391022,
+            1509657,
+            1509701,
+            1203975,
+            1189974,
+            1509149,
+            1336068,
+            1211429,
+            1142703,
+            1096972,
+            1099838,
+            1114233,
+            1447992
+          ]
+        }
+      },
+      "owner_question_ids_present_checked_pair": {
+        "1509657": true,
+        "1509701": true
+      },
+      "latest_owner_question": {
+        "question_id": 1509701,
+        "epoch": 1712423280,
+        "utc_date": "2024-04-06",
+        "is_weekend": true,
+        "tags": [
+          "networking",
+          "22.04",
+          "kubuntu",
+          "network-manager",
+          "internet"
+        ],
+        "tags_class_counts": {
+          "topic": 3,
+          "metadata": 2
+        }
+      }
+    },
+    "note": "metadata tags 22.04 and kubuntu are release-version metadata strata, descriptive only"
+  },
+  "deviations": [
+    {
+      "id": "no_release_meets_gate_conjunction",
+      "check": "sweep gate conjunction (count_gate + calibration_gate + parser_audit_gate)",
+      "expected": "at least one post-April-2024 release with eligible==408150, both calibration records exact, and parser audit >=190/200 on its slice",
+      "observed": "checked=10/10 verified_archives=10 eligible==408150 items=[]; calibration_pass items=['stackexchange_20240630_revised', 'stackexchange_20240930', 'stackexchange_20241231', 'stackexchange_20250331', 'stackexchange_20250630_rev2', 'stackexchange_20250930', 'stackexchange_20251231', 'stackexchange_20260331', 'stackexchange_20260630', 'stackexchange_20260930']; qualifying_release=None; near_candidate_failures=[]",
+      "detail": "eligible counts by release: stackexchange_20240630_revised=412383, stackexchange_20240930=411830, stackexchange_20241231=402854, stackexchange_20250331=409492, stackexchange_20250630_rev2=409020, stackexchange_20250930=408824, stackexchange_20251231=408637, stackexchange_20260331=408427, stackexchange_20260630=408283, stackexchange_20260930=408157",
+      "effect": "gate conjunction FAIL -> formal protocol verdict must be cannot_tell; the latest slice is analyzed exploratory nonprotocol only, thresholds unchanged, no gate waived"
+    },
+    {
+      "id": "latest_slice_question_count_exceeds_expected",
+      "check": "count_gate",
+      "expected": 408150,
+      "observed": 408157,
+      "detail": "latest slice stackexchange_20260930: eligible=408157 (delta=7 above 408150); q_all=425349 = eligible + postcutoff(17192) + missing_date(0); questions near cutoff: last7_before=190, first7_after=162, epoch_eq_cutoff=0; expected latest smoke anchors q_all=425349, eligible=408157",
+      "effect": "count_gate FAIL on analyzed latest slice; formal verdict cannot_tell; all contrasts are exploratory nonprotocol"
+    },
+    {
+      "id": "exploratory_fallback_gate_failures_stackexchange_20260930",
+      "check": "count_gate on latest explanatory fallback slice",
+      "expected": "latest slice used only when no release qualifies; formal verdict remains cannot_tell",
+      "observed": {
+        "status": "exploratory_fallback_analyzed",
+        "eligible": 408157,
+        "delta_vs_expected": 7,
+        "calibration_pass": true,
+        "audit_agree_count": 194,
+        "audit_audited_count": 200,
+        "audit_gate_passed": true,
+        "gate_failures": [
+          "count_gate"
+        ]
+      },
+      "detail": "count gate failed: eligible=408157 != 408150 (delta=7)",
+      "effect": "latest slice analyzed exploratory nonprotocol only; formal verdict cannot_tell; thresholds unchanged"
+    },
+    {
+      "id": "audit_single_body_revision_mask_definition",
+      "check": "parser audit sampling list",
+      "expected": "protocol wording single-body-revision ids: >=1 type2 and no type5 Edit Body row",
+      "observed": "mask used: has_type2 and no chosen body-edit revision type (chosen types [5, 8]; has5=217973, has8=1378, has24=59755, any_body_edit=217973); route-consistent single mask count=190184; literal has_type2 & no type5 count=190184; audit ids identical=True overlap=200/200",
+      "detail": "route-consistent mask keeps every question actually measured by the Posts.Body single-revision route; type-8 Rollback Body and type-24 rows are excluded only when the type policy counts them as body revisions",
+      "effect": "no sampling difference (audit ids identical)"
+    },
+    {
+      "id": "exploratory_contrasts_computed_after_gate_failure",
+      "check": "stop/go rule",
+      "expected": "gates fail -> formal verdict cannot_tell and stop formal contrasts",
+      "observed": "pooled 10,000-draw bootstraps, all strata, 14-day close strata, account-cluster bootstraps and diagnostics were computed on analyzed slice stackexchange_20260930 (role=exploratory_fallback); formal gate failures=['count_gate']",
+      "detail": "the artifact plan explicitly requires the latest chronological slice to be analyzed as exploratory-only when no release qualifies; thresholds were not adjusted, no gate was waived, every contrast is labelled nonprotocol exploratory",
+      "effect": "formal verdict remains cannot_tell"
+    }
+  ],
+  "runtime": {
+    "stage1_posts_scan_s": 82.44,
+    "stage2_posthistory_full_scan_s": 35.82,
+    "stage3_build_render_s": 74.67,
+    "parser_audit_run_s": 15.72,
+    "pooled_run_s": 206.53,
+    "strata_run_s": 10.0,
+    "paired_run_s": 10.04,
+    "analysis_run_s": 236.79,
+    "analysis_compute_total_known_s": 672.01
+  },
+  "settings_hashes": {
+    "pooled": "e204b1f99724af1a76a6563e4810783483fc1a3bb52cc259db1650b4a28fb09d",
+    "paired": "ae5b4bed72bc989b862ce1056ffcf57b25cc28aa7d39c9cf9127e7349363967f",
+    "strata": "4350b9e7b15a46496849a6b5b0ca887a27021dc7a8b58e250b55dd70b3ab8c5f"
+  }
+}

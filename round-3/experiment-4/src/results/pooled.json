@@ -1,0 +1,180 @@
+{
+  "cache_key": "e204b1f99724af1a76a6563e4810783483fc1a3bb52cc259db1650b4a28fb09d",
+  "convention": "block_only",
+  "slice_item": "stackexchange_20260930",
+  "archive_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+  "meta": {
+    "draws": 10000,
+    "seed": 20261229,
+    "measure_order": [
+      "raw",
+      "code",
+      "outside",
+      "prose",
+      "share"
+    ],
+    "weekday_count_all": 304354,
+    "weekend_count_all": 103803,
+    "raw_zero_count": 5,
+    "share_defined_weekday": 304350,
+    "share_defined_weekend": 103802,
+    "bootstrap_draw_order": "for each measure: fresh np.random.default_rng(SEED); iwd=rng.integers(0,n_wd,n_wd); iwe=rng.integers(0,n_we,n_we)",
+    "bootstrap_percentile": "np.percentile(draws,[2.5,97.5],method='linear')",
+    "parallel_run": true,
+    "elapsed_s": 206.53
+  },
+  "measures": {
+    "raw": {
+      "measure": "raw",
+      "n_weekday": 304354,
+      "n_weekend": 103803,
+      "median_weekday": 407.0,
+      "median_weekend": 402.0,
+      "diff": -5.0,
+      "ci_lo": -9.0,
+      "ci_hi": -3.0,
+      "half_width": 3.0,
+      "draws": 10000,
+      "seed": 20261229
+    },
+    "code": {
+      "measure": "code",
+      "n_weekday": 304354,
+      "n_weekend": 103803,
+      "median_weekday": 0.0,
+      "median_weekend": 0.0,
+      "diff": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "half_width": 0.0,
+      "draws": 10000,
+      "seed": 20261229
+    },
+    "outside": {
+      "measure": "outside",
+      "n_weekday": 304354,
+      "n_weekend": 103803,
+      "median_weekday": 349.0,
+      "median_weekend": 347.0,
+      "diff": -2.0,
+      "ci_lo": -4.0,
+      "ci_hi": 0.0,
+      "half_width": 2.0,
+      "draws": 10000,
+      "seed": 20261229
+    },
+    "prose": {
+      "measure": "prose",
+      "n_weekday": 304354,
+      "n_weekend": 103803,
+      "median_weekday": 74.0,
+      "median_weekend": 74.0,
+      "diff": 0.0,
+      "ci_lo": -1.0,
+      "ci_hi": 1.0,
+      "half_width": 1.0,
+      "draws": 10000,
+      "seed": 20261229
+    },
+    "share": {
+      "measure": "share",
+      "n_weekday": 304350,
+      "n_weekend": 103802,
+      "median_weekday": 0.0,
+      "median_weekend": 0.0,
+      "diff": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "half_width": 0.0,
+      "draws": 10000,
+      "seed": 20261229
+    }
+  },
+  "quartile_differences_descriptive": {
+    "raw": {
+      "p25": {
+        "weekday": 239.0,
+        "weekend": 236.0,
+        "diff": -3.0
+      },
+      "p75": {
+        "weekday": 718.0,
+        "weekend": 715.0,
+        "diff": -3.0
+      },
+      "p90": {
+        "weekday": 1335.0,
+        "weekend": 1332.0,
+        "diff": -3.0
+      }
+    },
+    "code": {
+      "p25": {
+        "weekday": 0.0,
+        "weekend": 0.0,
+        "diff": 0.0
+      },
+      "p75": {
+        "weekday": 0.0,
+        "weekend": 0.0,
+        "diff": 0.0
+      },
+      "p90": {
+        "weekday": 460.0,
+        "weekend": 437.0,
+        "diff": -23.0
+      }
+    },
+    "outside": {
+      "p25": {
+        "weekday": 213.0,
+        "weekend": 212.0,
+        "diff": -1.0
+      },
+      "p75": {
+        "weekday": 561.0,
+        "weekend": 563.0,
+        "diff": 2.0
+      },
+      "p90": {
+        "weekday": 875.0,
+        "weekend": 884.0,
+        "diff": 9.0
+      }
+    },
+    "prose": {
+      "p25": {
+        "weekday": 46.0,
+        "weekend": 46.0,
+        "diff": 0.0
+      },
+      "p75": {
+        "weekday": 118.0,
+        "weekend": 118.0,
+        "diff": 0.0
+      },
+      "p90": {
+        "weekday": 179.0,
+        "weekend": 181.0,
+        "diff": 2.0
+      }
+    },
+    "share": {
+      "p25": {
+        "weekday": 0.0,
+        "weekend": 0.0,
+        "diff": 0.0
+      },
+      "p75": {
+        "weekday": 0.0,
+        "weekend": 0.0,
+        "diff": 0.0
+      },
+      "p90": {
+        "weekday": 0.5480052079984572,
+        "weekend": 0.5324040767386095,
+        "diff": -0.015601131259847745
+      }
+    }
+  }
+}

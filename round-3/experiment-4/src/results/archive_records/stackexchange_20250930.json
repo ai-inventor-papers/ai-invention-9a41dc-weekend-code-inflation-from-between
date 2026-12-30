@@ -1,0 +1,52 @@
+{
+  "requested_item": "stackexchange_20250930",
+  "resolved_item": "stackexchange_20250930",
+  "tried_items": [
+    "stackexchange_20250930"
+  ],
+  "metadata_found": true,
+  "metadata_url": "https://archive.org/metadata/stackexchange_20250930",
+  "metadata_status": 200,
+  "metadata_fetch": {
+    "url": "https://archive.org/metadata/stackexchange_20250930",
+    "status": 200,
+    "attempted": 1,
+    "missing": false
+  },
+  "item_created": 1798573866,
+  "item_server": "ia600800.us.archive.org",
+  "item_dir": "/9/items/stackexchange_20250930",
+  "item_d1": "ia600800.us.archive.org",
+  "item_d2": "ia800800.us.archive.org",
+  "file_name": "stackexchange_20250930/askubuntu.com.7z",
+  "file_record": {
+    "name": "stackexchange_20250930/askubuntu.com.7z",
+    "size": "1139414424",
+    "sha1": "58d9e621f4f963996698a038b54ccf8cc27af940",
+    "mtime": "1759458910",
+    "source": "original",
+    "format": "7z",
+    "md5": "84e52b01d337e736df347f69bd84cf5b",
+    "crc32": "b2b82f45"
+  },
+  "size": 1139414424,
+  "sha1": "58d9e621f4f963996698a038b54ccf8cc27af940",
+  "mtime_raw": "1759458910",
+  "mtime_epoch": 1759458910,
+  "mtime_utc": "2025-10-03T02:35:10Z",
+  "published_after_cutoff": true,
+  "metadata_fields_ok": true,
+  "metadata_mtime_after_cutoff_ok": true,
+  "server": "ia600800.us.archive.org",
+  "dir": "/9/items/stackexchange_20250930",
+  "hosts": [
+    "ia600800.us.archive.org",
+    "ia800800.us.archive.org"
+  ],
+  "direct_urls": [
+    "https://ia600800.us.archive.org/9/items/stackexchange_20250930/stackexchange_20250930/askubuntu.com.7z",
+    "https://ia800800.us.archive.org/9/items/stackexchange_20250930/stackexchange_20250930/askubuntu.com.7z"
+  ],
+  "gateway_url": "https://archive.org/download/stackexchange_20250930/stackexchange_20250930/askubuntu.com.7z",
+  "uncertain_fields": []
+}
