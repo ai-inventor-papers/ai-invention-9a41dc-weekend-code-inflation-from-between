@@ -1,0 +1,33 @@
+{
+  "n_releases_requested": 10,
+  "n_releases_checked": 0,
+  "n_archives_verified": 0,
+  "n_releases_missing": 10,
+  "unavailable_items": [],
+  "missing_items": [
+    "stackexchange_20240630_revised",
+    "stackexchange_20240930",
+    "stackexchange_20241231",
+    "stackexchange_20250331",
+    "stackexchange_20250630_rev2",
+    "stackexchange_20250930",
+    "stackexchange_20251231",
+    "stackexchange_20260331",
+    "stackexchange_20260630",
+    "stackexchange_20260930"
+  ],
+  "sweep_complete": false,
+  "n_eligible_equal_expected": 0,
+  "eligible_equal_expected_items": [],
+  "n_calibration_pass": 0,
+  "calibration_pass_items": [],
+  "qualifying_release": null,
+  "n_qualifying_releases": 0,
+  "near_candidate_failures": [],
+  "analyzed_slice_item": null,
+  "analyzed_slice_role": null,
+  "analyzed_slice_formal": false,
+  "analyzed_slice_exploratory": false,
+  "gate_conjunction_answer": "no",
+  "per_release_table": []
+}

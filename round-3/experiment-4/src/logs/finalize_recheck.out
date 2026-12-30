@@ -1,0 +1,5 @@
+00:05:57|INFO   |Aggregate files written: verdict.json, checks.txt, settings.json, sweep_summary.json/csv, writer_facts.json
+00:05:57|INFO   |AGGREGATE: analyzed_slice=stackexchange_20260930 role=exploratory_fallback sweep_complete=True qualifying_release=None formal_verdict=cannot_tell gates={'count_gate': False, 'calibration_gate': True, 'parser_audit_gate': True, 'strata_count_gate': True, 'paired_interval_gate': True} interp=no_difference_if_gates_ignored
+00:05:59|INFO   |Aggregate files written: verdict.json, checks.txt, settings.json, sweep_summary.json/csv, writer_facts.json
+00:06:00|INFO   |Wrote ./full_method_out.json (293549 bytes; metadata keys=32; datasets=1; examples=[61])
+00:06:00|INFO   |Finalized full_method_out.json (./full_method_out.json)

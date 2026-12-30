@@ -1,0 +1,81 @@
+22:54:03|INFO   |=== RELEASE SWEEP stackexchange_20260930 (prior_qualified=False draws=10000 seed=20261229 audit_n=200 workers=2) ===
+22:54:04|INFO   |Preallocated 1150048747 bytes at ./scratch/download/stackexchange_20260930/askubuntu.com.7z (549 chunks of 2097152 bytes)
+22:54:04|INFO   |Download cycle 1 for stackexchange_20260930: 549 missing chunks of 549 total (96 workers)
+22:55:13|INFO   |progress 2097152/1150048747 (0.2%) cycle_elapsed 70s avg_cycle 29KB/s
+22:55:31|INFO   |progress 60817408/1150048747 (5.3%) cycle_elapsed 88s avg_cycle 675KB/s
+22:55:37|INFO   |progress 119537664/1150048747 (10.4%) cycle_elapsed 93s avg_cycle 1250KB/s
+22:55:46|INFO   |progress 178257920/1150048747 (15.5%) cycle_elapsed 103s avg_cycle 1691KB/s
+22:56:15|INFO   |progress 236978176/1150048747 (20.6%) cycle_elapsed 131s avg_cycle 1765KB/s
+22:56:22|INFO   |progress 295698432/1150048747 (25.7%) cycle_elapsed 139s avg_cycle 2084KB/s
+22:56:31|INFO   |progress 354418688/1150048747 (30.8%) cycle_elapsed 148s avg_cycle 2342KB/s
+22:56:53|INFO   |progress 413138944/1150048747 (35.9%) cycle_elapsed 169s avg_cycle 2387KB/s
+22:57:08|INFO   |progress 471859200/1150048747 (41.0%) cycle_elapsed 184s avg_cycle 2499KB/s
+22:57:16|INFO   |progress 530579456/1150048747 (46.1%) cycle_elapsed 193s avg_cycle 2686KB/s
+22:57:27|INFO   |progress 589299712/1150048747 (51.2%) cycle_elapsed 204s avg_cycle 2826KB/s
+22:57:50|INFO   |progress 648019968/1150048747 (56.3%) cycle_elapsed 227s avg_cycle 2789KB/s
+22:58:01|INFO   |progress 706740224/1150048747 (61.5%) cycle_elapsed 237s avg_cycle 2908KB/s
+22:58:12|INFO   |progress 765460480/1150048747 (66.6%) cycle_elapsed 248s avg_cycle 3014KB/s
+22:58:30|INFO   |progress 824180736/1150048747 (71.7%) cycle_elapsed 266s avg_cycle 3025KB/s
+22:58:42|INFO   |progress 882900992/1150048747 (76.8%) cycle_elapsed 279s avg_cycle 3093KB/s
+22:58:52|INFO   |progress 941621248/1150048747 (81.9%) cycle_elapsed 288s avg_cycle 3191KB/s
+22:59:03|INFO   |progress 1000341504/1150048747 (87.0%) cycle_elapsed 300s avg_cycle 3259KB/s
+22:59:25|INFO   |progress 1059871211/1150048747 (92.2%) cycle_elapsed 321s avg_cycle 3222KB/s
+22:59:34|INFO   |progress 1118591467/1150048747 (97.3%) cycle_elapsed 331s avg_cycle 3302KB/s
+22:59:49|INFO   |progress 1150048747/1150048747 (100.0%) cycle_elapsed 345s avg_cycle 3256KB/s
+22:59:52|INFO   |Archive verified for stackexchange_20260930: size=1150048747 sha1=9180981127c1df58b1380ed3b110550ee320f522 sha256=b4b09bbb780b04dfcb2a7938a09c5108126b83afcc84f439454b6ee8e62d7ff6 head_cl=True head_lm=True
+22:59:52|INFO   |Saved archive record ./results/archive_records/stackexchange_20260930.json
+22:59:53|INFO   |archive sha256 verified for stackexchange_20260930 in 1.54s (matches download record: True)
+22:59:53|INFO   |Listing for stackexchange_20260930: 10 members; extracting Posts.xml (1464654738 bytes uncompressed) and PostHistory.xml (3047129812 bytes)
+23:00:35|INFO   |Extraction call finished for stackexchange_20260930 in 41.8s
+23:00:41|INFO   |Extracted hashes for stackexchange_20260930: Posts sha256=02a7e2bfaafc07d329e5e1b0f081632c4bca3031654f022b4881569af3541247 (1464654738 bytes), PostHistory sha256=b2abadad975946c482b77ac522e557c9490227ae98f35bd5aedf4cbe71c58af5 (3047129812 bytes) in 5.9s
+23:00:41|INFO   |Deleted verified archive for stackexchange_20260930; disk free 49115.6 GB
+23:02:04|INFO   |Posts scan for stackexchange_20260930: eligible=408157 q_all=425349 postcutoff=17192 missing_date=0 weekday=304354 weekend=103803 elapsed=82.5s
+23:02:06|INFO   |Saved stage1 checkpoint for stackexchange_20260930: arrays=8409947 bytes on disk
+23:02:42|INFO   |Full PostHistory scan for stackexchange_20260930 in 35.8s: rows_total=3202472 rows_for_questions=2109661 type2_rows_for_questions=408157 type24_nonempty=0 type24_mean_len=0.0
+23:02:42|INFO   |Calibration True: pass=True found=2/2 missing=[] routes={'1509657': 'posts_body_single_body_revision', '1509701': 'posts_body_single_body_revision'} details=[]
+23:02:42|INFO   |Early calibration from full scan: pass=True found=2/2 routes={'1509657': 'posts_body_single_body_revision', '1509701': 'posts_body_single_body_revision'}
+23:02:42|INFO   |Body-edit type policy: body_types=[5, 8] unexpected_type_diagnostics=[{'type': 1, 'rows_nonempty': 408157, 'rows_all': 408157, 'mean_text_len': 50.8, 'policy': ''}, {'type': 3, 'rows_nonempty': 408060, 'rows_all': 408157, 'mean_text_len': 25.7, 'policy': ''}, {'type': 4, 'rows_nonempty': 110927, 'rows_all': 110927, 'mean_text_len': 55.3, 'policy': ''}, {'type': 6, 'rows_nonempty': 102152, 'rows_all': 102161, 'mean_text_len': 29.7, 'policy': ''}, {'type': 7, 'rows_nonempty': 1063, 'rows_all': 1063, 'mean_text_len': 52.2, 'policy': ''}, {'type': 9, 'rows_nonempty': 684, 'rows_all': 684, 'mean_text_len': 25.7, 'policy': ''}, {'type': 10, 'rows_nonempty': 51776, 'rows_all': 51776, 'mean_text_len': 196.5, 'policy': ''}, {'type': 11, 'rows_nonempty': 3489, 'rows_all': 3489, 'mean_text_len': 140.5, 'policy': ''}, {'type': 12, 'rows_nonempty': 1233, 'rows_all': 1233, 'mean_text_len': 54.7, 'policy': ''}, {'type': 13, 'rows_nonempty': 1234, 'rows_all': 1234, 'mean_text_len': 53.9, 'policy': ''}, {'type': 14, 'rows_nonempty': 1463, 'rows_all': 1463, 'mean_text_len': 50.6, 'policy': ''}, {'type': 15, 'rows_nonempty': 111, 'rows_all': 111, 'mean_text_len': 48.4, 'policy': ''}, {'type': 16, 'rows_nonempty': 0, 'rows_all': 233, 'mean_text_len': 0.0, 'policy': ''}, {'type': 19, 'rows_nonempty': 7742, 'rows_all': 7742, 'mean_text_len': 48.6, 'policy': ''}, {'type': 20, 'rows_nonempty': 200, 'rows_all': 200, 'mean_text_len': 50.7, 'policy': ''}, {'type': 22, 'rows_nonempty': 0, 'rows_all': 8, 'mean_text_len': 0.0, 'policy': ''}, {'type': 24, 'rows_nonempty': 0, 'rows_all': 65057, 'mean_text_len': 0.0, 'policy': 'present but text not body-like; not counted as body revision'}, {'type': 25, 'rows_nonempty': 0, 'rows_all': 32202, 'mean_text_len': 0.0, 'policy': ''}, {'type': 33, 'rows_nonempty': 0, 'rows_all': 8647, 'mean_text_len': 0.0, 'policy': ''}, {'type': 34, 'rows_nonempty': 0, 'rows_all': 8613, 'mean_text_len': 0.0, 'policy': ''}, {'type': 35, 'rows_nonempty': 4, 'rows_all': 4, 'mean_text_len': 127.5, 'policy': ''}, {'type': 36, 'rows_nonempty': 0, 'rows_all': 971, 'mean_text_len': 0.0, 'policy': ''}, {'type': 37, 'rows_nonempty': 757, 'rows_all': 1339, 'mean_text_len': 40.0, 'policy': ''}, {'type': 38, 'rows_nonempty': 784, 'rows_all': 1403, 'mean_text_len': 39.9, 'policy': ''}, {'type': 50, 'rows_nonempty': 0, 'rows_all': 81822, 'mean_text_len': 0.0, 'policy': ''}, {'type': 52, 'rows_nonempty': 0, 'rows_all': 3212, 'mean_text_len': 0.0, 'policy': ''}, {'type': 53, 'rows_nonempty': 0, 'rows_all': 2, 'mean_text_len': 0.0, 'policy': ''}, {'type': 66, 'rows_nonempty': 0, 'rows_all': 18, 'mean_text_len': 0.0, 'policy': ''}]
+23:02:42|INFO   |Routing counts: rendered_edited=217973 single_body_revision=190184 fallback_no_type2=0 has5=217973 has8=1378 has24=59755 repeated_type2_questions=0
+23:03:56|INFO   |Rendered 217973 edited initial bodies in 73.7s (parallel=True chunks=14)
+23:03:58|INFO   |Saved stage3 checkpoint for stackexchange_20260930: arrays=4511969 bytes on disk
+23:03:58|INFO   |Stage3 built in 76.0s: route_counts={'rendered_initial_markdown': 217973, 'posts_body_single_body_revision': 190184, 'fallback_posts_body_no_type2': 0} body_types=[5, 8] flags={'has_type2_questions': 408157, 'has_type5_questions': 217973, 'has_type8_questions': 1378, 'has_type24_questions': 59755, 'any_body_edit_questions': 217973, 'repeated_type2_questions': 0, 'repeated_type2_rows_extra': 0}
+23:03:58|INFO   |Final data calibration for stackexchange_20260930: pass=True found=2/2 routes={'1509657': 'posts_body_single_body_revision', '1509701': 'posts_body_single_body_revision'} details=[] (early_matches_final=True)
+23:03:58|INFO   |Parser audit: 200 candidates selected by SHA-256('20261229:<Id>') order (single_mask_count=190184)
+23:04:13|INFO   |Audit Posts.Body fetch: found 200/200 in 15.2s
+23:04:13|INFO   |Parser audit rendered/compared 200 questions in 0.11s; agree=194/200
+23:04:13|INFO   |Saved parser audit to ./results/release_artifacts/stackexchange_20260930/parser_audit.json (agree=194/200 passed=True)
+23:04:13|INFO   |Parser audit for stackexchange_20260930 in 15.7s: agree=194/200 gate=True fingerprint=ecac19e3df62277af1b7fe74d98a56e25e99525a59efc23b51000a8a691386e8
+23:04:13|INFO   |Pooled bootstrap: draws=10000 seed=20261229 pending_measures=['raw', 'code', 'outside', 'prose', 'share'] (weekday=304354 weekend=103803 raw_zero=5)
+23:05:17|INFO   |Pooled measure finished: code diff=0.0000 CI=[0.0000,0.0000] half=0.0000 elapsed=63.4s
+23:05:41|INFO   |Pooled measure finished: raw diff=-5.0000 CI=[-9.0000,-3.0000] half=3.0000 elapsed=87.9s
+23:06:38|INFO   |Pooled measure finished: outside diff=-2.0000 CI=[-4.0000,0.0000] half=2.0000 elapsed=144.6s
+23:07:01|INFO   |Pooled measure finished: prose diff=0.0000 CI=[-1.0000,1.0000] half=1.0000 elapsed=167.3s
+23:07:40|INFO   |Pooled measure finished: share diff=0.0000 CI=[0.0000,0.0000] half=0.0000 elapsed=206.4s
+23:07:40|INFO   |Saved pooled results to ./results/pooled.json
+23:07:40|INFO   |STEP 9-10: building account-tag strata over 408157 questions and 3164 tags (slice stackexchange_20260930)
+23:07:52|INFO   |Strata built in 11.8s: topic_qualifying=23686 topic_share_defined=23686 close_qualifying=7825 close_share_defined=7825 metadata_qualifying=7003 metadata_share_defined=7003
+23:07:52|INFO   |Strata ownership: topic owners=9536 tags=1409; close owners=4254 tags=937; metadata owners=5699 tags=40
+23:07:52|INFO   |Coverage: any qualifying stratum=65887 topic all=49432 close subset=14272
+23:07:52|INFO   |STEP 11 paired account-cluster bootstrap: draws=10000 seed=20261229 total_streams=15 remaining=15
+23:07:54|INFO   |Paired stream finished: topic_all    raw     median_diff=1.5 CI=[-3.0,7.0] half=5.0 strata=23686 owners=9536 elapsed=2.3s
+23:07:55|INFO   |Paired stream finished: topic_all    code    median_diff=0.0 CI=[0.0,0.0] half=0.0 strata=23686 owners=9536 elapsed=2.8s
+23:07:56|INFO   |Paired stream finished: topic_all    outside median_diff=0.0 CI=[-4.0,4.0] half=4.0 strata=23686 owners=9536 elapsed=4.1s
+23:07:57|INFO   |Paired stream finished: topic_all    prose   median_diff=0.0 CI=[-1.0,1.0] half=1.0 strata=23686 owners=9536 elapsed=4.9s
+23:07:58|INFO   |Paired stream finished: topic_close  raw     median_diff=3.0 CI=[-5.0,12.0] half=8.5 strata=7825 owners=4254 elapsed=5.7s
+23:07:58|INFO   |Paired stream finished: topic_all    share   median_diff=0.0 CI=[0.0,0.0] half=0.0 strata=23686 owners=9536 elapsed=5.9s
+23:07:58|INFO   |Paired stream finished: topic_close  code    median_diff=0.0 CI=[0.0,0.0] half=0.0 strata=7825 owners=4254 elapsed=6.6s
+23:07:59|INFO   |Paired stream finished: topic_close  outside median_diff=3.0 CI=[-3.0,10.0] half=6.5 strata=7825 owners=4254 elapsed=6.7s
+23:07:59|INFO   |Paired stream finished: topic_close  prose   median_diff=1.0 CI=[-1.0,2.0] half=1.5 strata=7825 owners=4254 elapsed=7.4s
+23:07:59|INFO   |Paired stream finished: topic_close  share   median_diff=0.0 CI=[0.0,0.0] half=0.0 strata=7825 owners=4254 elapsed=7.5s
+23:08:00|INFO   |Paired stream finished: metadata     raw     median_diff=-1.5 CI=[-9.0,6.0] half=7.5 strata=7003 owners=5699 elapsed=8.3s
+23:08:00|INFO   |Paired stream finished: metadata     code    median_diff=0.0 CI=[0.0,0.0] half=0.0 strata=7003 owners=5699 elapsed=8.4s
+23:08:01|INFO   |Paired stream finished: metadata     outside median_diff=-2.0 CI=[-8.0,4.0] half=6.0 strata=7003 owners=5699 elapsed=9.2s
+23:08:01|INFO   |Paired stream finished: metadata     prose   median_diff=-1.0 CI=[-2.0,0.5] half=1.25 strata=7003 owners=5699 elapsed=9.3s
+23:08:02|INFO   |Paired stream finished: metadata     share   median_diff=0.0 CI=[0.0,0.0] half=0.0 strata=7003 owners=5699 elapsed=10.0s
+23:08:02|INFO   |Saved paired bootstrap results to ./results/paired.json
+23:08:04|INFO   |Saved strata summary CSV: 38514 rows -> ./results/paired_strata.csv
+23:08:10|INFO   |Saved question measures CSV: 408157 rows -> ./results/question_measures.csv
+23:08:10|INFO   |Analysis-only support files written under ./results
+23:08:10|INFO   |ANALYZED stackexchange_20260930 role=exploratory_fallback verdict=cannot_tell gates={'count_gate': False, 'calibration_gate': True, 'parser_audit_gate': True, 'strata_count_gate': True, 'paired_interval_gate': True} failures=['count_gate'] exploratory_if_ignored=no_difference_if_gates_ignored elapsed=236.8s
+23:08:11|INFO   |Release stackexchange_20260930 finished as exploratory_fallback_analyzed (role=exploratory_fallback category=cannot_tell gate_failures=['count_gate'] exploratory_if_ignored=no_difference_if_gates_ignored); total elapsed=848.5s
+23:08:11|INFO   |release_sweep stackexchange_20260930 status=exploratory_fallback_analyzed ok=True

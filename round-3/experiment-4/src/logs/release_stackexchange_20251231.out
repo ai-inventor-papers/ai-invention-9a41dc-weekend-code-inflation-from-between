@@ -1,0 +1,36 @@
+22:33:29|INFO   |=== RELEASE SWEEP stackexchange_20251231 (prior_qualified=False draws=10000 seed=20261229 audit_n=200 workers=2) ===
+22:33:31|INFO   |Preallocated 1138698466 bytes at ./scratch/download/stackexchange_20251231/askubuntu.com.7z (543 chunks of 2097152 bytes)
+22:33:31|INFO   |Download cycle 1 for stackexchange_20251231: 543 missing chunks of 543 total (96 workers)
+22:34:13|INFO   |progress 2097152/1138698466 (0.2%) cycle_elapsed 42s avg_cycle 49KB/s
+22:34:19|INFO   |progress 60817408/1138698466 (5.3%) cycle_elapsed 48s avg_cycle 1231KB/s
+22:34:31|INFO   |progress 119537664/1138698466 (10.5%) cycle_elapsed 60s avg_cycle 1941KB/s
+22:34:41|INFO   |progress 178257920/1138698466 (15.7%) cycle_elapsed 70s avg_cycle 2489KB/s
+22:34:48|INFO   |progress 236978176/1138698466 (20.8%) cycle_elapsed 78s avg_cycle 2984KB/s
+22:34:54|INFO   |progress 295698432/1138698466 (26.0%) cycle_elapsed 84s avg_cycle 3446KB/s
+22:35:01|INFO   |progress 354418688/1138698466 (31.1%) cycle_elapsed 91s avg_cycle 3820KB/s
+22:35:12|INFO   |progress 413138944/1138698466 (36.3%) cycle_elapsed 101s avg_cycle 3998KB/s
+22:35:20|INFO   |progress 471859200/1138698466 (41.4%) cycle_elapsed 109s avg_cycle 4209KB/s
+22:35:28|INFO   |progress 530579456/1138698466 (46.6%) cycle_elapsed 117s avg_cycle 4414KB/s
+22:35:37|INFO   |progress 589299712/1138698466 (51.8%) cycle_elapsed 126s avg_cycle 4564KB/s
+22:35:46|INFO   |progress 648019968/1138698466 (56.9%) cycle_elapsed 135s avg_cycle 4689KB/s
+22:35:51|INFO   |progress 706740224/1138698466 (62.1%) cycle_elapsed 140s avg_cycle 4920KB/s
+22:35:58|INFO   |progress 765460480/1138698466 (67.2%) cycle_elapsed 147s avg_cycle 5069KB/s
+22:36:05|INFO   |progress 824180736/1138698466 (72.4%) cycle_elapsed 154s avg_cycle 5217KB/s
+22:36:11|INFO   |progress 882900992/1138698466 (77.5%) cycle_elapsed 161s avg_cycle 5370KB/s
+22:36:21|INFO   |progress 941621248/1138698466 (82.7%) cycle_elapsed 170s avg_cycle 5398KB/s
+22:36:37|INFO   |progress 1000286434/1138698466 (87.8%) cycle_elapsed 186s avg_cycle 5251KB/s
+22:36:50|INFO   |progress 1059006690/1138698466 (93.0%) cycle_elapsed 199s avg_cycle 5195KB/s
+22:37:05|INFO   |progress 1117726946/1138698466 (98.2%) cycle_elapsed 214s avg_cycle 5103KB/s
+22:37:16|INFO   |progress 1138698466/1138698466 (100.0%) cycle_elapsed 225s avg_cycle 4934KB/s
+22:37:19|INFO   |Archive verified for stackexchange_20251231: size=1138698466 sha1=612720d789637f94d4426aed7c39f7b003a1d391 sha256=5374e0d87002b5ccd8cd244be48dd0bc1f356a236dcc4558b1325155bea4f0a2 head_cl=True head_lm=True
+22:37:19|INFO   |Saved archive record ./results/archive_records/stackexchange_20251231.json
+22:37:21|INFO   |archive sha256 verified for stackexchange_20251231 in 1.57s (matches download record: True)
+22:37:21|INFO   |Listing for stackexchange_20251231: 10 members; extracting Posts.xml (1457156438 bytes uncompressed) and PostHistory.xml (3023820218 bytes)
+22:38:07|INFO   |Extraction call finished for stackexchange_20251231 in 46.1s
+22:38:13|INFO   |Extracted hashes for stackexchange_20251231: Posts sha256=f2aed9ca39e36458431497fc00e3b644f9d331859c6524137d2de1d4fdaae90d (1457156438 bytes), PostHistory sha256=e59ced7676a217ab67fd15ad28d0ba871a6350aced0b88517cc5c88a61ba9b29 (3023820218 bytes) in 5.9s
+22:38:13|INFO   |Deleted verified archive for stackexchange_20251231; disk free 49112.9 GB
+22:39:40|INFO   |Posts scan for stackexchange_20251231: eligible=408637 q_all=425076 postcutoff=16439 missing_date=0 weekday=304704 weekend=103933 elapsed=86.5s
+22:40:08|INFO   |Calibration True: pass=True found=2/2 missing=[] routes={'1509657': 'posts_body_single_body_revision', '1509701': 'posts_body_single_body_revision'} details=[]
+22:40:08|INFO   |Calibration-only PostHistory pass for stackexchange_20251231 in 28.8s: pass=True found=2/2 routes={'1509657': 'posts_body_single_body_revision', '1509701': 'posts_body_single_body_revision'} details=[]
+22:40:09|INFO   |Release stackexchange_20251231 finished as count_only_complete (eligible=408637 delta=487); XML removed=4480976656 bytes; elapsed=399.9s
+22:40:09|INFO   |release_sweep stackexchange_20251231 status=count_only_complete ok=True

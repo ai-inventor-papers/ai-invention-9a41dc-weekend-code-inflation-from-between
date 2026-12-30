@@ -1,0 +1,2 @@
+23:35:04|INFO   |Aggregate files written: verdict.json, checks.txt, settings.json, sweep_summary.json/csv, writer_facts.json
+23:35:06|INFO   |Wrote ./full_method_out.json (294258 bytes; metadata keys=32; datasets=1; examples=[61])

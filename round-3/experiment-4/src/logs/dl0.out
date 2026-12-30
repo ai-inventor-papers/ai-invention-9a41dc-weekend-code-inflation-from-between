@@ -1,0 +1,26 @@
+21:32:24|INFO   |Preallocated 1084386457 bytes at ./scratch/download/stackexchange_20240630_revised/askubuntu.com.7z (518 chunks of 2097152 bytes)
+21:32:24|INFO   |Download cycle 1 for stackexchange_20240630_revised: 518 missing chunks of 518 total (96 workers)
+21:32:38|INFO   |progress 2097152/1084386457 (0.2%) cycle_elapsed 14s avg_cycle 146KB/s
+21:33:13|INFO   |progress 56623104/1084386457 (5.2%) cycle_elapsed 49s avg_cycle 1122KB/s
+21:33:25|INFO   |progress 111149056/1084386457 (10.2%) cycle_elapsed 61s avg_cycle 1768KB/s
+21:33:35|INFO   |progress 165675008/1084386457 (15.3%) cycle_elapsed 71s avg_cycle 2275KB/s
+21:33:47|INFO   |progress 220200960/1084386457 (20.3%) cycle_elapsed 84s avg_cycle 2566KB/s
+21:33:58|INFO   |progress 274726912/1084386457 (25.3%) cycle_elapsed 94s avg_cycle 2854KB/s
+21:34:05|INFO   |progress 329252864/1084386457 (30.4%) cycle_elapsed 101s avg_cycle 3174KB/s
+21:34:12|INFO   |progress 383778816/1084386457 (35.4%) cycle_elapsed 109s avg_cycle 3454KB/s
+21:34:19|INFO   |progress 438304768/1084386457 (40.4%) cycle_elapsed 116s avg_cycle 3696KB/s
+21:34:31|INFO   |progress 492830720/1084386457 (45.4%) cycle_elapsed 128s avg_cycle 3766KB/s
+21:34:38|INFO   |progress 547356672/1084386457 (50.5%) cycle_elapsed 135s avg_cycle 3968KB/s
+21:34:49|INFO   |progress 601882624/1084386457 (55.5%) cycle_elapsed 145s avg_cycle 4045KB/s
+21:34:58|INFO   |progress 656408576/1084386457 (60.5%) cycle_elapsed 154s avg_cycle 4160KB/s
+21:35:07|INFO   |progress 710934528/1084386457 (65.6%) cycle_elapsed 163s avg_cycle 4259KB/s
+21:35:16|INFO   |progress 765460480/1084386457 (70.6%) cycle_elapsed 172s avg_cycle 4338KB/s
+21:35:23|INFO   |progress 819986432/1084386457 (75.6%) cycle_elapsed 179s avg_cycle 4471KB/s
+21:35:26|INFO   |progress 874512384/1084386457 (80.6%) cycle_elapsed 182s avg_cycle 4692KB/s
+21:35:26|INFO   |progress 929038336/1084386457 (85.7%) cycle_elapsed 182s avg_cycle 4981KB/s
+21:35:27|INFO   |progress 983564288/1084386457 (90.7%) cycle_elapsed 184s avg_cycle 5231KB/s
+21:35:43|INFO   |progress 1038249113/1084386457 (95.7%) cycle_elapsed 199s avg_cycle 5085KB/s
+21:36:02|INFO   |progress 1084386457/1084386457 (100.0%) cycle_elapsed 219s avg_cycle 4844KB/s
+21:36:05|INFO   |Archive verified for stackexchange_20240630_revised: size=1084386457 sha1=4adc51ea97b28f7ca407d9a584067020d1d1f440 sha256=9a3ca62a9bfa1822edaccb7bb638f20c2458ca0ddfa0cdb1ea00ff6501bde31e head_cl=True head_lm=True
+21:36:05|INFO   |Saved archive record ./results/archive_records/stackexchange_20240630_revised.json
+21:36:05|INFO   |download_release stackexchange_20240630_revised verified=True failure=None

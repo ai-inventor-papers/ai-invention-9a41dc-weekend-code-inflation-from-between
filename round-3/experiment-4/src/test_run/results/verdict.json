@@ -1,0 +1,82 @@
+{
+  "category": "cannot_tell",
+  "reason": "gate failure(s): count_gate, calibration_gate, parser_audit_gate, strata_count_gate, paired_interval_gate",
+  "gate_pass": {
+    "count_gate": false,
+    "calibration_gate": false,
+    "parser_audit_gate": false,
+    "strata_count_gate": false,
+    "paired_interval_gate": false
+  },
+  "gate_failures": [
+    "count_gate",
+    "calibration_gate",
+    "parser_audit_gate",
+    "strata_count_gate",
+    "paired_interval_gate"
+  ],
+  "support_conditions": {
+    "pooled_raw_diff_ge_20": false,
+    "pooled_raw_ci_lo_gt_0": false,
+    "pooled_code_diff_ge_20": false,
+    "pooled_code_ci_lo_gt_0": false,
+    "pooled_prose_diff_lt_5": true,
+    "pooled_outside_diff_lt_20": true,
+    "topic_share_median_le_neg_0.02": true,
+    "topic_share_ci_hi_lt_0": false,
+    "topic_share_half_width_le_0.02": false,
+    "topic_strata_ge_300": false,
+    "close_share_median_le_neg_0.02": true,
+    "close_share_ci_hi_lt_0": false,
+    "close_share_half_width_le_0.02": false,
+    "close_strata_ge_300": false
+  },
+  "opposite_sign_conditions": {
+    "topic_share_median_ge_pos_0.02": false,
+    "topic_share_ci_lo_gt_0": false,
+    "close_share_median_ge_pos_0.02": false,
+    "close_share_ci_lo_gt_0": false,
+    "pooled_raw_diff_le_neg_20": false,
+    "pooled_raw_ci_hi_lt_0": false,
+    "pooled_code_diff_le_neg_20": false,
+    "pooled_code_ci_hi_lt_0": false,
+    "pooled_prose_diff_ge_pos_5": false,
+    "pooled_prose_ci_lo_gt_0": false,
+    "pooled_outside_diff_ge_pos_20": false,
+    "pooled_outside_ci_lo_gt_0": false
+  },
+  "decisive_against": false,
+  "any_decided_contrast": false,
+  "failed_support_conditions": [
+    "pooled_raw_diff_ge_20",
+    "pooled_raw_ci_lo_gt_0",
+    "pooled_code_diff_ge_20",
+    "pooled_code_ci_lo_gt_0",
+    "topic_share_ci_hi_lt_0",
+    "topic_share_half_width_le_0.02",
+    "topic_strata_ge_300",
+    "close_share_ci_hi_lt_0",
+    "close_share_half_width_le_0.02",
+    "close_strata_ge_300"
+  ],
+  "gate_values": {
+    "eligible_question_count": 68,
+    "expected_question_count": 408150,
+    "calibration_pass": false,
+    "parser_audit_agree_count": 6,
+    "parser_audit_audited_count": 20,
+    "topic_qualifying_strata": 16,
+    "topic_share_defined_strata": 16,
+    "close_qualifying_strata": 16,
+    "close_share_defined_strata": 16,
+    "topic_share_half_width": 0.23221172112462002,
+    "close_share_half_width": 0.23221172112462002
+  },
+  "malformed_or_unevaluated_conditions": [],
+  "exploratory_nonprotocol_category": "no_difference_if_gates_ignored",
+  "exploratory_nonprotocol_note": "computed from the analyzed-slice contrasts only when formal gates fail; not a protocol verdict, thresholds unchanged, no gate is waived",
+  "slice_item": "synthetic_smoke_release",
+  "slice_role": "exploratory_fallback",
+  "formal_scope": "exploratory fallback slice (no release qualifies: count gate fails); formal verdict cannot_tell",
+  "sweep_gate_conjunction_answer": null
+}

@@ -1,0 +1,89 @@
+{
+  "category": "cannot_tell",
+  "reason": "gate failure(s): count_gate",
+  "gate_pass": {
+    "count_gate": false,
+    "calibration_gate": true,
+    "parser_audit_gate": true,
+    "strata_count_gate": true,
+    "paired_interval_gate": true
+  },
+  "gate_failures": [
+    "count_gate"
+  ],
+  "support_conditions": {
+    "pooled_raw_diff_ge_20": false,
+    "pooled_raw_ci_lo_gt_0": false,
+    "pooled_code_diff_ge_20": false,
+    "pooled_code_ci_lo_gt_0": false,
+    "pooled_prose_diff_lt_5": true,
+    "pooled_outside_diff_lt_20": true,
+    "topic_share_median_le_neg_0.02": false,
+    "topic_share_ci_hi_lt_0": false,
+    "topic_share_half_width_le_0.02": true,
+    "topic_strata_ge_300": true,
+    "close_share_median_le_neg_0.02": false,
+    "close_share_ci_hi_lt_0": false,
+    "close_share_half_width_le_0.02": true,
+    "close_strata_ge_300": true
+  },
+  "opposite_sign_conditions": {
+    "topic_share_median_ge_pos_0.02": false,
+    "topic_share_ci_lo_gt_0": false,
+    "close_share_median_ge_pos_0.02": false,
+    "close_share_ci_lo_gt_0": false,
+    "pooled_raw_diff_le_neg_20": false,
+    "pooled_raw_ci_hi_lt_0": true,
+    "pooled_code_diff_le_neg_20": false,
+    "pooled_code_ci_hi_lt_0": false,
+    "pooled_prose_diff_ge_pos_5": false,
+    "pooled_prose_ci_lo_gt_0": false,
+    "pooled_outside_diff_ge_pos_20": false,
+    "pooled_outside_ci_lo_gt_0": false
+  },
+  "decisive_against": false,
+  "any_decided_contrast": false,
+  "failed_support_conditions": [
+    "pooled_raw_diff_ge_20",
+    "pooled_raw_ci_lo_gt_0",
+    "pooled_code_diff_ge_20",
+    "pooled_code_ci_lo_gt_0",
+    "topic_share_median_le_neg_0.02",
+    "topic_share_ci_hi_lt_0",
+    "close_share_median_le_neg_0.02",
+    "close_share_ci_hi_lt_0"
+  ],
+  "gate_values": {
+    "eligible_question_count": 408157,
+    "expected_question_count": 408150,
+    "calibration_pass": true,
+    "parser_audit_agree_count": 194,
+    "parser_audit_audited_count": 200,
+    "topic_qualifying_strata": 23686,
+    "topic_share_defined_strata": 23686,
+    "close_qualifying_strata": 7825,
+    "close_share_defined_strata": 7825,
+    "topic_share_half_width": 0.0,
+    "close_share_half_width": 0.0
+  },
+  "malformed_or_unevaluated_conditions": [],
+  "exploratory_nonprotocol_category": "no_difference_if_gates_ignored",
+  "exploratory_nonprotocol_note": "computed from the analyzed-slice contrasts only when formal gates fail; not a protocol verdict, thresholds unchanged, no gate is waived",
+  "slice_item": "stackexchange_20260930",
+  "slice_role": "exploratory_fallback",
+  "formal_scope": "exploratory fallback slice (no release qualifies: count gate fails); formal verdict cannot_tell",
+  "sweep_gate_conjunction_answer": "no",
+  "qualifying_release": null,
+  "analyzed_slice_item": "stackexchange_20260930",
+  "analyzed_slice_role": "exploratory_fallback",
+  "analyzed_slice_formal": false,
+  "primary_verdict_scope": "formal protocol verdict = cannot_tell (no qualifying release); contrasts on latest slice stackexchange_20260930 are exploratory nonprotocol only",
+  "protocol_gates": {
+    "count_gate": "eligible questions == 408150",
+    "calibration_gate": "both checked calibration records exact (owner, UTC dates, tags, block_only counts/share)",
+    "parser_audit_gate": "exactly 200 SHA-ordered single-body-revision questions audited and agree_count >= 190",
+    "strata_count_gate": "topic qualifying strata >= 300, topic share-defined strata >= 300, close qualifying strata >= 300, close share-defined strata >= 300",
+    "paired_interval_gate": "topic share 95% interval half-width <= 0.02 and close-topic share half-width <= 0.02"
+  },
+  "formal_verdict_consistent_with_evaluate_verdict": true
+}

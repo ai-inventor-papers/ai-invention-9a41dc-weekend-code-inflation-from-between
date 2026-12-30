@@ -1,0 +1,107 @@
+22:21:12|INFO   |SMOKE scan: rows=78 q_all=74 eligible=68 postcutoff=5 missing_date=1 weekday=34 weekend=34 last7_before=37 first7_after=5 epoch_eq_cutoff=1 artificial_rows=2 artificial_q=1
+22:21:12|INFO   |SMOKE PostHistory: rows=76 rows_for_questions=76 type2_rows=68 type24_nonempty=2 type24_mean_len=149.0
+22:21:12|INFO   |Body-edit type policy: body_types=[5, 8, 24] unexpected_type_diagnostics=[{'type': 24, 'rows_nonempty': 2, 'rows_all': 2, 'mean_text_len': 149.0, 'policy': 'conservatively counted as body revision (non-type2 body-like edit text)'}]
+22:21:12|INFO   |Routing counts: rendered_edited=8 single_body_revision=60 fallback_no_type2=0 has5=6 has8=0 has24=2 repeated_type2_questions=0
+22:21:17|INFO   |Rendered 8 edited initial bodies in 4.7s (parallel=True chunks=1)
+22:21:18|INFO   |SMOKE stage3: routes={'rendered_initial_markdown': 8, 'posts_body_single_body_revision': 60, 'fallback_posts_body_no_type2': 0} body_types=[5, 8, 24] flags={'has_type2_questions': 68, 'has_type5_questions': 6, 'has_type8_questions': 0, 'has_type24_questions': 2, 'any_body_edit_questions': 8, 'repeated_type2_questions': 0, 'repeated_type2_rows_extra': 0} unexpected_diag=[{'type': 24, 'rows_nonempty': 2, 'rows_all': 2, 'mean_text_len': 149.0, 'policy': 'conservatively counted as body revision (non-type2 body-like edit text)'}]
+22:21:18|INFO   |SMOKE calibration (expected mismatch by construction): pass=False found=2/2 routes={'1509657': 'posts_body_single_body_revision', '1509701': 'posts_body_single_body_revision'} details=["1509657: failed checks ['code_matches_expected', 'raw_matches_expected', 'outside_matches_expected', 'prose_matches_expected', 'share_rounded_3_matches_expected']; observed={'owner_user_id': 217641, 'utc_date': '2024-04-05', 'creationtime_utc': '2024-04-05T23:10:59Z', 'epoch': 1712358659, 'is_weekend': False, 'tags_sorted': ['22.04', 'kde', 'kubuntu', 'plasma'], 'route': 'posts_body_single_body_revision', 'route_code': 1, 'fallback_flag': False, 'has_type2': True, 'has_body_edit': False, 'n_type2_rows': 1, 'type2_lowest_id': 75, 'raw': 56, 'code': 13, 'outside': 43, 'prose': 9, 'share': 0.23214285714285715, 'share_rounded_3': 0.232}", "1509701: failed checks ['raw_matches_expected', 'outside_matches_expected', 'prose_matches_expected']; observed={'owner_user_id': 217641, 'utc_date': '2024-04-06', 'creationtime_utc': '2024-04-06T17:08:00Z', 'epoch': 1712423280, 'is_weekend': True, 'tags_sorted': ['22.04', 'internet', 'kubuntu', 'network-manager', 'networking'], 'route': 'posts_body_single_body_revision', 'route_code': 1, 'fallback_flag': False, 'has_type2': True, 'has_body_edit': False, 'n_type2_rows': 1, 'type2_lowest_id': 76, 'raw': 44, 'code': 0, 'outside': 44, 'prose': 9, 'share': 0.0, 'share_rounded_3': 0.0}"]
+22:21:18|INFO   |Parser audit: 20 candidates selected by SHA-256('20261229:<Id>') order (single_mask_count=60)
+22:21:18|INFO   |Audit Posts.Body fetch: found 20/20 in 0.1s
+22:21:18|INFO   |Parser audit rendered/compared 20 questions in 0.10s; agree=6/20
+22:21:18|INFO   |SMOKE parser audit n=20: audited=20 agree=6 gate=False (production gate cannot pass at n!=200)
+22:21:18|INFO   |Pooled bootstrap: draws=40 seed=20261229 pending_measures=['raw', 'code', 'outside', 'prose', 'share'] (weekday=34 weekend=34 raw_zero=0)
+22:21:22|INFO   |Pooled measure finished: raw diff=-6.0000 CI=[-12.0500,12.0000] half=12.0250 elapsed=3.7s
+22:21:22|INFO   |Pooled measure finished: code diff=0.0000 CI=[-4.0000,9.1000] half=6.5500 elapsed=3.7s
+22:21:22|INFO   |Pooled measure finished: outside diff=0.0000 CI=[-1.1750,1.0000] half=1.0875 elapsed=3.7s
+22:21:22|INFO   |Pooled measure finished: prose diff=0.0000 CI=[-0.0500,0.0000] half=0.0250 elapsed=3.7s
+22:21:22|INFO   |Pooled measure finished: share diff=0.0000 CI=[-0.0764,0.2321] half=0.1543 elapsed=3.8s
+22:21:23|INFO   |Saved pooled results to ./test_run/results/pooled.json
+22:21:23|INFO   |STEP 9-10: building account-tag strata over 68 questions and 11 tags (slice synthetic_smoke_release)
+22:21:23|INFO   |Strata built in 0.1s: topic_qualifying=16 topic_share_defined=16 close_qualifying=16 close_share_defined=16 metadata_qualifying=10 metadata_share_defined=10
+22:21:23|INFO   |Strata ownership: topic owners=8 tags=2; close owners=8 tags=2; metadata owners=9 tags=2
+22:21:23|INFO   |Coverage: any qualifying stratum=68 topic all=56 close subset=51
+22:21:23|INFO   |STEP 11 paired account-cluster bootstrap: draws=20 seed=20261229 total_streams=15 remaining=15
+22:21:27|INFO   |Paired stream finished: topic_all    raw     median_diff=5.0 CI=[-36.5,38.0] half=37.25 strata=16 owners=8 elapsed=3.9s
+22:21:27|INFO   |Paired stream finished: topic_all    code    median_diff=6.25 CI=[-11.3125,12.67499999999999] half=11.993749999999995 strata=16 owners=8 elapsed=3.9s
+22:21:27|INFO   |Paired stream finished: topic_all    outside median_diff=0.5 CI=[-26.5,31.0] half=28.75 strata=16 owners=8 elapsed=3.9s
+22:21:27|INFO   |Paired stream finished: topic_all    prose   median_diff=0.0 CI=[-5.0,6.0] half=5.5 strata=16 owners=8 elapsed=3.9s
+22:21:27|INFO   |Paired stream finished: topic_all    share   median_diff=-0.03001519756838905 CI=[-0.2258501139817629,0.23857332826747715] half=0.23221172112462002 strata=16 owners=8 elapsed=4.0s
+22:21:27|INFO   |Paired stream finished: topic_close  raw     median_diff=5.0 CI=[-36.5,38.0] half=37.25 strata=16 owners=8 elapsed=4.1s
+22:21:27|INFO   |Paired stream finished: topic_close  code    median_diff=6.25 CI=[-11.3125,12.67499999999999] half=11.993749999999995 strata=16 owners=8 elapsed=4.1s
+22:21:27|INFO   |Paired stream finished: topic_close  outside median_diff=0.5 CI=[-26.5,31.0] half=28.75 strata=16 owners=8 elapsed=4.1s
+22:21:27|INFO   |Paired stream finished: topic_close  prose   median_diff=0.0 CI=[-5.0,6.0] half=5.5 strata=16 owners=8 elapsed=4.1s
+22:21:27|INFO   |Paired stream finished: topic_close  share   median_diff=-0.03001519756838905 CI=[-0.2258501139817629,0.23857332826747715] half=0.23221172112462002 strata=16 owners=8 elapsed=4.1s
+22:21:27|INFO   |Paired stream finished: metadata     raw     median_diff=-12.0 CI=[-20.05,36.574999999999996] half=28.3125 strata=10 owners=9 elapsed=4.1s
+22:21:27|INFO   |Paired stream finished: metadata     code    median_diff=2.0 CI=[-13.0,10.299999999999983] half=11.649999999999991 strata=10 owners=9 elapsed=4.2s
+22:21:27|INFO   |Paired stream finished: metadata     outside median_diff=1.0 CI=[-19.525,26.724999999999987] half=23.124999999999993 strata=10 owners=9 elapsed=4.2s
+22:21:27|INFO   |Paired stream finished: metadata     prose   median_diff=0.0 CI=[-2.525,5.049999999999997] half=3.7874999999999988 strata=10 owners=9 elapsed=4.2s
+22:21:27|INFO   |Paired stream finished: metadata     share   median_diff=-0.1753419452887538 CI=[-0.23214285714285715,0.04009308510638287] half=0.13611797112462 strata=10 owners=9 elapsed=4.2s
+22:21:28|INFO   |Saved paired bootstrap results to ./test_run/results/paired.json
+22:21:28|INFO   |SMOKE verdict: category=cannot_tell gates={'count_gate': False, 'calibration_gate': False, 'parser_audit_gate': False, 'strata_count_gate': False, 'paired_interval_gate': False} failures=['count_gate', 'calibration_gate', 'parser_audit_gate', 'strata_count_gate', 'paired_interval_gate'] exploratory_if_ignored=no_difference_if_gates_ignored any_decided=False decisive_against=False
+22:21:28|INFO   |SMOKE checks lines=26 last=['release_parser_audit[synthetic_smoke_release] | value=agree=6/20 requested_n=20 | limit=exactly 200 sampled and agree_count>=190 | result=FAIL', 'sweep_completeness | value=releases_checked=0/10 archives_verified=0 complete=false unavailable_items=[] | limit=all ten releases verified and calibrated | result=FAIL', 'sweep_gate_conjunction | value=qualifying_release=None n_eligible_equals_408150=0 n_calibration_pass=0 n_near_candidate_failures=0 analyzed_slice=None analyzed_role=None | limit=exists release with eligible==408150, both calibration records exact and parser audit>=190 | result=FAIL_NO_QUALIFYING_RELEASE', 'formal_vs_exploratory_labeling | value=sweep_conjunction_answer=None formal_verdict=cannot_tell exploratory_nonprotocol_category_if_gates_ignored=no_difference_if_gates_ignored | limit=formal verdict uses gate-first stop rule; exploratory category never changes the formal verdict | result=APPLIED']
+22:21:28|INFO   |Saved strata summary CSV: 42 rows -> ./test_run/results/paired_strata.csv
+22:21:28|INFO   |Saved question measures CSV: 68 rows -> ./test_run/results/question_measures.csv
+22:21:28|INFO   |Analysis-only support files written under ./test_run/results
+22:21:28|INFO   |SMOKE wrote ./test_run/full_method_out_test.json (160449 bytes, examples=52); elapsed=16.0s
+{
+  "status": "SMOKE_OK",
+  "output": "test_run/full_method_out_test.json",
+  "bytes": 160449,
+  "n_examples": 52,
+  "eligible": 68,
+  "postcutoff": 5,
+  "missing_date": 1,
+  "last7_before": 37,
+  "first7_after": 5,
+  "epoch_eq_cutoff": 1,
+  "body_edit_types": [
+    5,
+    8,
+    24
+  ],
+  "route_counts": {
+    "rendered_initial_markdown": 8,
+    "posts_body_single_body_revision": 60,
+    "fallback_posts_body_no_type2": 0
+  },
+  "verdict": "cannot_tell",
+  "gate_failures": [
+    "count_gate",
+    "calibration_gate",
+    "parser_audit_gate",
+    "strata_count_gate",
+    "paired_interval_gate"
+  ],
+  "exploratory_category": "no_difference_if_gates_ignored",
+  "audit_agree": 6,
+  "audit_audited": 20,
+  "strata_counts_topic": 16,
+  "strata_counts_close": 16,
+  "pooled_raw": {
+    "measure": "raw",
+    "n_weekday": 34,
+    "n_weekend": 34,
+    "median_weekday": 56.0,
+    "median_weekend": 50.0,
+    "diff": -6.0,
+    "ci_lo": -12.05,
+    "ci_hi": 12.0,
+    "half_width": 12.025,
+    "draws": 40,
+    "seed": 20261229
+  },
+  "paired_topic_share": {
+    "measure": "share",
+    "n_strata_used": 16,
+    "n_strata_total_in_set": 16,
+    "n_owners": 8,
+    "defined": true,
+    "median_diff": -0.03001519756838905,
+    "ci_lo": -0.2258501139817629,
+    "ci_hi": 0.23857332826747715,
+    "half_width": 0.23221172112462002,
+    "draws": 20,
+    "seed": 20261229
+  },
+  "elapsed_s": 16.0
+}

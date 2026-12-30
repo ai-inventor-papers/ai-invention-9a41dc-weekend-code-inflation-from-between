@@ -1,0 +1,14 @@
+{
+  "figures": [
+    {
+      "id": "weekend_raw_length_contrasts",
+      "chart_type": "forest",
+      "files": [
+        "figures/weekend_raw_length_contrasts.pdf",
+        "figures/weekend_raw_length_contrasts.png"
+      ],
+      "spec": "figures/weekend_raw_length_contrasts.spec.json",
+      "plotted_values_csv": "results/weekend_raw_length_contrasts.csv"
+    }
+  ]
+}

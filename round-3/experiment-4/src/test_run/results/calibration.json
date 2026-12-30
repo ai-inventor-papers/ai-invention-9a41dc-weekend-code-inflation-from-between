@@ -1,0 +1,178 @@
+{
+  "gate": "calibration",
+  "checked_question_ids": [
+    1509657,
+    1509701
+  ],
+  "found_ids": [
+    1509657,
+    1509701
+  ],
+  "missing_ids": [],
+  "found_count": 2,
+  "required_found_count": 2,
+  "observed": {
+    "1509657": {
+      "question_id": 1509657,
+      "expected_label": "weekday",
+      "expected_utc_date": "2024-04-05",
+      "expected_owner_user_id": 217641,
+      "expected_tags_sorted": [
+        "22.04",
+        "kde",
+        "kubuntu",
+        "plasma"
+      ],
+      "expected_counts": {
+        "code": 146,
+        "raw": 504,
+        "outside": 358,
+        "prose": 72,
+        "share": 0.29
+      },
+      "found": true,
+      "found_count": 1,
+      "observed": {
+        "owner_user_id": 217641,
+        "utc_date": "2024-04-05",
+        "creationtime_utc": "2024-04-05T23:10:59Z",
+        "epoch": 1712358659,
+        "is_weekend": false,
+        "tags_sorted": [
+          "22.04",
+          "kde",
+          "kubuntu",
+          "plasma"
+        ],
+        "route": "posts_body_single_body_revision",
+        "route_code": 1,
+        "fallback_flag": false,
+        "has_type2": true,
+        "has_body_edit": false,
+        "n_type2_rows": 1,
+        "type2_lowest_id": 75,
+        "raw": 56,
+        "code": 13,
+        "outside": 43,
+        "prose": 9,
+        "share": 0.23214285714285715,
+        "share_rounded_3": 0.232
+      },
+      "checks": {
+        "found": true,
+        "owner_is_217641": true,
+        "utc_date_matches_expected": true,
+        "weekend_label_matches_expected": true,
+        "tags_set_matches_expected": true,
+        "code_matches_expected": false,
+        "raw_matches_expected": false,
+        "outside_matches_expected": false,
+        "prose_matches_expected": false,
+        "share_rounded_3_matches_expected": false
+      },
+      "passed": false,
+      "route": "posts_body_single_body_revision"
+    },
+    "1509701": {
+      "question_id": 1509701,
+      "expected_label": "weekend",
+      "expected_utc_date": "2024-04-06",
+      "expected_owner_user_id": 217641,
+      "expected_tags_sorted": [
+        "22.04",
+        "internet",
+        "kubuntu",
+        "network-manager",
+        "networking"
+      ],
+      "expected_counts": {
+        "code": 0,
+        "raw": 584,
+        "outside": 584,
+        "prose": 114,
+        "share": 0.0
+      },
+      "found": true,
+      "found_count": 1,
+      "observed": {
+        "owner_user_id": 217641,
+        "utc_date": "2024-04-06",
+        "creationtime_utc": "2024-04-06T17:08:00Z",
+        "epoch": 1712423280,
+        "is_weekend": true,
+        "tags_sorted": [
+          "22.04",
+          "internet",
+          "kubuntu",
+          "network-manager",
+          "networking"
+        ],
+        "route": "posts_body_single_body_revision",
+        "route_code": 1,
+        "fallback_flag": false,
+        "has_type2": true,
+        "has_body_edit": false,
+        "n_type2_rows": 1,
+        "type2_lowest_id": 76,
+        "raw": 44,
+        "code": 0,
+        "outside": 44,
+        "prose": 9,
+        "share": 0.0,
+        "share_rounded_3": 0.0
+      },
+      "checks": {
+        "found": true,
+        "owner_is_217641": true,
+        "utc_date_matches_expected": true,
+        "weekend_label_matches_expected": true,
+        "tags_set_matches_expected": true,
+        "code_matches_expected": true,
+        "raw_matches_expected": false,
+        "outside_matches_expected": false,
+        "prose_matches_expected": false,
+        "share_matches_expected": true
+      },
+      "passed": false,
+      "route": "posts_body_single_body_revision"
+    }
+  },
+  "pass": false,
+  "mismatch_details": [
+    "1509657: failed checks ['code_matches_expected', 'raw_matches_expected', 'outside_matches_expected', 'prose_matches_expected', 'share_rounded_3_matches_expected']; observed={'owner_user_id': 217641, 'utc_date': '2024-04-05', 'creationtime_utc': '2024-04-05T23:10:59Z', 'epoch': 1712358659, 'is_weekend': False, 'tags_sorted': ['22.04', 'kde', 'kubuntu', 'plasma'], 'route': 'posts_body_single_body_revision', 'route_code': 1, 'fallback_flag': False, 'has_type2': True, 'has_body_edit': False, 'n_type2_rows': 1, 'type2_lowest_id': 75, 'raw': 56, 'code': 13, 'outside': 43, 'prose': 9, 'share': 0.23214285714285715, 'share_rounded_3': 0.232}",
+    "1509701: failed checks ['raw_matches_expected', 'outside_matches_expected', 'prose_matches_expected']; observed={'owner_user_id': 217641, 'utc_date': '2024-04-06', 'creationtime_utc': '2024-04-06T17:08:00Z', 'epoch': 1712423280, 'is_weekend': True, 'tags_sorted': ['22.04', 'internet', 'kubuntu', 'network-manager', 'networking'], 'route': 'posts_body_single_body_revision', 'route_code': 1, 'fallback_flag': False, 'has_type2': True, 'has_body_edit': False, 'n_type2_rows': 1, 'type2_lowest_id': 76, 'raw': 44, 'code': 0, 'outside': 44, 'prose': 9, 'share': 0.0, 'share_rounded_3': 0.0}"
+  ],
+  "expected_summary": {
+    "1509657": {
+      "weekday": "Friday 2024-04-05",
+      "owner": 217641,
+      "tags": [
+        "22.04",
+        "kde",
+        "kubuntu",
+        "plasma"
+      ],
+      "code": 146,
+      "raw": 504,
+      "outside": 358,
+      "prose": 72,
+      "share": 0.29
+    },
+    "1509701": {
+      "weekend": "Saturday 2024-04-06",
+      "owner": 217641,
+      "tags": [
+        "22.04",
+        "internet",
+        "kubuntu",
+        "network-manager",
+        "networking"
+      ],
+      "code": 0,
+      "raw": 584,
+      "outside": 584,
+      "prose": 114,
+      "share": 0.0
+    }
+  }
+}

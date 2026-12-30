@@ -1,0 +1,218 @@
+{
+  "cache_key": "ae5b4bed72bc989b862ce1056ffcf57b25cc28aa7d39c9cf9127e7349363967f",
+  "convention": "block_only",
+  "slice_item": "stackexchange_20260930",
+  "archive_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+  "meta": {
+    "draws": 10000,
+    "seed": 20261229,
+    "parallel_run": true,
+    "point_statistic": "median over strata of per-stratum weekend-minus-weekday diffs (one vote per stratum)",
+    "cluster_resampling": "OwnerUserId clusters resampled with replacement per draw; all strata of a sampled owner kept; duplicate owners count duplicate votes",
+    "share_undefined_strata": "dropped only from the share contrast",
+    "elapsed_s": 10.04
+  },
+  "sets": {
+    "topic_all": {
+      "raw": {
+        "measure": "raw",
+        "n_strata_used": 23686,
+        "n_strata_total_in_set": 23686,
+        "n_owners": 9536,
+        "defined": true,
+        "median_diff": 1.5,
+        "ci_lo": -3.0,
+        "ci_hi": 7.0,
+        "half_width": 5.0,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "code": {
+        "measure": "code",
+        "n_strata_used": 23686,
+        "n_strata_total_in_set": 23686,
+        "n_owners": 9536,
+        "defined": true,
+        "median_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "half_width": 0.0,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "outside": {
+        "measure": "outside",
+        "n_strata_used": 23686,
+        "n_strata_total_in_set": 23686,
+        "n_owners": 9536,
+        "defined": true,
+        "median_diff": 0.0,
+        "ci_lo": -4.0,
+        "ci_hi": 4.0,
+        "half_width": 4.0,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "prose": {
+        "measure": "prose",
+        "n_strata_used": 23686,
+        "n_strata_total_in_set": 23686,
+        "n_owners": 9536,
+        "defined": true,
+        "median_diff": 0.0,
+        "ci_lo": -1.0,
+        "ci_hi": 1.0,
+        "half_width": 1.0,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "share": {
+        "measure": "share",
+        "n_strata_used": 23686,
+        "n_strata_total_in_set": 23686,
+        "n_owners": 9536,
+        "defined": true,
+        "median_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "half_width": 0.0,
+        "draws": 10000,
+        "seed": 20261229
+      }
+    },
+    "topic_close": {
+      "raw": {
+        "measure": "raw",
+        "n_strata_used": 7825,
+        "n_strata_total_in_set": 7825,
+        "n_owners": 4254,
+        "defined": true,
+        "median_diff": 3.0,
+        "ci_lo": -5.0,
+        "ci_hi": 12.0,
+        "half_width": 8.5,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "code": {
+        "measure": "code",
+        "n_strata_used": 7825,
+        "n_strata_total_in_set": 7825,
+        "n_owners": 4254,
+        "defined": true,
+        "median_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "half_width": 0.0,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "outside": {
+        "measure": "outside",
+        "n_strata_used": 7825,
+        "n_strata_total_in_set": 7825,
+        "n_owners": 4254,
+        "defined": true,
+        "median_diff": 3.0,
+        "ci_lo": -3.0,
+        "ci_hi": 10.0,
+        "half_width": 6.5,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "prose": {
+        "measure": "prose",
+        "n_strata_used": 7825,
+        "n_strata_total_in_set": 7825,
+        "n_owners": 4254,
+        "defined": true,
+        "median_diff": 1.0,
+        "ci_lo": -1.0,
+        "ci_hi": 2.0,
+        "half_width": 1.5,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "share": {
+        "measure": "share",
+        "n_strata_used": 7825,
+        "n_strata_total_in_set": 7825,
+        "n_owners": 4254,
+        "defined": true,
+        "median_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "half_width": 0.0,
+        "draws": 10000,
+        "seed": 20261229
+      }
+    },
+    "metadata": {
+      "raw": {
+        "measure": "raw",
+        "n_strata_used": 7003,
+        "n_strata_total_in_set": 7003,
+        "n_owners": 5699,
+        "defined": true,
+        "median_diff": -1.5,
+        "ci_lo": -9.0,
+        "ci_hi": 6.0,
+        "half_width": 7.5,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "code": {
+        "measure": "code",
+        "n_strata_used": 7003,
+        "n_strata_total_in_set": 7003,
+        "n_owners": 5699,
+        "defined": true,
+        "median_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "half_width": 0.0,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "outside": {
+        "measure": "outside",
+        "n_strata_used": 7003,
+        "n_strata_total_in_set": 7003,
+        "n_owners": 5699,
+        "defined": true,
+        "median_diff": -2.0,
+        "ci_lo": -8.0,
+        "ci_hi": 4.0,
+        "half_width": 6.0,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "prose": {
+        "measure": "prose",
+        "n_strata_used": 7003,
+        "n_strata_total_in_set": 7003,
+        "n_owners": 5699,
+        "defined": true,
+        "median_diff": -1.0,
+        "ci_lo": -2.0,
+        "ci_hi": 0.5,
+        "half_width": 1.25,
+        "draws": 10000,
+        "seed": 20261229
+      },
+      "share": {
+        "measure": "share",
+        "n_strata_used": 7003,
+        "n_strata_total_in_set": 7003,
+        "n_owners": 5699,
+        "defined": true,
+        "median_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "half_width": 0.0,
+        "draws": 10000,
+        "seed": 20261229
+      }
+    }
+  }
+}

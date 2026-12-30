@@ -1,0 +1,6 @@
+21:55:03|INFO   |=== RELEASE SWEEP stackexchange_20240630_revised (prior_qualified=False draws=10000 seed=20261229 audit_n=200 workers=2) ===
+21:56:38|INFO   |Posts scan for stackexchange_20240630_revised: eligible=412383 q_all=415987 postcutoff=3604 missing_date=0 weekday=307565 weekend=104818 elapsed=95.0s
+21:57:16|INFO   |Calibration True: pass=True found=2/2 missing=[] routes={'1509657': 'posts_body_single_body_revision', '1509701': 'posts_body_single_body_revision'} details=[]
+21:57:16|INFO   |Calibration-only PostHistory pass for stackexchange_20240630_revised in 37.8s: pass=True found=2/2 routes={'1509657': 'posts_body_single_body_revision', '1509701': 'posts_body_single_body_revision'} details=[]
+21:57:17|INFO   |Release stackexchange_20240630_revised finished as count_only_complete (eligible=412383 delta=4233); XML removed=4343962824 bytes; elapsed=133.6s
+21:57:17|INFO   |release_sweep stackexchange_20240630_revised status=count_only_complete ok=True

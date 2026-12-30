@@ -1,0 +1,36 @@
+{
+  "type": "forest",
+  "null_line": 0.0,
+  "title": "Weekend minus weekday median raw question characters",
+  "xlabel": "Weekend minus weekday median (characters)",
+  "error_label": "95% bootstrap interval half-width",
+  "sides": [
+    "shorter",
+    "longer"
+  ],
+  "annotate": true,
+  "fmt": ".1f",
+  "categories": [
+    "All questions (pooled)",
+    "Account-tag topic strata",
+    "Temporally close topic strata",
+    "Release-version metadata strata"
+  ],
+  "series": [
+    {
+      "label": "Weekend minus weekday median",
+      "values": [
+        -5.0,
+        1.5,
+        3.0,
+        -1.5
+      ],
+      "errors": [
+        3.0,
+        5.0,
+        8.5,
+        7.5
+      ]
+    }
+  ]
+}

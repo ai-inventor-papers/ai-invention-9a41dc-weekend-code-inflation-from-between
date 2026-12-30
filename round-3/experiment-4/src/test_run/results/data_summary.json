@@ -1,0 +1,147 @@
+{
+  "slice_item": "synthetic_smoke_release",
+  "slice_role": "exploratory_fallback",
+  "archive_record_relative": "results/archive_records/synthetic_smoke_release.json",
+  "archive_size": 40327,
+  "archive_sha1": "bed329a3f3caa2005a906df85b99c1345a0bfde5",
+  "archive_mtime_epoch": 1712475934,
+  "archive_mtime_utc": "2024-04-07T07:45:34Z",
+  "archive_published_after_cutoff": true,
+  "archive_download_verified": true,
+  "archive_download_sha256": "64e4ae578d8abafa44489a1b3ec7b135502e6ad4a0ef6f77b2b01564038ff327",
+  "archive_download_sha1": "bed329a3f3caa2005a906df85b99c1345a0bfde5",
+  "extraction": {
+    "posts_member_name": "Posts.xml",
+    "posthistory_member_name": "PostHistory.xml",
+    "posts_size_uncompressed": 22988,
+    "posthistory_size_uncompressed": 17339,
+    "posts_size_extracted": 22988,
+    "posthistory_size_extracted": 17339,
+    "posts_sha256": "d4692bf2ec9d9c4c7446c02ad6a7c753b2197f29b41c20b062fb2b5e1c61f337",
+    "posthistory_sha256": "521f9d149d178a0b800bc8bb5898c02286146e3dc4e210ecd83c41b21457eba9",
+    "sizes_match_listing": true,
+    "members_count": 2
+  },
+  "eligible_question_count": 68,
+  "expected_question_count": 408150,
+  "question_count_matches_protocol": false,
+  "delta_vs_expected": -408082,
+  "q_all": 74,
+  "question_rows_total": 74,
+  "postcutoff_question_count": 5,
+  "missing_creationdate": 1,
+  "artificial_rows_seen": 2,
+  "artificial_question_rows_seen": 1,
+  "artificial_ids_seen": [
+    1000000001,
+    1000000010
+  ],
+  "rows_total": 78,
+  "weekday_count": 34,
+  "weekend_count": 34,
+  "missing_owner_count": 0,
+  "owner_present_count": 68,
+  "raw_zero_count": 0,
+  "share_defined_count": 68,
+  "min_creationdate": "2024-03-16T10:00:00Z",
+  "max_creationdate": "2024-04-06T17:08:00Z",
+  "min_epoch": 1710583200,
+  "max_epoch": 1712423280,
+  "qid_min": 1,
+  "qid_max": 1509701,
+  "cutoff_epoch": 1712475834,
+  "cutoff_utc": "2024-04-07T07:43:54Z",
+  "postcutoff_min_epoch": 1712475834,
+  "postcutoff_max_epoch": 1712883600,
+  "epoch_eq_cutoff_count": 1,
+  "boundary_window_seconds": 604800,
+  "q_last7_before_cutoff": 37,
+  "q_first7_after_cutoff": 5,
+  "posttype_counts": {
+    "1": 74,
+    "2": 2
+  },
+  "distinct_tags": 11,
+  "tag_incidence_total": 153,
+  "empty_tag_questions": 0,
+  "tag_format_counts": {
+    "pipe": 68
+  },
+  "tag_class_distinct": {
+    "topic": 9,
+    "metadata": 2
+  },
+  "tag_class_incidence": {
+    "topic": 115,
+    "metadata": 38
+  },
+  "route_counts": {
+    "rendered_initial_markdown": 8,
+    "posts_body_single_body_revision": 60,
+    "fallback_posts_body_no_type2": 0
+  },
+  "fallback_no_type2_count": 0,
+  "body_edit_types": [
+    5,
+    8,
+    24
+  ],
+  "unexpected_type_diagnostics": [
+    {
+      "type": 24,
+      "rows_nonempty": 2,
+      "rows_all": 2,
+      "mean_text_len": 149.0,
+      "policy": "conservatively counted as body revision (non-type2 body-like edit text)"
+    }
+  ],
+  "body_revision_flags": {
+    "has_type2_questions": 68,
+    "has_type5_questions": 6,
+    "has_type8_questions": 0,
+    "has_type24_questions": 2,
+    "any_body_edit_questions": 8,
+    "repeated_type2_questions": 0,
+    "repeated_type2_rows_extra": 0
+  },
+  "repeated_type2_questions": 0,
+  "raw_equals_code_plus_outside": true,
+  "share_in_0_1_for_defined": true,
+  "posthistory_scan": {
+    "rows_total": 76,
+    "rows_for_question_postids": 76,
+    "type2_rows_for_questions": 68,
+    "type_counts_all_rows": {
+      "2": 68,
+      "5": 6,
+      "24": 2
+    },
+    "type_counts_question_rows": {
+      "2": 68,
+      "5": 6,
+      "24": 2
+    },
+    "type_text_nonempty_question_rows": {
+      "5": 6,
+      "24": 2
+    },
+    "type_text_len_sum_question_rows": {
+      "5": 575,
+      "24": 298
+    },
+    "elapsed_s": 0.0
+  },
+  "sample_fingerprint": "8b5238099735b677c069737b6b15a1c67324e4c720ef52ac907903ef1a5bfa83",
+  "sample_fingerprint_definition": "SHA-256 hex digest of all eligible question Ids in the analyzed slice sorted ascending and joined by newline (no trailing newline)",
+  "audit_sample_fingerprint": "2d3067812536e01d94f91f05309f9551889a810add1a8351f2f53f44be3a9fa4",
+  "audit_sample_fingerprint_definition": "SHA-256 hex digest of the SHA-ordered audit question Ids sorted ascending and joined by newline",
+  "parser_audit_order_key_uses": "sha256('20261229:<question Id>').hexdigest() ascending",
+  "loaded_stage1_from_checkpoint": false,
+  "loaded_stage3_from_checkpoint": false,
+  "runtime_stage_meta": {
+    "stage1_scan_elapsed_s": 0.0,
+    "stage3_elapsed_s": null,
+    "rendered_parallel": true,
+    "rendered_chunks": 1
+  }
+}

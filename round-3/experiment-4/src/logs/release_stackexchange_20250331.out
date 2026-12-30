@@ -1,0 +1,40 @@
+22:13:02|INFO   |=== RELEASE SWEEP stackexchange_20250331 (prior_qualified=False draws=10000 seed=20261229 audit_n=200 workers=2) ===
+22:13:03|INFO   |Preallocated 1118050770 bytes at ./scratch/download/stackexchange_20250331/askubuntu.com.7z (534 chunks of 2097152 bytes)
+22:13:03|INFO   |Download cycle 1 for stackexchange_20250331: 534 missing chunks of 534 total (96 workers)
+22:13:45|INFO   |progress 2097152/1118050770 (0.2%) cycle_elapsed 42s avg_cycle 48KB/s
+22:13:48|WARNING|chunk start=142606336 attempt 1/10 url https://archive.org/download/stackexchange_20250331/stackexchange_20250331/askubuntu.com.7z failed: HTTPSConnectionPool(host='dn711305.ca.archive.org', port=443): Max retries exceeded with url: /0/items/stackexchange_20250331/stackexchange_20250331/askubuntu.com.7z (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 504 Gateway timeout')))
+22:13:52|INFO   |progress 58720256/1118050770 (5.3%) cycle_elapsed 49s avg_cycle 1181KB/s
+22:13:54|WARNING|chunk start=245366784 attempt 1/10 url https://ia800703.us.archive.org/1/items/stackexchange_20250331/stackexchange_20250331/askubuntu.com.7z failed: HTTPSConnectionPool(host='ia800703.us.archive.org', port=443): Max retries exceeded with url: /1/items/stackexchange_20250331/stackexchange_20250331/askubuntu.com.7z (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 504 Gateway timeout')))
+22:13:55|WARNING|chunk start=260046848 attempt 1/10 url https://ia600703.us.archive.org/1/items/stackexchange_20250331/stackexchange_20250331/askubuntu.com.7z failed: HTTPSConnectionPool(host='ia600703.us.archive.org', port=443): Max retries exceeded with url: /1/items/stackexchange_20250331/stackexchange_20250331/askubuntu.com.7z (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 504 Gateway timeout')))
+22:13:59|WARNING|chunk start=270532608 attempt 1/10 url https://ia800703.us.archive.org/1/items/stackexchange_20250331/stackexchange_20250331/askubuntu.com.7z failed: HTTPSConnectionPool(host='ia800703.us.archive.org', port=443): Max retries exceeded with url: /1/items/stackexchange_20250331/stackexchange_20250331/askubuntu.com.7z (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 504 Gateway timeout')))
+22:14:07|INFO   |progress 115343360/1118050770 (10.3%) cycle_elapsed 64s avg_cycle 1755KB/s
+22:14:16|INFO   |progress 171966464/1118050770 (15.4%) cycle_elapsed 73s avg_cycle 2298KB/s
+22:14:27|INFO   |progress 228589568/1118050770 (20.4%) cycle_elapsed 84s avg_cycle 2665KB/s
+22:14:37|INFO   |progress 285212672/1118050770 (25.5%) cycle_elapsed 94s avg_cycle 2954KB/s
+22:14:48|INFO   |progress 341835776/1118050770 (30.6%) cycle_elapsed 105s avg_cycle 3186KB/s
+22:14:59|INFO   |progress 398458880/1118050770 (35.6%) cycle_elapsed 116s avg_cycle 3347KB/s
+22:15:12|INFO   |progress 455081984/1118050770 (40.7%) cycle_elapsed 129s avg_cycle 3448KB/s
+22:15:22|INFO   |progress 511705088/1118050770 (45.8%) cycle_elapsed 139s avg_cycle 3606KB/s
+22:15:29|INFO   |progress 568328192/1118050770 (50.8%) cycle_elapsed 146s avg_cycle 3805KB/s
+22:15:39|INFO   |progress 624951296/1118050770 (55.9%) cycle_elapsed 155s avg_cycle 3925KB/s
+22:15:51|INFO   |progress 681574400/1118050770 (61.0%) cycle_elapsed 168s avg_cycle 3970KB/s
+22:16:03|INFO   |progress 738197504/1118050770 (66.0%) cycle_elapsed 180s avg_cycle 3997KB/s
+22:16:14|INFO   |progress 794820608/1118050770 (71.1%) cycle_elapsed 190s avg_cycle 4075KB/s
+22:16:25|INFO   |progress 851443712/1118050770 (76.2%) cycle_elapsed 202s avg_cycle 4113KB/s
+22:16:35|INFO   |progress 908066816/1118050770 (81.2%) cycle_elapsed 212s avg_cycle 4189KB/s
+22:16:39|INFO   |progress 964689920/1118050770 (86.3%) cycle_elapsed 216s avg_cycle 4361KB/s
+22:16:40|INFO   |progress 1021313024/1118050770 (91.3%) cycle_elapsed 217s avg_cycle 4589KB/s
+22:17:04|INFO   |progress 1078204882/1118050770 (96.4%) cycle_elapsed 241s avg_cycle 4376KB/s
+22:17:16|INFO   |progress 1118050770/1118050770 (100.0%) cycle_elapsed 253s avg_cycle 4315KB/s
+22:17:19|INFO   |Archive verified for stackexchange_20250331: size=1118050770 sha1=589e5fad54799219ca1e1226dece4e49adbfa379 sha256=6492d19b6056333d09541c903db5387b74bd343177d4e53996c5b47ea864f579 head_cl=True head_lm=True
+22:17:19|INFO   |Saved archive record ./results/archive_records/stackexchange_20250331.json
+22:17:21|INFO   |archive sha256 verified for stackexchange_20250331 in 2.17s (matches download record: True)
+22:17:21|INFO   |Listing for stackexchange_20250331: 10 members; extracting Posts.xml (1446369513 bytes uncompressed) and PostHistory.xml (2996979296 bytes)
+22:18:04|INFO   |Extraction call finished for stackexchange_20250331 in 43.1s
+22:18:10|INFO   |Extracted hashes for stackexchange_20250331: Posts sha256=6e95a97322af327c7af82bbd66476ebc46ede57cfdb8c226649e56c2cebd7e33 (1446369513 bytes), PostHistory sha256=d85bdfaa4160e146c210d93933f4c09bbc933fb15c284b98c6620fef8b8e1ec7 (2996979296 bytes) in 5.7s
+22:18:10|INFO   |Deleted verified archive for stackexchange_20250331; disk free 49112.8 GB
+22:19:34|INFO   |Posts scan for stackexchange_20250331: eligible=409492 q_all=423665 postcutoff=14173 missing_date=0 weekday=305337 weekend=104155 elapsed=83.9s
+22:20:01|INFO   |Calibration True: pass=True found=2/2 missing=[] routes={'1509657': 'posts_body_single_body_revision', '1509701': 'posts_body_single_body_revision'} details=[]
+22:20:01|INFO   |Calibration-only PostHistory pass for stackexchange_20250331 in 26.8s: pass=True found=2/2 routes={'1509657': 'posts_body_single_body_revision', '1509701': 'posts_body_single_body_revision'} details=[]
+22:20:02|INFO   |Release stackexchange_20250331 finished as count_only_complete (eligible=409492 delta=1342); XML removed=4443348809 bytes; elapsed=419.9s
+22:20:02|INFO   |release_sweep stackexchange_20250331 status=count_only_complete ok=True

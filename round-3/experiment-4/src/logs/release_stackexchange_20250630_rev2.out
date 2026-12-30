@@ -1,0 +1,36 @@
+22:20:02|INFO   |=== RELEASE SWEEP stackexchange_20250630_rev2 (prior_qualified=False draws=10000 seed=20261229 audit_n=200 workers=2) ===
+22:20:03|INFO   |Preallocated 1132108838 bytes at ./scratch/download/stackexchange_20250630_rev2/askubuntu.com.7z (540 chunks of 2097152 bytes)
+22:20:03|INFO   |Download cycle 1 for stackexchange_20250630_rev2: 540 missing chunks of 540 total (96 workers)
+22:20:33|INFO   |progress 2097152/1132108838 (0.2%) cycle_elapsed 29s avg_cycle 70KB/s
+22:20:54|INFO   |progress 58720256/1132108838 (5.2%) cycle_elapsed 51s avg_cycle 1132KB/s
+22:21:04|INFO   |progress 115343360/1132108838 (10.2%) cycle_elapsed 61s avg_cycle 1848KB/s
+22:21:14|INFO   |progress 171966464/1132108838 (15.2%) cycle_elapsed 70s avg_cycle 2394KB/s
+22:21:22|INFO   |progress 228589568/1132108838 (20.2%) cycle_elapsed 79s avg_cycle 2827KB/s
+22:21:30|INFO   |progress 285212672/1132108838 (25.2%) cycle_elapsed 86s avg_cycle 3230KB/s
+22:21:38|INFO   |progress 341835776/1132108838 (30.2%) cycle_elapsed 95s avg_cycle 3523KB/s
+22:21:45|INFO   |progress 398458880/1132108838 (35.2%) cycle_elapsed 102s avg_cycle 3821KB/s
+22:21:54|INFO   |progress 455081984/1132108838 (40.2%) cycle_elapsed 111s avg_cycle 4017KB/s
+22:22:03|INFO   |progress 511705088/1132108838 (45.2%) cycle_elapsed 119s avg_cycle 4184KB/s
+22:22:12|INFO   |progress 568328192/1132108838 (50.2%) cycle_elapsed 129s avg_cycle 4311KB/s
+22:22:20|INFO   |progress 624951296/1132108838 (55.2%) cycle_elapsed 137s avg_cycle 4463KB/s
+22:22:29|INFO   |progress 681574400/1132108838 (60.2%) cycle_elapsed 145s avg_cycle 4576KB/s
+22:22:36|INFO   |progress 738197504/1132108838 (65.2%) cycle_elapsed 152s avg_cycle 4732KB/s
+22:22:43|INFO   |progress 794820608/1132108838 (70.2%) cycle_elapsed 160s avg_cycle 4859KB/s
+22:22:52|INFO   |progress 851443712/1132108838 (75.2%) cycle_elapsed 169s avg_cycle 4925KB/s
+22:23:02|INFO   |progress 908066816/1132108838 (80.2%) cycle_elapsed 179s avg_cycle 4967KB/s
+22:23:08|INFO   |progress 964689920/1132108838 (85.2%) cycle_elapsed 185s avg_cycle 5105KB/s
+22:23:10|INFO   |progress 1021313024/1132108838 (90.2%) cycle_elapsed 187s avg_cycle 5347KB/s
+22:23:26|INFO   |progress 1079680038/1132108838 (95.4%) cycle_elapsed 202s avg_cycle 5213KB/s
+22:23:45|INFO   |progress 1132108838/1132108838 (100.0%) cycle_elapsed 221s avg_cycle 4994KB/s
+22:23:47|INFO   |Archive verified for stackexchange_20250630_rev2: size=1132108838 sha1=18f90ba69b359895697fce7b7021516ad4315f6d sha256=6ec403808badb2251d86dbbb53aaec46b37b019ae683a08a0fa87d618a045502 head_cl=True head_lm=True
+22:23:48|INFO   |Saved archive record ./results/archive_records/stackexchange_20250630_rev2.json
+22:23:49|INFO   |archive sha256 verified for stackexchange_20250630_rev2 in 1.51s (matches download record: True)
+22:23:49|INFO   |Listing for stackexchange_20250630_rev2: 10 members; extracting Posts.xml (1450733132 bytes uncompressed) and PostHistory.xml (3007033985 bytes)
+22:24:32|INFO   |Extraction call finished for stackexchange_20250630_rev2 in 42.7s
+22:24:38|INFO   |Extracted hashes for stackexchange_20250630_rev2: Posts sha256=6c81ccb77ea456e92455baeb192eff4981d9b05e943364ab77cd1ef8e2990df1 (1450733132 bytes), PostHistory sha256=5029946d0665e87d5b083754619c0310a7385b7aca8492c32cd8f41b947dc7f3 (3007033985 bytes) in 6.1s
+22:24:38|INFO   |Deleted verified archive for stackexchange_20250630_rev2; disk free 49113.5 GB
+22:26:00|INFO   |Posts scan for stackexchange_20250630_rev2: eligible=409020 q_all=424258 postcutoff=15238 missing_date=0 weekday=304994 weekend=104026 elapsed=82.2s
+22:26:29|INFO   |Calibration True: pass=True found=2/2 missing=[] routes={'1509657': 'posts_body_single_body_revision', '1509701': 'posts_body_single_body_revision'} details=[]
+22:26:29|INFO   |Calibration-only PostHistory pass for stackexchange_20250630_rev2 in 28.8s: pass=True found=2/2 routes={'1509657': 'posts_body_single_body_revision', '1509701': 'posts_body_single_body_revision'} details=[]
+22:26:30|INFO   |Release stackexchange_20250630_rev2 finished as count_only_complete (eligible=409020 delta=870); XML removed=4457767117 bytes; elapsed=387.3s
+22:26:30|INFO   |release_sweep stackexchange_20250630_rev2 status=count_only_complete ok=True

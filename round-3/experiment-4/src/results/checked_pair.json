@@ -1,0 +1,233 @@
+{
+  "protocol_expected": {
+    "checked_questions": {
+      "1509657": {
+        "weekday": "Friday 2024-04-05",
+        "owner": 217641,
+        "tags": [
+          "22.04",
+          "kde",
+          "kubuntu",
+          "plasma"
+        ],
+        "expected_measures": {
+          "code": 146,
+          "raw": 504,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.29
+        }
+      },
+      "1509701": {
+        "weekend": "Saturday 2024-04-06",
+        "owner": 217641,
+        "tags": [
+          "22.04",
+          "internet",
+          "kubuntu",
+          "network-manager",
+          "networking"
+        ],
+        "expected_measures": {
+          "code": 0,
+          "raw": 584,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        }
+      }
+    },
+    "shared_tags_sorted": [
+      "22.04",
+      "kubuntu"
+    ],
+    "shared_tags_class": {
+      "22.04": "metadata",
+      "kubuntu": "metadata"
+    },
+    "protocol_named_qualifying_metadata_strata_containing_both": [
+      {
+        "owner_user_id": 217641,
+        "tag": "22.04",
+        "tag_class": "metadata"
+      },
+      {
+        "owner_user_id": 217641,
+        "tag": "kubuntu",
+        "tag_class": "metadata"
+      }
+    ],
+    "topic_tag_strata_containing_both_count": 0,
+    "pair_level_weekend_minus_weekday_expected": {
+      "raw": 80,
+      "code": -146,
+      "outside": 226,
+      "prose": 42,
+      "share": -0.289683,
+      "share_rounded_phrase": "-0.290"
+    }
+  },
+  "observed_in_analyzed_slice": {
+    "checked_question_ids_found": {
+      "1509657": true,
+      "1509701": true
+    },
+    "checked_questions_found_count": 2,
+    "protocol_named_strata_containing_both_checked_questions_count": 0,
+    "topic_tag_strata_containing_both_checked_questions_count": 0,
+    "owner_tag_strata_observed": {
+      "owner_id": 217641,
+      "owner_questions_count": 48,
+      "tags_probed": [
+        "22.04",
+        "kubuntu"
+      ],
+      "strata": {
+        "22.04": {
+          "tag": "22.04",
+          "tag_present_in_vocab": true,
+          "tag_class": "metadata",
+          "qualifying": true,
+          "contains_checked_question_ids": [
+            "1509657",
+            "1509701"
+          ],
+          "n_wd": 3,
+          "n_we": 2,
+          "n_wd_share": 3,
+          "n_we_share": 2,
+          "day_medians": {
+            "raw": {
+              "weekday": 315.0,
+              "weekend": 521.0
+            },
+            "code": {
+              "weekday": 0.0,
+              "weekend": 0.0
+            },
+            "outside": {
+              "weekday": 315.0,
+              "weekend": 521.0
+            },
+            "prose": {
+              "weekday": 69.0,
+              "weekend": 102.5
+            },
+            "share": {
+              "weekday": 0.0,
+              "weekend": 0.0
+            }
+          },
+          "paired_diff": {
+            "raw": 206.0,
+            "code": 0.0,
+            "outside": 206.0,
+            "prose": 33.5,
+            "share": 0.0
+          },
+          "question_ids": [
+            1404565,
+            1509657,
+            1509701,
+            1509149,
+            1447992
+          ]
+        },
+        "kubuntu": {
+          "tag": "kubuntu",
+          "tag_present_in_vocab": true,
+          "tag_class": "metadata",
+          "qualifying": true,
+          "contains_checked_question_ids": [
+            "1509657",
+            "1509701"
+          ],
+          "n_wd": 19,
+          "n_we": 6,
+          "n_wd_share": 19,
+          "n_we_share": 6,
+          "day_medians": {
+            "raw": {
+              "weekday": 386.0,
+              "weekend": 521.0
+            },
+            "code": {
+              "weekday": 0.0,
+              "weekend": 0.0
+            },
+            "outside": {
+              "weekday": 301.0,
+              "weekend": 299.0
+            },
+            "prose": {
+              "weekday": 67.0,
+              "weekend": 69.0
+            },
+            "share": {
+              "weekday": 0.0,
+              "weekend": 0.0
+            }
+          },
+          "paired_diff": {
+            "raw": 135.0,
+            "code": 0.0,
+            "outside": -2.0,
+            "prose": 2.0,
+            "share": 0.0
+          },
+          "question_ids": [
+            1115883,
+            1192960,
+            1193848,
+            1197114,
+            1199468,
+            1209223,
+            1211203,
+            1246936,
+            1255832,
+            1404565,
+            1197192,
+            1331864,
+            1391022,
+            1509657,
+            1509701,
+            1203975,
+            1189974,
+            1509149,
+            1336068,
+            1211429,
+            1142703,
+            1096972,
+            1099838,
+            1114233,
+            1447992
+          ]
+        }
+      },
+      "owner_question_ids_present_checked_pair": {
+        "1509657": true,
+        "1509701": true
+      },
+      "latest_owner_question": {
+        "question_id": 1509701,
+        "epoch": 1712423280,
+        "utc_date": "2024-04-06",
+        "is_weekend": true,
+        "tags": [
+          "networking",
+          "22.04",
+          "kubuntu",
+          "network-manager",
+          "internet"
+        ],
+        "tags_class_counts": {
+          "topic": 3,
+          "metadata": 2
+        }
+      }
+    },
+    "note": "metadata tags 22.04 and kubuntu are release-version metadata strata, descriptive only"
+  },
+  "live_api_body_probe": null,
+  "live_api_body_probe_note": "no live API body probe is used in this sweep; every number comes from downloaded archives"
+}

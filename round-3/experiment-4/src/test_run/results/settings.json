@@ -1,0 +1,55 @@
+{
+  "experiment_id": "gen_plan_experiment_1_idx1",
+  "artifact_role": "release sweep + analyzed-slice contrasts",
+  "convention": "block_only",
+  "seed": 20261229,
+  "audit_seed": 20261229,
+  "draws": 40,
+  "audit_n": 20,
+  "close_window_seconds": 1209600,
+  "cutoff_epoch": 1712475834,
+  "cutoff_utc": "2024-04-07T07:43:54Z",
+  "expected_question_count": 408150,
+  "boundary_window_seconds": 604800,
+  "thresholds": {
+    "raw_code_outside_chars": 20.0,
+    "prose_words": 5.0,
+    "code_share": 0.02,
+    "min_strata_each": 300,
+    "max_share_half_width": 0.02
+  },
+  "audit": {
+    "n": 200,
+    "min_agree": 190,
+    "tol_code": 2,
+    "tol_raw": 2,
+    "tol_prose": 1
+  },
+  "releases": [
+    "stackexchange_20240630_revised",
+    "stackexchange_20240930",
+    "stackexchange_20241231",
+    "stackexchange_20250331",
+    "stackexchange_20250630_rev2",
+    "stackexchange_20250930",
+    "stackexchange_20251231",
+    "stackexchange_20260331",
+    "stackexchange_20260630",
+    "stackexchange_20260930"
+  ],
+  "latest_release": "stackexchange_20260930",
+  "latest_release_expected": {
+    "size": 1150048747,
+    "sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+    "mtime_epoch": 1791750892,
+    "q_all": 425349,
+    "eligible": 408157
+  },
+  "artificial_post_ids": [
+    1000000001,
+    1000000010
+  ],
+  "python": "3.12.14",
+  "numpy": "2.6.0",
+  "markdown_version": "3.11.5"
+}

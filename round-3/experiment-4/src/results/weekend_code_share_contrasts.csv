@@ -1,0 +1,5 @@
+label,set,median_diff_weekend_minus_weekday_code_share,ci_lo_code_share,ci_hi_code_share,half_width_code_share,n_strata_used,n_owners
+All questions (pooled),pooled,0.0,0.0,0.0,0.0,408152,
+Account-tag topic strata,topic_all,0.0,0.0,0.0,0.0,23686,9536
+Temporally close topic strata,topic_close,0.0,0.0,0.0,0.0,7825,4254
+Release-version metadata strata,metadata,0.0,0.0,0.0,0.0,7003,5699

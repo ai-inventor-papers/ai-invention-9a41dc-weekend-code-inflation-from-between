@@ -1,0 +1,6 @@
+entries:
+  - path: checkpoints/
+    keep: stage arrays and retained audit texts from the analyzed slice stay on the run's volume because they are expensive to recompute and results/rederive_headline.py reads them
+  - path: test_run/checkpoints/
+    delete: regenerable
+    source: "./.venv/bin/python src/smoke_harness.py"

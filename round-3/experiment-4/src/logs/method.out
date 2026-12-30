@@ -1,0 +1,30 @@
+21:58:15|INFO   |[1/10] stackexchange_20240630_revised already finished: count_only_complete -> skip
+21:58:15|INFO   |Run release step stackexchange_20240930 (prior_qualified=False): ./.venv/bin/python ./src/release_sweep.py stackexchange_20240930 --prior-qualified 0 --draws 10000 --seed 20261229 --audit-n 200 --workers 2
+22:05:38|INFO   |Release step stackexchange_20240930 rc=0 status=count_only_complete
+22:05:38|INFO   |[2/10] stackexchange_20240930 -> count_only_complete (elapsed total 443.1s)
+22:05:38|INFO   |Run release step stackexchange_20241231 (prior_qualified=False): ./.venv/bin/python ./src/release_sweep.py stackexchange_20241231 --prior-qualified 0 --draws 10000 --seed 20261229 --audit-n 200 --workers 2
+22:13:01|INFO   |Release step stackexchange_20241231 rc=0 status=count_only_complete
+22:13:01|INFO   |[3/10] stackexchange_20241231 -> count_only_complete (elapsed total 886.7s)
+22:13:01|INFO   |Run release step stackexchange_20250331 (prior_qualified=False): ./.venv/bin/python ./src/release_sweep.py stackexchange_20250331 --prior-qualified 0 --draws 10000 --seed 20261229 --audit-n 200 --workers 2
+22:20:02|INFO   |Release step stackexchange_20250331 rc=0 status=count_only_complete
+22:20:02|INFO   |[4/10] stackexchange_20250331 -> count_only_complete (elapsed total 1307.3s)
+22:20:02|INFO   |Run release step stackexchange_20250630_rev2 (prior_qualified=False): ./.venv/bin/python ./src/release_sweep.py stackexchange_20250630_rev2 --prior-qualified 0 --draws 10000 --seed 20261229 --audit-n 200 --workers 2
+22:26:30|INFO   |Release step stackexchange_20250630_rev2 rc=0 status=count_only_complete
+22:26:30|INFO   |[5/10] stackexchange_20250630_rev2 -> count_only_complete (elapsed total 1695.3s)
+22:26:30|INFO   |Run release step stackexchange_20250930 (prior_qualified=False): ./.venv/bin/python ./src/release_sweep.py stackexchange_20250930 --prior-qualified 0 --draws 10000 --seed 20261229 --audit-n 200 --workers 2
+22:33:29|INFO   |Release step stackexchange_20250930 rc=0 status=count_only_complete
+22:33:29|INFO   |[6/10] stackexchange_20250930 -> count_only_complete (elapsed total 2114.2s)
+22:33:29|INFO   |Run release step stackexchange_20251231 (prior_qualified=False): ./.venv/bin/python ./src/release_sweep.py stackexchange_20251231 --prior-qualified 0 --draws 10000 --seed 20261229 --audit-n 200 --workers 2
+22:40:09|INFO   |Release step stackexchange_20251231 rc=0 status=count_only_complete
+22:40:09|INFO   |[7/10] stackexchange_20251231 -> count_only_complete (elapsed total 2514.8s)
+22:40:09|INFO   |Run release step stackexchange_20260331 (prior_qualified=False): ./.venv/bin/python ./src/release_sweep.py stackexchange_20260331 --prior-qualified 0 --draws 10000 --seed 20261229 --audit-n 200 --workers 2
+22:47:31|INFO   |Release step stackexchange_20260331 rc=0 status=count_only_complete
+22:47:31|INFO   |[8/10] stackexchange_20260331 -> count_only_complete (elapsed total 2956.7s)
+22:47:31|INFO   |Run release step stackexchange_20260630 (prior_qualified=False): ./.venv/bin/python ./src/release_sweep.py stackexchange_20260630 --prior-qualified 0 --draws 10000 --seed 20261229 --audit-n 200 --workers 2
+22:54:02|INFO   |Release step stackexchange_20260630 rc=0 status=count_only_complete
+22:54:02|INFO   |[9/10] stackexchange_20260630 -> count_only_complete (elapsed total 3347.4s)
+22:54:02|INFO   |Run release step stackexchange_20260930 (prior_qualified=False): ./.venv/bin/python ./src/release_sweep.py stackexchange_20260930 --prior-qualified 0 --draws 10000 --seed 20261229 --audit-n 200 --workers 2
+23:08:11|INFO   |Release step stackexchange_20260930 rc=0 status=exploratory_fallback_analyzed
+23:08:11|INFO   |[10/10] stackexchange_20260930 -> exploratory_fallback_analyzed (elapsed total 4196.6s)
+23:08:12|INFO   |Leftover scratch XML cleanup after sweep: files=0 bytes=0
+23:08:12|INFO   |Sweep summary complete=True qualifying=None unavailable=[] items={'stackexchange_20240630_revised': 'count_only_complete', 'stackexchange_20240930': 'count_only_complete', 'stackexchange_20241231': 'count_only_complete', 'stackexchange_20250331': 'count_only_complete', 'stackexchange_20250630_rev2': 'count_only_complete', 'stackexchange_20250930': 'count_only_complete', 'stackexchange_20251231': 'count_only_complete', 'stackexchange_20260331': 'count_only_complete', 'stackexchange_20260630': 'count_only_complete', 'stackexchange_20260930': 'exploratory_fallback_analyzed'}

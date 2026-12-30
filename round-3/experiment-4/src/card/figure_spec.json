@@ -1,0 +1,45 @@
+{
+  "type": "panel",
+  "ncols": 1,
+  "aspect": "16:9",
+  "panels": [
+    {
+      "type": "bar",
+      "title": "Questions posted before the April 7, 2024 cutoff",
+      "ylabel": "Questions",
+      "categories": [
+        "Latest archive",
+        "Required count"
+      ],
+      "annotate": true,
+      "fmt": "g",
+      "series": [
+        {
+          "values": [
+            408157,
+            408150
+          ]
+        }
+      ]
+    },
+    {
+      "type": "bar",
+      "title": "Typical question length",
+      "ylabel": "Characters without spaces",
+      "categories": [
+        "Weekday",
+        "Weekend"
+      ],
+      "annotate": true,
+      "fmt": "g",
+      "series": [
+        {
+          "values": [
+            407,
+            402
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+21:58:15|INFO   |=== RELEASE SWEEP stackexchange_20240930 (prior_qualified=False draws=10000 seed=20261229 audit_n=200 workers=2) ===
+21:58:16|INFO   |Preallocated 1097207507 bytes at ./scratch/download/stackexchange_20240930/askubuntu.com.7z (524 chunks of 2097152 bytes)
+21:58:16|INFO   |Download cycle 1 for stackexchange_20240930: 524 missing chunks of 524 total (96 workers)
+21:58:44|INFO   |progress 2097152/1097207507 (0.2%) cycle_elapsed 28s avg_cycle 73KB/s
+21:59:08|INFO   |progress 58720256/1097207507 (5.4%) cycle_elapsed 51s avg_cycle 1114KB/s
+21:59:26|INFO   |progress 115343360/1097207507 (10.5%) cycle_elapsed 69s avg_cycle 1626KB/s
+21:59:40|INFO   |progress 171966464/1097207507 (15.7%) cycle_elapsed 83s avg_cycle 2012KB/s
+21:59:51|INFO   |progress 228589568/1097207507 (20.8%) cycle_elapsed 94s avg_cycle 2366KB/s
+22:00:12|INFO   |progress 285212672/1097207507 (26.0%) cycle_elapsed 116s avg_cycle 2408KB/s
+22:00:28|INFO   |progress 341835776/1097207507 (31.2%) cycle_elapsed 131s avg_cycle 2539KB/s
+22:00:40|INFO   |progress 398458880/1097207507 (36.3%) cycle_elapsed 144s avg_cycle 2707KB/s
+22:00:53|INFO   |progress 455081984/1097207507 (41.5%) cycle_elapsed 157s avg_cycle 2829KB/s
+22:00:55|WARNING|chunk start=748683264 attempt 1/10 url https://ia902807.us.archive.org/14/items/stackexchange_20240930/stackexchange_20240930/askubuntu.com.7z failed: HTTPSConnectionPool(host='ia902807.us.archive.org', port=443): Max retries exceeded with url: /14/items/stackexchange_20240930/stackexchange_20240930/askubuntu.com.7z (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 504 Gateway timeout')))
+22:01:12|INFO   |progress 511705088/1097207507 (46.6%) cycle_elapsed 175s avg_cycle 2850KB/s
+22:01:29|INFO   |progress 568328192/1097207507 (51.8%) cycle_elapsed 193s avg_cycle 2879KB/s
+22:01:45|INFO   |progress 624951296/1097207507 (57.0%) cycle_elapsed 209s avg_cycle 2922KB/s
+22:02:03|INFO   |progress 681574400/1097207507 (62.1%) cycle_elapsed 227s avg_cycle 2936KB/s
+22:02:11|INFO   |progress 738197504/1097207507 (67.3%) cycle_elapsed 234s avg_cycle 3076KB/s
+22:02:12|INFO   |progress 794820608/1097207507 (72.4%) cycle_elapsed 236s avg_cycle 3290KB/s
+22:02:12|INFO   |progress 851443712/1097207507 (77.6%) cycle_elapsed 236s avg_cycle 3522KB/s
+22:02:12|INFO   |progress 908066816/1097207507 (82.8%) cycle_elapsed 236s avg_cycle 3755KB/s
+22:02:12|INFO   |progress 964689920/1097207507 (87.9%) cycle_elapsed 236s avg_cycle 3989KB/s
+22:02:13|INFO   |progress 1021313024/1097207507 (93.1%) cycle_elapsed 236s avg_cycle 4222KB/s
+22:02:13|INFO   |progress 1076235987/1097207507 (98.1%) cycle_elapsed 237s avg_cycle 4437KB/s
+22:02:18|INFO   |progress 1097207507/1097207507 (100.0%) cycle_elapsed 242s avg_cycle 4428KB/s
+22:02:22|INFO   |Archive verified for stackexchange_20240930: size=1097207507 sha1=35b58fe3b93213f4dde8d0cd3a084ae954003b3e sha256=121164fda551ba94c03eeae6227df6f952690a4db9aa504507fe89d98e415643 head_cl=True head_lm=True
+22:02:22|INFO   |Saved archive record ./results/archive_records/stackexchange_20240930.json
+22:02:24|INFO   |archive sha256 verified for stackexchange_20240930 in 1.59s (matches download record: True)
+22:02:24|INFO   |Listing for stackexchange_20240930: 10 members; extracting Posts.xml (1428161005 bytes uncompressed) and PostHistory.xml (2956855107 bytes)
+22:03:18|INFO   |Extraction call finished for stackexchange_20240930 in 54.5s
+22:03:24|INFO   |Extracted hashes for stackexchange_20240930: Posts sha256=3ab11c8e0b870b610986a14561583ad48eb071a7151d82d62b3c03eba2876117 (1428161005 bytes), PostHistory sha256=0917db73036b8339fc1b9973f9330ae47a4cc1d706e596e673a729e64330faa7 (2956855107 bytes) in 5.8s
+22:03:25|INFO   |Deleted verified archive for stackexchange_20240930; disk free 49116.9 GB
+22:05:06|INFO   |Posts scan for stackexchange_20240930: eligible=411830 q_all=419518 postcutoff=7688 missing_date=0 weekday=307148 weekend=104682 elapsed=101.8s
+22:05:37|INFO   |Calibration True: pass=True found=2/2 missing=[] routes={'1509657': 'posts_body_single_body_revision', '1509701': 'posts_body_single_body_revision'} details=[]
+22:05:37|INFO   |Calibration-only PostHistory pass for stackexchange_20240930 in 30.2s: pass=True found=2/2 routes={'1509657': 'posts_body_single_body_revision', '1509701': 'posts_body_single_body_revision'} details=[]
+22:05:38|INFO   |Release stackexchange_20240930 finished as count_only_complete (eligible=411830 delta=3680); XML removed=4385016112 bytes; elapsed=442.3s
+22:05:38|INFO   |release_sweep stackexchange_20240930 status=count_only_complete ok=True
