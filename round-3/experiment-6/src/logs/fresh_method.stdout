@@ -1,0 +1,48 @@
+22:58:40|INFO   |STEP 0 environment: python=3.12.14 numpy=2.6.0 markdown=3.11.5 lxml=6.2.1 py7zr=1.1.5
+22:58:40|INFO   |STEP 1 provenance verification and Range download start
+22:58:41|INFO   |metadata verified: name=stackexchange_20260930/askubuntu.com.7z size=1150048747 sha1=9180981127c1df58b1380ed3b110550ee320f522 mtime=1791750892; hosts=3
+22:58:41|INFO   |chunk plan: 549 chunks of up to 2097152 bytes; resumed 0, to download 549 with 24 workers
+23:00:57|INFO   |download progress 113246208/1150048747 bytes in 135s (817 KB/s), 54/549 chunks
+23:02:47|INFO   |download progress 226492416/1150048747 bytes in 246s (900 KB/s), 108/549 chunks
+23:04:37|INFO   |download progress 339738624/1150048747 bytes in 356s (933 KB/s), 162/549 chunks
+23:06:25|INFO   |download progress 452984832/1150048747 bytes in 463s (955 KB/s), 216/549 chunks
+23:07:58|INFO   |download progress 566231040/1150048747 bytes in 557s (993 KB/s), 270/549 chunks
+23:09:27|INFO   |download progress 679477248/1150048747 bytes in 645s (1028 KB/s), 324/549 chunks
+23:11:07|INFO   |download progress 792723456/1150048747 bytes in 746s (1038 KB/s), 378/549 chunks
+23:12:49|INFO   |download progress 905969664/1150048747 bytes in 847s (1044 KB/s), 432/549 chunks
+23:14:13|INFO   |download progress 1019215872/1150048747 bytes in 932s (1068 KB/s), 486/549 chunks
+23:15:40|INFO   |download progress 1131174379/1150048747 bytes in 1019s (1084 KB/s), 540/549 chunks
+23:16:01|INFO   |download progress 1150048747/1150048747 bytes in 1039s (1081 KB/s), 549/549 chunks
+23:16:04|INFO   |phase 1: archive size=1150048747 size_ok=True sha1=9180981127c1df58b1380ed3b110550ee320f522 sha1_ok=True sha256=b4b09bbb780b04dfcb2a7938a09c5108126b83afcc84f439454b6ee8e62d7ff6
+23:16:04|INFO   |STEP 1 ok: downloaded sha1=9180981127c1df58b1380ed3b110550ee320f522 sha256=b4b09bbb780b04dfcb2a7938a09c5108126b83afcc84f439454b6ee8e62d7ff6 size=1150048747 download elapsed=1039.3s
+23:16:04|INFO   |STEP 2 archive member listing and selective extraction
+23:16:07|INFO   |archive member listing: 10 entries; targets={'Posts.xml': 'Posts.xml', 'PostHistory.xml': 'PostHistory.xml'}
+23:17:05|INFO   |extracted Posts.xml: size=1464654738 listing=1464654738 match=True sha256=02a7e2bfaafc07d329e5e1b0f081632c4bca3031654f022b4881569af3541247
+23:17:10|INFO   |extracted PostHistory.xml: size=3047129812 listing=3047129812 match=True sha256=b2abadad975946c482b77ac522e557c9490227ae98f35bd5aedf4cbe71c58af5
+23:17:10|INFO   |extraction verified; archive and 549 part files deleted after verification
+23:17:10|INFO   |STEP 2 ok: extracted={'Posts.xml': '02a7e2bfaafc07d329e5e1b0f081632c4bca3031654f022b4881569af3541247', 'PostHistory.xml': 'b2abadad975946c482b77ac522e557c9490227ae98f35bd5aedf4cbe71c58af5'}
+23:17:10|INFO   |STEP 3 Posts.xml streaming scan (count rules)
+23:17:31|INFO   |STEP 3 done in 20.42s: rows_total=972849 question_rows=425349 raw q_lt=408157 noart q_lt=408157 weekday=304354 weekend=103803 artificial_rows=0
+23:17:31|INFO   |STEP 3 written posts_count_rules.json/csv: table rows=8; q_all: raw=425349 excl=425349; q_lt: raw=408157 excl=408157; q_le: raw=408157 excl=408157; q_eq: raw=0 excl=0; q_date_lt: raw=408152 excl=408152; q_date_le: raw=408173 excl=408173; q_apr7_before: raw=5 excl=5; q_apr7_after: raw=16 excl=16
+23:17:31|INFO   |STEP 4 PostHistory.xml lean streaming scan
+23:18:03|INFO   |STEP 4 done in 32.46s: rows_total=3202472 rows_for_questions=2109661 type2_rows=408157 has2=408157 has5=217973 has8=1378 has24=59755 repeated_type2=0 missing_type2=0 type24_nonempty_q=0 meanlen=0.0 policy_active=False
+23:18:03|INFO   |STEP 5 calibration pair 1509657 / 1509701
+23:18:03|INFO   |calibration 1509657: exact=True route=posts_body_html obs={'raw': 504, 'code': 146, 'outside': 358, 'prose': 72, 'share': 0.2896825396825397} failed=[]
+23:18:03|INFO   |calibration 1509701: exact=True route=posts_body_html obs={'raw': 584, 'code': 0, 'outside': 584, 'prose': 114, 'share': 0.0} failed=[]
+23:18:03|INFO   |calibration_exact=True (elapsed 0.004s)
+23:18:03|INFO   |STEP 6 audit sample selection and targeted scans
+23:18:05|INFO   |audit sample primary: pool=190184 selected=200 audit_ids_fingerprint=ecac19e3df62277af1b7fe74d98a56e25e99525a59efc23b51000a8a691386e8
+23:18:05|INFO   |audit sample route_consistent_single: pool=190184 selected=200 audit_ids_fingerprint=ecac19e3df62277af1b7fe74d98a56e25e99525a59efc23b51000a8a691386e8
+23:18:05|INFO   |audit sample strict_type2_only: pool=190184 selected=200 audit_ids_fingerprint=ecac19e3df62277af1b7fe74d98a56e25e99525a59efc23b51000a8a691386e8
+23:18:05|INFO   |audit union ids across samples: 200
+23:18:18|INFO   |targeted Posts scan: found 200/200 question rows in 12.6s
+23:18:46|INFO   |targeted PostHistory scan: 200 post ids, 747 history rows in 40.9s
+23:18:46|INFO   |audit primary: audited=200 agree=194 gate=True mismatch_ids=[1071847, 1334171, 1404105, 1068664, 898718, 1456329] reasons={'posts_row_missing': 0, 'type2_text_missing': 0, 'code_diff': 2, 'raw_diff': 4, 'prose_diff': 6, 'agree': 194}
+23:18:46|INFO   |audit route_consistent_single: audited=200 agree=194 gate=True mismatch_ids=[1071847, 1334171, 1404105, 1068664, 898718, 1456329] reasons={'posts_row_missing': 0, 'type2_text_missing': 0, 'code_diff': 2, 'raw_diff': 4, 'prose_diff': 6, 'agree': 194}
+23:18:46|INFO   |audit strict_type2_only: audited=200 agree=194 gate=True mismatch_ids=[1071847, 1334171, 1404105, 1068664, 898718, 1456329] reasons={'posts_row_missing': 0, 'type2_text_missing': 0, 'code_diff': 2, 'raw_diff': 4, 'prose_diff': 6, 'agree': 194}
+23:18:46|INFO   |STEP 6 done: primary audit agree=194/200 gate_passed=True elapsed=41.34s; csv files=['results/parser_audit.csv']
+23:18:46|INFO   |STEP 7 gate assembly and rule sensitivity
+23:18:46|INFO   |gates: provenance=True calibration=True audit=True protocol_count=False conjunction=False; outcome=measurement_route_pass_protocol_count_gate_fail_count_408157_unexplained verdict=cannot_tell
+23:18:46|INFO   |rule sensitivity: matches_408150=[] abs_delta_7=[] protocol_variant_matches=False nonprotocol_matches=0
+23:18:47|INFO   |STEP 8 full_method_out.json written (117.2 KB after json indent); total elapsed=1206.34s
+23:18:47|INFO   |finished: outcome=measurement_route_pass_protocol_count_gate_fail_count_408157_unexplained

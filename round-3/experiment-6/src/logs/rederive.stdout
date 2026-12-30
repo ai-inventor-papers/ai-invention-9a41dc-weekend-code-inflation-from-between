@@ -1,0 +1,11 @@
+[00:03:37Z] independent re-derivation start
+[independent] Posts.xml: size=1464654738 sha256=02a7e2bfaafc07d329e5e1b0f081632c4bca3031654f022b4881569af3541247 storage=row_aligned_xml_parts parts=15 (3.8s hash+io)
+[independent] PostHistory.xml: size=3047129812 sha256=b2abadad975946c482b77ac522e557c9490227ae98f35bd5aedf4cbe71c58af5 storage=row_aligned_xml_parts parts=31 (12.5s hash+io)
+[independent] Posts scan done: rows=972849 q=425349 eligible=408157 raw={'q_all': 425349, 'q_lt': 408157, 'q_le': 408157, 'q_eq': 0, 'q_date_lt': 408152, 'q_date_le': 408173, 'q_apr7_before': 5, 'q_apr7_after': 16} noart={'q_all': 425349, 'q_lt': 408157, 'q_le': 408157, 'q_eq': 0, 'q_date_lt': 408152, 'q_date_le': 408173, 'q_apr7_before': 5, 'q_apr7_after': 16} (89.5s elapsed)
+[independent] PostHistory scan done: rows=3202472 rows_for_eligible_q=2109661 type2=408157 pools primary=190184 route_consistent=190184 strict=190184 (186.7s elapsed)
+[independent] calibration: exact=True failed=[] 1509657={'raw': 504, 'code': 146, 'outside': 358, 'prose': 72, 'share': 0.2896825396825397} 1509701={'raw': 584, 'code': 0, 'outside': 584, 'prose': 114, 'share': 0.0}
+[independent] targeted Posts bodies: found=200/200 missing=[] targeted PostHistory rows (from lean state q_row_count)=747 (229.7s)
+[independent] audit primary: audited=200 agree=194 gate=True mismatches=[1071847, 1334171, 1404105, 1068664, 898718, 1456329] reasons={'posts_row_missing': 0, 'type2_text_missing': 0, 'code_diff': 2, 'raw_diff': 4, 'prose_diff': 6, 'agree': 194} (229.9s)
+[independent] audit route_consistent_single: audited=200 agree=194 gate=True mismatches=[1071847, 1334171, 1404105, 1068664, 898718, 1456329] reasons={'posts_row_missing': 0, 'type2_text_missing': 0, 'code_diff': 2, 'raw_diff': 4, 'prose_diff': 6, 'agree': 194} (230.1s)
+[independent] audit strict_type2_only: audited=200 agree=194 gate=True mismatches=[1071847, 1334171, 1404105, 1068664, 898718, 1456329] reasons={'posts_row_missing': 0, 'type2_text_missing': 0, 'code_diff': 2, 'raw_diff': 4, 'prose_diff': 6, 'agree': 194} (230.3s)
+[independent] wrote results/independent_check.json (209141 bytes): comparisons=119 matched=119 all_match=True discrepancies=0 total_wall=230.7s

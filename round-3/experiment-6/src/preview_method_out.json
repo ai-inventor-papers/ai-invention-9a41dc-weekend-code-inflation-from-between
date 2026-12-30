@@ -1,0 +1,2145 @@
+{
+  "metadata": {
+    "experiment_id": "gen_plan_experiment_3_idx3",
+    "research_question": "On the 2026-09-30 Ask Ubuntu dump, do the two check questions reproduce their exact expected body counts and does a 200-question parser check pass, while no boundary or artificial-post rule turns 408,...",
+    "user_request": "Do people ask longer questions at the weekend? A small study on one public question-and-answer dataset.",
+    "title": "Validation of the 30 September 2026 Ask Ubuntu dump passes provenance but fails the count gate",
+    "summary": "This artifact validates one release of the Ask Ubuntu question-and-answer data for a later study of whether weekend questions run longer than weekday questions. The release is the official archive.org...",
+    "protocol_source": "shared_protocol verbatim constants for 2026-09-30 slice; only archive identity changed",
+    "protocol": {
+      "release_item": "stackexchange_20260930",
+      "archive_file": "askubuntu.com.7z",
+      "archive_name_in_metadata": "stackexchange_20260930/askubuntu.com.7z",
+      "archive_size_bytes": 1150048747,
+      "archive_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+      "archive_mtime": "1791750892",
+      "question_filter": "Posts PostTypeId=1 and epoch(CreationDate) < 1712475834 (2024-04-07 07:43:54 UTC), excluding artificial Ids 1000000001 and 1000000010",
+      "weekend_definition": "Saturday or Sunday in UTC date of CreationDate; weekday Monday-Friday",
+      "as_posted_body_rules": "lowest-Id PostHistoryTypeId=2 row is the as-posted source; Posts.Body HTML when that type-2 row is the only body revision (no type 5 or 8); otherwise render lowest-Id type-2 Markdown with python-markd...",
+      "counting_convention": "block_only (block boundaries outside pre only; fence-line removal; HTML entities decoded once after XML decoding); raw=non-whitespace visible chars; code-block=non-whitespace chars inside pre; outside...",
+      "calibration_expectations": {
+        "1509657": {
+          "expected_utc_date": "2024-04-05",
+          "expected_is_weekend": false,
+          "expected_owner": 217641,
+          "expected_tags": [
+            "22.04",
+            "kde",
+            "kubuntu"
+          ],
+          "expected": {
+            "code": 146,
+            "raw": 504,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.29
+          }
+        },
+        "1509701": {
+          "expected_utc_date": "2024-04-06",
+          "expected_is_weekend": true,
+          "expected_owner": 217641,
+          "expected_tags": [
+            "22.04",
+            "internet",
+            "kubuntu"
+          ],
+          "expected": {
+            "code": 0,
+            "raw": 584,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0
+          }
+        }
+      },
+      "parser_audit": {
+        "seed": 20261229,
+        "n": 200,
+        "min_agree": 190,
+        "tol_code": 2,
+        "tol_raw": 2,
+        "tol_prose": 1,
+        "order": "SHA-256('<seed>:<question Id>') ascending, ties by Id"
+      },
+      "bootstrap": {
+        "draws": 10000,
+        "seed": 20261229,
+        "close_window_seconds": 1209600,
+        "run": false,
+        "note": "fixed protocol bootstrap/threshold points copied for consistency; no contrast run here"
+      },
+      "thresholds": {
+        "raw_code_outside_chars": 20.0,
+        "prose_words": 5.0,
+        "code_share": 0.02,
+        "min_strata_each": 300,
+        "max_share_half_width": 0.02,
+        "max_pooled_chars_half_width": 20.0
+      },
+      "gate_rule": "question count must equal exactly 408,150; both calibration records exact; parser audit >=190 agreements; any gate failure returns cannot_tell; with gates passing contrast conditions decide support/ag..."
+    },
+    "settings": {
+      "experiment_id": "gen_plan_experiment_3_idx3",
+      "convention": "block_only",
+      "seed": 20261229,
+      "audit_seed": 20261229,
+      "draws": 10000,
+      "close_window_seconds": 1209600,
+      "audit": {
+        "n": 200,
+        "min_agree": 190,
+        "tol_code": 2,
+        "tol_raw": 2,
+        "tol_prose": 1
+      },
+      "thresholds": {
+        "raw_code_outside_chars": 20.0,
+        "prose_words": 5.0,
+        "code_share": 0.02,
+        "min_strata_each": 300,
+        "max_share_half_width": 0.02,
+        "max_pooled_chars_half_width": 20.0
+      },
+      "pinned_archive": {
+        "item": "stackexchange_20260930",
+        "file": "askubuntu.com.7z",
+        "size": 1150048747,
+        "sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+        "mtime": "1791750892",
+        "snapshot_epoch": 1712475834,
+        "snapshot_utc": "2024-04-07T07:43:54Z",
+        "metadata_name": "stackexchange_20260930/askubuntu.com.7z"
+      },
+      "expected_question_count": 408150,
+      "reported_strict_count": 408157,
+      "artificial_post_ids": [
+        1000000001,
+        1000000010
+      ],
+      "day_start_epoch": 1712448000,
+      "next_day_start_epoch": 1712534400,
+      "calibration_expected": {
+        "1509657": {
+          "expected_utc_date": "2024-04-05",
+          "expected_is_weekend": false,
+          "expected_owner": 217641,
+          "expected_tags": [
+            "22.04",
+            "kde",
+            "kubuntu"
+          ],
+          "expected": {
+            "code": 146,
+            "raw": 504,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.29
+          }
+        },
+        "1509701": {
+          "expected_utc_date": "2024-04-06",
+          "expected_is_weekend": true,
+          "expected_owner": 217641,
+          "expected_tags": [
+            "22.04",
+            "internet",
+            "kubuntu"
+          ],
+          "expected": {
+            "code": 0,
+            "raw": 584,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0
+          }
+        }
+      },
+      "protocol": {
+        "release_item": "stackexchange_20260930",
+        "archive_basename": "askubuntu.com.7z",
+        "archive_size": 1150048747,
+        "archive_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+        "archive_mtime": "1791750892",
+        "question_filter": "PostTypeId=1 and epoch(CreationDate) < 1712475834, artificial Ids 1000000001 and 1000000010 excluded",
+        "weekend_definition": "UTC Saturday or Sunday vs Monday-Friday",
+        "convention": "block_only",
+        "cutoff_epoch": 1712475834,
+        "day_start_epoch": 1712448000,
+        "next_day_start_epoch": 1712534400,
+        "required_question_count": 408150,
+        "reported_strict_count": 408157,
+        "artificial_post_ids": [
+          1000000001,
+          1000000010
+        ],
+        "calibration": {
+          "1509657": {
+            "expected_utc_date": "2024-04-05",
+            "expected_is_weekend": false,
+            "expected_owner": 217641,
+            "expected_tags": [
+              "22.04",
+              "kde",
+              "kubuntu"
+            ],
+            "expected": {
+              "code": 146,
+              "raw": 504,
+              "outside": 358,
+              "prose": 72,
+              "share": 0.29
+            }
+          },
+          "1509701": {
+            "expected_utc_date": "2024-04-06",
+            "expected_is_weekend": true,
+            "expected_owner": 217641,
+            "expected_tags": [
+              "22.04",
+              "internet",
+              "kubuntu"
+            ],
+            "expected": {
+              "code": 0,
+              "raw": 584,
+              "outside": 584,
+              "prose": 114,
+              "share": 0.0
+            }
+          }
+        },
+        "audit": {
+          "seed": 20261229,
+          "n": 200,
+          "min_agree": 190,
+          "tol_code": 2,
+          "tol_raw": 2,
+          "tol_prose": 1
+        },
+        "bootstrap": {
+          "draws": 10000,
+          "seed": 20261229,
+          "close_window_seconds": 1209600,
+          "run": false
+        },
+        "thresholds": {
+          "raw_code_outside_chars": 20.0,
+          "prose_words": 5.0,
+          "code_share": 0.02,
+          "min_strata_each": 300,
+          "max_share_half_width": 0.02,
+          "max_pooled_chars_half_width": 20.0
+        }
+      },
+      "python": "3.12.14",
+      "numpy": "2.6.0",
+      "markdown_version": "3.11.5",
+      "environment": {
+        "python": "3.12.14",
+        "python_full": "3.12.14",
+        "numpy": "2.6.0",
+        "markdown": "3.11.5",
+        "lxml": "6.2.1",
+        "py7zr": "1.1.5",
+        "requests": "2.34.2",
+        "loguru": "0.8.0"
+      },
+      "pinned_versions": {
+        "numpy": "2.6.0",
+        "markdown": "3.11.5"
+      },
+      "settings_hashes": {
+        "protocol": "5ec05073e234912c99142ece283cf00dbdce474bdc71f7f6c586fecb010fcbea",
+        "audit": "fb161b44570de3f9a30fecda7bcf6366702b0a1f48f28d226e7e540c66301c9d"
+      },
+      "settings_sha256": "93fb11bc1d663291759c1e697c97dabc69201eafa28e678df1e4d9ec80390e48"
+    },
+    "environment": {
+      "python": "3.12.14",
+      "python_full": "3.12.14",
+      "numpy": "2.6.0",
+      "markdown": "3.11.5",
+      "lxml": "6.2.1",
+      "py7zr": "1.1.5",
+      "requests": "2.34.2",
+      "loguru": "0.8.0"
+    },
+    "settings_hashes": {
+      "protocol": "5ec05073e234912c99142ece283cf00dbdce474bdc71f7f6c586fecb010fcbea",
+      "audit": "fb161b44570de3f9a30fecda7bcf6366702b0a1f48f28d226e7e540c66301c9d"
+    },
+    "data": {
+      "rows_total": 972849,
+      "posttype_counts": {
+        "1": 425349,
+        "2": 540494,
+        "3": 6,
+        "4": 3444,
+        "5": 3444,
+        "6": 107,
+        "7": 5
+      },
+      "question_rows_total": 425349,
+      "missing_id_questions": 0,
+      "missing_creationdate_questions": 0,
+      "invalid_creationdate_questions": 0,
+      "bad_date_examples": [],
+      "protocol_eligible_question_count": 408157,
+      "weekday_count": 304354,
+      "weekend_count": 103803,
+      "owner_missing_protocol_eligible": 8189,
+      "owner_present_protocol_eligible": 399968,
+      "distinct_tags_protocol_eligible": 3164,
+      "tag_incidence_protocol_eligible": 1145217,
+      "empty_tags_protocol_eligible": 0,
+      "tag_format_counts_all_questions": {
+        "angle": 425349
+      },
+      "tag_format_counts_protocol_eligible": {
+        "angle": 408157
+      },
+      "min_epoch": 1231400875,
+      "max_epoch": 1712475214,
+      "min_epoch_utc": "2009-01-08T07:47:55Z",
+      "max_epoch_utc": "2024-04-07T07:33:34Z",
+      "min_qid": 1,
+      "max_qid": 1509739,
+      "qids_sorted_ascending": false,
+      "elapsed_s": 20.42,
+      "elapsed_compute_s": 20.42,
+      "protocol_eligible_count": 408157,
+      "raw_strict_count": 408157,
+      "raw_rule_counts": {
+        "q_all": 425349,
+        "q_lt": 408157,
+        "q_le": 408157,
+        "q_eq": 0,
+        "q_date_lt": 408152,
+        "q_date_le": 408173,
+        "q_apr7_before": 5,
+        "q_apr7_after": 16
+      },
+      "noart_rule_counts": {
+        "q_all": 425349,
+        "q_lt": 408157,
+        "q_le": 408157,
+        "q_eq": 0,
+        "q_date_lt": 408152,
+        "q_date_le": 408173,
+        "q_apr7_before": 5,
+        "q_apr7_after": 16
+      },
+      "artificial_rows_count": 0,
+      "eligible_weekday_count": 304354,
+      "eligible_weekend_count": 103803
+    },
+    "provenance": {
+      "metadata_ok": true,
+      "download_ok": true,
+      "extract_ok": true,
+      "provenance_verified": true,
+      "provenance_checks": {
+        "metadata_retrieved": true,
+        "metadata_size_equals_pinned": true,
+        "metadata_sha1_equals_pinned": true,
+        "metadata_mtime_equals_pinned": true,
+        "download_ok": true,
+        "download_size_equals_pinned": true,
+        "download_sha1_equals_pinned": true,
+        "download_sha256_recorded": true,
+        "extraction_ok": true,
+        "posts_member_extracted": true,
+        "posthistory_member_extracted": true,
+        "extracted_sizes_match_listing": true,
+        "posts_sha256_recorded": true,
+        "posthistory_sha256_recorded": true,
+        "extracted_posts_file_exists": true,
+        "extracted_posthistory_file_exists": true,
+        "archive_deleted_after_extraction_verification": true,
+        "download_parts_deleted": true
+      },
+      "archive_identity": {
+        "identifier": "stackexchange_20260930",
+        "server": "ia803200.us.archive.org",
+        "dir": "/35/items/stackexchange_20260930",
+        "workable_servers": [
+          "ia803200.us.archive.org",
+          "ia903200.us.archive.org"
+        ],
+        "title": "Stack Exchange Data Dump 2026-09-30",
+        "publicdate": "2026-10-11 20:16:44",
+        "match_count": 1,
+        "candidate_names": [
+          "stackexchange_20260930/askubuntu.com.7z"
+        ],
+        "expected_basename": "askubuntu.com.7z",
+        "pinned_size": 1150048747,
+        "pinned_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+        "pinned_mtime": "1791750892",
+        "name": "stackexchange_20260930/askubuntu.com.7z",
+        "size": 1150048747,
+        "mtime_raw": "1791750892",
+        "mtime": "1791750892",
+        "sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+        "url": "https://ia803200.us.archive.org/35/items/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z",
+        "fallback_url": "https://archive.org/download/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z?download=1",
+        "metadata_entry": {
+          "name": "stackexchange_20260930/askubuntu.com.7z",
+          "size": "1150048747",
+          "sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+          "mtime": "1791750892",
+          "md5": "7eba4eea3edffed2fb7ed9c8cd8dcdfc",
+          "crc32": "d80eecfa",
+          "format": "7z",
+          "source": "original"
+        },
+        "metadata_url": "https://archive.org/metadata/stackexchange_20260930",
+        "metadata_ok": true,
+        "discrepancies": [],
+        "files_count": 371,
+        "item_size": 98637585309,
+        "download_urls": [
+          "https://ia803200.us.archive.org/35/items/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z",
+          "https://ia903200.us.archive.org/35/items/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z",
+          "https://archive.org/download/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z?download=1"
+        ]
+      },
+      "archive_download_record": {
+        "metadata_ok": true,
+        "download_attempted": true,
+        "identifier": "stackexchange_20260930",
+        "name": "stackexchange_20260930/askubuntu.com.7z",
+        "expected_size": 1150048747,
+        "expected_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+        "expected_mtime": "1791750892",
+        "size": 1150048747,
+        "size_matches_expected": true,
+        "downloaded_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+        "downloaded_sha256": "b4b09bbb780b04dfcb2a7938a09c5108126b83afcc84f439454b6ee8e62d7ff6",
+        "sha1_matches_expected": true,
+        "download_ok": true,
+        "download_phases": [
+          {
+            "chunks_total": 549,
+            "chunks_resumed": 0,
+            "chunks_downloaded": 549,
+            "download_elapsed_s": 1039.32,
+            "download_attempts_total": 549,
+            "failures": [],
+            "complete": true
+          }
+        ],
+        "download_attempts": [
+          {
+            "chunks_total": 549,
+            "chunks_resumed": 0,
+            "chunks_downloaded": 549,
+            "download_elapsed_s": 1039.32,
+            "download_attempts_total": 549,
+            "failures": [],
+            "complete": true
+          }
+        ],
+        "error": null,
+        "archive_path": "scratch/download/askubuntu.com.7z",
+        "download_urls": [
+          "https://ia803200.us.archive.org/35/items/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z",
+          "https://ia903200.us.archive.org/35/items/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z",
+          "https://archive.org/download/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z?download=1"
+        ],
+        "recorded_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+        "recorded_sha256": "b4b09bbb780b04dfcb2a7938a09c5108126b83afcc84f439454b6ee8e62d7ff6",
+        "recorded_size": 1150048747
+      },
+      "extraction_record": {
+        "members_total": 10,
+        "target_members": {
+          "Posts.xml": "Posts.xml",
+          "PostHistory.xml": "PostHistory.xml"
+        },
+        "extracted": {
+          "Posts.xml": {
+            "member": "Posts.xml",
+            "size": 1464654738,
+            "listing_uncompressed": 1464654738,
+            "size_matches_listing": true,
+            "sha256": "02a7e2bfaafc07d329e5e1b0f081632c4bca3031654f022b4881569af3541247",
+            "path": "data/extracted/Posts.xml.parts",
+            "storage": "row_aligned_xml_parts",
+            "parts_dir": "data/extracted/Posts.xml.parts",
+            "parts_count": 15,
+            "max_part_size_bytes": 99614406
+          },
+          "PostHistory.xml": {
+            "member": "PostHistory.xml",
+            "size": 3047129812,
+            "listing_uncompressed": 3047129812,
+            "size_matches_listing": true,
+            "sha256": "b2abadad975946c482b77ac522e557c9490227ae98f35bd5aedf4cbe71c58af5",
+            "path": "data/extracted/PostHistory.xml.parts",
+            "storage": "row_aligned_xml_parts",
+            "parts_dir": "data/extracted/PostHistory.xml.parts",
+            "parts_count": 31,
+            "max_part_size_bytes": 99614703
+          }
+        },
+        "sizes_match_listing": true,
+        "cleanup": {
+          "archive_path": "scratch/download/askubuntu.com.7z",
+          "archive_deleted_after_verification": true,
+          "download_parts_deleted": 549,
+          "download_parts_bytes_deleted": 1150048747,
+          "archive_bytes_deleted": 1150048747
+        },
+        "extraction_method": "py7zr_batch",
+        "extracted_dir": "data/extracted",
+        "xml_split_parts": {
+          "Posts.xml": {
+            "source_original_size": 1464654738,
+            "source_original_sha256": "02a7e2bfaafc07d329e5e1b0f081632c4bca3031654f022b4881569af3541247",
+            "parts_dir": "data/extracted/Posts.xml.parts",
+            "parts_count": 15,
+            "total_part_bytes": 1464659036,
+            "max_part_size_bytes": 99614406,
+            "manifest": "results/xml_split_parts.json"
+          },
+          "PostHistory.xml": {
+            "source_original_size": 3047129812,
+            "source_original_sha256": "b2abadad975946c482b77ac522e557c9490227ae98f35bd5aedf4cbe71c58af5",
+            "parts_dir": "data/extracted/PostHistory.xml.parts",
+            "parts_count": 31,
+            "total_part_bytes": 3047139382,
+            "max_part_size_bytes": 99614703,
+            "manifest": "results/xml_split_parts.json"
+          }
+        }
+      }
+    },
+    "count_rules": {
+      "rule_table": [
+        {
+          "rule_name": "q_all",
+          "definition": "PostTypeId=1 rows with any CreationDate (no cutoff)",
+          "category": "nonprotocol_all_questions_no_cutoff",
+          "category_excluding_artificial_ids": "nonprotocol_all_questions_no_cutoff",
+          "protocol_variant": false,
+          "count_all_rows": 425349,
+          "count_excluding_artificial_ids": 425349,
+          "delta_vs_408157": 17192,
+          "delta_vs_408150": 17199,
+          "equals_408150": false,
+          "abs_delta_7": false,
+          "delta_excl_vs_408157": 17192,
+          "delta_excl_vs_408150": 17199,
+          "equals_408150_excluding_artificial": false,
+          "abs_delta_7_excluding_artificial": false
+        },
+        {
+          "rule_name": "q_lt",
+          "definition": "PostTypeId=1 rows with epoch(CreationDate) < 1712475834 (protocol strict cutoff)",
+          "category": "protocol_strict_epoch_including_artificial_raw",
+          "category_excluding_artificial_ids": "protocol",
+          "protocol_variant": true,
+          "count_all_rows": 408157,
+          "count_excluding_artificial_ids": 408157,
+          "delta_vs_408157": 0,
+          "delta_vs_408150": 7,
+          "equals_408150": false,
+          "abs_delta_7": false,
+          "delta_excl_vs_408157": 0,
+          "delta_excl_vs_408150": 7,
+          "equals_408150_excluding_artificial": false,
+          "abs_delta_7_excluding_artificial": false
+        },
+        {
+          "rule_name": "q_le",
+          "definition": "PostTypeId=1 rows with epoch(CreationDate) <= 1712475834 (inclusive cutoff)",
+          "category": "nonprotocol_inclusive_cutoff",
+          "category_excluding_artificial_ids": "nonprotocol_inclusive_cutoff",
+          "protocol_variant": false,
+          "count_all_rows": 408157,
+          "count_excluding_artificial_ids": 408157,
+          "delta_vs_408157": 0,
+          "delta_vs_408150": 7,
+          "equals_408150": false,
+          "abs_delta_7": false,
+          "delta_excl_vs_408157": 0,
+          "delta_excl_vs_408150": 7,
+          "equals_408150_excluding_artificial": false,
+          "abs_delta_7_excluding_artificial": false
+        }
+      ],
+      "rule_table_columns": [
+        "rule_name",
+        "definition",
+        "category"
+      ],
+      "raw_counts": {
+        "q_all": 425349,
+        "q_lt": 408157,
+        "q_le": 408157,
+        "q_eq": 0,
+        "q_date_lt": 408152,
+        "q_date_le": 408173,
+        "q_apr7_before": 5,
+        "q_apr7_after": 16
+      },
+      "noart_counts": {
+        "q_all": 425349,
+        "q_lt": 408157,
+        "q_le": 408157,
+        "q_eq": 0,
+        "q_date_lt": 408152,
+        "q_date_le": 408173,
+        "q_apr7_before": 5,
+        "q_apr7_after": 16
+      },
+      "artificial_rows": [],
+      "posts_scan_meta": {
+        "rows_total": 972849,
+        "posttype_counts": {
+          "1": 425349,
+          "2": 540494,
+          "3": 6,
+          "4": 3444,
+          "5": 3444,
+          "6": 107,
+          "7": 5
+        },
+        "question_rows_total": 425349,
+        "missing_id_questions": 0,
+        "missing_creationdate_questions": 0,
+        "invalid_creationdate_questions": 0,
+        "bad_date_examples": [],
+        "protocol_eligible_question_count": 408157,
+        "weekday_count": 304354,
+        "weekend_count": 103803,
+        "owner_missing_protocol_eligible": 8189,
+        "owner_present_protocol_eligible": 399968,
+        "distinct_tags_protocol_eligible": 3164,
+        "tag_incidence_protocol_eligible": 1145217,
+        "empty_tags_protocol_eligible": 0,
+        "tag_format_counts_all_questions": {
+          "angle": 425349
+        },
+        "tag_format_counts_protocol_eligible": {
+          "angle": 408157
+        },
+        "min_epoch": 1231400875,
+        "max_epoch": 1712475214,
+        "min_epoch_utc": "2009-01-08T07:47:55Z",
+        "max_epoch_utc": "2024-04-07T07:33:34Z",
+        "min_qid": 1,
+        "max_qid": 1509739,
+        "qids_sorted_ascending": false,
+        "elapsed_s": 20.42,
+        "elapsed_compute_s": 20.42
+      },
+      "tag_format_by_calibration": {
+        "1509657": "angle",
+        "1509701": "angle"
+      }
+    },
+    "posthistory_diagnostics": {
+      "convention": "block_only",
+      "eligible_question_count": 408157,
+      "scan_meta": {
+        "rows_total": 3202472,
+        "rows_without_type_id": 0,
+        "rows_for_question_postids": 2109661,
+        "type2_rows_for_questions": 408157,
+        "type_counts_all_rows": {
+          "1": 426161,
+          "2": 972849,
+          "3": 425349,
+          "4": 114931,
+          "5": 814315,
+          "6": 105146,
+          "7": 1095,
+          "8": 3303,
+          "9": 700,
+          "10": 53041,
+          "11": 3582,
+          "12": 6120,
+          "13": 6173,
+          "14": 1556,
+          "15": 188,
+          "16": 4326,
+          "19": 7834,
+          "20": 201,
+          "22": 20,
+          "24": 112720,
+          "25": 32328,
+          "33": 8899,
+          "34": 8845,
+          "35": 9,
+          "36": 1511,
+          "37": 1341,
+          "38": 3834,
+          "50": 81970,
+          "52": 4097,
+          "53": 10,
+          "66": 18
+        },
+        "type_counts_question_rows": {
+          "1": 408157,
+          "2": 408157,
+          "3": 408157,
+          "4": 110927,
+          "5": 397883,
+          "6": 102161,
+          "7": 1063,
+          "8": 1693,
+          "9": 684,
+          "10": 51776,
+          "11": 3489,
+          "12": 1233,
+          "13": 1234,
+          "14": 1463,
+          "15": 111,
+          "16": 233,
+          "19": 7742,
+          "20": 200,
+          "22": 8,
+          "24": 65057,
+          "25": 32202,
+          "33": 8647,
+          "34": 8613,
+          "35": 4,
+          "36": 971,
+          "37": 1339,
+          "38": 1403,
+          "50": 81822,
+          "52": 3212,
+          "53": 2,
+          "66": 18
+        },
+        "question_type_presence_counts": {
+          "1": 408157,
+          "2": 408157,
+          "3": 408157,
+          "4": 91135,
+          "5": 217973,
+          "6": 83691,
+          "7": 908,
+          "8": 1378,
+          "9": 499,
+          "10": 51259,
+          "11": 3442,
+          "12": 1159,
+          "13": 1160,
+          "14": 1445,
+          "15": 101,
+          "16": 233,
+          "19": 7682,
+          "20": 195,
+          "22": 8,
+          "24": 59755,
+          "25": 32201,
+          "33": 8296,
+          "34": 8271,
+          "35": 4,
+          "36": 971,
+          "37": 1334,
+          "38": 1024,
+          "50": 8469,
+          "52": 3165,
+          "53": 2,
+          "66": 18
+        },
+        "type24_diagnostics": {
+          "all_rows": 112720,
+          "nonempty_rows_all": 0,
+          "text_len_sum_all": 0,
+          "mean_text_len_all": 0.0,
+          "question_rows_nonempty": 0,
+          "question_text_len_sum": 0,
+          "question_mean_text_len": 0.0,
+          "policy_active": false,
+          "policy_rule": "type24 counted as conservative body-like revision only if question-row nonempty count > 0 and mean text len >= 100"
+        },
+        "repeated_type2_count": 0,
+        "missing_type2_count": 0,
+        "has2_count": 408157,
+        "has5_count": 217973,
+        "has8_count": 1378,
+        "has24_count": 59755,
+        "elapsed_s": 32.46
+      },
+      "rows_total": 3202472,
+      "rows_without_type_id": 0,
+      "rows_for_question_postids": 2109661,
+      "type2_rows_for_questions": 408157,
+      "type_counts_all_rows": {
+        "1": 426161,
+        "2": 972849,
+        "3": 425349,
+        "4": 114931,
+        "5": 814315,
+        "6": 105146,
+        "7": 1095,
+        "8": 3303,
+        "9": 700,
+        "10": 53041,
+        "11": 3582,
+        "12": 6120,
+        "13": 6173,
+        "14": 1556,
+        "15": 188,
+        "16": 4326,
+        "19": 7834,
+        "20": 201,
+        "22": 20,
+        "24": 112720,
+        "25": 32328,
+        "33": 8899,
+        "34": 8845,
+        "35": 9,
+        "36": 1511,
+        "37": 1341,
+        "38": 3834,
+        "50": 81970,
+        "52": 4097,
+        "53": 10,
+        "66": 18
+      },
+      "type_counts_question_rows": {
+        "1": 408157,
+        "2": 408157,
+        "3": 408157,
+        "4": 110927,
+        "5": 397883,
+        "6": 102161,
+        "7": 1063,
+        "8": 1693,
+        "9": 684,
+        "10": 51776,
+        "11": 3489,
+        "12": 1233,
+        "13": 1234,
+        "14": 1463,
+        "15": 111,
+        "16": 233,
+        "19": 7742,
+        "20": 200,
+        "22": 8,
+        "24": 65057,
+        "25": 32202,
+        "33": 8647,
+        "34": 8613,
+        "35": 4,
+        "36": 971,
+        "37": 1339,
+        "38": 1403,
+        "50": 81822,
+        "52": 3212,
+        "53": 2,
+        "66": 18
+      },
+      "question_type_presence_counts": {
+        "1": 408157,
+        "2": 408157,
+        "3": 408157,
+        "4": 91135,
+        "5": 217973,
+        "6": 83691,
+        "7": 908,
+        "8": 1378,
+        "9": 499,
+        "10": 51259,
+        "11": 3442,
+        "12": 1159,
+        "13": 1160,
+        "14": 1445,
+        "15": 101,
+        "16": 233,
+        "19": 7682,
+        "20": 195,
+        "22": 8,
+        "24": 59755,
+        "25": 32201,
+        "33": 8296,
+        "34": 8271,
+        "35": 4,
+        "36": 971,
+        "37": 1334,
+        "38": 1024,
+        "50": 8469,
+        "52": 3165,
+        "53": 2,
+        "66": 18
+      },
+      "has2_count": 408157,
+      "has5_count": 217973,
+      "has8_count": 1378,
+      "has24_count": 59755,
+      "repeated_type2_count": 0,
+      "missing_type2_count": 0,
+      "type24_diagnostics": {
+        "all_rows": 112720,
+        "nonempty_rows_all": 0,
+        "text_len_sum_all": 0,
+        "mean_text_len_all": 0.0,
+        "question_rows_nonempty": 0,
+        "question_text_len_sum": 0,
+        "question_mean_text_len": 0.0,
+        "policy_active": false,
+        "policy_rule": "type24 counted as conservative body-like revision only if question-row nonempty count > 0 and mean text len >= 100"
+      },
+      "type24_policy_active": false,
+      "body_edit_types_route_consistent": [
+        5,
+        8
+      ],
+      "route_counts": {
+        "eligible_question_count": 408157,
+        "single_body_revision_primary": 190184,
+        "rendered_edited": 217973,
+        "fallback_no_type2": 0,
+        "route_consistent_single": 190184,
+        "strict_type2_only": 190184,
+        "excluded_by_type5": 217973,
+        "excluded_by_type8": 1378,
+        "primary_excluded_by_type24_when_policy_active": 0
+      },
+      "checked_pair_history_flags": {
+        "1509657": {
+          "history_rows_captured": 3,
+          "type_counts": {
+            "1": 1,
+            "2": 1,
+            "3": 1
+          },
+          "type_ids_present": [
+            1,
+            2,
+            3
+          ],
+          "type2_row_count": 1,
+          "type2_lowest_id": 6796809,
+          "has_type2": true,
+          "has_type5": false,
+          "has_type8": false,
+          "has_type24": false,
+          "body_revision_types_5_8": [],
+          "only_type2_body_revision": true
+        },
+        "1509701": {
+          "history_rows_captured": 3,
+          "type_counts": {
+            "1": 1,
+            "2": 1,
+            "3": 1
+          },
+          "type_ids_present": [
+            1,
+            2,
+            3
+          ],
+          "type2_row_count": 1,
+          "type2_lowest_id": 6797262,
+          "has_type2": true,
+          "has_type5": false,
+          "has_type8": false,
+          "has_type24": false,
+          "body_revision_types_5_8": [],
+          "only_type2_body_revision": true
+        }
+      },
+      "scan_elapsed_s": 32.46
+    },
+    "calibration": {
+      "checked_question_ids": [
+        1509657,
+        1509701
+      ],
+      "convention": "block_only",
+      "gate_definition": "both checked questions reproduce the fixed protocol tuples (date, weekday/weekend label, owner, tag set, only type-2 body revision, as-posted route, code-block/raw/outside-code/prose integers, code sh...",
+      "calibration_exact": true,
+      "all_checks_true": true,
+      "failed_checks": {
+        "1509657": [],
+        "1509701": []
+      },
+      "failed_question_ids": [],
+      "mismatch_details": [],
+      "per_question": {
+        "1509657": {
+          "question_id": 1509657,
+          "expected": {
+            "expected_utc_date": "2024-04-05",
+            "expected_weekday_label": "weekday",
+            "expected_owner": 217641,
+            "expected_tags": [
+              "22.04",
+              "kde",
+              "kubuntu"
+            ],
+            "expected_measures": {
+              "code": 146,
+              "raw": 504,
+              "outside": 358,
+              "prose": 72,
+              "share": 0.29
+            }
+          },
+          "observed": {
+            "question_id": 1509657,
+            "present_in_posts": true,
+            "PostTypeId": "1",
+            "CreationDate": "2024-04-05T23:10:59.993",
+            "epoch": 1712358659,
+            "UTC_date": "2024-04-05",
+            "weekday_label": "weekday",
+            "is_weekend": false,
+            "OwnerUserId": 217641,
+            "tags": [
+              "22.04",
+              "kubuntu",
+              "kde"
+            ],
+            "tags_sorted": [
+              "22.04",
+              "kde",
+              "kubuntu"
+            ],
+            "tags_raw": "<22.04><kubuntu><kde><plasma>",
+            "tag_format": "angle",
+            "body_html_chars": 665,
+            "post_attributes_without_body": {
+              "Id": "1509657",
+              "PostTypeId": "1",
+              "CreationDate": "2024-04-05T23:10:59.993",
+              "Score": "1",
+              "ViewCount": "84",
+              "OwnerUserId": "217641",
+              "LastActivityDate": "2024-04-05T23:10:59.993",
+              "Title": "Kubuntu default cursor size does not works during boot",
+              "Tags": "<22.04><kubuntu><kde><plasma>",
+              "AnswerCount": "0",
+              "CommentCount": "0",
+              "ContentLicense": "CC BY-SA 4.0"
+            },
+            "as_posted_route": "posts_body_html",
+            "as_posted_measures": {
+              "raw": 504,
+              "code": 146,
+              "outside": 358,
+              "prose": 72,
+              "share": 0.2896825396825397
+            },
+            "as_posted_share_rounded3": 0.29,
+            "history": {
+              "type_counts": {
+                "1": 1,
+                "2": 1,
+                "3": 1
+              },
+              "type_ids_present": [
+                1,
+                2,
+                3
+              ],
+              "type2_row_count": 1,
+              "type2_lowest_id": 6796809,
+              "type2_text_lowest": "In Kubuntu 22.04, I have cursor icon set called **Volantes Cursors** I succeeded to make it system's default cursor. i.e. it rendered before login in the SDDM. However, during login, I noticed for a w...",
+              "has_type2": true,
+              "has_type5": false,
+              "has_type8": false,
+              "has_type24": false,
+              "body_revision_types_5_8": [],
+              "only_type2_body_revision": true,
+              "n_type5_rows": 0,
+              "n_type8_rows": 0,
+              "n_type24_rows": 0
+            },
+            "history_rows": [
+              {
+                "Id": "6796809",
+                "PostHistoryTypeId": "2",
+                "PostId": "1509657",
+                "RevisionGUID": "719e98a3-6827-4b07-9a23-ab2238811135",
+                "CreationDate": "2024-04-05T23:10:59.993",
+                "UserId": "217641",
+                "Text": "In Kubuntu 22.04, I have cursor icon set called **Volantes Cursors** I succeeded to make it system's default cursor. i.e. it rendered before login in the SDDM. However, during login, I noticed for a w...",
+                "ContentLicense": "CC BY-SA 4.0"
+              },
+              {
+                "Id": "6796811",
+                "PostHistoryTypeId": "1",
+                "PostId": "1509657",
+                "RevisionGUID": "719e98a3-6827-4b07-9a23-ab2238811135",
+                "CreationDate": "2024-04-05T23:10:59.993",
+                "UserId": "217641",
+                "Text": "Kubuntu default cursor size does not works during boot",
+                "ContentLicense": "CC BY-SA 4.0"
+              },
+              {
+                "Id": "6796812",
+                "PostHistoryTypeId": "3",
+                "PostId": "1509657",
+                "RevisionGUID": "719e98a3-6827-4b07-9a23-ab2238811135",
+                "CreationDate": "2024-04-05T23:10:59.993",
+                "UserId": "217641",
+                "Text": "<22.04><kubuntu><kde><plasma>",
+                "ContentLicense": "CC BY-SA 4.0"
+              }
+            ],
+            "diagnostic_posts_body_html": {
+              "block_only": {
+                "raw": 504,
+                "code": 146,
+                "outside": 358,
+                "prose": 72,
+                "share": 0.2896825396825397
+              },
+              "all_tags": {
+                "raw": 504,
+                "code": 146,
+                "outside": 358,
+                "prose": 72,
+                "share": 0.2896825396825397
+              },
+              "no_boundary": {
+                "raw": 504,
+                "code": 146,
+                "outside": 358,
+                "prose": 72,
+                "share": 0.2896825396825397
+              }
+            },
+            "diagnostic_rendered_type2_markdown": {
+              "block_only": {
+                "raw": 504,
+                "code": 146,
+                "outside": 358,
+                "prose": 72,
+                "share": 0.2896825396825397
+              },
+              "all_tags": {
+                "raw": 504,
+                "code": 146,
+                "outside": 358,
+                "prose": 72,
+                "share": 0.2896825396825397
+              },
+              "no_boundary": {
+                "raw": 504,
+                "code": 146,
+                "outside": 358,
+                "prose": 72,
+                "share": 0.2896825396825397
+              }
+            }
+          },
+          "deltas": {
+            "code": 0,
+            "raw": 0,
+            "outside": 0,
+            "prose": 0,
+            "share_observed_minus_expected": -0.0003174603174602719,
+            "share_rounded3_minus_expected": 0.0
+          },
+          "checks": {
+            "present_in_posts": true,
+            "post_type_1": true,
+            "protocol_eligible": true,
+            "utc_date_expected": true,
+            "weekday_label_expected": true,
+            "owner_expected": true,
+            "tags_expected": true,
+            "type2_row_present": true,
+            "only_type2_body_revision": true,
+            "route_selected_by_protocol": true,
+            "code_block_expected": true,
+            "raw_expected": true,
+            "outside_code_expected": true,
+            "prose_words_expected": true,
+            "share_rounded3_expected": true,
+            "raw_equals_code_plus_outside": true
+          },
+          "failed_checks": [],
+          "question_exact": true,
+          "route": "posts_body_html",
+          "route_selected_by_protocol": true
+        },
+        "1509701": {
+          "question_id": 1509701,
+          "expected": {
+            "expected_utc_date": "2024-04-06",
+            "expected_weekday_label": "weekend",
+            "expected_owner": 217641,
+            "expected_tags": [
+              "22.04",
+              "internet",
+              "kubuntu"
+            ],
+            "expected_measures": {
+              "code": 0,
+              "raw": 584,
+              "outside": 584,
+              "prose": 114,
+              "share": 0.0
+            }
+          },
+          "observed": {
+            "question_id": 1509701,
+            "present_in_posts": true,
+            "PostTypeId": "1",
+            "CreationDate": "2024-04-06T17:08:00.087",
+            "epoch": 1712423280,
+            "UTC_date": "2024-04-06",
+            "weekday_label": "weekend",
+            "is_weekend": true,
+            "OwnerUserId": 217641,
+            "tags": [
+              "networking",
+              "22.04",
+              "kubuntu"
+            ],
+            "tags_sorted": [
+              "22.04",
+              "internet",
+              "kubuntu"
+            ],
+            "tags_raw": "<networking><22.04><kubuntu><network-manager><internet>",
+            "tag_format": "angle",
+            "body_html_chars": 816,
+            "post_attributes_without_body": {
+              "Id": "1509701",
+              "PostTypeId": "1",
+              "CreationDate": "2024-04-06T17:08:00.087",
+              "Score": "0",
+              "ViewCount": "162",
+              "OwnerUserId": "217641",
+              "LastActivityDate": "2024-04-06T17:08:00.087",
+              "Title": "Connecting to two different networks simultaneously using two network adapters to access Internet",
+              "Tags": "<networking><22.04><kubuntu><network-manager><internet>",
+              "AnswerCount": "0",
+              "CommentCount": "2",
+              "ContentLicense": "CC BY-SA 4.0"
+            },
+            "as_posted_route": "posts_body_html",
+            "as_posted_measures": {
+              "raw": 584,
+              "code": 0,
+              "outside": 584,
+              "prose": 114,
+              "share": 0.0
+            },
+            "as_posted_share_rounded3": 0.0,
+            "history": {
+              "type_counts": {
+                "1": 1,
+                "2": 1,
+                "3": 1
+              },
+              "type_ids_present": [
+                1,
+                2,
+                3
+              ],
+              "type2_row_count": 1,
+              "type2_lowest_id": 6797262,
+              "type2_text_lowest": "#### Description\r\n1. I have two wifi adapters, each one is connected two a different network, while each network is connected to the Internet.\r\n2. The two networks have the same network mask and my co...",
+              "has_type2": true,
+              "has_type5": false,
+              "has_type8": false,
+              "has_type24": false,
+              "body_revision_types_5_8": [],
+              "only_type2_body_revision": true,
+              "n_type5_rows": 0,
+              "n_type8_rows": 0,
+              "n_type24_rows": 0
+            },
+            "history_rows": [
+              {
+                "Id": "6797262",
+                "PostHistoryTypeId": "2",
+                "PostId": "1509701",
+                "RevisionGUID": "3893ce7f-dcb2-45a5-9144-80305f98f4f3",
+                "CreationDate": "2024-04-06T17:08:00.087",
+                "UserId": "217641",
+                "Text": "#### Description\r\n1. I have two wifi adapters, each one is connected two a different network, while each network is connected to the Internet.\r\n2. The two networks have the same network mask and my co...",
+                "ContentLicense": "CC BY-SA 4.0"
+              },
+              {
+                "Id": "6797264",
+                "PostHistoryTypeId": "1",
+                "PostId": "1509701",
+                "RevisionGUID": "3893ce7f-dcb2-45a5-9144-80305f98f4f3",
+                "CreationDate": "2024-04-06T17:08:00.087",
+                "UserId": "217641",
+                "Text": "Connecting to two different networks simultaneously using two network adapters to access Internet",
+                "ContentLicense": "CC BY-SA 4.0"
+              },
+              {
+                "Id": "6797265",
+                "PostHistoryTypeId": "3",
+                "PostId": "1509701",
+                "RevisionGUID": "3893ce7f-dcb2-45a5-9144-80305f98f4f3",
+                "CreationDate": "2024-04-06T17:08:00.087",
+                "UserId": "217641",
+                "Text": "<networking><22.04><kubuntu><network-manager><internet>",
+                "ContentLicense": "CC BY-SA 4.0"
+              }
+            ],
+            "diagnostic_posts_body_html": {
+              "block_only": {
+                "raw": 584,
+                "code": 0,
+                "outside": 584,
+                "prose": 114,
+                "share": 0.0
+              },
+              "all_tags": {
+                "raw": 584,
+                "code": 0,
+                "outside": 584,
+                "prose": 114,
+                "share": 0.0
+              },
+              "no_boundary": {
+                "raw": 584,
+                "code": 0,
+                "outside": 584,
+                "prose": 114,
+                "share": 0.0
+              }
+            },
+            "diagnostic_rendered_type2_markdown": {
+              "block_only": {
+                "raw": 584,
+                "code": 0,
+                "outside": 584,
+                "prose": 114,
+                "share": 0.0
+              },
+              "all_tags": {
+                "raw": 584,
+                "code": 0,
+                "outside": 584,
+                "prose": 114,
+                "share": 0.0
+              },
+              "no_boundary": {
+                "raw": 584,
+                "code": 0,
+                "outside": 584,
+                "prose": 114,
+                "share": 0.0
+              }
+            }
+          },
+          "deltas": {
+            "code": 0,
+            "raw": 0,
+            "outside": 0,
+            "prose": 0,
+            "share_observed_minus_expected": 0.0,
+            "share_rounded3_minus_expected": 0.0
+          },
+          "checks": {
+            "present_in_posts": true,
+            "post_type_1": true,
+            "protocol_eligible": true,
+            "utc_date_expected": true,
+            "weekday_label_expected": true,
+            "owner_expected": true,
+            "tags_expected": true,
+            "type2_row_present": true,
+            "only_type2_body_revision": true,
+            "route_selected_by_protocol": true,
+            "code_block_expected": true,
+            "raw_expected": true,
+            "outside_code_expected": true,
+            "prose_words_expected": true,
+            "share_rounded3_expected": true,
+            "raw_equals_code_plus_outside": true
+          },
+          "failed_checks": [],
+          "question_exact": true,
+          "route": "posts_body_html",
+          "route_selected_by_protocol": true
+        }
+      },
+      "diagnostic_alternative_conventions": {
+        "1509657": {
+          "posts_body_html": {
+            "block_only": {
+              "raw": 504,
+              "code": 146,
+              "outside": 358,
+              "prose": 72,
+              "share": 0.2896825396825397
+            },
+            "all_tags": {
+              "raw": 504,
+              "code": 146,
+              "outside": 358,
+              "prose": 72,
+              "share": 0.2896825396825397
+            },
+            "no_boundary": {
+              "raw": 504,
+              "code": 146,
+              "outside": 358,
+              "prose": 72,
+              "share": 0.2896825396825397
+            }
+          },
+          "rendered_type2_markdown": {
+            "block_only": {
+              "raw": 504,
+              "code": 146,
+              "outside": 358,
+              "prose": 72,
+              "share": 0.2896825396825397
+            },
+            "all_tags": {
+              "raw": 504,
+              "code": 146,
+              "outside": 358,
+              "prose": 72,
+              "share": 0.2896825396825397
+            },
+            "no_boundary": {
+              "raw": 504,
+              "code": 146,
+              "outside": 358,
+              "prose": 72,
+              "share": 0.2896825396825397
+            }
+          }
+        },
+        "1509701": {
+          "posts_body_html": {
+            "block_only": {
+              "raw": 584,
+              "code": 0,
+              "outside": 584,
+              "prose": 114,
+              "share": 0.0
+            },
+            "all_tags": {
+              "raw": 584,
+              "code": 0,
+              "outside": 584,
+              "prose": 114,
+              "share": 0.0
+            },
+            "no_boundary": {
+              "raw": 584,
+              "code": 0,
+              "outside": 584,
+              "prose": 114,
+              "share": 0.0
+            }
+          },
+          "rendered_type2_markdown": {
+            "block_only": {
+              "raw": 584,
+              "code": 0,
+              "outside": 584,
+              "prose": 114,
+              "share": 0.0
+            },
+            "all_tags": {
+              "raw": 584,
+              "code": 0,
+              "outside": 584,
+              "prose": 114,
+              "share": 0.0
+            },
+            "no_boundary": {
+              "raw": 584,
+              "code": 0,
+              "outside": 584,
+              "prose": 114,
+              "share": 0.0
+            }
+          }
+        }
+      },
+      "diagnostic_alternative_conventions_available_for_both_sources": true,
+      "expected_summary": {
+        "1509657": {
+          "utc_date": "2024-04-05",
+          "weekday_label": "weekday",
+          "owner": 217641,
+          "tags": [
+            "22.04",
+            "kde",
+            "kubuntu"
+          ],
+          "measures": {
+            "code": 146,
+            "raw": 504,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.29
+          }
+        },
+        "1509701": {
+          "utc_date": "2024-04-06",
+          "weekday_label": "weekend",
+          "owner": 217641,
+          "tags": [
+            "22.04",
+            "internet",
+            "kubuntu"
+          ],
+          "measures": {
+            "code": 0,
+            "raw": 584,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0
+          }
+        }
+      }
+    },
+    "parser_audit": {
+      "convention": "block_only",
+      "seed": 20261229,
+      "audit_n_requested": 200,
+      "min_agree_required": 190,
+      "tolerances": {
+        "code_block_chars": 2,
+        "raw_chars": 2,
+        "prose_words": 1
+      },
+      "audit_order_rule": "ascending (sha256('<seed>:<question Id>').hexdigest(), question Id); first requested_n ids; fold k=1",
+      "renderer": {
+        "library": "python-markdown",
+        "version": "3.11.5",
+        "extensions": [
+          "fenced_code"
+        ],
+        "output_format": "html",
+        "reset_per_item": true
+      },
+      "audited_count": 200,
+      "agree_count": 194,
+      "agree_fraction": 0.97,
+      "audit_gate_passed": true,
+      "pool_count": 190184,
+      "pool_fingerprint": "9ab31e55ebfb156807e45bbe227a1598e16b4bcaaca174e87cbe55e0df519c4a",
+      "audit_ids_generated": [
+        1176277,
+        69581,
+        1090907
+      ],
+      "audit_ids": [
+        1176277,
+        69581,
+        1090907
+      ],
+      "audit_ids_fingerprint": "ecac19e3df62277af1b7fe74d98a56e25e99525a59efc23b51000a8a691386e8",
+      "mismatch_ids": [
+        1071847,
+        1334171,
+        1404105
+      ],
+      "mismatch_count": 6,
+      "mismatches": [
+        {
+          "question_id": 1071847,
+          "sha256_order_key": "0008824c10a7f89129d89978f2fe63730376321ad52acfab2481b31fa897d3aa",
+          "html_raw": 718,
+          "html_code": 0,
+          "html_outside": 718,
+          "html_prose": 150,
+          "html_share": 0.0,
+          "md_raw": 765,
+          "md_code": 0,
+          "md_outside": 765,
+          "md_prose": 141,
+          "md_share": 0.0,
+          "diff_code": 0,
+          "diff_raw": 47,
+          "diff_outside": 47,
+          "diff_prose": -9,
+          "diff_share": 0.0,
+          "agree": false,
+          "mismatch_reason": "raw_diff;prose_diff",
+          "html_body_chars": 998,
+          "type2_text_chars": 919,
+          "type2_lowest_id": 4526221,
+          "type2_row_count": 1,
+          "history_type_ids": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "question_id": 1334171,
+          "sha256_order_key": "0016a245e81d32a7f2837852b5b62855f259b281729b65e36aeb7e3bf89b3930",
+          "html_raw": 355,
+          "html_code": 0,
+          "html_outside": 355,
+          "html_prose": 79,
+          "html_share": 0.0,
+          "md_raw": 403,
+          "md_code": 0,
+          "md_outside": 403,
+          "md_prose": 71,
+          "md_share": 0.0,
+          "diff_code": 0,
+          "diff_raw": 48,
+          "diff_outside": 48,
+          "diff_prose": -8,
+          "diff_share": 0.0,
+          "agree": false,
+          "mismatch_reason": "raw_diff;prose_diff",
+          "html_body_chars": 581,
+          "type2_text_chars": 485,
+          "type2_lowest_id": 5799195,
+          "type2_row_count": 1,
+          "history_type_ids": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "question_id": 1404105,
+          "sha256_order_key": "001904eb05e1e5582c164a70dacec64b124516be6d8736d5e1afba29c1d9d827",
+          "html_raw": 548,
+          "html_code": 116,
+          "html_outside": 432,
+          "html_prose": 99,
+          "html_share": 0.2116788321167883,
+          "md_raw": 554,
+          "md_code": 116,
+          "md_outside": 438,
+          "md_prose": 102,
+          "md_share": 0.20938628158844766,
+          "diff_code": 0,
+          "diff_raw": 6,
+          "diff_outside": 6,
+          "diff_prose": 3,
+          "diff_share": -0.0022925505283406533,
+          "agree": false,
+          "mismatch_reason": "raw_diff;prose_diff",
+          "html_body_chars": 863,
+          "type2_text_chars": 733,
+          "type2_lowest_id": 6177989,
+          "type2_row_count": 1,
+          "history_type_ids": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "reason_counts": {
+        "posts_row_missing": 0,
+        "type2_text_missing": 0,
+        "code_diff": 2,
+        "raw_diff": 4,
+        "prose_diff": 6,
+        "agree": 194
+      },
+      "mask_definition_primary": "eligible protocol question Ids with a type-2 PostHistory row and no PostHistoryTypeId 5 or 8 (direction wording; type 24 not excluded; repeated type-2 allowed)",
+      "mask_pool_counts": {
+        "primary": 190184,
+        "route_consistent_single": 190184,
+        "strict_type2_only": 190184
+      },
+      "mask_pool_fingerprints": {
+        "primary": "9ab31e55ebfb156807e45bbe227a1598e16b4bcaaca174e87cbe55e0df519c4a",
+        "route_consistent_single": "9ab31e55ebfb156807e45bbe227a1598e16b4bcaaca174e87cbe55e0df519c4a",
+        "strict_type2_only": "9ab31e55ebfb156807e45bbe227a1598e16b4bcaaca174e87cbe55e0df519c4a"
+      },
+      "sensitivity": {
+        "route_consistent_single": {
+          "mask_name": "route_consistent_single",
+          "mask_definition": "primary and, when the type24 policy is active, no type24 row; otherwise identical to primary (route-consistent single mask)",
+          "requested_n": 200,
+          "pool_count": 190184,
+          "pool_fingerprint": "9ab31e55ebfb156807e45bbe227a1598e16b4bcaaca174e87cbe55e0df519c4a",
+          "audit_ids": [
+            1176277,
+            69581,
+            1090907
+          ],
+          "audit_ids_fingerprint": "ecac19e3df62277af1b7fe74d98a56e25e99525a59efc23b51000a8a691386e8",
+          "audited_count": 200,
+          "agree_count": 194,
+          "agree_fraction": 0.97,
+          "min_agree_required": 190,
+          "gate_passed": true,
+          "mismatch_ids": [
+            1071847,
+            1334171,
+            1404105
+          ],
+          "mismatch_count": 6,
+          "mismatches": [
+            {
+              "question_id": 1071847,
+              "sha256_order_key": "0008824c10a7f89129d89978f2fe63730376321ad52acfab2481b31fa897d3aa",
+              "html_raw": 718,
+              "html_code": 0,
+              "html_outside": 718,
+              "html_prose": 150,
+              "html_share": 0.0,
+              "md_raw": 765,
+              "md_code": 0,
+              "md_outside": 765,
+              "md_prose": 141,
+              "md_share": 0.0,
+              "diff_code": 0,
+              "diff_raw": 47,
+              "diff_outside": 47,
+              "diff_prose": -9,
+              "diff_share": 0.0,
+              "agree": false,
+              "mismatch_reason": "raw_diff;prose_diff",
+              "html_body_chars": 998,
+              "type2_text_chars": 919,
+              "type2_lowest_id": 4526221,
+              "type2_row_count": 1,
+              "history_type_ids": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "question_id": 1334171,
+              "sha256_order_key": "0016a245e81d32a7f2837852b5b62855f259b281729b65e36aeb7e3bf89b3930",
+              "html_raw": 355,
+              "html_code": 0,
+              "html_outside": 355,
+              "html_prose": 79,
+              "html_share": 0.0,
+              "md_raw": 403,
+              "md_code": 0,
+              "md_outside": 403,
+              "md_prose": 71,
+              "md_share": 0.0,
+              "diff_code": 0,
+              "diff_raw": 48,
+              "diff_outside": 48,
+              "diff_prose": -8,
+              "diff_share": 0.0,
+              "agree": false,
+              "mismatch_reason": "raw_diff;prose_diff",
+              "html_body_chars": 581,
+              "type2_text_chars": 485,
+              "type2_lowest_id": 5799195,
+              "type2_row_count": 1,
+              "history_type_ids": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "question_id": 1404105,
+              "sha256_order_key": "001904eb05e1e5582c164a70dacec64b124516be6d8736d5e1afba29c1d9d827",
+              "html_raw": 548,
+              "html_code": 116,
+              "html_outside": 432,
+              "html_prose": 99,
+              "html_share": 0.2116788321167883,
+              "md_raw": 554,
+              "md_code": 116,
+              "md_outside": 438,
+              "md_prose": 102,
+              "md_share": 0.20938628158844766,
+              "diff_code": 0,
+              "diff_raw": 6,
+              "diff_outside": 6,
+              "diff_prose": 3,
+              "diff_share": -0.0022925505283406533,
+              "agree": false,
+              "mismatch_reason": "raw_diff;prose_diff",
+              "html_body_chars": 863,
+              "type2_text_chars": 733,
+              "type2_lowest_id": 6177989,
+              "type2_row_count": 1,
+              "history_type_ids": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "reason_counts": {
+            "posts_row_missing": 0,
+            "type2_text_missing": 0,
+            "code_diff": 2,
+            "raw_diff": 4,
+            "prose_diff": 6,
+            "agree": 194
+          },
+          "missing_posts_ids": [],
+          "missing_type2_text_ids": [],
+          "identical_audit_ids_to_primary": true,
+          "order_rule": "ascending (sha256('<seed>:<question Id>').hexdigest(), question Id); first requested_n ids; fold k=1",
+          "seed": 20261229,
+          "rows_omitted_identical_to_primary": true,
+          "rows_reference": "results/parser_audit.json primary.rows and results/parser_audit.csv"
+        },
+        "strict_type2_only": {
+          "mask_name": "strict_type2_only",
+          "mask_definition": "primary with exactly one PostHistoryTypeId=2 row (n_type2 == 1)",
+          "requested_n": 200,
+          "pool_count": 190184,
+          "pool_fingerprint": "9ab31e55ebfb156807e45bbe227a1598e16b4bcaaca174e87cbe55e0df519c4a",
+          "audit_ids": [
+            1176277,
+            69581,
+            1090907
+          ],
+          "audit_ids_fingerprint": "ecac19e3df62277af1b7fe74d98a56e25e99525a59efc23b51000a8a691386e8",
+          "audited_count": 200,
+          "agree_count": 194,
+          "agree_fraction": 0.97,
+          "min_agree_required": 190,
+          "gate_passed": true,
+          "mismatch_ids": [
+            1071847,
+            1334171,
+            1404105
+          ],
+          "mismatch_count": 6,
+          "mismatches": [
+            {
+              "question_id": 1071847,
+              "sha256_order_key": "0008824c10a7f89129d89978f2fe63730376321ad52acfab2481b31fa897d3aa",
+              "html_raw": 718,
+              "html_code": 0,
+              "html_outside": 718,
+              "html_prose": 150,
+              "html_share": 0.0,
+              "md_raw": 765,
+              "md_code": 0,
+              "md_outside": 765,
+              "md_prose": 141,
+              "md_share": 0.0,
+              "diff_code": 0,
+              "diff_raw": 47,
+              "diff_outside": 47,
+              "diff_prose": -9,
+              "diff_share": 0.0,
+              "agree": false,
+              "mismatch_reason": "raw_diff;prose_diff",
+              "html_body_chars": 998,
+              "type2_text_chars": 919,
+              "type2_lowest_id": 4526221,
+              "type2_row_count": 1,
+              "history_type_ids": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "question_id": 1334171,
+              "sha256_order_key": "0016a245e81d32a7f2837852b5b62855f259b281729b65e36aeb7e3bf89b3930",
+              "html_raw": 355,
+              "html_code": 0,
+              "html_outside": 355,
+              "html_prose": 79,
+              "html_share": 0.0,
+              "md_raw": 403,
+              "md_code": 0,
+              "md_outside": 403,
+              "md_prose": 71,
+              "md_share": 0.0,
+              "diff_code": 0,
+              "diff_raw": 48,
+              "diff_outside": 48,
+              "diff_prose": -8,
+              "diff_share": 0.0,
+              "agree": false,
+              "mismatch_reason": "raw_diff;prose_diff",
+              "html_body_chars": 581,
+              "type2_text_chars": 485,
+              "type2_lowest_id": 5799195,
+              "type2_row_count": 1,
+              "history_type_ids": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "question_id": 1404105,
+              "sha256_order_key": "001904eb05e1e5582c164a70dacec64b124516be6d8736d5e1afba29c1d9d827",
+              "html_raw": 548,
+              "html_code": 116,
+              "html_outside": 432,
+              "html_prose": 99,
+              "html_share": 0.2116788321167883,
+              "md_raw": 554,
+              "md_code": 116,
+              "md_outside": 438,
+              "md_prose": 102,
+              "md_share": 0.20938628158844766,
+              "diff_code": 0,
+              "diff_raw": 6,
+              "diff_outside": 6,
+              "diff_prose": 3,
+              "diff_share": -0.0022925505283406533,
+              "agree": false,
+              "mismatch_reason": "raw_diff;prose_diff",
+              "html_body_chars": 863,
+              "type2_text_chars": 733,
+              "type2_lowest_id": 6177989,
+              "type2_row_count": 1,
+              "history_type_ids": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "reason_counts": {
+            "posts_row_missing": 0,
+            "type2_text_missing": 0,
+            "code_diff": 2,
+            "raw_diff": 4,
+            "prose_diff": 6,
+            "agree": 194
+          },
+          "missing_posts_ids": [],
+          "missing_type2_text_ids": [],
+          "identical_audit_ids_to_primary": true,
+          "order_rule": "ascending (sha256('<seed>:<question Id>').hexdigest(), question Id); first requested_n ids; fold k=1",
+          "seed": 20261229,
+          "rows_omitted_identical_to_primary": true,
+          "rows_reference": "results/parser_audit.json primary.rows and results/parser_audit.csv"
+        }
+      },
+      "sensitivity_samples_identical_audit_ids_to_primary": {
+        "route_consistent_single": true,
+        "strict_type2_only": true
+      },
+      "union_audit_ids_count": 200,
+      "union_posts_rows_found": 200,
+      "union_posthistory_rows_returned": 747,
+      "rows_detail_reference": {
+        "json": "results/parser_audit.json",
+        "primary_csv": "results/parser_audit.csv",
+        "sensitivity_csv": {
+          "route_consistent_single": null,
+          "strict_type2_only": null
+        }
+      },
+      "elapsed_s": 41.34
+    },
+    "gates": {
+      "provenance_verified": true,
+      "provenance_checks": {
+        "metadata_retrieved": true,
+        "metadata_size_equals_pinned": true,
+        "metadata_sha1_equals_pinned": true,
+        "metadata_mtime_equals_pinned": true,
+        "download_ok": true,
+        "download_size_equals_pinned": true,
+        "download_sha1_equals_pinned": true,
+        "download_sha256_recorded": true,
+        "extraction_ok": true,
+        "posts_member_extracted": true,
+        "posthistory_member_extracted": true,
+        "extracted_sizes_match_listing": true,
+        "posts_sha256_recorded": true,
+        "posthistory_sha256_recorded": true,
+        "extracted_posts_file_exists": true,
+        "extracted_posthistory_file_exists": true,
+        "archive_deleted_after_extraction_verification": true,
+        "download_parts_deleted": true
+      },
+      "calibration_exact": true,
+      "calibration_failed_question_ids": [],
+      "audit_pass": true,
+      "audit_audited_count": 200,
+      "audit_agree_count": 194,
+      "audit_min_agree": 190,
+      "audit_n_required": 200,
+      "measurement_route_pass": true,
+      "protocol_eligible_count": 408157,
+      "strict_observed_count": 408157,
+      "reported_strict_count": 408157,
+      "required_protocol_count": 408150,
+      "protocol_count_gate_pass": false,
+      "protocol_conjunction": false,
+      "gate_failures": [
+        "protocol_count_gate"
+      ],
+      "formal_protocol_verdict": "cannot_tell",
+      "formal_verdict": "cannot_tell",
+      "verdict_basis": "protocol_count_gate_failed_count_408157_unexplained",
+      "verdict_note": "Gate rule: question count must equal exactly 408,150, both calibration records exact, parser audit >=190 agreements; any gate failure returns cannot_tell. No weekend/weekday contrast or bootstrap is r...",
+      "outcome": "measurement_route_pass_protocol_count_gate_fail_count_408157_unexplained"
+    },
+    "rule_sensitivity": {
+      "target_counts": {
+        "required_408150": 408150,
+        "reported_strict_408157": 408157
+      },
+      "protocol_eligible_count": 408157,
+      "strict_raw_count": 408157,
+      "strict_raw_equals_reported_408157": true,
+      "strict_raw_delta_vs_reported_408157": 0,
+      "protocol_eligible_delta_vs_reported_408157": 0,
+      "protocol_eligible_delta_vs_required_408150": 7,
+      "protocol_count_gate_pass": false,
+      "matches_408150": [],
+      "protocol_variant_matches_408150": false,
+      "nonprotocol_variants_matching_408150": [],
+      "calendar_day_variants_matching_408150": [],
+      "any_rule_variant_matches_408150": false,
+      "any_nonprotocol_rule_variant_matches_408150": false,
+      "abs_delta_7_from_408157": [],
+      "any_variant_abs_delta_7": false,
+      "artificial_rows_in_posts": 0,
+      "artificial_question_rows_all_types": 0,
+      "artificial_question_rows_before_cutoff": 0,
+      "artificial_rows": [],
+      "notes": "Protocol count is q_lt excluding artificial Ids (q_lt excluding_artificial_ids variant). Calendar-day and inclusive/exact-epoch variants are supplementary nonprotocol diagnostics and cannot pass the p..."
+    },
+    "outcome": "measurement_route_pass_protocol_count_gate_fail_count_408157_unexplained",
+    "formal_protocol_verdict": "cannot_tell",
+    "verdict_basis": "protocol_count_gate_failed_count_408157_unexplained",
+    "deviations": [
+      {
+        "id": "single_release_scope",
+        "kind": "scope_departure",
+        "detail": "Only stackexchange_20260930 is verified here. The ten-release post-2024-04-07 sweep belongs to a separate piece; no claim that no other release hits 408,150 is made from this artifact alone."
+      },
+      {
+        "id": "contrast_and_bootstraps_not_run",
+        "kind": "scope_departure",
+        "detail": "No weekend/weekday pooled contrast, paired topic-tag or temporally-close stratum contrast, and no 10,000-draw bootstrap are run. Protocol contrast thresholds are copied for consistency but not exercis..."
+      },
+      {
+        "id": "nonprotocol_calendar_day_and_horizon_diagnostics",
+        "kind": "protocol_variation",
+        "detail": "UTC calendar-day variants (date < 2024-04-07 and date <= 2024-04-07), inclusive cutoff, exact-epoch and Apr-7 before/after-after-cutoff window counts are supplementary nonprotocol diagnostics reported..."
+      }
+    ],
+    "checks": [
+      "provenance_verified | value=metadata_ok=true (size=1150048747, sha1=9180981127c1df58b1380ed3b110550ee320f522, mtime=1791750892); download_ok=true (size=1150048747, sha1=9180981127c1df58b1380ed3b110550...",
+      "calibration_exact | value=1509657: checks_true=16/16 failed=[] route=posts_body_html obs(code=146,raw=504,outside=358,prose=72,share=0.2896825396825397); 1509701: checks_true=16/16 failed=[] route=pos...",
+      "parser_audit_primary | value=agree=194/200 requested_n=200 pool=190184 tolerances code<=2 raw<=2 prose<=1 mismatch_ids=[1071847, 1334171, 1404105, 1068664, 898718, 1456329] | limit=audited_count==200 ..."
+    ],
+    "samples": {
+      "primary_audit_ids": [
+        1176277,
+        69581,
+        1090907
+      ],
+      "primary_audit_ids_fingerprint": "ecac19e3df62277af1b7fe74d98a56e25e99525a59efc23b51000a8a691386e8",
+      "primary_pool_fingerprint": "9ab31e55ebfb156807e45bbe227a1598e16b4bcaaca174e87cbe55e0df519c4a",
+      "census_eligible_ids_fingerprint": "06d581977a0753eb9302f5b3d961543ebd2c41fbe10ad2be060165a8be39969a",
+      "calibration_ids": [
+        1509657,
+        1509701
+      ],
+      "sensitivity_pool_counts": {
+        "primary": 190184,
+        "route_consistent_single": 190184,
+        "strict_type2_only": 190184
+      },
+      "sensitivity_pool_fingerprints": {
+        "primary": "9ab31e55ebfb156807e45bbe227a1598e16b4bcaaca174e87cbe55e0df519c4a",
+        "route_consistent_single": "9ab31e55ebfb156807e45bbe227a1598e16b4bcaaca174e87cbe55e0df519c4a",
+        "strict_type2_only": "9ab31e55ebfb156807e45bbe227a1598e16b4bcaaca174e87cbe55e0df519c4a"
+      }
+    },
+    "sample_fingerprint": "ecac19e3df62277af1b7fe74d98a56e25e99525a59efc23b51000a8a691386e8",
+    "sample_fingerprint_definition": "SHA-256 hex digest of the primary parser-audit sample question Ids (N=200 selected by SHA-256('20261229:<Id>') ascending), sorted ascending and joined by newline (no trailing newline)",
+    "sample_fingerprint_scope": "primary parser-audit sample (frozen N=200 sample items)",
+    "census_ids_fingerprint": "06d581977a0753eb9302f5b3d961543ebd2c41fbe10ad2be060165a8be39969a",
+    "census_ids_fingerprint_definition": "SHA-256 hex digest of all protocol-eligible question Ids (408,150 expected census population), sorted ascending, joined by newline",
+    "runtime": {
+      "download_s": 1039.32,
+      "extraction_s": 65.98,
+      "posts_scan_s": 20.42,
+      "posthistory_scan_s": 32.46,
+      "calibration_s": 0.004,
+      "parser_audit_s": 41.34,
+      "total_s": 1206.34,
+      "compute_total_s": 94.22
+    },
+    "evidence_files": [
+      "results/archive_identity.json",
+      "results/archive_download_record.json",
+      "results/archive_members.json"
+    ],
+    "upload_ignore_regexes": [
+      "(^|/)scratch/",
+      "(^|/)logs/",
+      "(^|/)data/extracted/"
+    ],
+    "figures": []
+  },
+  "datasets": [
+    {
+      "dataset": "stackexchange_20260930 askubuntu.com.7z (official Ask Ubuntu Stack Exchange data dump on archive.org, release 2026-09-30)",
+      "examples": [
+        {
+          "input": "Do people ask longer questions at the weekend? A small study on one public question-and-answer dataset.",
+          "output": "This artifact validates one release of the Ask Ubuntu question-and-answer data for a later study of whether weekend questions run longer than weekday questions. The release is the official archive.org...",
+          "predict_outcome": "measurement_route_pass_protocol_count_gate_fail_count_408157_unexplained",
+          "predict_formal_protocol_verdict": "cannot_tell",
+          "predict_calibration_exact": "true",
+          "predict_parser_audit_pass": "true",
+          "predict_protocol_count_gate_pass": "false",
+          "predict_protocol_conjunction": "false",
+          "metadata_experiment_id": "gen_plan_experiment_3_idx3",
+          "metadata_release": "stackexchange_20260930",
+          "metadata_sample_fingerprint": "ecac19e3df62277af1b7fe74d98a56e25e99525a59efc23b51000a8a691386e8",
+          "metadata_protocol_eligible_count": "408157",
+          "metadata_strict_raw_count": "408157",
+          "metadata_reported_strict_count": "408157",
+          "metadata_expected_question_count": "408150"
+        },
+        {
+          "input": "Calibration question Id 1509657 (expected weekday UTC date 2024-04-05, OwnerUserId 217641, tags 22.04,kde,kubuntu,plasma): report the block_only as-posted body counts, code share rounded to 3 decimals...",
+          "output": "{\"as_posted_route\": \"posts_body_html\", \"deltas\": {\"code\": 0, \"outside\": 0, \"prose\": 0, \"raw\": 0, \"share_observed_minus_expected\": -0.0003174603174602719, \"share_rounded3_minus_expected\": 0.0}, \"expect...",
+          "predict_question_exact": "true",
+          "predict_calibration_exact": "true",
+          "predict_code_block_characters": "146",
+          "predict_raw_characters": "504",
+          "predict_outside_code_characters": "358",
+          "predict_prose_words": "72",
+          "predict_share_rounded3": "0.29",
+          "metadata_question_id": "1509657",
+          "metadata_as_posted_route": "posts_body_html",
+          "metadata_utc_date": "2024-04-05",
+          "metadata_weekday_label": "weekday",
+          "metadata_owner_user_id": "217641",
+          "metadata_tags": "22.04,kubuntu,kde,plasma",
+          "metadata_history_type_counts": "{\"1\": 1, \"2\": 1, \"3\": 1}"
+        },
+        {
+          "input": "Calibration question Id 1509701 (expected weekend UTC date 2024-04-06, OwnerUserId 217641, tags 22.04,internet,kubuntu,network-manager,networking): report the block_only as-posted body counts, code sh...",
+          "output": "{\"as_posted_route\": \"posts_body_html\", \"deltas\": {\"code\": 0, \"outside\": 0, \"prose\": 0, \"raw\": 0, \"share_observed_minus_expected\": 0.0, \"share_rounded3_minus_expected\": 0.0}, \"expected_measures\": {\"cod...",
+          "predict_question_exact": "true",
+          "predict_calibration_exact": "true",
+          "predict_code_block_characters": "0",
+          "predict_raw_characters": "584",
+          "predict_outside_code_characters": "584",
+          "predict_prose_words": "114",
+          "predict_share_rounded3": "0.0",
+          "metadata_question_id": "1509701",
+          "metadata_as_posted_route": "posts_body_html",
+          "metadata_utc_date": "2024-04-06",
+          "metadata_weekday_label": "weekend",
+          "metadata_owner_user_id": "217641",
+          "metadata_tags": "networking,22.04,kubuntu,network-manager,internet",
+          "metadata_history_type_counts": "{\"1\": 1, \"2\": 1, \"3\": 1}"
+        }
+      ]
+    }
+  ]
+}
