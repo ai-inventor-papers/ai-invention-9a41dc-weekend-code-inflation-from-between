@@ -232,7 +232,7 @@ booleans, the verdict, and the 3 recorded deviations.
 ### Paper figure regeneration
 
 ```bash
-.venv/bin/python /ai-inventor/.claude/skills/aii-fig-gen/charts/scripts/chart_gen.py \
+.venv/bin/python ../../../tools/aii-fig-gen/charts/scripts/chart_gen.py \
   --spec figures/askubuntu_count_reconciliation.spec.json \
   --out figures/askubuntu_count_reconciliation
 ```
@@ -246,7 +246,7 @@ spec is `figures/askubuntu_count_reconciliation.spec.json`.
 ### Card figure regeneration
 
 ```bash
-.venv/bin/python /ai-inventor/.claude/skills/aii-fig-gen/charts/scripts/chart_gen.py \
+.venv/bin/python ../../../tools/aii-fig-gen/charts/scripts/chart_gen.py \
   --spec card/figure_spec.json \
   --out card/figure --card
 ```
@@ -261,7 +261,7 @@ horizontal axis is labelled `Questions (count)` with ticks 0, 200k, 400k.
 ### Mini and preview outputs
 
 ```bash
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_preview.py \
+python3 ../../../tools/aii-json/scripts/aii_json_format_mini_preview.py \
   --input full_method_out.json
 ```
 
@@ -278,11 +278,11 @@ Python 3.12.14 and had jsonschema 4.25.1 available outside the experiment venv.
 The experiment's own pinned dependency list remains the 18 packages above.
 
 ```bash
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_validate_schema.py \
+python3 ../../../tools/aii-json/scripts/aii_json_validate_schema.py \
   --format exp_gen_sol_out --file full_method_out.json
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_validate_schema.py \
+python3 ../../../tools/aii-json/scripts/aii_json_validate_schema.py \
   --format exp_gen_sol_out --file mini_method_out.json
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_validate_schema.py \
+python3 ../../../tools/aii-json/scripts/aii_json_validate_schema.py \
   --format exp_gen_sol_out --file preview_method_out.json
 ```
 

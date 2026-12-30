@@ -78,8 +78,8 @@ The independent check needs about 231 seconds (230.72 seconds measured). It read
 After `full_method_out.json` exists, regenerate the two smaller outputs and validate the schema with these optional commands:
 
 ```bash
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_preview.py --input full_method_out.json
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_validate_schema.py --format exp_gen_sol_out --file full_method_out.json
+python3 ../../../tools/aii-json/scripts/aii_json_format_mini_preview.py --input full_method_out.json
+python3 ../../../tools/aii-json/scripts/aii_json_validate_schema.py --format exp_gen_sol_out --file full_method_out.json
 ```
 
 The first command writes `mini_method_out.json` and `preview_method_out.json`. The second validates `full_method_out.json` against `exp_gen_sol_out`.
