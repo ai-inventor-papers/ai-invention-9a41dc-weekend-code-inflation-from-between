@@ -1,0 +1,17 @@
+% Name: Commutative diagram
+% Group: Diagrams
+% Tier: special
+% Use: Two ways from one object to another give the same result (algebra, category theory, equivariance).
+% Fill in: the objects at the corners, the map at each arrow; the dashed arrow is the map you claim exists.
+% Preamble: boxes-diagrams
+% Packages: tikz-cd
+\begin{figure}[!htbp]
+\centering
+\begin{tikzcd}[row sep=3.4em, column sep=7em, every label/.append style={font=\small}]
+  |[label={[elword]left:what goes in}]| X \arrow[r, "f"] \arrow[d, "\alpha"'] & |[label={[elword]right:what comes out}]| Y \arrow[d, "\beta"] \\
+  |[label={[elword]left:the same, changed}]| X' \arrow[r, dashed, elAccent, "f'"'] & |[label={[elword]right:the result, changed}]| Y'
+\end{tikzcd}
+\caption{Both ways from $X$ to $Y'$ agree: $\beta\circ f=f'\circ\alpha$. Say what $X$ and $Y$ are,
+what $\alpha$ and $\beta$ do in words, and why the dashed map $f'$ exists.}
+\label{fig:commute}
+\end{figure}

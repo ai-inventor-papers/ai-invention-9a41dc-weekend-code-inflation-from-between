@@ -1,0 +1,35 @@
+% Name: Picture with its numbers underneath
+% Group: Page layouts
+% Tier: special
+% Use: The picture shows the trend and a reader also needs the exact values of the same few points.
+% Fill in: at most five columns, in the same order as in the picture; the same numbers as in the picture.
+%   A picture placed here carries no letters of its own.
+% Preamble: boxes-diagrams
+% Packages: subcaption, tabularx, booktabs
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}{\linewidth}
+  \caption{The trend}
+  \label{fig:over-table-picture}
+  % \includegraphics[width=\linewidth]{figures/file.pdf}
+  \picturehere{4.4cm}{the trend over the same four sizes as in the table}
+\end{subfigure}
+
+\medskip
+\begin{subfigure}{\linewidth}
+  \caption{The same numbers, best value in bold}
+  \label{fig:over-table-numbers}
+  \small
+  \begin{tabularx}{\linewidth}{l*{4}{>{\centering\arraybackslash}X}}
+    \toprule
+    What is measured \elunit{unit} & size 1 & size 2 & size 3 & size 4 \\
+    \midrule
+    Earlier method & value & value & value & value \\
+    \elmark Your method & value & \textbf{value} & \textbf{value} & \textbf{value} \\
+    \bottomrule
+  \end{tabularx}
+\end{subfigure}
+\caption{What picture and table show together, in one sentence. Say how many repeats stand behind each
+value, and how large the spread is.}
+\label{fig:numbers}
+\end{figure}

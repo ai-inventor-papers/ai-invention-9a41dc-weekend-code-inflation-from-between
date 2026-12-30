@@ -1,0 +1,18 @@
+% Name: Code before and after
+% Group: Algorithms and code
+% Tier: special
+% Use: A small change to existing code whose exact lines matter: what was taken out, what was put in.
+% Fill in: only the lines around the change; - for lines taken out, + for lines put in, a space for the rest
+% Preamble: math-code
+% Packages: listings
+\begin{lstlisting}[style=elemcode, language=elemdiff, float=!htbp, aboveskip=0pt, belowskip=0pt, caption={What was changed and why; lines with $-$ were taken out, lines with $+$ were put in}, label={lst:before-after}]
+  def split(data, seed):
+      rng = random.Random(seed)
+-     rng.shuffle(data)
+-     cut = int(0.8 * len(data))
+-     return data[:cut], data[cut:]
++     people = sorted({row["person"] for row in data})
++     rng.shuffle(people)
++     train = set(people[: int(0.8 * len(people))])
++     return partition(data, lambda row: row["person"] in train)
+\end{lstlisting}

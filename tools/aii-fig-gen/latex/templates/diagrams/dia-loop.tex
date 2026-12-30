@@ -1,0 +1,30 @@
+% Name: Loop with a way out
+% Group: Diagrams
+% Tier: special
+% Use: An agent, a search or a training that repeats the same steps until a test is passed.
+% Fill in: three steps, what goes back into the next round, the test that ends it, and the most rounds
+%   allowed.
+% Preamble: boxes-diagrams
+% Packages: tikz
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=0.75cm and 0.04\linewidth,
+    stage/.style={elbox, draw=none, fill=none, inner sep=4pt, text width=0.165\linewidth},
+    side/.style={elword, font=\small, text=black, text width=0.10\linewidth}]
+  \node[side]                       (task)  {\textbf{Task}\\what is given};
+  \node[stage, base right=of task]  (think) {\textbf{Decide}\\what to try next, and why};
+  \node[stage, base right=of think] (act)   {\textbf{Act}\\the tools it can use};
+  \node[stage, base right=of act]   (test)  {\textbf{Check}\\the test it must pass};
+  \node[side, base right=of test]   (done)  {\textbf{Answer}\\what comes out};
+  \elrow{think/elbox, act/elbox, test/elkey}
+  \draw[elarrow] (task.east |- row) -- (row-think);
+  \draw[elarrow] (row-think) -- (row-act);
+  \draw[elarrow] (row-act) -- (row-test);
+  \draw[elpath]  (row-test) -- (done.west |- row);
+  \draw[elarrow] (row-test.south) -- ++(0,-0.6cm)
+    -| node[elword, pos=0.25, below=2pt] {not passed: try again with the error, at most $n$ rounds} (row-think.south);
+\end{tikzpicture}
+\caption{One round of the loop. Say how many rounds a usual case takes, and what happens when the last
+round is not passed either.}
+\label{fig:loop}
+\end{figure}

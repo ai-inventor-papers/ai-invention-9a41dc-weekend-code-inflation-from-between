@@ -1,0 +1,26 @@
+% Name: Algorithm
+% Group: Algorithms and code
+% Tier: core
+% Use: Your method as numbered steps, when a reader should be able to build it from the page.
+% Fill in: name in the caption, input with its type, output, one action per line; a comment only where the reason is not plain; \algnew{...} around what is new
+% Preamble: math-code
+% Packages: algorithm, algpseudocode
+\begin{algorithm}[!htbp]
+  \caption{Name of your method: what it does, in one line (new step in blue)}
+  \label{alg:main}
+  \small
+  \begin{algorithmic}[1]
+    \Require what goes in, with its type: data $D=\{x_1,\dots,x_n\}$, step size $\eta>0$, rounds $T$
+    \Ensure what comes out: fitted parameters $\theta$
+    \State $\theta \gets \theta_0$ \Comment{where the starting value comes from}
+    \For{$t = 1, \dots, T$}
+      \State draw a batch $B \subseteq D$
+      \State $g \gets \frac{1}{|B|}\sum_{x \in B} \nabla \ell(\theta; x)$ \Comment{what this quantity stands for}
+      \If{the test that ends the loop early, here $\lVert g \rVert < \varepsilon$}
+        \State \Return $\theta$
+      \EndIf
+      \State \algnew{$\theta \gets \textit{your new update}\,(\theta, g, \eta)$} \Comment{why the new step helps}
+    \EndFor
+    \State \Return $\theta$
+  \end{algorithmic}
+\end{algorithm}

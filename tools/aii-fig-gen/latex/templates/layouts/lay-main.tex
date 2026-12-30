@@ -1,0 +1,35 @@
+% Name: One large picture and two small ones
+% Group: Page layouts
+% Tier: special
+% Use: One picture carries the point and two others only support it.
+% Fill in: the main result at the left; at the right the check or detail that makes it believable.
+%   Pictures placed here carry no letters of their own.
+% Preamble: boxes-diagrams
+% Packages: subcaption
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[b]{0.63\linewidth}
+  \begin{subfigure}{\linewidth}
+    \caption{The main result}
+    \label{fig:large}
+    % \includegraphics[width=\linewidth]{figures/main.pdf}
+    \picturehere{6.8cm}{the main result, with room for its labels}
+  \end{subfigure}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.33\linewidth}
+  \begin{subfigure}{\linewidth}
+    \caption{A closer look}
+    \label{fig:small-top}
+    \picturehere{3cm}{a detail of the main picture}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}{\linewidth}
+    \caption{Other data}
+    \label{fig:small-bottom}
+    \picturehere{3cm}{the same on other data}
+  \end{subfigure}
+\end{minipage}
+\caption{The point of the large picture, in one sentence. Then what the two small ones add to it.}
+\label{fig:main}
+\end{figure}

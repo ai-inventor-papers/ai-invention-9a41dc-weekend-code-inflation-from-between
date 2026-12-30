@@ -1,0 +1,91 @@
+% Name: Long table over several pages
+% Group: Tables
+% Tier: special
+% Use: More rows than one page holds, such as every single result; appendix only.
+% Fill in: the head stands twice, for the first page and for the pages after it. Rows in an order
+%   the reader can search (by name or by size), with a small gap after every group.
+%   No space behind the caption or the label (it pushes the caption to the left). \\* after a
+%   heading and after every row but the last of its group keeps the group on one page. A group
+%   longer than a page: end a row in its middle with \\ \pagebreak and repeat the heading as
+%   \elgroup{5}{Group 6, continued} \\*.
+% Preamble: base
+% Packages: longtable, booktabs, siunitx
+\begin{longtable}{@{}l S[table-format=4.0] S[table-format=2.1] S[table-format=2.1] S[table-format=+2.1, print-implicit-plus]@{}}
+  \caption{Every single result behind the averages in the main text. Say how the rows are ordered
+    and where the raw numbers can be found.}%
+  \label{tab:long}\\
+  \toprule
+  & & \multicolumn{2}{c}{Accuracy $\uparrow$ \elunit{\%}} & {Change} \\
+  \cmidrule(lr){3-4}
+  Task & {Examples} & {Before} & {After} & {\elunit{points}} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{5}{@{}l}{\textit{Table \thetable, continued}} \\
+  \toprule
+  & & \multicolumn{2}{c}{Accuracy $\uparrow$ \elunit{\%}} & {Change} \\
+  \cmidrule(lr){3-4}
+  Task & {Examples} & {Before} & {After} & {\elunit{points}} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{5}{r@{}}{\textit{continued on the next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \elgroup{5}{Group 1: reading} \\*
+  \quad Task 1 & 1186 & 61.2 & 65.3 & 4.1 \\*
+  \quad Task 2 & 731 & 56.0 & 63.6 & 7.6 \\*
+  \quad Task 3 & 262 & 57.7 & 62.0 & 4.3 \\*
+  \quad Task 4 & 1651 & 61.5 & 66.5 & 5.0 \\*
+  \quad Task 5 & 1542 & 55.5 & 53.3 & -2.2 \\*
+  \quad Task 6 & 739 & 63.6 & 69.6 & 6.0 \\[\defaultaddspace]
+  \elgroup{5}{Group 2: arithmetic} \\*
+  \quad Task 7 & 482 & 58.8 & 63.7 & 4.9 \\*
+  \quad Task 8 & 611 & 72.2 & 72.7 & 0.5 \\*
+  \quad Task 9 & 194 & 74.7 & 86.1 & 11.4 \\*
+  \quad Task 10 & 1019 & 57.6 & 62.2 & 4.6 \\*
+  \quad Task 11 & 1862 & 62.2 & 61.4 & -0.8 \\*
+  \quad Task 12 & 779 & 60.8 & 69.1 & 8.3 \\[\defaultaddspace]
+  \elgroup{5}{Group 3: translation} \\*
+  \quad Task 13 & 970 & 73.6 & 80.1 & 6.5 \\*
+  \quad Task 14 & 1571 & 69.1 & 72.4 & 3.3 \\*
+  \quad Task 15 & 602 & 67.9 & 69.1 & 1.2 \\*
+  \quad Task 16 & 1219 & 66.9 & 69.2 & 2.3 \\*
+  \quad Task 17 & 1006 & 74.8 & 84.1 & 9.3 \\*
+  \quad Task 18 & 1431 & 58.5 & 59.0 & 0.5 \\[\defaultaddspace]
+  \elgroup{5}{Group 4: planning} \\*
+  \quad Task 19 & 502 & 75.9 & 86.8 & 10.9 \\*
+  \quad Task 20 & 1931 & 59.4 & 69.9 & 10.5 \\*
+  \quad Task 21 & 1238 & 69.8 & 73.8 & 4.0 \\*
+  \quad Task 22 & 599 & 56.9 & 66.9 & 10.0 \\*
+  \quad Task 23 & 598 & 46.6 & 45.2 & -1.4 \\*
+  \quad Task 24 & 1951 & 60.9 & 63.9 & 3.0 \\[\defaultaddspace]
+  \elgroup{5}{Group 5: recall} \\*
+  \quad Task 25 & 730 & 67.1 & 73.6 & 6.5 \\*
+  \quad Task 26 & 1003 & 50.2 & 57.7 & 7.5 \\*
+  \quad Task 27 & 1854 & 50.7 & 58.6 & 7.9 \\*
+  \quad Task 28 & 343 & 48.8 & 58.6 & 9.8 \\*
+  \quad Task 29 & 1382 & 66.7 & 69.3 & 2.6 \\*
+  \quad Task 30 & 715 & 52.5 & 55.9 & 3.4 \\[\defaultaddspace]
+  \elgroup{5}{Group 6: writing} \\*
+  \quad Task 31 & 1434 & 65.6 & 64.4 & -1.2 \\*
+  \quad Task 32 & 907 & 54.2 & 56.9 & 2.7 \\*
+  \quad Task 33 & 1294 & 68.6 & 75.1 & 6.5 \\*
+  \quad Task 34 & 1635 & 63.8 & 61.5 & -2.3 \\*
+  \quad Task 35 & 1210 & 74.3 & 83.9 & 9.6 \\*
+  \quad Task 36 & 779 & 68.6 & 76.6 & 8.0 \\[\defaultaddspace]
+  \elgroup{5}{Group 7: coding} \\*
+  \quad Task 37 & 1402 & 64.3 & 66.6 & 2.3 \\*
+  \quad Task 38 & 1891 & 70.0 & 77.9 & 7.9 \\*
+  \quad Task 39 & 1182 & 45.7 & 44.0 & -1.7 \\*
+  \quad Task 40 & 923 & 69.4 & 68.9 & -0.5 \\*
+  \quad Task 41 & 1734 & 70.8 & 78.5 & 7.7 \\*
+  \quad Task 42 & 1455 & 54.1 & 56.6 & 2.5 \\[\defaultaddspace]
+  \elgroup{5}{Group 8: vision} \\*
+  \quad Task 43 & 1378 & 59.0 & 69.6 & 10.6 \\*
+  \quad Task 44 & 375 & 48.1 & 51.5 & 3.4 \\*
+  \quad Task 45 & 362 & 71.1 & 76.0 & 4.9 \\*
+  \quad Task 46 & 327 & 47.2 & 56.8 & 9.6 \\*
+  \quad Task 47 & 834 & 74.6 & 77.1 & 2.5 \\*
+  \quad Task 48 & 1063 & 52.8 & 62.0 & 9.2 \\
+\end{longtable}

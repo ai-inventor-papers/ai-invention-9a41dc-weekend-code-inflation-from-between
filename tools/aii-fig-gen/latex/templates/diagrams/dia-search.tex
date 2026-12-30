@@ -1,0 +1,27 @@
+% Name: Small tree with one path marked
+% Group: Diagrams
+% Tier: special
+% Use: A search, a game or a sentence that branches, up to about 12 nodes, and one path is the point.
+% Fill in: short labels in the nodes, the value under them; `on path' for the nodes of the marked path.
+% Preamble: boxes-diagrams
+% Packages: forest
+\begin{figure}[!htbp]
+\centering
+\begin{forest}
+  for tree={elbox, edge={elarrow, draw=elLine}, l sep=20pt, s sep=9pt, inner sep=4pt},
+  on path/.style={elkey, edge={elpath}},
+  given up/.style={dashed, text=elGrey}
+  [start\\value, on path
+    [first choice\\value
+      [ends here\\value, given up]
+      [ends here\\value, given up]]
+    [second choice\\value, on path
+      [next step\\value, on path
+        [\textbf{best result}\\value, on path]
+        [other result\\value]]
+      [next step\\value]]]
+\end{forest}
+\caption{The search tree of one real case. The number in a node is what it measures (unit). Blue:
+the path that was taken; dashed: branches given up, and by which rule.}
+\label{fig:search}
+\end{figure}

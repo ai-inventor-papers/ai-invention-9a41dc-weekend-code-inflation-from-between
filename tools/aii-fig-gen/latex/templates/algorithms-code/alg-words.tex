@@ -1,0 +1,17 @@
+% Name: Procedure in words
+% Group: Algorithms and code
+% Tier: special
+% Use: A procedure people carry out, such as a lab protocol or how answers were labelled, where symbols would only get in the way.
+% Fill in: per step a name of two or three words, then who does what, with amounts and times
+% Preamble: math-code
+% Packages: enumitem
+Say in one sentence what the procedure is for and who carries it out. It has four steps.
+\begin{enumerate}[label=\textbf{Step \arabic*.}, ref=\arabic*, leftmargin=*, itemsep=3pt, topsep=4pt]
+  \item\label{step:collect} \textbf{Name of the step.} What is done, with what, and how much of it: 40 texts per
+    group, drawn at random from the full set.
+  \item \textbf{Name of the step.} Who does it and what they see. Give the exact wording or setting if the result
+    depends on it.
+  \item \textbf{Name of the step.} The decision made here and its rule: a text is kept when two of three readers agree.
+  \item \textbf{Name of the step.} What comes out, how many are left, and where they are used next. Point back with a
+    reference: the texts of step~\ref{step:collect}.
+\end{enumerate}

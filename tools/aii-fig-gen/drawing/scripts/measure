@@ -1,0 +1,76 @@
+#!/usr/bin/python3 -I
+"""measure: how wide a text gets, before it is drawn.
+
+  measure --size 44 "Tide gauge" "every 5 min"                     width and height of each text (Inter 400)
+  measure --font "Latin Modern Roman" --weight 700 --size 44 "..."
+  measure --size 44 --wrap 300 "a longer label that needs lines"   the lines that fit into 300 units, with the width of each
+"""
+import argparse
+import os
+import sys
+from pathlib import Path
+
+H = Path(os.environ.get("AMG_LLM_TO_IMAGE_HOME") or (Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / "amg-llm-to-image")).expanduser().resolve()
+PYBIN = H / "python-3.12/bin/python"
+if os.environ.get("AMG_LLM_TO_IMAGE_BOOTSTRAP") != "1" and PYBIN.exists():
+    os.environ["AMG_LLM_TO_IMAGE_BOOTSTRAP"] = "1"
+    os.execv(str(PYBIN), [str(PYBIN), "-I", "-B", str(Path(__file__).resolve()), *sys.argv[1:]])
+sys.dont_write_bytecode = True
+
+from PIL import ImageFont
+
+FONTS = H / "fonts"
+FILES = {"inter": {400: "Inter-Regular.ttf", 500: "Inter-Medium.ttf", 600: "Inter-SemiBold.ttf", 700: "Inter-Bold.ttf", "italic": "Inter-Italic.ttf"},
+         "source sans 3": {400: "SourceSans3-Regular.ttf", 500: "SourceSans3-Medium.ttf", 600: "SourceSans3-Semibold.ttf", 700: "SourceSans3-Bold.ttf", "italic": "SourceSans3-It.ttf"},
+         "latin modern roman": {400: "lmroman10-regular.otf", 700: "lmroman10-bold.otf", "italic": "lmroman10-italic.otf"},
+         "latin modern mono": {400: "lmmono10-regular.otf", 700: "lmmonolt10-bold.otf", "italic": "lmmono10-italic.otf"},
+         "latin modern math": {400: "latinmodern-math.otf"}, "stix two math": {400: "STIXTwoMath-Regular.otf"}}
+
+
+def face(family: str, weight: int = 400, italic: bool = False):
+    """The font at size 1000, or None when there is no such family."""
+    files = FILES.get(family.lower())
+    if not files:
+        return None
+    name = files.get("italic") if italic else files[min((w for w in files if w != "italic"), key=lambda w: (abs(w - weight), -w))]
+    return ImageFont.truetype(str(FONTS / (name or files[400])), 1000)
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--font", default="Inter")
+    p.add_argument("--weight", type=int, default=400)
+    p.add_argument("--italic", action="store_true")
+    p.add_argument("--size", type=float, required=True)
+    p.add_argument("--wrap", type=float)
+    p.add_argument("texts", nargs="+")
+    o = p.parse_args()
+    font = face(o.font, o.weight, o.italic)
+    if not font:
+        print(f'no font "{o.font}"; there are: Inter, Source Sans 3, Latin Modern Roman, Latin Modern Mono, Latin Modern Math, STIX Two Math', file=sys.stderr)
+        return 1
+    k = o.size / 1000
+
+    def width(t: str) -> float:
+        return font.getlength(t) * k
+
+    for text in o.texts:
+        lines = [text]
+        if o.wrap:
+            lines = [""]
+            for word in text.split():
+                longer = f"{lines[-1]} {word}".strip()
+                if width(longer) <= o.wrap or not lines[-1]:
+                    lines[-1] = longer
+                else:
+                    lines.append(word)
+        for t in lines:
+            _, top, _, bottom = font.getbbox(t, anchor="ls")
+            print(f"{width(t):7.1f} wide  {-top * k:5.1f} above and {max(0, bottom * k):4.1f} below the baseline  {t}" + ("   <- one word wider than --wrap" if o.wrap and width(t) > o.wrap else ""))
+        if o.wrap and len(lines) > 1:
+            print(f"        {len(lines)} lines, {len(lines) * 1.25 * o.size:.0f} high with line distance {1.25 * o.size:.0f}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

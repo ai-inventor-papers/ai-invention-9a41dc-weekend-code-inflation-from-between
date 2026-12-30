@@ -1,0 +1,22 @@
+% Name: Code with its output
+% Group: Algorithms and code
+% Tier: special
+% Use: To show what a program or command gives back, for example how to repeat a result.
+% Fill in: the exact command or code, then its real output, cut to the lines that matter
+% Preamble: math-code
+% Packages: listings
+\begin{figure}[!htbp]
+\begin{lstlisting}[style=elemcode, language=Python, xleftmargin=4.4pt, framexleftmargin=4.4pt, belowskip=2pt]
+model = load("name-of-model")
+report = evaluate(model, data="name-of-data-set", seeds=5)
+print(report.summary())
+\end{lstlisting}
+\begin{lstlisting}[style=elemoutput, aboveskip=2pt]
+task            accuracy   2 sd
+short name         0.81    0.02
+another name       0.74    0.03
+...  (leave out the lines nobody needs)
+\end{lstlisting}
+  \caption{What is run (top) and what it prints (grey). Say which number of the paper this is.}
+  \label{fig:code-output}
+\end{figure}

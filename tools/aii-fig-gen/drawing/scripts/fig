@@ -1,0 +1,569 @@
+#!/usr/bin/python3 -I
+"""fig: the loop of a figure run. Works in the folder of the run (FIG_WORK), inside the box.
+
+  fig plan            checks plan.json against the prompt
+  fig piece NAME      draws src/pieces/NAME/ with its own tool, for looking and for use
+  fig look [FILE]     renders src/ (or FILE when src/ has no main source, or a copy of src/ with FILE as its main) for looking only: no check, no count; at most 14 times per attempt
+  fig render          renders src/, checks it, cuts out the dense panels; one draft and at most 7 repairs per attempt; more faults than the best one = back to the best one
+  fig new NAME        puts the present source and renders aside under NAME, starts an empty src/ with 8 renders of its own; at most 3 attempts
+  fig compare         puts the best render of every attempt side by side in compare.png
+  fig status          renders used, best one, its faults
+  fig done [ATTEMPT] [--attempt NAME] [--why TEXT] [--to FOLDER --name NAME]
+                      ends the run with the attempt given, else the fewest faults; writes out/figure.png, out/figure.pdf, out/source/, out/result.json
+"""
+import importlib.util
+import json
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+WORK = Path()
+TOOLS = Path(os.environ.get("FIG_TOOLS") or Path(__file__).resolve().parent.parent / "tools").resolve()
+HERE = Path(__file__).resolve().parent
+LIB = HERE / "lib/pieces.py"
+FIGCHECK, CUTS = HERE / "figcheck", HERE / "cuts"
+MAIN = (("figure.svg", "svg"), ("figure.html", "html"), ("figure.tex", "tikz"), ("figure.d2", "d2"), ("figure.json", "kit"), ("figure.yaml", "kit"))
+MOST, LOOKS, BROKEN = 8, 14, 12
+STATE = WORK / "rounds/state.json"
+SRC = WORK / "src"
+PIECES = WORK / "pieces"
+P = None
+EXT_TOOL = {".svg": ("svg", "figure.svg"), ".html": ("html", "figure.html"), ".htm": ("html", "figure.html"),
+            ".tex": ("tikz", "figure.tex"), ".d2": ("d2", "figure.d2"), ".json": ("kit", "figure.json"),
+            ".yaml": ("kit", "figure.yaml"), ".yml": ("kit", "figure.yaml")}
+
+
+def load_pieces():
+    spec = importlib.util.spec_from_file_location("pieces", LIB)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["pieces"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def set_work() -> None:
+    """Resolve the run folder and its paths only when a command needs them."""
+    global WORK, STATE, SRC, PIECES
+    WORK = Path(os.environ["FIG_WORK"]).resolve()
+    STATE = WORK / "rounds/state.json"
+    SRC = WORK / "src"
+    PIECES = WORK / "pieces"
+
+
+def bootstrap():
+    """A PDF picture and compare.png need PIL and pdfplumber; they stand in AMG_LLM_TO_IMAGE_HOME."""
+    py = H_PY
+    if py.is_file() and os.environ.get("FIG_REEXEC") != "1" and Path(sys.executable).absolute() != py.absolute():
+        os.environ["FIG_REEXEC"] = "1"
+        os.execv(str(py), [str(py), "-I", "-B", str(Path(__file__).resolve()), *sys.argv[1:]])
+
+
+H_PY = Path(os.environ.get("AMG_LLM_TO_IMAGE_HOME") or (Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / "amg-llm-to-image")).expanduser().resolve() / "python-3.12/bin/python"
+bootstrap()
+sys.dont_write_bytecode = True
+P = load_pieces()
+
+
+def tool_set(src: Path) -> tuple[Path | None, str | None]:
+    for name, tool in MAIN:
+        if (src / name).exists():
+            return TOOLS / tool, name
+    return None, None
+
+
+def main_for_file(given: Path) -> tuple[str, str] | None:
+    """The tool and main source name a sketch file has, by its suffix or first lines."""
+    known = EXT_TOOL.get(given.suffix.lower())
+    if known:
+        return known
+    try:
+        head = given.read_bytes()[:6000].decode("utf-8", errors="replace").lstrip()
+    except OSError:
+        return None
+    low = head[:2000].lower()
+    if "<svg" in low[:600] and (low.startswith("<svg") or low.startswith("<?xml")):
+        return "svg", "figure.svg"
+    if low.startswith("<!doctype html") or low.startswith("<html") or low.startswith("<style") or low.startswith("<div"):
+        return "html", "figure.html"
+    if "\\documentclass" in head:
+        return "tikz", "figure.tex"
+    if head.startswith("{"):
+        try:
+            json.loads(given.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+        else:
+            return "kit", "figure.json"
+    if re.match(r"\s*(?:size|style|root|parts)\s*:", head):
+        return "kit", "figure.yaml"
+    if re.search(r"(?m)^(?:shape|direction|vars|classes|layers|containers|label|\.\.\.):", head[:1500]):
+        return "d2", "figure.d2"
+    return None
+
+
+def state() -> dict:
+    if STATE.exists():
+        s = json.loads(STATE.read_text())
+        if "attempts" not in s:
+            s = {"attempts": [{"id": 1, "name": None, "dir": "", "renders": s.get("renders", []),
+                               "looks": s.get("looks", 0), "broken": s.get("broken", 0), "best": s.get("best"),
+                               "asked": s.get("asked", False)}]}
+        return s
+    return {"attempts": [{"id": 1, "name": None, "dir": "", "renders": [], "looks": 0, "broken": 0, "best": None, "asked": False}]}
+
+
+def keep(s: dict) -> None:
+    STATE.parent.mkdir(exist_ok=True)
+    part = STATE.with_suffix(".part")
+    part.write_text(json.dumps(s, indent=1))
+    part.rename(STATE)
+
+
+def current(s: dict) -> dict:
+    return s["attempts"][-1]
+
+
+def label(r: dict) -> str:
+    return r.get("name") or f"attempt{r['id']}"
+
+
+def round_base(r: dict) -> Path:
+    return WORK / r["dir"] / "rounds" if r["dir"] else WORK / "rounds"
+
+
+def look_base(r: dict) -> Path:
+    return WORK / r["dir"] / "looks" if r["dir"] else WORK / "looks"
+
+
+def attempt_source(r: dict) -> Path:
+    best = r.get("best")
+    if best is not None:
+        p = round_base(r) / str(best) / "src"
+        if p.is_dir():
+            return p
+    if r["dir"]:
+        return WORK / r["dir"] / "src"
+    return SRC
+
+
+def rel(p: Path) -> str:
+    try:
+        return str(p.relative_to(WORK))
+    except ValueError:
+        return str(p)
+
+
+def png_size(path: Path) -> list[int] | None:
+    """Width and height of the PNG itself, from its IHDR."""
+    try:
+        with path.open("rb") as f:
+            head = f.read(24)
+    except OSError:
+        return None
+    if head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
+        return None
+    return list(struct.unpack(">II", head[16:24]))
+
+
+def check_plan() -> bool:
+    r = subprocess.run([FIGCHECK, "--plan-only", "--plan", WORK / "plan.json", "--prompt", WORK / "PROMPT.md", "--out", WORK / "rounds/plan-check.json"],
+                       capture_output=True, text=True, check=False)
+    print((r.stdout + r.stderr).strip()[:6000])
+    try:
+        return r.returncode == 0 and not json.loads((WORK / "rounds/plan-check.json").read_text())["faults"]
+    except (OSError, ValueError, KeyError):
+        return False
+
+
+def draw(src: Path, out: Path) -> str | None:
+    """None = drawn; else the message of the renderer or of a piece."""
+    tool_set_dir, _ = tool_set(src)
+    if tool_set_dir is None:
+        return "src/ needs figure.svg, figure.html, figure.tex, figure.d2 or figure.json"
+    try:
+        info = P.ensure_pieces(src, PIECES, TOOLS)
+    except P.PiecesError as e:
+        return str(e)
+    for name in info["changed"]:
+        print(f"Piece {name} drawn first: {rel(PIECES / name / 'figure.png')}")
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    env = dict(os.environ)
+    env["FIG_PIECES_DIR"] = str(PIECES)
+    try:
+        r = subprocess.run([str(tool_set_dir / "bin/render"), str(src), str(out)], capture_output=True, text=True,
+                           timeout=240, check=False, env=env)
+    except subprocess.TimeoutExpired:
+        return "the renderer did not end in 240 seconds"
+    if r.returncode == 0 and (out / "figure.png").exists() and (out / "scene.json").exists():
+        return None
+    return ((r.stderr or r.stdout).strip() or f"the renderer ended with code {r.returncode} and no message")[-3000:]
+
+
+def cuts(out: Path) -> list[str]:
+    folder = out / "cuts"
+    folder.mkdir(exist_ok=True)
+    subprocess.run([CUTS, out / "figure.png", out / "scene.json", folder], capture_output=True, text=True, timeout=120, check=False)
+    return [rel(p) for p in sorted(folder.glob("*.png"))]
+
+
+def piece(name: str) -> int:
+    if not P.NAME_RE.fullmatch(name):
+        print("piece NAME must use letters, digits, _ and - and start with a letter or _")
+        return 1
+    pdir = SRC / "pieces" / name
+    if not pdir.is_dir():
+        print(f"src/pieces/{name}/ is not there")
+        return 1
+    out = PIECES / name
+    try:
+        meta = P.render_piece(name, pdir, out, TOOLS)
+    except P.PiecesError as e:
+        print(f"NOT DRAWN: {e}")
+        return 1
+    print(f"Piece {name} drawn with {meta['tool']}: {rel(out / 'figure.png')}  ({rel(out / 'scene.json')} has its words and boxes)")
+    return 0
+
+
+def blank_share_line(out: Path) -> None:
+    r = subprocess.run([FIGCHECK, "--blank-shares", "--scene", out / "scene.json", "--png", out / "figure.png"],
+                       capture_output=True, text=True, timeout=120, check=False)
+    try:
+        shares = json.loads(r.stdout)
+    except ValueError:
+        shares = None
+    if r.returncode or not isinstance(shares, list):
+        print(f"Blank share: not measured ({((r.stderr or r.stdout).strip() or f'code {r.returncode}')[:200]})")
+        return
+    if not shares:
+        print("Blank share: no panel or page is large enough to measure.")
+        return
+    print("Blank share: " + ", ".join(f"{name} {share:.0%}" for name, share, _ in shares) + ".")
+
+
+def look(name: str | None) -> int:
+    s = state()
+    rec = current(s)
+    if rec["looks"] >= LOOKS:
+        print(f"No looks left ({LOOKS} used). Go on with: fig render")
+        return 1
+    src = SRC
+    if name:
+        given = (WORK / name).resolve()
+        if not given.is_file():
+            print(f"{name} is not there")
+            return 1
+        src = WORK / "tmp/look-src"
+        shutil.rmtree(src, ignore_errors=True)
+        if SRC.is_dir():
+            shutil.copytree(SRC, src)
+        else:
+            src.mkdir(parents=True)
+        _, main_name = tool_set(src)
+        if main_name is None:
+            found = main_for_file(given)
+            if found is None:
+                print(f"{name}: cannot tell its tool by its suffix or content; name it .svg, .html, .tex, .d2, .json or .yaml")
+                return 1
+            _, main_name = found
+        shutil.copy(given, src / main_name)
+    rec["looks"] += 1
+    out = look_base(rec) / f"{rec['looks']:02d}"
+    wrong = draw(src, out)
+    keep(s)
+    if wrong:
+        print(f"NOT DRAWN:\n{wrong}")
+        return 1
+    print(f"Drawn, not checked. Look at it with Read: {rel(out / 'view.png')}   ({LOOKS - rec['looks']} looks left)")
+    blank_share_line(out)
+    return 0
+
+
+def render() -> int:
+    s = state()
+    rec = current(s)
+    n = len(rec["renders"]) + 1
+    if n > MOST:
+        print("No renders left. Write eye.md if it is missing, then: fig done")
+        return 1
+    if not (WORK / "plan.json").exists() or not check_plan():
+        print("The plan comes first: correct plan.json until `fig plan` shows no fault. This did not count as a render.")
+        return 1
+    out = round_base(rec) / str(n)
+    wrong = draw(SRC, out)
+    if wrong:
+        rec["broken"] += 1
+        keep(s)
+        print(f"NOT DRAWN (does not count as a render; {BROKEN - rec['broken']} such tries left):\n{wrong}")
+        if rec["broken"] >= BROKEN:
+            rec["renders"].append({"n": n, "faults": 999, "looks": 0, "at": time.time(), "back": True})
+            keep(s)
+        return 1
+    shutil.copytree(SRC, out / "src")
+    r = subprocess.run([FIGCHECK, "--scene", out / "scene.json", "--plan", WORK / "plan.json", "--prompt", WORK / "PROMPT.md", "--png", out / "figure.png",
+                        "--out", out / "check.json"], capture_output=True, text=True, timeout=120, check=False)
+    if r.returncode or not (out / "check.json").exists():
+        print(f"The check itself failed (does not count as a render):\n{(r.stdout + r.stderr)[-1500:]}")
+        return 1
+    found = json.loads((out / "check.json").read_text())
+    faults, looks = len(found["faults"]), len(found["look"])
+    this = {"n": n, "faults": faults, "looks": looks, "at": time.time()}
+    best = next((x for x in rec["renders"] if x["n"] == rec["best"]), None)
+    back = best is not None and faults > best["faults"]
+    rec["renders"].append(this | {"back": back})
+    print(f"RENDER {n} of {MOST}: {faults} faults, {looks} to look at yourself. {MOST - n} left.\n{r.stdout.strip()[:9000]}")
+    if back:
+        old_src = round_base(rec) / str(rec["best"]) / "src"
+        shutil.rmtree(SRC)
+        shutil.copytree(old_src, SRC)
+        print(f"More faults than render {best['n']} ({best['faults']}): src/ is back at render {best['n']}. Your changed source lies in {rel(out / 'src')}.")
+    else:
+        rec["best"] = n
+    keep(s)
+    print("Now look at them all with Read, the whole first:\n  " + "\n  ".join([rel(out / "view.png"), rel(out / "print.png"), *cuts(out)]))
+    return 0
+
+
+def new(name: str) -> int:
+    if not P.NAME_RE.fullmatch(name):
+        print("attempt NAME must use letters, digits, _ and - and start with a letter or _")
+        return 1
+    s = state()
+    rec = current(s)
+    if any(label(r) == name for r in s["attempts"] if r is not rec):
+        print(f"attempt {name} already exists")
+        return 1
+    if len(s["attempts"]) >= 3:
+        print("There are already 3 attempts; fig new is refused")
+        return 1
+    rec["name"] = name
+    rec["dir"] = f"attempts/{name}"
+    base = WORK / rec["dir"]
+    (base / "rounds").mkdir(parents=True, exist_ok=True)
+    (base / "looks").mkdir(parents=True, exist_ok=True)
+    for n in sorted((WORK / "rounds").iterdir(), key=lambda p: p.name) if (WORK / "rounds").is_dir() else []:
+        if n.is_dir():
+            shutil.move(str(n), str(base / "rounds" / n.name))
+    if (WORK / "looks").is_dir() and any((WORK / "looks").iterdir()):
+        for look_dir in sorted((WORK / "looks").iterdir(), key=lambda p: p.name):
+            shutil.move(str(look_dir), str(base / "looks" / look_dir.name))
+    if SRC.is_dir():
+        shutil.copytree(SRC, base / "src")
+    shutil.rmtree(SRC, ignore_errors=True)
+    SRC.mkdir(parents=True, exist_ok=True)
+    new_id = max(r["id"] for r in s["attempts"]) + 1
+    s["attempts"].append({"id": new_id, "name": None, "dir": "", "renders": [], "looks": 0, "broken": 0, "best": None, "asked": False})
+    keep(s)
+    print(f"Attempt {name} set aside: {rel(base)}/src/ and its renders. New src/ is empty, 8 renders of its own. Attempt {label(current(s))}.")
+    return 0
+
+
+def compare() -> int:
+    s = state()
+    chosen = []
+    for rec in s["attempts"]:
+        if rec.get("best") is None:
+            continue
+        path = round_base(rec) / str(rec["best"]) / "view.png"
+        if path.is_file():
+            chosen.append((label(rec), path))
+    if not chosen:
+        print("Nothing has been rendered yet.")
+        return 1
+    try:
+        from PIL import Image
+    except ImportError:
+        print("fig compare needs PIL in AMG_LLM_TO_IMAGE_HOME/python-3.12")
+        return 1
+    images = [(name, Image.open(path).convert("RGB")) for name, path in chosen]
+    gap = 24
+    width = sum(im.width for _, im in images) + gap * (len(images) - 1)
+    height = max(im.height for _, im in images)
+    canvas = Image.new("RGB", (width, height), "#ffffff")
+    x = 0
+    for _, im in images:
+        canvas.paste(im, (x, 0))
+        x += im.width + gap
+    out = WORK / "compare.png"
+    canvas.save(out)
+    print(f"Side by side, left to right: {', '.join(n for n, _ in images)}. Look at {rel(out)}.")
+    return 0
+
+
+def arg_value(args: list[str], key: str) -> str | None:
+    for i, a in enumerate(args):
+        if a == key and i + 1 < len(args):
+            return args[i + 1]
+    return None
+
+
+def done(args: list[str]) -> int:
+    s = state()
+    positional = [a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or not args[i - 1].startswith("--"))]
+    wanted = arg_value(args, "--attempt") or (positional[0] if positional else None)
+    why_arg = arg_value(args, "--why")
+    to_folder = arg_value(args, "--to")
+    out_name = arg_value(args, "--name")
+    if out_name and not to_folder:
+        print("--name needs --to FOLDER")
+        return 1
+    if to_folder and not out_name:
+        print("--to FOLDER needs --name NAME")
+        return 1
+    if to_folder and out_name and (not P.NAME_RE.fullmatch(out_name) or "/" in out_name):
+        print("--name NAME must use letters, digits, _ and - and start with a letter or _")
+        return 1
+    if wanted is not None:
+        chosen = next((r for r in s["attempts"] if label(r) == wanted), None)
+        if chosen is None:
+            print(f"attempt {wanted} does not exist (attempts: {', '.join(label(r) for r in s['attempts'])})")
+            return 1
+        if chosen.get("best") is None:
+            print(f"attempt {wanted} has no render yet.")
+            return 1
+    else:
+        rendered = [r for r in s["attempts"] if r.get("best") is not None]
+        if not rendered:
+            print("Nothing has been rendered yet.")
+            return 1
+        def fewer(r: dict) -> tuple[int, int]:
+            b = next(x for x in r["renders"] if x["n"] == r["best"])
+            return (b["faults"], r["id"])
+        chosen = min(rendered, key=fewer)
+
+    best_n = chosen["best"]
+    out_dir = round_base(chosen) / str(best_n)
+    if not (out_dir / "figure.png").is_file() or not (out_dir / "figure.pdf").is_file():
+        print(f"attempt {label(chosen)} render {best_n} has no figure.png or figure.pdf")
+        return 1
+    try:
+        found = json.loads((out_dir / "check.json").read_text())
+        scene = json.loads((out_dir / "scene.json").read_text())
+    except (OSError, ValueError):
+        print(f"attempt {label(chosen)} render {best_n} has no check.json or scene.json")
+        return 1
+    faults = found.get("faults", [])
+    eye_path = WORK / "eye.md"
+    if not eye_path.exists() or len(eye_path.read_text().split()) < 40:
+        print("eye.md is missing or too short: what you still see at full size and at print width, and the two or three things that make the picture look machine-made.")
+        return 1
+    left = MOST - len(chosen["renders"])
+    if faults and left > 0:
+        print(f"Render {best_n} of attempt {label(chosen)} still has {len(faults)} faults and {left} renders are left: repair them first ({rel(out_dir / 'check.json')}).")
+        return 1
+    times = [x.get("at", 0) for x in chosen["renders"]]
+    if left > 0 and times and max(times) < eye_path.stat().st_mtime and not chosen.get("asked"):
+        chosen["asked"] = True
+        keep(s)
+        print("eye.md is newer than the last render: improve the two or three things you name there, render once more, look, then `fig done` again. If there is truly nothing to improve, call it again.")
+        return 1
+
+    chosen_label = label(chosen)
+    why = (why_arg or "").strip()
+    if why:
+        why = re.sub(r"\s+", " ", why)
+        if why[-1] not in ".!?":
+            why += "."
+    else:
+        why = f"Attempt {chosen_label} has the fewest faults ({len(faults)} in render {best_n})."
+    attempts = []
+    for r in s["attempts"]:
+        best = next((x for x in r["renders"] if x["n"] == r["best"]), None) if r.get("best") is not None else None
+        src = attempt_source(r)
+        attempts.append({"name": label(r), "tools": P.tools_of(src),
+                         "renders": len(r["renders"]), "faults": best["faults"] if best else 999, "looks": r["looks"]})
+
+    out_root = WORK / "out"
+    shutil.rmtree(out_root, ignore_errors=True)
+    out_root.mkdir(parents=True)
+    shutil.copyfile(out_dir / "figure.png", out_root / "figure.png")
+    shutil.copyfile(out_dir / "figure.pdf", out_root / "figure.pdf")
+    shutil.copytree(out_dir / "src", out_root / "source")
+    for r in s["attempts"]:
+        if r is chosen or r.get("best") is None:
+            continue
+        rdir = round_base(r) / str(r["best"])
+        if not (rdir / "figure.png").is_file():
+            continue
+        target = out_root / "other" / label(r)
+        target.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(rdir / "figure.png", target / "figure.png")
+        shutil.copyfile(rdir / "figure.pdf", target / "figure.pdf")
+        shutil.copytree(rdir / "src", target / "source")
+    result = {"chosen": chosen_label, "why": why, "attempts": attempts,
+              "size": png_size(out_dir / "figure.png") or scene.get("size"),
+              "faults": faults, "eye": eye_path.read_text().strip()}
+    (out_root / "result.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
+    (WORK / "done.json").write_text(json.dumps({"chosen": chosen_label, "best": best_n, "faults": len(faults),
+                                                "looks": chosen["looks"], "renders": len(chosen["renders"])}, indent=1))
+    if to_folder and out_name:
+        folder = Path(to_folder)
+        if not folder.is_absolute():
+            folder = WORK / folder
+        folder.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(out_dir / "figure.png", folder / f"{out_name}.png")
+        shutil.copyfile(out_dir / "figure.pdf", folder / f"{out_name}.pdf")
+        dsrc = folder / f"{out_name}-source"
+        shutil.rmtree(dsrc, ignore_errors=True)
+        shutil.copytree(out_dir / "src", dsrc)
+        print(f"Also written as {folder}/{out_name}.png, {out_name}.pdf and {out_name}-source/.")
+    print(f"DONE with render {best_n} of attempt {chosen_label}: {len(faults)} faults. Final files in {rel(out_root)}/. The run is finished and nothing more is to be drawn.")
+    return 0
+
+
+def status() -> int:
+    s = state()
+    rec = current(s)
+    attempts = []
+    for r in s["attempts"]:
+        b = next((x for x in r["renders"] if x["n"] == r["best"]), None)
+        attempts.append({"name": label(r), "renders": len(r["renders"]),
+                         "faults": b["faults"] if b else None, "looks": r["looks"], "best": r["best"]})
+    print(json.dumps({"attempts": attempts, "current": label(rec), "renders": len(rec["renders"]), "best": rec["best"],
+                     "renders_left": MOST - len(rec["renders"]), "looks_left": LOOKS - rec["looks"]}, indent=1))
+    return 0
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    if args and args[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    if not args or args[0] not in ("plan", "piece", "look", "render", "new", "compare", "status", "done"):
+        print(__doc__)
+        return 2
+    if not os.environ.get("FIG_WORK"):
+        print("FIG_WORK is not set: fig works in the folder of a run.", file=sys.stderr)
+        return 2
+    set_work()
+    (WORK / "rounds").mkdir(exist_ok=True)
+    what = sys.argv[1]
+    if what == "plan":
+        return 0 if check_plan() else 1
+    if what == "piece":
+        if len(sys.argv) != 3:
+            print("usage: fig piece NAME")
+            return 2
+        return piece(sys.argv[2])
+    if what == "look":
+        return look(sys.argv[2] if len(sys.argv) > 2 else None)
+    if what == "render":
+        return render()
+    if what == "new":
+        if len(sys.argv) != 3:
+            print("usage: fig new NAME")
+            return 2
+        return new(sys.argv[2])
+    if what == "compare":
+        return compare()
+    if what == "status":
+        return status()
+    return done(sys.argv[2:])
+
+
+sys.exit(main())

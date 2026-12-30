@@ -1,0 +1,1693 @@
+#!/usr/bin/python3 -I
+"""figcheck: tests a drawn figure (scene.json) against its plan and its prompt with fixed rules.
+
+  figcheck --scene scene.json --plan plan.json --prompt PROMPT.md --png figure.png --out check.json
+  figcheck --plan-only --plan plan.json --prompt PROMPT.md --out plan-check.json
+
+Prints one line a fault; check.json = {"faults": [{kind, what, where}], "look": [same], "counts": {}}. Faults are certain, "look" is for the eye and
+never blocks. Exit 0 also with faults, 2 when a file cannot be read. (Main session, 06:20 CET, in use for runs: correct faults with small edits.)
+
+How words are compared:
+- lines and runs of spaces count as one space; upper and lower case count; curly and straight quotes, all dashes and the minus sign are the same;
+  "->" is an arrow; width, sub- and superscript forms of a letter or digit are the letter or digit itself.
+- a formula ($...$, LaTeX commands, _ and ^, Greek letters, operators) is compared without spaces, braces, _ and ^; \\alpha is α, \\mathbf{x} is x.
+- a label drawn in several texts of one box is put together in reading order; one text that holds several labels is taken apart.
+- a misspelled label is one fault ("reads X, the plan says Y").
+Sizes: font_px is in scene units, where max(W, H) is the long side; print width is print_width_in in plan.json, else a width named in the prompt (as "printed 6.5 inches wide"), else 5.5 inches.
+pt = font_px * 72 * print_width_in / max(W, H); units = pt * max(W, H) / (72 * print_width_in).
+Smallest text is 8 pt (7 pt only for ticks and single letters).
+"""
+import argparse
+import difflib
+import json
+import math
+import os
+import re
+import sys
+import unicodedata
+from collections import Counter
+from pathlib import Path
+
+H = Path(os.environ.get("AMG_LLM_TO_IMAGE_HOME") or (Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / "amg-llm-to-image")).expanduser().resolve()
+PYBIN = H / "python-3.12/bin/python"
+if os.environ.get("AMG_LLM_TO_IMAGE_BOOTSTRAP") != "1" and PYBIN.exists():
+    os.environ["AMG_LLM_TO_IMAGE_BOOTSTRAP"] = "1"
+    os.execv(str(PYBIN), [str(PYBIN), "-I", "-B", str(Path(__file__).resolve()), *sys.argv[1:]])
+sys.dont_write_bytecode = True
+
+LATEX = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "varepsilon": "ε", "zeta": "ζ", "eta": "η", "theta": "θ", "vartheta": "θ", "iota": "ι", "kappa": "κ",
+         "lambda": "λ", "mu": "μ", "nu": "ν", "xi": "ξ", "pi": "π", "rho": "ρ", "sigma": "σ", "tau": "τ", "upsilon": "υ", "phi": "φ", "varphi": "φ", "chi": "χ", "psi": "ψ", "omega": "ω",
+         "Gamma": "Γ", "Delta": "Δ", "Theta": "Θ", "Lambda": "Λ", "Xi": "Ξ", "Pi": "Π", "Sigma": "Σ", "Phi": "Φ", "Psi": "Ψ", "Omega": "Ω", "times": "×", "cdot": "·", "odot": "⊙", "oplus": "⊕",
+         "otimes": "⊗", "leq": "≤", "le": "≤", "geq": "≥", "ge": "≥", "neq": "≠", "ne": "≠", "approx": "≈", "sim": "~", "in": "∈", "sum": "∑", "prod": "∏", "infty": "∞", "partial": "∂", "nabla": "∇",
+         "to": "→", "rightarrow": "→", "leftarrow": "←", "mapsto": "↦", "pm": "±", "ell": "ℓ", "ldots": "...", "cdots": "...", "dots": "...", "prime": "'", "mid": "|", "vert": "|", "Vert": "‖", "|": "‖",
+         "langle": "⟨", "rangle": "⟩", "cup": "∪", "cap": "∩", "subset": "⊂", "forall": "∀", "exists": "∃", "propto": "∝", "circ": "∘", "star": "*", "ast": "*", "top": "⊤", "lfloor": "⌊", "rfloor": "⌋",
+         "lceil": "⌈", "rceil": "⌉", "sqrt": "√", "max": "max", "min": "min", "log": "log", "exp": "exp", "arg": "arg", "softmax": "softmax", "Pr": "Pr", "quad": " ", "qquad": " ", ",": "", ";": "", "!": "", " ": " ",
+         "left": "", "right": "", "big": "", "Big": "", "%": "%", "&": "&", "#": "#", "_": "_", "{": "", "}": ""}
+ACCENTS = {"hat": "\u0302", "widehat": "\u0302", "bar": "\u0304", "overline": "\u0304", "tilde": "\u0303", "widetilde": "\u0303", "vec": "\u20d7", "dot": "\u0307"}
+SAME = str.maketrans({"‘": "'", "’": "'", "′": "'", "‛": "'", "`": "'", "“": '"', "”": '"', "„": '"', "″": '"', "–": "-", "—": "-", "−": "-", "‐": "-", "‑": "-", "‒": "-", "µ": "μ", "ϵ": "ε", "ϕ": "φ", "ϑ": "θ",
+                      "∗": "*", "⋅": "·", "•": "·", "∙": "·", "∼": "~", "⟶": "→", "➔": "→", "➜": "→", "∣": "|", "\u00ad": "", "\u200b": ""})
+MATH_SIGNS = re.compile(r"[α-ωΑ-Ω=+<>^_|~×·±≤≥≈≠∈∑∏∞∂∇→←↦√ℓ⊙⊕⊗{}\[\]*∘‖⟨⟩]")
+
+
+def plain(text: str) -> str:
+    """One spelling for the same words; spaces kept (one each)."""
+    t = str(text)
+    if "\\" in t or "$" in t:
+        for name, mark in ACCENTS.items():
+            t = re.sub(rf"\\{name}\s*(?:\{{\s*(\\?\w+)\s*\}}|(\w))", lambda m, k=mark: (m.group(1) or m.group(2)) + k, t)
+        t = re.sub(r"\\(?:mathbf|mathrm|mathit|mathcal|mathbb|mathsf|mathtt|text|textbf|textit|texttt|textsf|operatorname|boldsymbol|bm|displaystyle|textstyle|small|big[lrgm]?|Big[lrgm]?)\*?", "", t)
+        t = re.sub(r"\\([A-Za-z]+|[^A-Za-z])", lambda m: LATEX.get(m.group(1), m.group(1)), t)
+        t = t.replace("$", "")
+    t = unicodedata.normalize("NFKC", t).translate(SAME)
+    t = re.sub(r"-{1,2}>|=>", "→", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def tight(text: str) -> str:
+    return re.sub(r"[\s{}_^]", "", plain(text))
+
+
+def is_formula(text: str) -> bool:
+    return bool(MATH_SIGNS.search(plain(text))) or "$" in str(text) or "\\" in str(text)
+
+
+def same(a: str, b: str) -> bool:
+    if plain(a) == plain(b):
+        return True
+    return tight(a) == tight(b) and (is_formula(a) or is_formula(b))
+
+
+def key(text: str) -> str:
+    return tight(text) if is_formula(text) else plain(text)
+
+
+class Result:
+    def __init__(self) -> None:
+        self.faults: list[dict] = []
+        self.looks: list[dict] = []
+
+    def fault(self, kind: str, what: str, where=None) -> None:
+        self.faults.append({"kind": kind, "what": what, "where": where, "must": kind not in EYE_FAULTS})
+
+    def look(self, kind: str, what: str, where=None) -> None:
+        self.looks.append({"kind": kind, "what": what, "where": where, "must": kind in MUST_LOOKS})
+
+
+def short(t: str, n: int = 90) -> str:
+    return t if len(t) <= n else t[: n - 3] + "..."
+
+
+# ---------- the plan ----------
+DEFAULT_PRINT_WIDTH = 5.5
+LEAST_PT, LEAST_SHORT_PT, PT_TOLERANCE = 8.0, 7.0, 0.05
+PROMPT_PRINT_WIDTH = re.compile(r"\bprinted(?: at)?\b[^.;\n]{0,40}?(?<!\w)(\d+(?:\.\d+)?)\s*(?:inches?|in)\b", re.I)
+
+
+def prompt_print_width(prompt: str | None) -> float | None:
+    """The width the prompt names, as in 'printed 6.5 inches wide'."""
+    m = PROMPT_PRINT_WIDTH.search(str(prompt or ""))
+    if not m:
+        return None
+    value = float(m.group(1))
+    return value if math.isfinite(value) and value > 0 else None
+
+
+def print_width(plan: dict | None, prompt: str | None = None, r: Result | None = None) -> float:
+    missing = object()
+    raw = plan.get("print_width_in", missing) if isinstance(plan, dict) else missing
+    if raw is missing:
+        named = prompt_print_width(prompt)
+        return named if named is not None else DEFAULT_PRINT_WIDTH
+    if isinstance(raw, bool) or not isinstance(raw, (int, float)) or not math.isfinite(raw) or raw <= 0:
+        if r is not None:
+            r.fault("form", f'"print_width_in" must be a number of inches over 0, not {json.dumps(raw)[:40]}')
+        return DEFAULT_PRINT_WIDTH
+    return float(raw)
+
+
+def short_label(text: str) -> bool:
+    """A single letter or a tick/number: these may be 7 pt in print."""
+    s = plain(text)
+    if len(s) == 1 and s.isalpha():
+        return True
+    compact = s.replace(" ", "")
+    return bool(re.fullmatch(r"[+-]?(?:(?:\d{1,3}(?:,\d{3})+)|\d+|\.\d+)(?:\.\d+)?(?:%|°)?", compact))
+
+
+def least_size(text: str, units: float, width: float, long_side: float) -> tuple[str, float, int] | None:
+    """The least-size fault for one text: (rule, pt, units needed), or None when it holds."""
+    factor = 72.0 * width
+    pt = units * factor / long_side if long_side else 0.0
+    is_short = short_label(text)
+    least = LEAST_SHORT_PT if is_short else LEAST_PT
+    below = least - PT_TOLERANCE
+    if pt >= below:
+        return None
+    rule = "7 pt is the least for ticks and single letters" if is_short else "8 pt is the least (7 pt only for ticks and single letters)"
+    needed = math.ceil(below * long_side / factor)
+    return rule, pt, needed
+
+
+def check_plan(plan: dict, prompt: str, r: Result) -> None:
+    if not isinstance(plan, dict):
+        r.fault("form", "plan.json must be one object with reading, panels, labels, arrows, colours, own_words")
+        return
+    print_width(plan, prompt, r)
+    for name in ("panels", "labels", "arrows", "own_words"):
+        if not isinstance(plan.get(name, []), list) or any(not isinstance(x, dict) for x in plan.get(name, [])):
+            r.fault("form", f'"{name}" must be a list of objects like in TASK.md')
+            return
+    if not plan.get("labels"):
+        r.fault("form", '"labels" is empty: copy every label from the prompt, letter by letter')
+    seen, ids = Counter(), set()
+    for p in plan.get("panels", []):
+        if not p.get("id"):
+            r.fault("form", f'a panel without "id": {json.dumps(p)[:80]}')
+            continue
+        seen[p["id"]] += 1
+        ids.add(p["id"])
+        if not isinstance(p.get("holds", []), list):
+            r.fault("form", f'panel {p["id"]}: "holds" must be a list of ids')
+            continue
+        for h in p.get("holds", []):
+            ids.add(str(h))
+            seen[str(h)] += 0 if any(q.get("id") == h for q in plan["panels"]) else 1
+    for name, n in seen.items():
+        if n > 1:
+            r.fault("form", f'the id "{name}" stands {n} times in panels and holds: every id once')
+    loose, own = prompt_forms(prompt), [w.get("text", "") for w in plan.get("own_words", [])]
+    for w in plan.get("own_words", []):
+        if not w.get("text") or not w.get("why"):
+            r.fault("form", f'own_words needs "text" and "why": {json.dumps(w, ensure_ascii=False)[:80]}')
+    for x in plan.get("labels", []):
+        if not x.get("text"):
+            r.fault("form", f'a label without "text": {json.dumps(x)[:80]}')
+            continue
+        if x.get("in"):
+            ids.add(str(x["in"]))
+        in_prompt(x["text"], loose, own, r, "label")
+    for p in plan.get("panels", []):
+        if p.get("title"):
+            in_prompt(p["title"], loose, own, r, f"title of panel {p.get('id')}")
+    for a in plan.get("arrows", []):
+        name = f"arrow {a.get('from')} -> {a.get('to')}"
+        for end in ("from", "to"):
+            if not a.get(end):
+                r.fault("form", f'{name}: "{end}" is missing')
+            elif str(a[end]) not in ids:
+                r.fault("form", f'{name}: "{a[end]}" is no id of the plan; name it in the "holds" of its panel')
+        if a.get("style", "solid") not in ("solid", "dashed", "dotted"):
+            r.fault("form", f'{name}: style must be solid, dashed or dotted, not "{a.get("style")}"')
+        if a.get("heads", "end") not in ("end", "start", "both", "none"):
+            r.fault("form", f'{name}: heads must be end, start, both or none, not "{a.get("heads")}"')
+        if a.get("label"):
+            in_prompt(a["label"], loose, own, r, f"label of {name}")
+    not_planned(plan, prompt, r)
+
+
+def prompt_forms(prompt: str) -> dict:
+    p = plain(prompt)
+    return {"plain": p, "lower": p.lower(), "tight": tight(prompt), "tight_lower": tight(prompt).lower()}
+
+
+def in_prompt(text: str, f: dict, own: list[str], r: Result, what: str) -> None:
+    if any(same(text, w) for w in own):
+        return
+    t = plain(text)
+    at = f["plain"].find(t)
+    while at >= 0:  # whole words only
+        before, after = f["plain"][at - 1:at], f["plain"][at + len(t):at + len(t) + 1]
+        if not (before.isalnum() and t[:1].isalnum()) and not (after.isalnum() and t[-1:].isalnum()):
+            return
+        at = f["plain"].find(t, at + 1)
+    if is_formula(text) and tight(text) in f["tight"]:
+        return
+    if tight(text) in f["tight"] and len(tight(text)) > 12:  # only spaces differ, for example at a line break of the prompt
+        return
+    low = f["lower"].find(t.lower())
+    if low >= 0:
+        seen = f["plain"][low:low + len(t)]
+        r.fault("word", f'{what} "{short(text)}": ' + (f'the prompt writes it "{short(seen)}"' if seen != t else "stands in the prompt only as a part of a longer word"))
+        return
+    r.fault("word", f'{what} "{short(text)}" does not stand in the prompt word for word: copy it, or put it into own_words with a reason')
+
+
+def planned_texts(plan: dict) -> list[str]:
+    return ([x["text"] for x in plan.get("labels", []) if x.get("text")] + [p["title"] for p in plan.get("panels", []) if p.get("title")]
+            + [a["label"] for a in plan.get("arrows", []) if a.get("label")])
+
+
+def not_planned(plan: dict, prompt: str, r: Result) -> None:
+    """Words in quotation marks and the list of words that must appear, as far as the plan does not have them."""
+    texts = planned_texts(plan) + [w.get("text", "") for w in plan.get("own_words", [])]
+    keys = [tight(t) for t in texts if t]
+    whole = "\x00".join(keys)
+    seen = set()
+    for m in re.finditer(r"""(?<![\w])'([^'\n]{2,90})'(?!\w)|"([^"\n]{2,90})"|“([^”\n]{2,90})”""", prompt):
+        words = next(g for g in m.groups() if g).strip(" .,;:")
+        k = tight(words)
+        if len(k) < 2 or k in seen or k in whole or any(x and x in k and len(x) > 0.6 * len(k) for x in keys):
+            continue
+        seen.add(k)
+        r.look("quoted", f'the prompt has "{short(words)}" in quotation marks, the plan has no such label')
+    for m in re.finditer(r"(?:appear|written|shown)[^.\n:]{0,60}verbatim[^:\n]{0,60}:\s*([^\n]+)|verbatim[^:\n]{0,60}:\s*([^\n]+)", prompt):
+        rest = tight(m.group(1) or m.group(2))
+        for k in sorted(set(keys), key=len, reverse=True):
+            rest = rest.replace(k, "\x00") if len(k) > 1 else rest
+        left = [w for w in re.split(r"[\x00,;.]+", rest) if len(re.sub(r"\W", "", w)) > 3 and w not in seen]
+        if left:
+            r.look("quoted", "words of the prompt's list that the plan does not have (spaces left out): " + ", ".join(short(w, 60) for w in left[:12]))
+
+
+# ---------- geometry ----------
+def gap(p, b) -> float:
+    """How far a point lies outside a box (0 inside)."""
+    return math.hypot(max(b[0] - p[0], 0, p[0] - b[2]), max(b[1] - p[1], 0, p[1] - b[3]))
+
+
+def inside(p, b) -> bool:
+    return b[0] < p[0] < b[2] and b[1] < p[1] < b[3]
+
+
+def shrink(b, d):
+    return [b[0] + d, b[1] + d, b[2] - d, b[3] - d]
+
+
+def common(a, b) -> tuple[float, float]:
+    return min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])
+
+
+def corners(points: list) -> list:
+    """The same way with only the points where it bends."""
+    if len(points) < 3:
+        return points
+    keep, stack = {0, len(points) - 1}, [(0, len(points) - 1)]
+    while stack:
+        i, j = stack.pop()
+        (ax, ay), (bx, by) = points[i], points[j]
+        n = math.hypot(bx - ax, by - ay)
+        far, at = 1.5, None
+        for k in range(i + 1, j):
+            px, py = points[k]
+            d = abs((bx - ax) * (ay - py) - (ax - px) * (by - ay)) / n if n else math.hypot(px - ax, py - ay)
+            if d > far:
+                far, at = d, k
+        if at is not None:
+            keep.add(at)
+            stack += [(i, at), (at, j)]
+    return [points[k] for k in sorted(keep)]
+
+
+def meet(p, q, a, b):
+    """Where two lines cross, or None."""
+    d = (q[0] - p[0]) * (b[1] - a[1]) - (q[1] - p[1]) * (b[0] - a[0])
+    if abs(d) < 1e-9:
+        return None
+    t = ((a[0] - p[0]) * (b[1] - a[1]) - (a[1] - p[1]) * (b[0] - a[0])) / d
+    u = ((a[0] - p[0]) * (q[1] - p[1]) - (a[1] - p[1]) * (q[0] - p[0])) / d
+    return (p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])) if 0 < t < 1 and 0 < u < 1 else None
+
+
+def light(colour: str) -> float | None:
+    m = re.fullmatch(r"#([0-9a-fA-F]{6})", colour or "")
+    if not m:
+        return None
+    v = [int(m.group(1)[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    v = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in v]
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+
+
+def contrast(a: str, b: str) -> float | None:
+    x, y = light(a), light(b)
+    return None if x is None or y is None else (max(x, y) + 0.05) / (min(x, y) + 0.05)
+
+
+# ---------- the picture ----------
+class Scene:
+    def __init__(self, scene: dict) -> None:
+        self.W, self.H = scene["size"]
+        self.u = max(self.W, self.H) / 2048
+        self.texts = scene.get("texts", [])
+        self.boxes = scene.get("boxes", [])
+        self.arrows = scene.get("arrows", [])
+        self.pictures = scene.get("pictures", [])
+        self.by = {}
+        for b in self.boxes:
+            self.by.setdefault(b["id"], b)
+
+    def up(self, ident) -> list[str]:
+        """The box and everything that holds it."""
+        out = []
+        while ident and ident in self.by and ident not in out:
+            out.append(ident)
+            ident = self.by[ident].get("parent")
+        return out
+
+    def kin(self, a, b) -> bool:
+        return a in self.up(b) or b in self.up(a)
+
+
+def check_words(s: Scene, plan: dict, r: Result) -> None:
+    labels = [x for x in plan.get("labels", []) if x.get("text")]
+    titles = [{"text": p["title"], "in": p.get("id")} for p in plan.get("panels", []) if p.get("title")]
+    on_arrows = [a["label"] for a in plan.get("arrows", []) if a.get("label")]
+    own = [w["text"] for w in plan.get("own_words", []) if w.get("text")]
+    say, least, most, places = {}, Counter(), Counter(), {}
+    in_labels, elsewhere = Counter(key(x["text"]) for x in labels), Counter()
+    for x in [*labels, *titles]:
+        say.setdefault(key(x["text"]), x["text"])
+        places.setdefault(key(x["text"]), []).append(x.get("in"))
+    for t in [*[x["text"] for x in titles], *on_arrows]:
+        say.setdefault(key(t), t)
+        elsewhere[key(t)] += 1
+    for k in say:
+        least[k], most[k] = max(in_labels[k], elsewhere[k]), in_labels[k] + elsewhere[k]
+    for t in own:
+        k = key(t)
+        say.setdefault(k, t)
+        most[k] = max(most[k], in_labels[k] + elsewhere[k] + 99)  # an own word may stand as often as it is needed
+    left = [dict(t, k=key(t["text"])) for t in s.texts]
+    found: dict[str, list[dict]] = {}
+
+    def take(k: str, texts: list[dict]) -> None:
+        found.setdefault(k, []).append({"in": texts[0].get("in"), "box": [min(t["box"][0] for t in texts), min(t["box"][1] for t in texts), max(t["box"][2] for t in texts), max(t["box"][3] for t in texts)],
+                                        "role": texts[0].get("role")})
+
+    # 1. whole labels (a formula and its plain form are the same)
+    by_tight = {tight(v): k for k, v in say.items() if is_formula(v)}
+    rest = []
+    for t in left:
+        k = t["k"] if t["k"] in say else by_tight.get(tight(t["text"]))
+        if k is None:
+            rest.append(t)
+        else:
+            t["k"] = k
+            take(k, [t])
+    # 2. labels in several texts of one box, in reading order
+    for k in sorted((k for k in say if len(found.get(k, [])) < max(least[k], 1 if k in {key(o) for o in own} else 0)), key=len, reverse=True):
+        for holder in {t.get("in") for t in rest}:
+            while len(found.get(k, [])) < max(least[k], 1):
+                here = sorted((t for t in rest if t.get("in") == holder), key=lambda t: (round((t["box"][1] + t["box"][3]) / 2 / (0.6 * max(t["font_px"], 1))), t["box"][0]))
+                hit = next((here[i:j] for i in range(len(here)) for j in range(i + 2, min(len(here), i + 9) + 1)
+                            if tight("".join(t["text"] for t in here[i:j])) == tight(say[k])
+                            and (is_formula(say[k]) or plain(" ".join(t["text"] for t in here[i:j])) == plain(say[k]))), None)
+                if not hit:
+                    break
+                take(k, hit)
+                rest = [t for t in rest if not any(t is h for h in hit)]
+    # 3. one text that holds several labels
+    for t in list(rest):
+        parts = split(tight(t["text"]), [k for k in say if len(tight(say[k])) > 0], {k: tight(v) for k, v in say.items()})
+        if parts and len(parts) > 1:
+            for k in parts:
+                take(k, [t])
+            rest = [x for x in rest if x is not t]
+    # 4. misspelled: what is left on both sides, the nearest pairs first
+    missing = [k for k in say for _ in range(max(0, least[k] - len(found.get(k, []))))]
+    pairs = sorted(((difflib.SequenceMatcher(None, plain(t["text"]), plain(say[k]), autojunk=False).ratio(), i, j) for i, t in enumerate(rest) for j, k in enumerate(missing)), reverse=True)
+    used_t, used_k = set(), set()
+    for ratio, i, j in pairs:
+        if ratio < 0.7 or i in used_t or j in used_k:
+            continue
+        used_t.add(i)
+        used_k.add(j)
+        t = rest[i]
+        r.fault("word", f'a label reads "{short(t["text"])}", the plan says "{short(say[missing[j]])}"', t["box"])
+    for j, k in enumerate(missing):
+        if j not in used_k:
+            n, have = least[k], len(found.get(k, []))
+            place = next((p for p in places.get(k, []) if p), None)
+            r.fault("missing", f'label "{short(say[k])}"' + (f" (in {place})" if place else "") + (" is missing" if not have else f" stands {have} times, the plan has it {n} times"),
+                    s.by[place]["box"] if place in s.by else None)
+    for i, t in enumerate(rest):
+        if i not in used_t:
+            r.fault("invented", f'the picture says "{short(t["text"])}", which is no label of the plan: take it out, or correct the plan', t["box"])
+    for k, places_found in found.items():
+        if len(places_found) > most[k] and most[k] > 0:
+            r.fault("too often", f'"{short(say[k])}" stands {len(places_found)} times, the plan has it {most[k]} times', places_found[-1]["box"])
+    # 5. the right words in the wrong box
+    for k, wanted in places.items():
+        spots = [f for f in found.get(k, []) if f.get("role") != "arrow"]
+        open_places = [w for w in wanted if w in s.by]
+        for w in list(open_places):
+            hit = next((f for f in spots if f["in"] == w), None) or next((f for f in spots if f["in"] is None or s.kin(f["in"], w)), None)
+            if hit:
+                spots.remove(hit)
+                open_places.remove(w)
+        for w, f in zip(open_places, spots):
+            if f["in"] in s.by and f["in"] != w:
+                r.fault("place", f'"{short(say[k])}" stands in {f["in"]}, the plan has it in {w}', f["box"])
+    hidden = [t for t in s_skipped(s) if re.search(r"[^\W\d_]{4,}", t)]
+    allowed = {w.lower() for v in say.values() for w in re.findall(r"[^\W\d_]{4,}", v)}
+    for t in hidden:
+        if any(w.lower() not in allowed for w in re.findall(r"[^\W\d_]{4,}", t)):
+            r.fault("invented", f'"{short(t)}" is marked data-skip, but it holds words: words belong into the plan, data-skip is only for ticks and single letters or numbers inside a drawn part')
+
+
+def s_skipped(s: Scene) -> list[str]:
+    return s.skipped if hasattr(s, "skipped") else []
+
+
+def split(text: str, keys: list[str], forms: dict[str, str], depth: int = 0) -> list[str] | None:
+    if not text:
+        return []
+    if depth > 6:
+        return None
+    for k in sorted(keys, key=lambda k: -len(forms[k])):
+        if len(forms[k]) > 1 and text.startswith(forms[k]):
+            rest = split(text[len(forms[k]):], keys, forms, depth + 1)
+            if rest is not None:
+                return [k, *rest]
+    return None
+
+
+def check_arrows(s: Scene, plan: dict, r: Result) -> None:
+    def norm(a: dict) -> dict:
+        f, t, h = a.get("from"), a.get("to"), a.get("heads") or "end"
+        if h == "start":
+            f, t, h = t, f, "end"
+        return {"f": f, "t": t, "h": h, "style": a.get("style") or "solid", "label": a.get("label"), "raw": a, "name": f"arrow {f} -> {t}"}
+
+    want, drawn = [norm(a) for a in plan.get("arrows", [])], []
+    for a in s.arrows:
+        if not a.get("from") or not a.get("to"):
+            r.fault("arrow", f"the arrow {a.get('id')} from {point(a['points'][0])} to {point(a['points'][-1])} does not say where it starts and ends (data-from, data-to)", around(a["points"]))
+            continue
+        for end in ("from", "to"):
+            if a[end] not in s.by:
+                r.fault("arrow", f'arrow {a["from"]} -> {a["to"]}: there is no box "{a[end]}" in the picture', around(a["points"]))
+        drawn.append(norm(a))
+
+    def fits(w: dict, d: dict) -> bool:
+        ends = (w["f"], w["t"]) == (d["f"], d["t"]) or (w["h"] in ("both", "none") and (w["f"], w["t"]) == (d["t"], d["f"]))
+        return ends and w["h"] == d["h"]
+
+    for w in list(want):
+        hits = [d for d in drawn if fits(w, d)]
+        if not hits:
+            continue
+        d = min(hits, key=lambda d: (d["style"] != w["style"], not (w["label"] or d["label"]) or not same(d["label"] or "", w["label"] or "")))
+        want.remove(w)
+        drawn = [x for x in drawn if x is not d]
+        if d["style"] != w["style"]:
+            r.fault("arrow", f"{w['name']} is {d['style']}, the plan says {w['style']}", around(d["raw"]["points"]))
+    for w in list(want):
+        d = next((d for d in drawn if (d["f"], d["t"]) == (w["f"], w["t"])), None)
+        if d:
+            r.fault("arrow", f"{w['name']} has {heads(d['h'])}, the plan says {heads(w['h'])}", around(d["raw"]["points"]))
+        else:
+            d = next((d for d in drawn if (d["f"], d["t"]) == (w["t"], w["f"])), None)
+            if d and w["h"] == "end":
+                r.fault("arrow", f"{w['name']} is drawn the other way round", around(d["raw"]["points"]))
+            elif d:
+                r.fault("arrow", f"{w['name']} has {heads(d['h'])}, the plan says {heads(w['h'])}", around(d["raw"]["points"]))
+            else:
+                r.fault("arrow", f"{w['name']} is missing", None)
+        if d:
+            drawn = [x for x in drawn if x is not d]
+        want.remove(w)
+    for d in drawn:
+        r.fault("arrow", f"{d['name']} is not in the plan" + (" (it is drawn twice)" if any(fits(norm(a), d) for a in plan.get("arrows", [])) else ""), around(d["raw"]["points"]))
+
+
+def heads(h: str) -> str:
+    return {"end": "one head at its end", "both": "heads at both ends", "none": "no head"}.get(h, h)
+
+
+def point(p) -> str:
+    return f"({p[0]:.0f}, {p[1]:.0f})"
+
+
+def around(points) -> list:
+    return [min(p[0] for p in points), min(p[1] for p in points), max(p[0] for p in points), max(p[1] for p in points)]
+
+
+def lines_of(t: dict) -> list:
+    return t.get("lines") or [t["box"]]
+
+
+def check_ways(s: Scene, r: Result) -> None:
+    u = s.u
+    ways = []
+    for a in s.arrows:
+        if a.get("from") not in s.by or a.get("to") not in s.by:
+            continue
+        name, pts = f"arrow {a['from']} -> {a['to']}", a["points"]
+        for p, end in ((pts[0], "from"), (pts[-1], "to")):
+            d = gap(p, s.by[a[end]]["box"]) / u
+            if d > 6:
+                r.fault("arrow", f"{name} {'starts' if end == 'from' else 'ends'} {d:.0f} px away from {a[end]}", [p[0], p[1], p[0], p[1]])
+        ends = {a["from"], a["to"]}
+        holding = set(s.up(a["from"])) | set(s.up(a["to"]))
+        for b in s.boxes:
+            if b["id"] in holding or b["id"] in ends:
+                continue
+            if any(b["id"] in s.up(e) for e in ends):
+                continue
+            core = shrink(b["box"], 4 * u)
+            n = sum(inside(p, core) for p in pts)
+            if n >= 2:
+                r.fault("arrow", f"{name} runs through {b['id']}", b["box"])
+        for e in ends:
+            other = a["to"] if e == a["from"] else a["from"]
+            b = s.by[e]["box"]
+            if s.kin(e, other):
+                continue
+            core = shrink(b, 0.3 * min(b[2] - b[0], b[3] - b[1]))
+            if sum(inside(p, core) for p in pts) >= 2 and core[2] > core[0]:
+                r.look("arrow", f"{name} runs deep into its own box {e}", b)
+        for t in s.texts:
+            if a.get("label") and same(t["text"], a["label"]):
+                continue
+            if t.get("role") == "arrow" and t.get("of") in (a.get("id"), a["from"], f"{a['from']}->{a['to']}", f"{a['from']}-{a['to']}"):
+                continue
+            if t.get("angle", 0) % 90:
+                continue
+            if any(sum(inside(p, shrink(x, 2 * u)) for p in pts) >= 1 for x in lines_of(t)):
+                r.fault("arrow", f'{name} runs through the text "{short(t["text"], 50)}"', t["box"])
+        if a.get("label"):
+            near = [min(gap(p, t["box"]) for p in pts) / u for t in s.texts if same(t["text"], a["label"])]
+            if near and min(near) > 90:
+                r.look("arrow", f'the words "{short(a["label"], 50)}" stand {min(near):.0f} px away from {name}')
+        ways.append((name, a, corners(pts)))
+    crossed = []
+    for i, (n1, a1, w1) in enumerate(ways):
+        for n2, a2, w2 in ways[i + 1:]:
+            hit = next((m for p, q in zip(w1, w1[1:]) for x, y in zip(w2, w2[1:]) if (m := meet(p, q, x, y))), None)
+            if hit and not ({a1["from"], a1["to"]} & {a2["from"], a2["to"]} and min(gap(hit, s.by[e]["box"]) for e in (a1["from"], a1["to"])) < 40 * u):
+                crossed.append((n1, n2, hit))
+    for n1, n2, hit in crossed[:6]:
+        r.look("arrow", f"{n1} and {n2} cross at {point(hit)}", [hit[0], hit[1], hit[0], hit[1]])
+
+
+def check_places(s: Scene, plan: dict, prompt: str, r: Result) -> None:
+    u = s.u
+    twice = [i for i, n in Counter(b["id"] for b in s.boxes).items() if n > 1]
+    for i in twice:
+        r.fault("box", f'the id "{i}" stands on {sum(b["id"] == i for b in s.boxes)} boxes: every id once')
+    wanted = [str(h) for p in plan.get("panels", []) for h in p.get("holds", [])] + [p["id"] for p in plan.get("panels", []) if p.get("id")]
+    for i in dict.fromkeys(wanted):
+        if i not in s.by:
+            r.fault("box", f'the box "{i}" of the plan is not in the picture (mark it data-box="{i}")')
+    for p in plan.get("panels", []):
+        for h in p.get("holds", []):
+            if h in s.by and p.get("id") in s.by and p["id"] not in s.up(h):
+                r.fault("box", f"{h} does not lie in the panel {p['id']}, as the plan says", s.by[h]["box"])
+    for t in s.texts:
+        b, name = t["box"], f'the text "{short(t["text"], 60)}"'
+        over = max(-b[0], -b[1], b[2] - s.W, b[3] - s.H) / u
+        if over > 1:
+            r.fault("text", f"{name} is cut off at the edge of the picture ({over:.0f} px)", b)
+        angle = t.get("angle", 0)
+        if angle % 360:
+            r.look("turned", f"{name} is turned {angle % 360}°: write it horizontal", b)
+        holder = s.by.get(t.get("in"))
+        if holder and t.get("role") != "arrow":
+            h = holder["box"]
+            out = max(h[0] - b[0], h[1] - b[1], b[2] - h[2], b[3] - h[3]) / u
+            if out > 2:
+                side = ("left", "top", "right", "bottom")[max(range(4), key=lambda i: (h[0] - b[0], h[1] - b[1], b[2] - h[2], b[3] - h[3])[i])]
+                r.fault("text", f"{name} sticks out of its box {holder['id']} by {out:.0f} px ({side})", b)
+            elif out > -8:
+                r.look("text", f"{name} nearly touches the edge of {holder['id']} ({max(0, -out):.0f} px)", b)
+        pw = print_width(plan, prompt, r)
+        long_side = max(s.W, s.H)
+        fault = least_size(t["text"], t["font_px"], pw, long_side)
+        if fault:
+            rule, pt, needed = fault
+            r.fault("small", f"{name} is {pt:.1f} pt in print at {pw:g} in, {rule} ({t['font_px']:.0f} units now, {needed} needed)", b)
+        c = contrast(t.get("colour"), t.get("back"))
+        if c is not None and c < 3:
+            r.fault("contrast", f"{name} is hard to read: {t['colour']} on {t['back']} has a contrast of {c:.1f}, at least 3 is needed", b)
+        elif c is not None and c < 4.5:
+            r.look("contrast", f"{name}: contrast {c:.1f} ({t['colour']} on {t['back']}), 4.5 is good", b)
+    for i, t in enumerate(s.texts):
+        for v in s.texts[i + 1:]:
+            if t.get("angle", 0) % 90 or v.get("angle", 0) % 90:
+                continue
+            if any(min(common(a, b)) > 2 * u for a in lines_of(t) for b in lines_of(v)):
+                r.fault("text", f'the texts "{short(t["text"], 50)}" and "{short(v["text"], 50)}" lie on each other', t["box"])
+        for b in s.boxes:  # a foreign box over a text
+            if b["id"] == t.get("in") or b["id"] in s.up(t.get("in")) or t.get("in") in s.up(b["id"]) and gap(((t["box"][0] + t["box"][2]) / 2, (t["box"][1] + t["box"][3]) / 2), b["box"]) > 0:
+                w, h = common(t["box"], b["box"])
+                if not (t.get("in") in s.up(b["id"]) and b["id"] != t.get("in") and w > 3 * u and h > 3 * u):
+                    continue
+                r.fault("text", f'the text "{short(t["text"], 50)}" and the box {b["id"]} lie on each other', t["box"])
+    for i, a in enumerate(s.boxes):
+        over = max(-a["box"][0], -a["box"][1], a["box"][2] - s.W, a["box"][3] - s.H) / u
+        if over > 3:
+            r.fault("box", f"{a['id']} is cut off at the edge of the picture ({over:.0f} px)", a["box"])
+        up = s.by.get(a.get("parent"))
+        if up and up is not a:
+            h, b = up["box"], a["box"]
+            out = max(h[0] - b[0], h[1] - b[1], b[2] - h[2], b[3] - h[3]) / u
+            if out > 3:
+                (r.look if a.get("kind") == "part" else r.fault)("box", f"{a['id']} sticks out of {up['id']} by {out:.0f} px", b)
+        for b in s.boxes[i + 1:]:
+            if a["id"] == b["id"] or s.kin(a["id"], b["id"]):
+                continue
+            w, h = common(a["box"], b["box"])
+            if w > 3 * u and h > 3 * u:
+                (r.look if "part" in (a.get("kind"), b.get("kind")) else r.fault)("box", f"{a['id']} and {b['id']} lie on each other ({min(w, h) / u:.0f} px)", [max(a["box"][0], b["box"][0]), max(a["box"][1], b["box"][1]),
+                                                                                                                                   min(a["box"][2], b["box"][2]), min(a["box"][3], b["box"][3])])
+
+
+def check_pictures(s: Scene, r: Result) -> None:
+    """A pixel picture needs at least the pixels its place fills in the 3840-px picture."""
+    k = 3840 / max(s.W, s.H) if max(s.W, s.H) else 0
+    for p in s.pictures:
+        if not isinstance(p, dict):
+            continue
+        name = str(p.get("name") or "picture")
+        box, pixels = p.get("box"), p.get("pixels")
+        if not isinstance(box, (list, tuple)) or len(box) < 4 or not isinstance(pixels, (list, tuple)) or len(pixels) < 2:
+            continue
+        x0, y0, x1, y1 = (float(v) for v in box[:4])
+        pw, ph = float(pixels[0]), float(pixels[1])
+        need_w, need_h = (x1 - x0) * k, (y1 - y0) * k
+        if need_w <= 0 or need_h <= 0:
+            continue
+        if pw < need_w or ph < need_h:
+            if pw < need_w and ph < need_h:
+                bad_w = pw / need_w <= ph / need_h
+            else:
+                bad_w = pw < need_w
+            have, need = (pw, need_w) if bad_w else (ph, need_h)
+            r.fault("blurred", f"{name} has {round(have)} px for {math.ceil(need)} px", [round(x0), round(y0), round(x1), round(y1)])
+
+
+BLANK_WIDE, BLANK_THIN = 0.60, 0.13
+BLANK_FATAL_WIDE, BLANK_FATAL_THIN = 0.90, 0.22
+MIDDLE_LOOK, MIDDLE_FAULT = 3.5, 12.0
+TIGHT = 10.0
+SIZE_LO, SIZE_HI, SIZE_SAME = 0.03, 0.25, 4.0
+STUB = 0.8
+HEAD_SLIM = 2.5
+# to repair before the figure is finished; the others are for the eye (blank areas, middles, scale, sizes, gaps)
+EYE_FAULTS, MUST_LOOKS = {"blank", "middle", "scale"}, {"stub", "heads", "join", "tight"}
+HEAD_NEAR, HEAD_WIDE = 14.0, 0.7
+JOIN_NEAR = 4.0
+SCALE_ERR, SCALE_SHAPE = 1.5, 10.0
+
+
+def pixel_grid(png: str, s: Scene) -> tuple[list[list[bool]], int, int, float] | None:
+    """Cells of 8 canvas units where the picture is not flat (has ink)."""
+    try:
+        from PIL import Image, ImageChops, ImageFilter
+    except ImportError:
+        return None
+    CELL = 8
+    W, H = s.W, s.H
+    u = max(W, H) / 2048
+    cols, rows = max(1, round(W / u / CELL)), max(1, round(H / u / CELL))
+    small = Image.open(png).convert("RGB").resize((cols * 4, rows * 4), Image.BOX)
+    spread = ImageChops.subtract(small.filter(ImageFilter.MaxFilter(3)), small.filter(ImageFilter.MinFilter(3)))
+    def max_of(im):
+        r, g, b = im.split()
+        return ImageChops.lighter(ImageChops.lighter(r, g), b)
+    flat = max_of(spread).resize((cols, rows), Image.BOX)
+    px = list(flat.tobytes())
+    return [[px[y * cols + x] > 3 for x in range(cols)] for y in range(rows)], cols, rows, CELL * u
+
+
+def subtree(s: Scene, ident: str) -> list[str]:
+    kids = {}
+    for b in s.boxes:
+        kids.setdefault(b.get("parent"), []).append(b["id"])
+    out, stack = [], [ident]
+    while stack:
+        cur = stack.pop()
+        if cur in out or cur not in s.by:
+            continue
+        out.append(cur)
+        stack.extend(kids.get(cur, []))
+    return out
+
+
+def box_draws(s: Scene, ident: str, grid=None) -> bool:
+    b = s.by.get(ident)
+    if not b:
+        return False
+    if b.get("drawing") is not None:
+        return bool(b.get("drawing"))
+    if grid is None:
+        return False
+    ink, cols, rows, cell = grid
+    bx = b["box"]
+    # one cell in from every edge, so a frame stroke is not taken for a drawing inside
+    x0, y0 = max(0, math.floor(bx[0] / cell) + 2), max(0, math.floor(bx[1] / cell) + 2)
+    x1, y1 = min(cols, math.ceil(bx[2] / cell) - 2), min(rows, math.ceil(bx[3] / cell) - 2)
+    texts = [t["box"] for t in s.texts if t.get("in") in subtree(s, ident)]
+    pad = 0.5 * cell
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            if not ink[y][x]:
+                continue
+            cx, cy = (x + 0.5) * cell, (y + 0.5) * cell
+            if any(tb[0] - pad <= cx <= tb[2] + pad and tb[1] - pad <= cy <= tb[3] + pad for tb in texts):
+                continue
+            return True
+    return False
+
+
+def empty_rectangles(blank: list[list[bool]]) -> list[tuple[int, int, int, int]]:
+    """Maximal all-blank rectangles as (x, y, width, height)."""
+    hgt, wid = len(blank), len(blank[0]) if blank else 0
+    hist, out = [0] * wid, []
+    for y in range(hgt):
+        for x in range(wid):
+            hist[x] = hist[x] + 1 if blank[y][x] else 0
+        stack = []
+        for x in range(wid + 1):
+            cur = hist[x] if x < wid else 0
+            start = x
+            while stack and stack[-1][1] >= cur:
+                sx, sh = stack.pop()
+                if sh > 0:
+                    out.append((sx, y - sh + 1, x - sx, sh))
+                start = sx
+            stack.append((start, cur))
+    return out
+
+
+def check_blank(png: str, s: Scene, plan: dict, r: Result) -> None:
+    grid = pixel_grid(png, s)
+    if grid is None:
+        return
+    ink, cols, rows, cell = grid
+    by, u = s.by, s.u
+    holders = {b.get("parent") for b in by.values()}
+    panels = [p["id"] for p in (plan or {}).get("panels", []) if p.get("id") in by] or \
+             [i for i, b in by.items() if i in holders and b.get("parent") not in by]
+    shares = {name: (share, box) for name, share, box in pixel_blank_shares(png, s, plan)}
+    def blank_look(name: str) -> None:
+        item = shares.get(name)
+        if item and item[0] > 0.45:
+            r.look("empty", f"{name}: its blank places are together {item[0]:.0%} of it (more than 45% empty)", item[1])
+    if not panels:
+        blank_look("the page")
+    for pid in panels:
+        pbox = by[pid]["box"]
+        px0, py0, px1, py1 = (max(0, round(pbox[0] / cell)), max(0, round(pbox[1] / cell)), min(cols, round(pbox[2] / cell)), min(rows, round(pbox[3] / cell)))
+        if px1 - px0 < 3 or py1 - py0 < 3:  # a panel too small to judge
+            blank_look(pid)
+            continue
+        gx0, gy0, gx1, gy1 = px0 + 1, py0 + 1, px1 - 1, py1 - 1
+        wide, tall = gx1 - gx0, gy1 - gy0
+        desc = subtree(s, pid)[1:]
+        direct = [bid for bid in desc if s.by.get(bid, {}).get("parent") == pid]
+        draws = any(s.by[bid].get("drawing") is True or box_draws(s, bid, grid) for bid in desc if bid in s.by)
+        if len(direct) < 2 and not draws:
+            blank_look(pid)
+            continue
+        kids = {b.get("parent") for b in s.boxes}
+        has = {}
+        for bid in reversed(desc):
+            b = by.get(bid)
+            if not b:
+                continue
+            own = any(t.get("in") == bid for t in s.texts)
+            held = own or box_draws(s, bid, grid) or any(has.get(c) for c in subtree(s, bid)[1:] if c in has)
+            has[bid] = held
+        mask = [[False] * wide for _ in range(tall)]
+        for bid in desc:
+            if not has.get(bid):
+                continue
+            b = by[bid]["box"]
+            bx0, by0, bx1, by1 = (max(gx0, math.floor(b[0] / cell)), max(gy0, math.floor(b[1] / cell)), min(gx1, math.ceil(b[2] / cell)), min(gy1, math.ceil(b[3] / cell)))
+            for y in range(by0, by1):
+                for x in range(bx0, bx1):
+                    mask[y - gy0][x - gx0] = True
+        blank = [[not ink[gy0 + y][gx0 + x] and not mask[y][x] for x in range(wide)] for y in range(tall)]
+        rects = empty_rectangles(blank)
+        best = []
+        for sx, sy, rw, rh in rects:
+            ws, hs = rw / wide, rh / tall
+            top = sy <= 1
+            bot = sy + rh >= tall - 1
+            left = sx <= 1
+            right = sx + rw >= wide - 1
+            vertical = ws > BLANK_WIDE and hs > BLANK_THIN and (top or bot)
+            horizontal = hs > BLANK_WIDE and ws > BLANK_THIN and (left or right)
+            if not vertical and not horizontal:
+                continue
+            if left and right and top and bot:
+                side, share, other = "whole", hs, ws
+            elif left and right:
+                side = "upper" if top else "lower"
+                share, other = hs, ws
+            elif top and bot:
+                side = "left" if left else "right"
+                share, other = ws, hs
+            elif vertical:
+                side = "upper" if top else "lower"
+                share, other = hs, ws
+            else:
+                side = "left" if left else "right"
+                share, other = ws, hs
+            fatal = (ws > BLANK_FATAL_WIDE and hs > BLANK_FATAL_THIN) or \
+                    (hs > BLANK_FATAL_WIDE and ws > BLANK_FATAL_THIN)
+            best.append((fatal, ws * hs, sx, sy, rw, rh, side, share, other))
+        if not best:
+            blank_look(pid)
+            continue
+        best.sort(reverse=True)
+        fatal, area, sx, sy, rw, rh, side, share, other = best[0]
+        axis = 1 if side in ("upper", "lower") else 0
+        side_name = {"upper": "upper", "lower": "lower", "left": "left", "right": "right", "whole": "whole"}[side]
+        where = [round(v) for v in pbox]
+        if side == "whole":
+            r.fault("blank", f"panel {pid}: its whole usable part is blank; fill it or make it smaller", where)
+            continue
+        pct = round(100 * share)
+        extra = "" if other >= 0.9 else f" (over {round(100 * other)}% of its {'width' if axis == 1 else 'height'})"
+        # cells that carry ink or content, for the content's span and its suggested places
+        solid = [[not blank[y][x] for x in range(wide)] for y in range(tall)]
+        rows_used = [y for y in range(tall) if any(solid[y])]
+        cols_used = [x for x in range(wide) if any(solid[y][x] for y in range(tall))]
+        if axis == 1:
+            span = (rows_used[-1] - rows_used[0] + 1) if rows_used else 1
+            factor = tall / span
+        else:
+            span = (cols_used[-1] - cols_used[0] + 1) if cols_used else 1
+            factor = wide / span
+        factor = max(1.0, factor)
+        items = []
+        for bid in subtree(s, pid)[1:]:
+            b = by.get(bid)
+            if b and has.get(bid) and b.get("parent") == pid:
+                items.append((b["box"], bid))
+        if len(items) < 2:
+            groups = []
+            for t in sorted((t for t in s.texts if t.get("in") == pid and t.get("role") != "arrow"), key=lambda t: t["box"][1]):
+                tb = t["box"]
+                if groups and abs((tb[1] + tb[3]) / 2 - (groups[-1][1] + groups[-1][3]) / 2) < t["font_px"]:
+                    g = groups[-1]
+                    groups[-1] = [min(g[0], tb[0]), min(g[1], tb[1]), max(g[2], tb[2]), max(g[3], tb[3])]
+                else:
+                    groups.append(list(tb))
+            items = [(g, None) for g in groups]
+        # keep one item for each row along the axis, in order
+        items.sort(key=lambda it: (it[0][axis] + it[0][axis + 2]) / 2)
+        kept = []
+        for box, name in items:
+            mid = (box[axis] + box[axis + 2]) / 2
+            if kept and abs(mid - (kept[-1][0][axis] + kept[-1][0][axis + 2]) / 2) < 2 * u:
+                continue
+            kept.append((box, name))
+        ptop, pbot = gy0 * cell, gy1 * cell
+        pleft, pright = gx0 * cell, gx1 * cell
+        lo, hi = (ptop, pbot) if axis == 1 else (pleft, pright)
+        pos = []
+        if len(kept) >= 2:
+            total = sum(box[axis + 2] - box[axis] for box, _ in kept)
+            gap = (hi - lo - total) / (len(kept) + 1)
+            if gap > 0:
+                cur = lo + gap
+                for box, _ in kept:
+                    pos.append(round(cur + (box[axis + 2] - box[axis]) / 2))
+                    cur += (box[axis + 2] - box[axis]) + gap
+        move = ""
+        if pos:
+            coord = "y" if axis == 1 else "x"
+            word = "rows" if axis == 1 else "columns"
+            shown = ", ".join(str(v) for v in pos[:6])
+            if len(pos) > 6:
+                shown += ", ..."
+            move = f"; move its {word} to {coord} = {shown}"
+        what = f"panel {pid}: its {side_name} {pct}% is blank{extra}{move} or make its parts {factor:.1f} times as large"
+        if fatal:
+            r.fault("blank", what, where)
+        else:
+            r.look("blank", what, where)
+
+
+def check_middle(s: Scene, r: Result, png: str | None = None) -> None:
+    grid = pixel_grid(png, s) if png else None
+    by, u = s.by, s.u
+    for b in s.boxes:
+        bid = b["id"]
+        if b.get("kind") in ("panel", "part") or bid not in by:
+            continue
+        if any(c.get("parent") == bid for c in s.boxes):
+            continue
+        if b.get("outline") or b.get("border") is not None:
+            pass
+        else:
+            if grid is None or not pixel_border(s, b["box"], grid):
+                continue
+        if box_draws(s, bid, grid):
+            continue
+        texts = [t for t in s.texts if t.get("in") == bid and t.get("role") != "arrow" and t.get("angle", 0) % 360 == 0]
+        if not texts:
+            continue
+        hx0, hy0, hx1, hy1 = b["box"]
+        tx0, ty0, tx1, ty1 = (min(t["box"][0] for t in texts), min(t["box"][1] for t in texts), max(t["box"][2] for t in texts), max(t["box"][3] for t in texts))
+        dv = ((ty0 + ty1) / 2 - (hy0 + hy1) / 2) / u
+        dx = ((tx0 + tx1) / 2 - (hx0 + hx1) / 2) / u
+        anchors = [t.get("anchor") for t in texts if t.get("anchor")]
+        if anchors and all(a == "center" for a in anchors):
+            centred = True
+        elif any(a in ("left", "right") for a in anchors):
+            centred = False
+        else:
+            left, right = tx0 - hx0, hx1 - tx1
+            centred = left > 0.08 * (hx1 - hx0) and right > 0.08 * (hx1 - hx0)
+        if len(texts) == 1:
+            what = f'the text "{short(texts[0]["text"], 45)}"'
+        else:
+            what = f"the block of {len(texts)} texts"
+        issues = []
+        if abs(dv) > MIDDLE_LOOK:
+            side = "above" if dv < 0 else "below"
+            issues.append((abs(dv), "vertical", dv, f'{what} lies {abs(dv):.0f} px {side} the middle of {bid}', f"move its middle to y = {round((hy0 + hy1) / 2)}"))
+        if centred and abs(dx) > MIDDLE_LOOK:
+            side = "left of" if dx < 0 else "right of"
+            issues.append((abs(dx), "horizontal", dx, f'{what} lies {abs(dx):.0f} px {side} the middle of {bid}', f"move its middle to x = {round((hx0 + hx1) / 2)}"))
+        if not issues:
+            continue
+        issues.sort(reverse=True)
+        if issues[0][0] > MIDDLE_FAULT:
+            msg = issues[0][3] + "; " + issues[0][4]
+            if len(issues) > 1 and issues[1][0] > MIDDLE_FAULT:
+                msg += " and " + issues[1][3] + "; " + issues[1][4]
+            r.fault("middle", msg, [round(v) for v in b["box"]])
+        else:
+            msg = "; ".join(i[3] + "; " + i[4] for i in issues)
+            r.look("middle", msg, [round(v) for v in b["box"]])
+
+
+def rect_point_dist(box: list[float], p: tuple[float, float]) -> float:
+    dx = max(box[0] - p[0], 0.0, p[0] - box[2])
+    dy = max(box[1] - p[1], 0.0, p[1] - box[3])
+    return math.hypot(dx, dy)
+
+
+def point_seg_dist(p: tuple[float, float], a: tuple[float, float], b: tuple[float, float]) -> float:
+    ax, ay = a
+    bx, by = b
+    dx, dy = bx - ax, by - ay
+    n = dx * dx + dy * dy
+    t = 0.0 if not n else max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - ay) * dy) / n))
+    return math.hypot(p[0] - ax - t * dx, p[1] - ay - t * dy)
+
+
+def seg_meets_rect(a: tuple[float, float], b: tuple[float, float], box: list[float]) -> bool:
+    x0, y0, x1, y1 = box
+    ax, ay = a
+    bx, by = b
+    dx, dy = bx - ax, by - ay
+    lo, hi = 0.0, 1.0
+    for p, q in ((-dx, ax - x0), (dx, x1 - ax), (-dy, ay - y0), (dy, y1 - ay)):
+        if p == 0:
+            if q < 0:
+                return False
+        else:
+            t = q / p
+            if p < 0:
+                lo = max(lo, t)
+            else:
+                hi = min(hi, t)
+            if lo > hi:
+                return False
+    return True
+
+
+def outline_distance(box: list[float], holder: dict) -> float:
+    """Scene units between a text ink box and the holder's outline."""
+    hb = holder["box"]
+    o = holder.get("outline")
+    if not o:
+        return min(box[0] - hb[0], box[1] - hb[1], hb[2] - box[2], hb[3] - box[3])
+    if o.get("type") == "polygon":
+        pts = [(float(p[0]), float(p[1])) for p in o["points"]]
+        d = min(0.0 if seg_meets_rect(pts[i], pts[(i + 1) % len(pts)], box) else
+                min(rect_point_dist(box, pts[i]), rect_point_dist(box, pts[(i + 1) % len(pts)]),
+                    point_seg_dist((box[0], box[1]), pts[i], pts[(i + 1) % len(pts)]),
+                    point_seg_dist((box[0], box[3]), pts[i], pts[(i + 1) % len(pts)]),
+                    point_seg_dist((box[2], box[1]), pts[i], pts[(i + 1) % len(pts)]),
+                    point_seg_dist((box[2], box[3]), pts[i], pts[(i + 1) % len(pts)]))
+                for i in range(len(pts)))
+        return d
+    if o.get("type") == "circle":
+        cx, cy, rx, ry = float(o["cx"]), float(o["cy"]), float(o["rx"]), float(o["ry"])
+        if abs(rx - ry) < 1e-6:
+            r = rx
+            near = math.hypot(max(box[0] - cx, 0.0, cx - box[2]), max(box[1] - cy, 0.0, cy - box[3]))
+            far = max(math.hypot(x - cx, y - cy) for x in (box[0], box[2]) for y in (box[1], box[3]))
+            if near <= r <= far:
+                return 0.0
+            return r - far if far < r else near - r
+        d = float("inf")
+        for i in range(128):
+            ang = 2 * math.pi * i / 128
+            d = min(d, rect_point_dist(box, (cx + rx * math.cos(ang), cy + ry * math.sin(ang))))
+        return d
+    return float("inf")
+
+
+def pixel_border(s: Scene, box: list[float], grid) -> bool:
+    """Whether the picture has ink along all four edges of this rectangle."""
+    ink, cols, rows, cell = grid
+    bx0, by0, bx1, by1 = (v / cell for v in box)
+    xs = range(max(0, math.floor(bx0)), min(cols, math.ceil(bx1)))
+    ys = range(max(0, math.floor(by0)), min(rows, math.ceil(by1)))
+    def cover(edge, line, other):
+        near = [n for n in (line - 1, line, line + 1) if 0 <= n < len(ink)]
+        if not near or not other:
+            return False
+        hit = 0
+        for v in other:
+            if edge == "row":
+                hit += any(ink[n][v] for n in near)
+            else:
+                hit += any(ink[v][n] for n in near)
+        return hit >= 0.5 * len(other)
+    return (cover("row", math.floor(by0), xs) and cover("row", math.floor(by1), xs) and
+            cover("col", math.floor(bx0), ys) and cover("col", math.floor(bx1), ys))
+
+
+def check_tight(s: Scene, r: Result, png: str | None = None) -> None:
+    u = s.u
+    grid = None
+    for t in s.texts:
+        holder = s.by.get(t.get("in"))
+        if not holder:
+            continue
+        o = holder.get("outline")
+        border = holder.get("border")
+        if not o and border is None:
+            if not png:
+                continue
+            if grid is None:
+                grid = pixel_grid(png, s)
+            if grid is None or not pixel_border(s, holder["box"], grid):
+                continue
+        d = outline_distance(t["box"], holder) / u
+        if d >= TIGHT:
+            continue
+        shape = "slanted outline" if o and o.get("type") == "polygon" else \
+                "round outline" if o and o.get("type") == "circle" else "edge"
+        if d <= 0:
+            msg = f'the text "{short(t["text"], 50)}" meets the {shape} of {holder["id"]} (no air); keep its ink {10} px inside'
+        else:
+            hb, tb = holder["box"], t["box"]
+            if not o:
+                side = min(((tb[0] - hb[0], "left"), (tb[1] - hb[1], "top"), (hb[2] - tb[2], "right"), (hb[3] - tb[3], "bottom")), key=lambda x: x[0])[1]
+                shape = f"{side} edge"
+            msg = f'the text "{short(t["text"], 50)}" is {d:.0f} px from the {shape} of {holder["id"]}; move it {TIGHT - d:.0f} px inward so {TIGHT:.0f} px air remains'
+        r.look("tight", msg, [round(v) for v in t["box"]])
+
+
+def pixel_blank_shares(png: str, s: Scene, plan: dict) -> list[tuple[str, float, list]]:
+    """For every panel: the share of its area covered by blank places (squares of at least 100 units with no ink)."""
+    try:
+        from PIL import Image, ImageChops, ImageFilter
+    except ImportError:
+        return []
+    CELL, LEAST_SIDE, COLOUR_DIFF = 8, 100, 10
+    W, H = s.W, s.H
+    u = max(W, H) / 2048
+    cols, rows = max(1, round(W / u / CELL)), max(1, round(H / u / CELL))
+    small = Image.open(png).convert("RGB").resize((cols * 4, rows * 4), Image.BOX)
+    spread = ImageChops.subtract(small.filter(ImageFilter.MaxFilter(3)), small.filter(ImageFilter.MinFilter(3)))
+    def max_of(im):
+        r, g, b = im.split()
+        return ImageChops.lighter(ImageChops.lighter(r, g), b)
+    flat = max_of(spread).resize((cols, rows), Image.BOX)
+    spread_ink = list(flat.tobytes())
+    colours = small.resize((cols, rows), Image.BOX).tobytes()
+    by = s.by
+    holders = {b.get("parent") for b in by.values()}
+    panels = [p["id"] for p in (plan or {}).get("panels", []) if p.get("id") in by] or \
+             [i for i, b in by.items() if i in holders and b.get("parent") not in by]
+    places = [(i, by[i]["box"]) for i in panels] or [("the page", [0, 0, W, H])]
+    out = []
+    side = round(LEAST_SIDE / CELL)
+    for name, b in places:
+        x0, y0, x1, y1 = (max(0, round(b[0] / u / CELL)), max(0, round(b[1] / u / CELL)), min(cols, round(b[2] / u / CELL)), min(rows, round(b[3] / u / CELL)))
+        wide, tall = x1 - x0, y1 - y0
+        if wide < side or tall < side:
+            continue
+        def rgb(y, x):
+            at = (y * cols + x) * 3
+            return colours[at : at + 3]
+        modal = Counter(rgb(y, x) for y in range(y0, y1) for x in range(x0, x1)).most_common(1)[0][0]
+        grid = [[spread_ink[(y0 + y) * cols + x0 + x] > 3 or any(abs(rgb(y0 + y, x0 + x)[k] - modal[k]) > COLOUR_DIFF for k in range(3))
+                 for x in range(wide)] for y in range(tall)]
+        total = [[0] * (wide + 1)]
+        for y in range(tall):
+            line, row = 0, [0]
+            for x in range(wide):
+                line += grid[y][x]
+                row.append(total[y][x + 1] + line)
+            total.append(row)
+        marks = [[0] * (wide + 1) for _ in range(tall + 1)]
+        for y in range(tall - side + 1):
+            for x in range(wide - side + 1):
+                if total[y + side][x + side] - total[y][x + side] - total[y + side][x] + total[y][x] == 0:
+                    marks[y][x] += 1
+                    marks[y][x + side] -= 1
+                    marks[y + side][x] -= 1
+                    marks[y + side][x + side] += 1
+        covered, above = 0, [0] * (wide + 1)
+        for y in range(tall):
+            line = 0
+            for x in range(wide):
+                line += marks[y][x]
+                above[x] += line
+                covered += above[x] > 0
+        share = covered / (wide * tall)
+        out.append((name, share, [round(v) for v in b]))
+    return out
+
+
+def check_evenness(s: Scene, r: Result) -> None:
+    u, kids = s.u, {}
+    for b in s.boxes:
+        kids.setdefault(b.get("parent"), []).append(b)
+    near = []
+    for holder, rows in kids.items():
+        for lo, hi, across in ((0, 2, 1), (1, 3, 0)):
+            left, name = list(rows), "row" if lo == 0 else "column"
+            while left:
+                a = left.pop(0)
+                mid = (a["box"][across] + a["box"][across + 2]) / 2
+                line = [a] + [b for b in left if abs((b["box"][across] + b["box"][across + 2]) / 2 - mid) < 5 * u]
+                left = [b for b in left if b not in line]
+                line.sort(key=lambda b: b["box"][lo])
+                gaps = [(y["box"][lo] - x["box"][hi]) / u for x, y in zip(line, line[1:])]
+                if len(gaps) >= 2 and min(gaps) > 0 and max(gaps) > 1.5 * min(gaps) and max(gaps) - min(gaps) > 16:
+                    r.look("gaps", f"uneven gaps in the {name} {', '.join(b['id'] for b in line)}: {', '.join(f'{g:.0f}' for g in gaps)} px")
+        for i, a in enumerate(rows):
+            for b in rows[i + 1:]:
+                for side, word in ((0, "left"), (1, "top"), (2, "right"), (3, "bottom")):
+                    d = abs(a["box"][side] - b["box"][side]) / u
+                    if 1 < d < 7:
+                        near.append(f"{a['id']} and {b['id']} ({word}, {d:.0f} px)")
+    if near:
+        r.look("aligned", "edges that are nearly, but not quite, in line: " + "; ".join(near[:8]) + (f" and {len(near) - 8} more" if len(near) > 8 else ""))
+
+
+def check_sizes(s: Scene, r: Result) -> None:
+    u, groups = s.u, {}
+    for b in s.boxes:
+        groups.setdefault(b.get("parent"), []).append(b)
+    for parent, items in groups.items():
+        if len(items) < 2:
+            continue
+        for col, which in ((True, "column"), (False, "row")):
+            # centres in one column share x; in one row they share y
+            axis = 0 if col else 1
+            other = 2 if col else 3
+            side = 0 if col else 1
+            ordered = sorted(items, key=lambda b: (b["box"][axis] + b["box"][other]) / 2)
+            line, cur = [], []
+            for b in ordered:
+                mid = (b["box"][axis] + b["box"][other]) / 2
+                if cur and abs(mid - cur[-1][0]) <= SIZE_SAME * u:
+                    cur.append((mid, b))
+                else:
+                    line.append(cur)
+                    cur = [(mid, b)]
+            line.append(cur)
+            for cluster in line:
+                if len(cluster) < 2:
+                    continue
+                boxes = [b for _, b in cluster]
+                sizes = [(b["box"][side + 2] - b["box"][side]) / u for b in boxes]
+                lo, hi = min(sizes), max(sizes)
+                if lo <= 0 or hi <= lo:
+                    continue
+                diff = (hi - lo) / lo
+                if SIZE_LO < diff <= SIZE_HI:
+                    if bends_straight(s, boxes, col):
+                        continue
+                    common = round((lo + hi) / 2)
+                    kind = "width" if col else "height"
+                    r.look("size", f"boxes {', '.join(b['id'] for b in boxes)} in one {which} have {kind}s {', '.join(f'{v:.0f}' for v in sizes)} px ({diff:.0%} apart); give them one common {kind} of {common} px")
+
+
+def bends_straight(s: Scene, boxes: list[dict], col: bool) -> bool:
+    """True when one common width (column) or height (row) would bend a straight arrow."""
+    ids = {b["id"] for b in boxes}
+    axis = 0 if col else 1
+    for a in s.arrows:
+        cr = corners([_pt(p) for p in a.get("points") or []])
+        if len(cr) != 2:
+            continue
+        p0, p1 = cr
+        if col:
+            if abs(p1[0] - p0[0]) > 1.5 * s.u or abs(p1[1] - p0[1]) <= 1.5 * s.u:
+                continue
+        elif abs(p1[1] - p0[1]) > 1.5 * s.u or abs(p1[0] - p0[0]) <= 1.5 * s.u:
+            continue
+        for p, bid in ((p0, a.get("from")), (p1, a.get("to"))):
+            if bid not in ids or bid not in s.by:
+                continue
+            box = s.by[bid]["box"]
+            if abs(p[axis] - (box[axis] + box[axis + 2]) / 2) > 1.5 * s.u:
+                return True
+    return False
+
+
+def _pt(p) -> tuple[float, float]:
+    return float(p[0]), float(p[1])
+
+
+def arrow_heads(a: dict) -> list[dict]:
+    pts = [_pt(p) for p in a.get("points") or []]
+    if len(pts) < 2:
+        return []
+    style = a.get("heads") or "end"
+    out = []
+    for end in ("end", "start"):
+        if end == "end" and style not in ("end", "both"):
+            continue
+        if end == "start" and style not in ("start", "both"):
+            continue
+        key = "head_end" if end == "end" else "head_start"
+        h = float(a.get(key, a.get("head") or 0))
+        if h <= 0:
+            continue
+        w = float(a.get(key.replace("head_", "head_w_"), a.get("head_w") or HEAD_WIDE * h))
+        if w <= 0:
+            w = HEAD_WIDE * h
+        tip = pts[-1] if end == "end" else pts[0]
+        inner = pts[-2] if end == "end" else pts[1]
+        dx, dy = inner[0] - tip[0], inner[1] - tip[1]
+        ln = math.hypot(dx, dy) or 1.0
+        dx, dy = dx / ln, dy / ln
+        base = (tip[0] + dx * h, tip[1] + dy * h)
+        px, py = -dy * w / 2, dx * w / 2
+        tri = [tip, (base[0] + px, base[1] + py), (base[0] - px, base[1] - py)]
+        out.append({"arrow": a, "end": end, "tip": tip, "tri": tri, "h": h, "w": w})
+    return out
+
+
+def _cross(a, b, c):
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+
+def _on_seg(p, a, b, eps=1e-9):
+    return abs(_cross(a, b, p)) <= eps and min(a[0], b[0]) - eps <= p[0] <= max(a[0], b[0]) + eps and min(a[1], b[1]) - eps <= p[1] <= max(a[1], b[1]) + eps
+
+
+def seg_hit(a, b, c, d):
+    o1, o2, o3, o4 = _cross(a, b, c), _cross(a, b, d), _cross(c, d, a), _cross(c, d, b)
+    if abs(o1) < 1e-9 and _on_seg(c, a, b):
+        return c
+    if abs(o2) < 1e-9 and _on_seg(d, a, b):
+        return d
+    if abs(o3) < 1e-9 and _on_seg(a, c, d):
+        return a
+    if abs(o4) < 1e-9 and _on_seg(b, c, d):
+        return b
+    if (o1 > 0) != (o2 > 0) and (o3 > 0) != (o4 > 0):
+        return meet(a, b, c, d)
+    return None
+
+
+def tri_has(p, t):
+    s1, s2, s3 = _cross(t[0], t[1], p), _cross(t[1], t[2], p), _cross(t[2], t[0], p)
+    return (s1 >= -1e-9 and s2 >= -1e-9 and s3 >= -1e-9) or (s1 <= 1e-9 and s2 <= 1e-9 and s3 <= 1e-9)
+
+
+def tri_hit(t1, t2):
+    for p in t1:
+        if tri_has(p, t2):
+            return p
+    for p in t2:
+        if tri_has(p, t1):
+            return p
+    for i in range(3):
+        for j in range(3):
+            hit = seg_hit(t1[i], t1[(i + 1) % 3], t2[j], t2[(j + 1) % 3])
+            if hit:
+                return hit
+    return None
+
+
+def point_line_dist(p, pts):
+    return min((point_seg_dist(p, pts[i], pts[i + 1]) for i in range(len(pts) - 1)), default=float("inf"))
+
+
+def tri_line_closest(tri, pts):
+    """Distance from a head triangle to another arrow's line, and where it crosses."""
+    best, hit = float("inf"), None
+    edges = [(tri[i], tri[(i + 1) % 3]) for i in range(3)]
+    for a, b in edges:
+        for i in range(len(pts) - 1):
+            c, d = pts[i], pts[i + 1]
+            cross = seg_hit(a, b, c, d)
+            if cross:
+                return 0.0, cross
+            best = min(best, point_seg_dist(a, c, d), point_seg_dist(b, c, d),
+                       point_seg_dist(c, a, b), point_seg_dist(d, a, b))
+    return best, hit
+
+
+def check_stub(s: Scene, r: Result) -> None:
+    u = s.u
+    for a in s.arrows:
+        pts = [_pt(p) for p in a.get("points") or []]
+        if len(pts) < 2:
+            continue
+        hs = arrow_heads(a)
+        if not hs:
+            continue
+        length = sum(math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) for i in range(len(pts) - 1))
+        sum_h = sum(h["h"] for h in hs)
+        head = max(h["h"] for h in hs)
+        shaft = length - sum_h
+        if shaft < STUB * head:
+            extra = (STUB * head + sum_h - length) / u
+            name = f"arrow {a.get('from')} -> {a.get('to')}"
+            r.look("stub", f"{name}: its shaft is {shaft / u:.0f} px and its head is {head / u:.0f} px (the shaft must be at least {STUB:g} heads); move {a.get('from')} and {a.get('to')} {extra:.0f} px farther apart", around(pts))
+
+
+def check_heads(s: Scene, r: Result) -> None:
+    u = s.u
+    hs = [(a, h) for a in s.arrows for h in arrow_heads(a)]
+    pts = {id(a): [_pt(p) for p in a.get("points") or []] for a in s.arrows}
+    for a, h in hs:
+        if a.get("width") and h["w"] < HEAD_SLIM * a["width"] - 0.1:
+            r.look("heads", f"arrow {a.get('from')} -> {a.get('to')}: its head is {h['w'] / u:.0f} px wide on a shaft of {a['width'] / u:.0f} px; make the head at least three times as wide as the shaft", around([h["tip"]]))
+    overlapped = set()
+    for i, (a, h) in enumerate(hs):
+        for b, k in hs[i + 1:]:
+            if a is b:
+                continue
+            hit = tri_hit(h["tri"], k["tri"])
+            if hit is None:
+                continue
+            overlapped.add(tuple(sorted((id(a), id(b)))))
+            t1, t2 = h["tip"], k["tip"]
+            dist = math.hypot(t1[0] - t2[0], t1[1] - t2[1])
+            move = max(0.0, (h["h"] + k["h"] + (h["w"] + k["w"]) / 4 - dist) / u)
+            dx, dy = (t1[0] - t2[0], t1[1] - t2[1]) if dist else (1.0, 0.0)
+            ln = math.hypot(dx, dy) or 1.0
+            put = (t1[0] + dx / ln * move * u, t1[1] + dy / ln * move * u)
+            r.fault("heads", f"heads of arrow {a.get('from')} -> {a.get('to')} and arrow {b.get('from')} -> {b.get('to')} overlap at {point(hit)}; move one head {move:.0f} px, to {point(put)}", around([hit, t1, t2]))
+    for i, (a, h) in enumerate(hs):
+        for b in s.arrows:
+            if b is a or len(pts[id(b)]) < 2 or tuple(sorted((id(a), id(b)))) in overlapped:
+                continue
+            d, hit = tri_line_closest(h["tri"], pts[id(b)])
+            dpx = d / u
+            if dpx < HEAD_NEAR:
+                move = HEAD_NEAR - dpx
+                where = hit or h["tip"]
+                word = "crosses" if hit else "lies"
+                r.fault("heads", f"the head of arrow {a.get('from')} -> {a.get('to')} {word} the line of arrow {b.get('from')} -> {b.get('to')} at {point(where)}, {dpx:.0f} px off it; move it {move:.0f} px off that line so the gap is {HEAD_NEAR:.0f} px", around([where, around(pts[id(b)])]))
+
+
+def _collinear_overlap(a, b, c, d):
+    vx, vy = b[0] - a[0], b[1] - a[1]
+    ln = math.hypot(vx, vy)
+    if ln < 1e-9:
+        return None
+    wx, wy = d[0] - c[0], d[1] - c[1]
+    wl = math.hypot(wx, wy)
+    if wl < 1e-9:
+        return None
+    if abs(vx * wy - vy * wx) > 1e-3 * ln * wl:
+        return None
+    if abs((c[0] - a[0]) * vy - (c[1] - a[1]) * vx) / ln > 1e-3:
+        return None
+    ux, uy = vx / ln, vy / ln
+    ta, tb = 0.0, ln
+    tc = ((c[0] - a[0]) * ux + (c[1] - a[1]) * uy)
+    td = ((d[0] - a[0]) * ux + (d[1] - a[1]) * uy)
+    lo, hi = max(min(ta, tb), min(tc, td)), min(max(ta, tb), max(tc, td))
+    if hi - lo <= 1e-6:
+        return None
+    m = (lo + hi) / 2
+    return (a[0] + ux * m, a[1] + uy * m), hi - lo
+
+
+def side_of_box(p, box):
+    x0, y0, x1, y1 = box
+    near = [abs(p[0] - x0), abs(p[0] - x1), abs(p[1] - y0), abs(p[1] - y1)] if box[0] <= p[0] <= box[2] and box[1] <= p[1] <= box[3] else [
+        abs(p[0] - x0) if p[0] < x0 else abs(p[0] - x1) if p[0] > x1 else 0,
+        abs(p[1] - y0) if p[1] < y0 else abs(p[1] - y1) if p[1] > y1 else 0]
+    # distance to each side, even when the endpoint is just outside
+    sides = ((abs(p[0] - x0), "left"), (abs(p[0] - x1), "right"), (abs(p[1] - y0), "top"), (abs(p[1] - y1), "bottom"))
+    d, name = min(sides)
+    return d, name
+
+
+def check_join(s: Scene, r: Result) -> None:
+    u = s.u
+    ends = {}
+    for a in s.arrows:
+        pts = [_pt(p) for p in a.get("points") or []]
+        if len(pts) < 2:
+            continue
+        for end, p, boxid in (("start", pts[0], a.get("from")), ("end", pts[-1], a.get("to"))):
+            b = s.by.get(boxid)
+            if not b:
+                continue
+            d, side = side_of_box(p, b["box"])
+            if d / u > 2 * JOIN_NEAR:
+                continue
+            x0, y0, x1, y1 = b["box"]
+            t = p[1] if side in ("left", "right") else p[0]
+            ends.setdefault((boxid, side), []).append((t, a, end, p))
+    for (boxid, side), vals in ends.items():
+        if len(vals) < 2:
+            continue
+        b = s.by[boxid]
+        x0, y0, x1, y1 = b["box"]
+        lo, hi = (y0, y1) if side in ("left", "right") else (x0, x1)
+        mid = (lo + hi) / 2
+        pos = sorted(t for t, _, _, _ in vals)
+        intervals = [pos[0] - lo] + [pos[i + 1] - pos[i] for i in range(len(pos) - 1)] + [hi - pos[-1]]
+        even = min(intervals) >= -1e-9 and (max(intervals) - min(intervals)) / u <= JOIN_NEAR
+        sym = max(abs((pos[i] + pos[-1 - i]) / 2 - mid) / u for i in range(len(pos))) <= JOIN_NEAR
+        if even and sym:
+            continue
+        if pos[-1] - pos[0] <= u and abs(pos[0] - mid) / u <= JOIN_NEAR:
+            continue  # one line that splits, or several that meet on purpose in the middle of the side
+        ideal = [lo + (k + 1) * (hi - lo) / (len(pos) + 1) for k in range(len(pos))]
+        axis = "y" if side in ("left", "right") else "x"
+        move = 1 if side in ("left", "right") else 0
+        bends = False
+        for k, (t, a, end, p) in enumerate(sorted(vals, key=lambda v: v[0])):
+            if abs(t - ideal[k]) <= 0.5 * u:
+                continue
+            cr = corners([_pt(q) for q in a.get("points") or []])
+            if len(cr) != 2:
+                continue
+            other = cr[0] if end == "end" else cr[1]
+            if abs(other[move] - p[move]) <= 1.5 * u:
+                bends = True
+                break
+        if bends:
+            continue
+        names = ", ".join(f"{a.get('from')} -> {a.get('to')}" for _, a, _, _ in vals)
+        r.look("join", f"arrows {names} end on the {side} side of {boxid} at {axis} = {', '.join(f'{v:.0f}' for v in pos)} (side middle {mid:.0f}); spread them evenly at {axis} = {', '.join(f'{v:.0f}' for v in ideal)}", [round(v) for v in b["box"]])
+    for i, a in enumerate(s.arrows):
+        pa = [_pt(p) for p in a.get("points") or []]
+        if len(pa) < 2:
+            continue
+        for b in s.arrows[i + 1:]:
+            pb = [_pt(p) for p in b.get("points") or []]
+            if len(pb) < 2 or a.get("from") == b.get("from"):
+                continue
+            found = None
+            for k in range(len(pa) - 1):
+                for j in range(len(pb) - 1):
+                    hit = _collinear_overlap(pa[k], pa[k + 1], pb[j], pb[j + 1])
+                    if hit and hit[1] / u > 3:
+                        found = hit[0]
+                        break
+                if found:
+                    break
+            if not found:
+                continue
+            mid = ((pa[0][0] + pb[0][0]) / 2, (pa[0][1] + pb[0][1]) / 2)
+            d = math.hypot(found[0] - mid[0], found[1] - mid[1]) / u
+            if d > JOIN_NEAR:
+                r.look("join", f"arrows {a.get('from')} -> {a.get('to')} and {b.get('from')} -> {b.get('to')} merge at {point(found)}, {d:.0f} px away from the middle {point(mid)} between their sources; merge them at {point(mid)} instead", around([found, mid]))
+
+
+def _scale_pairs(raw) -> list[list[float]]:
+    if isinstance(raw, (list, tuple)):
+        pairs = []
+        for item in raw:
+            if isinstance(item, (list, tuple)) and len(item) >= 2:
+                pairs.append([float(item[0]), float(item[1])])
+        return pairs
+    nums = [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", str(raw))]
+    return [[nums[i], nums[i + 1]] for i in range(0, len(nums) - 1, 2)]
+
+
+def scale_of(s: Scene, bid: str) -> tuple[list[list[float]], str] | None:
+    for upid in s.up(bid):
+        b = s.by.get(upid)
+        if not b or not b.get("scale"):
+            continue
+        pairs = _scale_pairs(b["scale"])
+        if len(pairs) >= 2:
+            return pairs, b.get("scaleAxis") or ("y" if b["box"][3] - b["box"][1] >= b["box"][2] - b["box"][0] else "x")
+    return None
+
+
+def check_scale(s: Scene, r: Result) -> None:
+    u = s.u
+    scales = {}
+    for b in s.boxes:
+        got = scale_of(s, b["id"])
+        if got:
+            scales[b["id"]] = got
+        if b.get("value") is None or not got:
+            continue
+        pairs, axis = got
+        pairs.sort(key=lambda p: p[0])
+        v0, c0 = pairs[0]
+        v1, c1 = pairs[-1]
+        if abs(v1 - v0) < 1e-9:
+            continue
+        v = float(b["value"])
+
+        def coord(x):
+            return c0 + (x - v0) * (c1 - c0) / (v1 - v0)
+
+        cv, cz = coord(v), coord(0.0)
+        box = [float(x) for x in b["box"]]
+        ai = 1 if axis == "y" else 0
+        lo, hi = box[ai], box[ai + 2]
+        span = hi - lo
+        exp_lo, exp_hi = min(cv, cz), max(cv, cz)
+        if span / u >= SCALE_SHAPE:
+            err = max(abs(lo - exp_lo), abs(hi - exp_hi)) / u
+            if err > SCALE_ERR:
+                word = "height" if ai == 1 else "length"
+                exp_len = (exp_hi - exp_lo) / u
+                r.fault("scale", f"box {b['id']} carries value {v:g}: its {word} should run from {exp_lo:.1f} to {exp_hi:.1f} ({exp_len:.0f} px); it runs from {lo:.1f} to {hi:.1f}, {err:.0f} px off; change its {word} to {exp_len:.0f} px running from {exp_lo:.1f} to {exp_hi:.1f}", [round(x) for x in box])
+        else:
+            mid = (lo + hi) / 2
+            err = abs(mid - cv) / u
+            if err > SCALE_ERR:
+                r.fault("scale", f"box {b['id']} carries value {v:g}: this mark should stand at {axis} = {cv:.1f}; it stands at {axis} = {mid:.1f}, {err:.0f} px off; move it {err:.0f} px to {axis} = {cv:.1f}", [round(x) for x in box])
+    # A number beside a drawn bar with no data-value asks for a mark.
+    for b in s.boxes:
+        if b.get("value") is not None or b.get("kind") in ("panel", "part"):
+            continue
+        box = b["box"]
+        own_texts = [t for t in s.texts if t.get("in") == b["id"]]
+        drawing = b.get("drawing") is True or (b.get("drawing") is None and len(own_texts) >= 2)
+        if not drawing:
+            continue
+        near = []
+        for t in own_texts:
+            if re.search(r"\d", t.get("text") or ""):
+                near.append(t)
+        if not near:
+            for t in s.texts:
+                if not re.search(r"\d", t.get("text") or ""):
+                    continue
+                tb = t["box"]
+                mid = ((tb[0] + tb[2]) / 2, (tb[1] + tb[3]) / 2)
+                if gap(mid, box) <= 25 * u:
+                    near.append(t)
+        if near:
+            r.look("scale", f"box {b['id']} has the number \"{short(near[0]['text'], 30)}\" beside its bars but no data-value; give the bars data-value so that they can be checked", [round(x) for x in box])
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--scene")
+    p.add_argument("--plan")
+    p.add_argument("--prompt")
+    p.add_argument("--png")
+    p.add_argument("--out")
+    p.add_argument("--plan-only", action="store_true")
+    p.add_argument("--blank-shares", action="store_true", help=argparse.SUPPRESS)
+    o = p.parse_args()
+    if o.blank_shares:
+        if not o.scene or not o.png:
+            p.error("--scene and --png are needed with --blank-shares")
+        try:
+            raw = json.loads(Path(o.scene).read_text(encoding="utf-8"))
+            plan = json.loads(Path(o.plan).read_text(encoding="utf-8")) if o.plan and Path(o.plan).is_file() else None
+            if not Path(o.png).is_file():
+                raise OSError(f"{o.png} is not there")
+            shares = pixel_blank_shares(o.png, Scene(raw), plan)
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            print(f"figcheck cannot read its files: {type(e).__name__}: {e}", file=sys.stderr)
+            return 2
+        print(json.dumps(shares, ensure_ascii=False))
+        return 0
+    if not o.plan:
+        p.error("--plan is needed")
+    if not o.prompt:
+        p.error("--prompt is needed")
+    r = Result()
+    try:
+        prompt = Path(o.prompt).read_text(encoding="utf-8")
+        try:
+            plan = json.loads(Path(o.plan).read_text(encoding="utf-8"))
+        except ValueError as e:
+            if not o.plan_only:
+                raise
+            plan = None
+            r.fault("form", f"plan.json is not valid JSON: {e}")
+        counts = {}
+        if o.plan_only:
+            if plan is not None:
+                check_plan(plan, prompt, r)
+                counts = {"labels": len(plan.get("labels", [])), "arrows": len(plan.get("arrows", [])), "own_words": len(plan.get("own_words", []))} if isinstance(plan, dict) else {}
+        else:
+            if not o.scene:
+                p.error("--scene is needed")
+            raw = json.loads(Path(o.scene).read_text(encoding="utf-8"))
+            if o.png and not Path(o.png).is_file():
+                raise OSError(f"{o.png} is not there")
+            s = Scene(raw)
+            s.skipped = raw.get("skipped", [])
+            for e in raw.get("errors", []):
+                r.fault("error", f"while drawing: {e}")
+            for f in raw.get("fonts_missing", []):
+                r.fault("font", f'the font "{f}" is not there and was replaced: use one of the fonts named in SHEET.md')
+            check_words(s, plan, r)
+            check_arrows(s, plan, r)
+            check_ways(s, r)
+            check_places(s, plan, prompt, r)
+            check_pictures(s, r)
+            check_middle(s, r, o.png)
+            check_tight(s, r, o.png)
+            check_evenness(s, r)
+            check_sizes(s, r)
+            check_stub(s, r)
+            check_heads(s, r)
+            check_join(s, r)
+            check_scale(s, r)
+            if o.png:
+                check_blank(o.png, s, plan, r)
+            not_planned(plan, prompt, r)
+            counts = {"texts": len(s.texts), "boxes": len(s.boxes), "arrows": len(s.arrows)}
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print(f"figcheck cannot read its files: {type(e).__name__}: {e}", file=sys.stderr)
+        return 2
+    counts |= {"faults": len(r.faults), "look": len(r.looks), "kinds": dict(Counter(f["kind"] for f in r.faults))}
+    if o.out:
+        out = Path(o.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps({"faults": r.faults, "look": r.looks, "counts": counts}, indent=1, ensure_ascii=False), encoding="utf-8")
+    for i, f in enumerate(r.faults[:40], 1):
+        print(f"FAULT {i}. [{f['kind']}] {f['what']}")
+    if len(r.faults) > 40:
+        print(f"... and {len(r.faults) - 40} more faults")
+    for f in r.looks[:20]:
+        print(f"LOOK [{f['kind']}] {f['what']}")
+    if len(r.looks) > 20:
+        print(f"... and {len(r.looks) - 20} more to look at")
+    if not r.faults:
+        print("No fault." if not o.plan_only else "The plan is in order.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

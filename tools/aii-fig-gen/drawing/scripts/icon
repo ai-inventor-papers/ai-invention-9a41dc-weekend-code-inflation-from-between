@@ -1,0 +1,186 @@
+#!/usr/bin/python3 -I
+"""Find and show icons from the local Lucide, Tabler outline and Healthicons files.
+
+usage:
+  icon find "<words>"           up to 20 matching names, one per line
+  icon get <name> [--colour #rrggbb] [--size N] [--width N]
+                               prints the SVG; with --width N the stroke weight is N
+"""
+import os, pathlib, re, sys
+
+H = pathlib.Path(os.environ.get("AMG_LLM_TO_IMAGE_HOME") or (pathlib.Path(os.environ.get("XDG_CACHE_HOME", str(pathlib.Path.home() / ".cache"))) / "amg-llm-to-image")).expanduser().resolve()
+sys.dont_write_bytecode = True
+ICONS = H / "icons"
+INDEX = ICONS / "names.tsv"
+SET_ORDER = {"lucide": 0, "tabler": 1, "healthicons": 2, "healthicons-filled": 3}
+
+
+def rows():
+    out = []
+    for line in INDEX.read_text().splitlines():
+        cols = line.split("\t")
+        if len(cols) < 3:
+            continue
+        name, setname, rel = cols[0], cols[1], cols[2]
+        tags = cols[3] if len(cols) > 3 else ""
+        slug = name.split("/", 1)[1] if "/" in name else name
+        out.append({"name": name, "set": setname, "rel": rel, "tags": tags, "slug": slug.lower()})
+    return out
+
+
+def resolve(name):
+    n = name.strip()
+    if not n:
+        return None
+    exact = {r["name"]: r for r in rows()}
+    if n in exact:
+        return exact[n]
+    if n.startswith("icon:") and n[5:] in exact:
+        return exact[n[5:]]
+    cand = n.replace(":", "/")
+    if cand.endswith(".svg"):
+        cand = cand[:-4]
+    for r in rows():
+        if r["name"].lower() == cand.lower():
+            return r
+    if "/" in cand:
+        p = ICONS / (cand + ".svg")
+        if p.exists() and ".." not in p.parts:
+            return {"name": cand, "set": cand.split("/")[0], "rel": cand + ".svg", "tags": "", "slug": cand.split("/")[-1].lower()}
+    # a bare icon name: lucide first, then tabler, healthicons outline, healthicons filled
+    slug = cand.lower()
+    found = [r for r in rows() if r["slug"] == slug]
+    if found:
+        found.sort(key=lambda r: (SET_ORDER.get(r["set"], 9), r["name"]))
+        return found[0]
+    return None
+
+
+def stem(w):
+    return w[:-1] if len(w) > 3 and w.endswith("s") else w
+
+
+def find(words):
+    tokens = [stem(t) for t in re.findall(r"[a-z0-9]+", words.lower()) if t]
+    if not tokens:
+        return []
+    scored = []
+    for r in rows():
+        slug_words = re.split(r"[^a-z0-9]+", r["slug"])
+        slug_words = [stem(w) for w in slug_words if w]
+        text = " ".join(r["slug"].replace("-", " ").lower() + " " + r["tags"].lower())
+        text_tokens = [stem(t) for t in re.findall(r"[a-z0-9]+", text)]
+        score = 0
+        matched = 0
+        full = stem(r["slug"].replace("-", " ").lower())
+        for q in tokens:
+            s = 0
+            if q == full:
+                s = 90
+            elif q in slug_words:
+                s = 60
+            elif q in text_tokens:
+                s = 30
+            elif len(q) >= 3 and q in text:
+                s = 12
+            elif len(q) >= 4 and q in r["slug"].replace("-", " ").lower():
+                s = 16
+            if s:
+                matched += 1
+                score += s
+        if matched == 0:
+            continue
+        # all query words should match; otherwise rank below those that do
+        score += 100 * matched
+        score -= SET_ORDER.get(r["set"], 9) * 0.01
+        scored.append((-score, SET_ORDER.get(r["set"], 9), r["name"]))
+    scored.sort()
+    return [name for _, _, name in scored[:20]]
+
+
+def root_attr(svg, key, value):
+    """Set attribute key=\"value\" on the opening <svg ...> tag."""
+    m = re.search(r"<svg\b([^>]*)>", svg, re.I | re.S)
+    if not m:
+        return svg
+    attrs = m.group(1)
+    pat = re.compile(r"""(\b%s\s*=\s*)(["'])[^"']*\2""" % re.escape(key), re.I)
+    if pat.search(attrs):
+        attrs = pat.sub(lambda mm: f"{mm.group(1)}{mm.group(2)}{value}{mm.group(2)}", attrs, count=1)
+    else:
+        attrs = attrs.rstrip() + f' {key}="{value}"'
+    return svg[:m.start(1)] + attrs + svg[m.end(1):]
+
+
+def get(name, colour=None, size=None, width=None):
+    r = resolve(name)
+    if not r:
+        raise ValueError(f"icon: no icon named {name!r}")
+    path = ICONS / r["rel"]
+    svg = path.read_text()
+    # drop leading licence comments so the printed SVG starts at its root element
+    svg = re.sub(r"\A\s*(?:<!--.*?-->\s*)*", "", svg, flags=re.S)
+    if colour:
+        if not re.fullmatch(r"#[0-9a-fA-F]{6}", colour):
+            raise ValueError("icon: --colour needs #rrggbb")
+        svg = svg.replace("currentColor", colour)
+        svg = re.sub(r'(fill|stroke)="(?:#000000|#000|black)"', lambda mm: f'{mm.group(1)}="{colour}"', svg)
+    if size is not None:
+        try:
+            s = float(size)
+        except ValueError:
+            raise ValueError("icon: --size needs a number")
+        if not (s > 0):
+            raise ValueError("icon: --size needs a number above 0")
+        val = f"{int(s)}" if s.is_integer() else f"{s:g}"
+        svg = root_attr(svg, "width", val)
+        svg = root_attr(svg, "height", val)
+    if width is not None:
+        try:
+            w = float(width)
+        except ValueError:
+            raise ValueError("icon: --width needs a number")
+        if not (w > 0):
+            raise ValueError("icon: --width needs a number above 0")
+        val = f"{int(w)}" if w.is_integer() else f"{w:g}"
+        svg = root_attr(svg, "stroke-width", val)
+        svg = re.sub(r'(\bstroke-width\s*=\s*)(["\'])[^"\']*\2', lambda mm: f"{mm.group(1)}{mm.group(2)}{val}{mm.group(2)}", svg, flags=re.I)
+    return svg if svg.endswith("\n") else svg + "\n"
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__.strip(), file=sys.stderr); return 2
+    cmd = sys.argv[1]
+    if cmd == "find":
+        if len(sys.argv) != 3:
+            print('usage: icon find "<words>"', file=sys.stderr); return 2
+        for name in find(sys.argv[2]):
+            print(name)
+        return 0
+    if cmd == "get":
+        if len(sys.argv) < 3:
+            print("usage: icon get <name> [--colour #rrggbb] [--size N] [--width N]", file=sys.stderr); return 2
+        name = sys.argv[2]
+        colour = size = width = None
+        args = sys.argv[3:]
+        i = 0
+        while i < len(args):
+            key = args[i]
+            if key not in ("--colour", "--size", "--width") or i + 1 >= len(args):
+                print("icon: unknown or incomplete option " + key, file=sys.stderr); return 2
+            val = args[i + 1]
+            if key == "--colour": colour = val
+            elif key == "--size": size = val
+            else: width = val
+            i += 2
+        try:
+            sys.stdout.write(get(name, colour, size, width))
+        except ValueError as e:
+            print(str(e), file=sys.stderr); return 1
+        return 0
+    print(__doc__.strip(), file=sys.stderr); return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

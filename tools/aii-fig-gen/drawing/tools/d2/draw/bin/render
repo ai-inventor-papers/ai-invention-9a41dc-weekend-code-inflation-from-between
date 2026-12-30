@@ -1,0 +1,151 @@
+#!/usr/bin/python3 -I
+"""render SRC OUT: draws SRC/figure.svg into OUT/figure.png (long side 3840, drawn at that size), OUT/view.png (long side 2048), OUT/print.png (long side 528), OUT/figure.pdf and OUT/scene.json.
+
+Before drawing, on a copy (OUT/figure.svg), the source stays as it is:
+- the arrowheads, gradients and symbols of include.svg are put in, unless figure.svg defines the same id itself;
+- every <path data-from="a" data-to="b" data-ports="right,left"/> WITHOUT a d gets its way round the boxes, colour, width and heads.
+  Further marks on such a path: data-style, data-heads, data-round, data-colour (grey blue teal amber purple red or any #rrggbb), data-width, data-label.
+  The heads take the colour of the line. The ground behind a label takes the colour of the box it stands in.
+Wrong source: exit 1 and the reason on stderr."""
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+SET = Path(__file__).resolve().parent.parent
+H = Path(os.environ.get("AMG_LLM_TO_IMAGE_HOME") or (Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / "amg-llm-to-image")).expanduser().resolve()
+NODE = H / "node-26.12.1/bin/node"
+SCENE_BROWSER = Path(__file__).resolve().parents[4] / "scripts/lib/scene_browser.mjs"
+SVG = "http://www.w3.org/2000/svg"
+
+
+def load(name: str):
+    spec = importlib.util.spec_from_file_location(name, SET / f"lib/{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def stop(text: str) -> None:
+    print(text, file=sys.stderr)
+    sys.exit(1)
+
+
+def ground(rect: re.Match, svg: Path) -> str:
+    """The fill of the smallest box round a label."""
+    x, y, w, h = (float(re.search(rf'\s{k}="([^"]+)"', rect.group(0)).group(1)) for k in ("x", "y", "width", "height"))
+    try:
+        g = load("svggeom").SvgGeom(svg)
+        around = sorted((b for b in g.boxes if b.box[0] <= x + w / 2 <= b.box[2] and b.box[1] <= y + h / 2 <= b.box[3]), key=lambda b: (b.box[2] - b.box[0]) * (b.box[3] - b.box[1]))
+        for b in around:
+            holder = next(e for e in g.root.iter() if e.get("data-box") == b.id)
+            for e in holder.iter():
+                if e.tag.rsplit("}", 1)[-1] in ("rect", "circle", "ellipse", "path", "polygon") and re.fullmatch(r"#[0-9a-fA-F]{3,8}|[a-z]+", e.get("fill") or "") and e.get("fill") != "none":
+                    return e.get("fill")
+                if e.tag.rsplit("}", 1)[-1] == "rect":
+                    break
+    except (ValueError, StopIteration, ET.ParseError):
+        pass
+    return "#ffffff"
+
+
+def drawn_arrow(tag: str, svg: Path, used: list, way: list | None = None) -> tuple[str, list]:
+    """The path (and its label) that the program `arrow` prints for a tag without d."""
+    a = {k: v for k, v in re.findall(r'([\w:-]+)\s*=\s*"([^"]*)"', tag)}
+    ports = [p.strip() for p in a.get("data-ports", "").split(",")]
+    if a.get("data-colour", "").startswith("#"):
+        a["stroke"] = a.pop("data-colour")
+    if len(ports) != 2 or not all(ports) or not a.get("data-from") or not a.get("data-to"):
+        stop(f'{tag[:160]}\nneeds data-from="BOX" data-to="BOX" data-ports="right,left" (side where it leaves, side where it arrives), or a d of its own')
+    call = [SET / "bin/arrow", "--svg", svg, "--from", f"{a['data-from']}:{ports[0]}", "--to", f"{a['data-to']}:{ports[1]}"]
+    for mark, option in (("data-style", "--style"), ("data-heads", "--heads"), ("data-round", "--round"), ("data-colour", "--colour"), ("data-width", "--width"),
+                         ("data-label", "--label"), ("data-bend-penalty", "--bend-penalty")):
+        if a.get(mark):
+            text = a[mark]
+            for code, sign in (("&lt;", "<"), ("&gt;", ">"), ("&quot;", '"'), ("&apos;", "'"), ("&amp;", "&")):
+                text = text.replace(code, sign)
+            call += [f"{option}={text}"]
+    walls = re.search(r'<svg\b[^>]*\sdata-walls="([^"]*)"', svg.read_text(encoding="utf-8"))
+    if walls:
+        call += [f"--walls={walls.group(1)}"]
+    call += [f"--used={json.dumps(used)}"] + ([f"--way={json.dumps(way)}"] if way else [])
+    r = subprocess.run([str(c) for c in call], capture_output=True, text=True, timeout=60, check=False)
+    if r.returncode:
+        stop(f"arrow {a['data-from']} -> {a['data-to']}: {(r.stderr or r.stdout).strip()[-600:]}")
+    out = r.stdout.strip()
+    given = {k: v for k, v in a.items() if k not in {"data-from", "data-to", "data-ports", "data-style", "data-heads", "data-label", "data-colour", "data-width", "data-round",
+                                                     "data-bend-penalty", "d", "fill", "marker-start", "marker-end"}}
+    first, rest = (out.split("\n", 1) + [""])[:2]
+    went = [[float(v) for v in p.split(",")] for p in re.search(r'\sdata-way="([^"]*)"', first).group(1).split()]
+    first = re.sub(r'\sdata-way="[^"]*"', "", first)
+    for k, v in given.items():  # stroke, stroke-width, id ... of the source win
+        first = re.sub(rf'\s{re.escape(k)}="[^"]*"', "", first)
+        first = first.replace("<path ", f'<path {k}="{v}" ', 1)
+    # an attribute that stands twice is not XML: the last one counts
+    names, kept = set(), []
+    for m in reversed(list(re.finditer(r'([\w:-]+)="([^"]*)"', first))):
+        if m.group(1) not in names:
+            names.add(m.group(1))
+            kept.append(m.group(0))
+    rest = re.sub(r'<rect\b[^>]*fill="url\(#g-halo\)"[^>]*/>', lambda m: m.group(0).replace("url(#g-halo)", ground(m, svg)), rest)
+    return "<path " + " ".join(reversed(kept)) + "/>" + ("\n" + rest if rest else ""), went
+
+
+def own_way(tag: str) -> list:
+    """The corners of an arrow that has its d already (M, corners of the Q, last point)."""
+    d = re.search(r'\sd="([^"]*)"', tag).group(1)
+    n = [[float(v) for v in re.findall(r"-?\d+(?:\.\d+)?", part)] for part in re.findall(r"[MLQ][^MLQ]*", d)]
+    return [n[0][:2]] + [p[:2] for p in n[1:] if len(p) == 4] + [n[-1][-2:]]
+
+
+def main() -> int:
+    if len(sys.argv) != 3:
+        stop("usage: render SRC OUT")
+    src, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    source = src / "figure.svg"
+    if not source.is_file():
+        stop("src/figure.svg is not there")
+    text = source.read_text(encoding="utf-8")
+    try:
+        ET.fromstring(text)
+    except ET.ParseError as e:
+        line = e.position[0]
+        stop(f"figure.svg is not well-formed XML: {e}\n  line {line}: {text.splitlines()[line - 1].strip()[:200] if line <= len(text.splitlines()) else ''}"
+             "\n  (write & as &amp;, < as &lt;, close every tag, every attribute once)")
+    head = re.search(r"<svg\b[^>]*>", text)
+    if not head:
+        stop("figure.svg has no <svg> element")
+    own = set(re.findall(r'\sid="([^"]+)"', text))
+    include = ET.fromstring((SET / "include.svg").read_text(encoding="utf-8"))
+    ET.register_namespace("", SVG)
+    wanted = [e for e in include if e.get("id") and e.get("id") not in own]
+    defs = "<defs>" + "".join(re.sub(r'\sxmlns(:\w+)?="[^"]*"', "", ET.tostring(e, encoding="unicode")).strip() for e in wanted) + "</defs>"
+    text = text[:head.end()] + defs + text[head.end():]
+    given = [own_way(m.group(0)) for m in re.finditer(r"<path\b[^>]*\sdata-from=[^>]*>", text) if re.search(r'\sd="M', m.group(0))]
+    copy = out / "figure.svg"
+    copy.write_text(text, encoding="utf-8")
+    open_ones = [m for m in re.finditer(r"""<path\b(?:[^>"']|"[^"]*"|'[^']*')*?(?:/>|>\s*</path>)""", text) if re.search(r"\sdata-(from|to)\s*=", m.group(0)) and not re.search(r"\sd\s*=", m.group(0))]
+    ways: list = []
+    for m in open_ones:  # straight and short ones first would be better still; the order of the source is good enough
+        ways.append(drawn_arrow(m.group(0), copy, given + ways)[1])
+    done, at = [], 0
+    for i, m in enumerate(open_ones):
+        done += [text[at:m.start()], drawn_arrow(m.group(0), copy, given + ways[:i] + ways[i + 1:], ways[i])[0]]
+        at = m.end()
+    final = "".join(done) + text[at:] if done else text
+    final = load("svgroute").trim_svg_heads(final)
+    copy.write_text(final, encoding="utf-8")
+    r = subprocess.run([NODE, SCENE_BROWSER, "--src", copy, "--out", out, "--base", src], capture_output=True, text=True, timeout=200, check=False)
+    if r.returncode:
+        stop((r.stderr or r.stdout).strip()[-2500:])
+    return 0
+
+
+sys.exit(main())

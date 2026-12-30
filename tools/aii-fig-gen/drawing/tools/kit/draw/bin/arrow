@@ -1,0 +1,150 @@
+#!/usr/bin/python3 -I
+"""arrow: prints one ready <path> in the house style from a named port to a named port.
+
+  arrow --svg figure.svg --from encoder:right --to decoder:left
+  arrow --svg figure.svg --from encoder:right:2/3 --to decoder:left --style dashed --label "checks"
+  arrow --svg figure.svg --from loop:bottom --to loop:left --round 16 --heads both --colour blue
+
+The path starts and ends exactly on the box edges, goes straight when the ports line up, and
+otherwise takes a short orthogonal route round the boxes with rounded corners.  It carries
+data-from, data-to, data-ports, data-style, data-heads and (with --label) data-label, and uses
+the arrowheads and colours of include.svg.  Paste the printed lines into figure.svg."""
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+sys.dont_write_bytecode = True
+COLOURS = {"grey": "#5F6B7A", "blue": "#3B6FB6", "teal": "#1F7A6F", "amber": "#B5731A", "purple": "#7A5AA6", "red": "#C2453D"}
+BY_COLOUR = {v: k for k, v in COLOURS.items()}
+
+
+def load(name: str):
+    path = Path(__file__).resolve().parent.parent / "lib" / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+geom = load("svggeom")
+sroute = load("svgroute")
+
+
+def main() -> int:
+    a = argparse.ArgumentParser(description=__doc__)
+    a.add_argument("--svg", required=True)
+    a.add_argument("--from", dest="from_port", required=True)
+    a.add_argument("--to", dest="to_port", required=True)
+    a.add_argument("--style", default="solid", choices=["solid", "dashed", "dotted"])
+    a.add_argument("--label", default=None)
+    a.add_argument("--round", type=float, default=None)
+    a.add_argument("--colour", default="grey")
+    a.add_argument("--width", type=float, default=None)
+    a.add_argument("--heads", default="end", choices=["end", "start", "both", "none"])
+    a.add_argument("--stub", type=float, default=24.0, help="shortest first and last piece of a way with bends; half of it if there is no room")
+    a.add_argument("--bend-penalty", dest="bend_penalty", type=float, default=None)
+    o = a.parse_args()
+    if o.colour not in COLOURS and o.colour not in BY_COLOUR:
+        print(f"arrow: --colour must be one of {', '.join(COLOURS)} (or one of their hex values)", file=sys.stderr)
+        return 1
+    colour_name = o.colour if o.colour in COLOURS else BY_COLOUR[o.colour]
+    stroke = COLOURS[colour_name]
+    try:
+        g = geom.SvgGeom(Path(o.svg))
+        boxes = {b.id: b.box for b in g.by_id().values()}
+        by = g.by_id()
+    except ET.ParseError as e:
+        print(f"arrow: figure.svg is not well-formed XML: {e}", file=sys.stderr)
+        return 1
+    except (OSError, ValueError) as e:
+        print(f"arrow: {e}", file=sys.stderr)
+        return 1
+    try:
+        sx, sy, s_side, s_out, from_id, from_port = geom.parse_endpoint(o.from_port, by)
+        ex, ey, e_side, e_out, to_id, to_port = geom.parse_endpoint(o.to_port, by)
+    except ValueError as e:
+        print(f"arrow: {e}", file=sys.stderr)
+        return 1
+    # ends that face each other and stand almost on one line: exactly on one line, or the way gets a small detour
+    if {s_side, e_side} == {"left", "right"} and abs(sy - ey) < 1.5:
+        ey = sy
+    elif {s_side, e_side} == {"top", "bottom"} and abs(sx - ex) < 1.5:
+        ex = sx
+    scale = max(g.W, g.H) / 2048.0
+    corner_radius = o.round if o.round is not None else 8.0 * scale
+    width = o.width if o.width is not None else 5.0 * scale
+    bend = o.bend_penalty if o.bend_penalty is not None else 160.0 * scale
+    buffer = 6.0 * scale
+    try:
+        try:
+            way = sroute.route((sx, sy), (ex, ey), s_out, e_out, boxes, from_id, to_id, (g.W, g.H), buffer=buffer, bend_penalty=bend, stub=o.stub * scale)
+        except ValueError:
+            if o.stub <= 24:
+                raise
+            way = sroute.route((sx, sy), (ex, ey), s_out, e_out, boxes, from_id, to_id, (g.W, g.H), buffer=buffer, bend_penalty=bend, stub=24.0 * scale)
+    except ValueError as e:
+        print(f"arrow: {e}", file=sys.stderr)
+        return 1
+    reach = sroute.arrow_reach(width)
+    trim_start = reach if o.heads in ("start", "both") else 0.0
+    trim_end = reach if o.heads in ("end", "both") else 0.0
+    d = sroute.path_d(sroute.trim_way(way, trim_start, trim_end), corner_radius)
+    attrs = [
+        f'd="{d}"',
+        f'data-from="{escape(from_id)}"',
+        f'data-to="{escape(to_id)}"',
+        f'data-ports="{from_port},{to_port}"',
+        f'data-style="{o.style}"',
+        f'data-heads="{o.heads}"',
+        'fill="none"',
+        f'stroke="{stroke}"',
+        f'stroke-width="{sroute.fmt(width)}"',
+        'stroke-linecap="round"',
+        'stroke-linejoin="round"',
+    ]
+    if o.style == "dashed":
+        attrs.append(f'stroke-dasharray="{sroute.fmt(14 * scale)} {sroute.fmt(10 * scale)}"')
+        attrs.append('stroke-linecap="butt"')
+    elif o.style == "dotted":
+        attrs.append(f'stroke-dasharray="{sroute.fmt(3 * scale)} {sroute.fmt(9 * scale)}"')
+        attrs.append('stroke-linecap="round"')
+    if o.heads in ("end", "both"):
+        attrs.append(f'marker-end="url(#arrow-{colour_name})"')
+    if o.heads in ("start", "both"):
+        attrs.append(f'marker-start="url(#arrow-{colour_name})"')
+    trimmed_ends = ",".join(name for name, on in (("start", o.heads in ("start", "both")), ("end", o.heads in ("end", "both"))) if on and reach > sroute.EPS)
+    if trimmed_ends:
+        attrs.append(f'data-head-trim="{trimmed_ends}"')
+    if o.label:
+        attrs.append(f'data-label="{escape(o.label)}"')
+    print("<path " + " ".join(attrs) + "/>")
+    if o.label:
+        font_px = 42.0 * scale
+        inter = 'font-family="Inter"' in Path(o.svg).read_text(encoding="utf-8")[:4000].split(">", 1)[0]
+        attrs = 'font-family="Inter" font-weight="500"' if inter else ''
+
+        def inside(outer: tuple[float, float, float, float], inner: tuple[float, float, float, float]) -> bool:
+            return outer[0] <= inner[0] + 0.05 and outer[1] <= inner[1] + 0.05 and outer[2] >= inner[2] - 0.05 and outer[3] >= inner[3] - 0.05
+
+        ancestors = tuple(ident for ident, rect in boxes.items()
+                          if ident not in (from_id, to_id) and (inside(rect, boxes[from_id]) or inside(rect, boxes[to_id])))
+        try:
+            lp = sroute.place_label(way, o.label, boxes, (g.W, g.H), font_px=font_px, halo_pad=6.0 * scale, clearance=5.0 * scale, ignore_ids=ancestors)
+        except ValueError as e:
+            print(f"arrow: {e}", file=sys.stderr)
+            return 1
+        x1, y1, x2, y2 = lp.rect
+        print(f'<rect x="{sroute.fmt(x1)}" y="{sroute.fmt(y1)}" width="{sroute.fmt(x2 - x1)}" height="{sroute.fmt(y2 - y1)}" '
+              f'rx="4" fill="url(#g-halo)" stroke="none"/>')
+        print(f'<text x="{sroute.fmt(lp.tx)}" y="{sroute.fmt(lp.ty)}" text-anchor="middle" {attrs} '
+              f'font-size="{sroute.fmt(lp.font_px * (1 if inter else 1.1))}" fill="#1F2933" data-role="arrow" data-of="{escape(from_id)}">{escape(o.label)}</text>')
+    return 0
+
+
+sys.exit(main())

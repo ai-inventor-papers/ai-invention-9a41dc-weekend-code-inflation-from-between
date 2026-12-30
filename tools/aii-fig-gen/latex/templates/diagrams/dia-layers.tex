@@ -1,0 +1,31 @@
+% Name: Layers of a network with their sizes
+% Group: Diagrams
+% Tier: special
+% Use: A reader wants to rebuild the network: the order of the layers and the exact size after each.
+% Fill in: one line per layer (short name, words, size after it); the frame holds what is repeated.
+% Preamble: boxes-diagrams
+% Packages: tikz
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=0.45cm and 0.65cm,
+    layer/.style={elbox, text width=5.2cm}]
+  \node[layer, fill=elPale]           (in)   {Input: what one example is};
+  \node[layer, below=of in]           (emb)  {First layer};
+  \node[layer, elkey, below=0.8cm of emb] (new) {\textbf{Your layer}};
+  \node[layer, below=of new]          (ff)   {Usual layer};
+  \node[layer, below=0.8cm of ff]     (head) {Last layer};
+  \node[layer, fill=elPale, below=of head] (out) {Output: what is predicted};
+  \foreach \from/\to in {in/emb, emb/new, new/ff, ff/head, head/out} \draw[elarrow] (\from) -- (\to);
+  \begin{scope}[on background layer]
+    \node[draw=elLine, dashed, line width=0.6pt, rounded corners=3pt, inner xsep=9pt,
+      inner ysep=7pt, fit=(new)(ff)] (again) {};
+  \end{scope}
+  \node[elword, left=4pt of again] {repeated\\$N$ times};
+  \foreach \layer/\size in {in/{batch $\times$ length}, emb/{batch $\times$ length $\times\,d$},
+      new/{the same}, ff/{the same}, head/{batch $\times$ classes}, out/{one class each}}
+    \node[elword, right=of \layer] {\size};
+\end{tikzpicture}
+\caption{The network from top to bottom, with the size after each layer at the right. Blue: the layer
+that is new. Give $N$, $d$ and the number of weights here.}
+\label{fig:layers}
+\end{figure}

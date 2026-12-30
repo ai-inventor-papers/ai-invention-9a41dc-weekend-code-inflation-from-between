@@ -1,0 +1,30 @@
+% Name: Grid shaded by value
+% Group: Tables
+% Tier: special
+% Use: A full grid of two choices where both the pattern and the exact numbers matter.
+% Fill in: \elrange{lowest}{highest} once, then \elheat{value} in each cell; the shade follows from
+%   the number. A larger grid, or a pattern without exact numbers: take a heatmap chart instead.
+% Preamble: base
+% Packages: booktabs, colortbl, xcolor
+\begin{table}[!htbp]
+  \centering
+  \caption{Where in the grid the best values lie, and what that means. Darker is higher; name the
+    measure and its unit, and say what the rows and columns are.}
+  \label{tab:shaded}
+  \elrange{52}{94}
+  \setlength{\tabcolsep}{0pt}
+  \begin{tabular}{l@{\hspace{12pt}} *{5}{w{c}{1.7cm}}}
+    \toprule
+    & \multicolumn{5}{c}{Accuracy $\uparrow$ \elunit{\%}, tested on} \\
+    \cmidrule{2-6}
+    Trained on & First & Second & Third & Fourth & Fifth \\
+    \midrule
+    First field  & \elheat{94} & \elheat{81} & \elheat{66} & \elheat{58} & \elheat{52} \\
+    Second field & \elheat{79} & \elheat{92} & \elheat{74} & \elheat{63} & \elheat{55} \\
+    Third field  & \elheat{68} & \elheat{77} & \elheat{91} & \elheat{75} & \elheat{64} \\
+    Fourth field & \elheat{57} & \elheat{65} & \elheat{78} & \elheat{90} & \elheat{76} \\
+    Fifth field  & \elheat{54} & \elheat{59} & \elheat{67} & \elheat{80} & \elheat{93} \\
+    \bottomrule
+  \end{tabular}
+  \elscope{Examples and runs behind each cell; a dash where a pair was not tried.}
+\end{table}

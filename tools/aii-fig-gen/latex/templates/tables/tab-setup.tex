@@ -1,0 +1,31 @@
+% Name: The experiment on one card
+% Group: Tables
+% Tier: special
+% Use: Everything about how the experiment was run in one place: data, rivals, measure, runs, compute.
+% Fill in: one line per item, numbers rather than adjectives. Leave no item out; write ``none'' where
+%   there is nothing. Tuned values go in tab-settings.
+% Preamble: base
+% Packages: booktabs, tabularx
+\begin{table}[!htbp]
+  \centering
+  \caption{How the experiments were run. A reader should be able to repeat them from this table and
+    the public code alone.}
+  \label{tab:setup}
+  \begin{tabularx}{\linewidth}{@{}>{\bfseries}l Y@{}}
+    \toprule
+    Data          & Name, version and size of each data set, and how it was split \\
+    \addlinespace
+    Compared with & Every rival method, whose code was used and in which version \\
+    \addlinespace
+    Measure       & What is measured, its unit, and which direction is better \\
+    \addlinespace
+    Tuning        & What was tuned, on which part of the data, and with how many trials \\
+    \addlinespace
+    Runs          & 5 per number, seeds 0 to 4; mean $\pm$ two standard deviations \\
+    \addlinespace
+    Compute       & 1 graphics card with 24\,GB, 6 hours a run, 210 hours in all \\
+    \addlinespace
+    Cost          & What was paid for models used through a service, or none \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

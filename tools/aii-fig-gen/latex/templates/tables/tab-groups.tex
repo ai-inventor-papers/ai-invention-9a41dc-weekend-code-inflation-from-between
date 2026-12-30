@@ -1,0 +1,32 @@
+% Name: Several data sets side by side
+% Group: Tables
+% Tier: core
+% Use: The same methods on two or three data sets; the reader asks whether the order holds everywhere.
+% Fill in: one heading per data set, the same measures under each, the methods as rows. More than
+%   three data sets: make the data sets the rows (tab-rows).
+% Preamble: base
+% Packages: booktabs, siunitx, colortbl
+\begin{table}[!htbp]
+  \centering
+  \caption{Does the order of the methods hold on every data set? Say so here in one sentence. Then
+    name the measures and what bold marks.}
+  \label{tab:groups}
+  \begin{tabular}{l *{6}{S[table-format=2.1]}}
+    \toprule
+    & \multicolumn{2}{c}{First data set} & \multicolumn{2}{c}{Second data set}
+    & \multicolumn{2}{c}{Third data set} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(l){6-7}
+    & {Precision $\uparrow$} & {Recall $\uparrow$} & {Precision $\uparrow$} & {Recall $\uparrow$}
+    & {Precision $\uparrow$} & {Recall $\uparrow$} \\
+    Method & {\elunit{\%}} & {\elunit{\%}} & {\elunit{\%}} & {\elunit{\%}} & {\elunit{\%}} & {\elunit{\%}} \\
+    \midrule
+    Simplest baseline   & 61.2 & 58.4 & 70.3 & 66.9 & 48.1 & 44.0 \\
+    Common baseline     & 68.5 & 64.7 & 75.8 & 71.2 & 55.6 & 51.3 \\
+    Strongest published & 74.9 & 70.1 & \bfseries 82.6 & 77.4 & 60.2 & 57.8 \\
+    \addlinespace[2pt]
+    \elmark Your method & \bfseries 78.3 & \bfseries 75.6 & 81.9 & \bfseries 80.5
+                        & \bfseries 66.7 & \bfseries 63.1 \\
+    \bottomrule
+  \end{tabular}
+  \elscope{Test part of each data set; the size of each part, and any example that was left out.}
+\end{table}

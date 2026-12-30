@@ -1,0 +1,30 @@
+% Name: Questions that lead to a decision
+% Group: Diagrams
+% Tier: special
+% Use: A fixed order of yes and no questions: which cases were kept, how a label was given, which method to take.
+% Fill in: one question per row, the outcome when the answer ends the path, the count at each outcome.
+% Preamble: boxes-diagrams
+% Packages: tikz
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=0.65cm and 0.12\linewidth,
+    ask/.style={elbox, text width=0.40\linewidth},
+    ends/.style={elbox, draw=none, fill=elPale, text width=0.34\linewidth, align=left}]
+  \node[ask]                      (q1) {\textbf{Does the first condition hold?}\\how you check it};
+  \node[ask, below=of q1]         (q2) {\textbf{Is there enough data?}\\the smallest number allowed};
+  \node[ask, below=of q2]         (q3) {\textbf{Do two people agree?}\\the limit and how it is measured};
+  \node[ask, elkey, below=of q3]  (ok) {\textbf{Used in the study}\\count};
+  \node[ends, right=of q1] (e1) {Left out: the reason\\count};
+  \node[ends, right=of q2] (e2) {Put aside for later: the reason\\count};
+  \node[ends, right=of q3] (e3) {Left out: no agreement\\count};
+  \draw[elpath] (q1) -- node[elword, right] {yes} (q2);
+  \draw[elpath] (q2) -- node[elword, right] {yes} (q3);
+  \draw[elpath] (q3) -- node[elword, right] {yes} (ok);
+  \draw[elarrow] (q1) -- node[elword, above] {no} (e1);
+  \draw[elarrow] (q2) -- node[elword, above] {no} (e2);
+  \draw[elarrow] (q3) -- node[elword, above] {no} (e3);
+\end{tikzpicture}
+\caption{How each case was sorted. The questions are asked in this order and the first \emph{no}
+ends the path. Say who answered them.}
+\label{fig:decision}
+\end{figure}

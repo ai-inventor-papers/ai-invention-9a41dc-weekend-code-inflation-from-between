@@ -1,0 +1,157 @@
+% paperfig.sty: house style and marks for paper figures in TikZ (LuaLaTeX). Units: 1 = 1 bp of the printed figure; long side 396.
+% (Main session, 25 December, in use for runs: correct faults with small edits.) Options: serif (LaTeX's own Latin Modern), source (Source Sans 3); without: Inter.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{paperfig}[2026/12/25 paper figures]
+\newif\ifpf@serif \newif\ifpf@source
+\DeclareOption{serif}{\pf@seriftrue}
+\DeclareOption{source}{\pf@sourcetrue}
+\ProcessOptions\relax
+\RequirePackage{amsmath}
+\RequirePackage{unicode-math}
+\RequirePackage{tikz}
+\usetikzlibrary{positioning,fit,matrix,arrows.meta,calc,backgrounds,shapes.geometric,shapes.misc,shapes.multipart,shapes.symbols,decorations.pathreplacing,decorations.pathmorphing,intersections}
+\directlua{pf_fonts = os.getenv("PAPERFIG_FONTS") or ""}
+\edef\pf@fonts{\directlua{tex.sprint(-2, pf_fonts)}/}
+\ifpf@serif\else\ifpf@source
+  \setmainfont{SourceSans3}[Path=\pf@fonts,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-It]
+\else
+  \setmainfont{Inter}[Path=\pf@fonts,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-SemiBold,ItalicFont=*-Italic]
+\fi\fi
+\ifpf@serif\else\renewcommand\familydefault{\rmdefault}\fi
+
+% ----- three sizes of text (README.md section 6)
+\newcommand\paneltitle{\fontsize{9.5}{11.5}\selectfont\bfseries}
+\newcommand\boxtitle{\fontsize{8.5}{10.4}\selectfont\bfseries}
+\newcommand\body{\fontsize{8}{10}\selectfont\mdseries}
+\AtBeginDocument{\body}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=9999 \emergencystretch=3em
+
+% ----- colours
+\definecolor{ink}{HTML}{1F2933}\definecolor{muted}{HTML}{52606D}\definecolor{line}{HTML}{5F6B7A}\definecolor{ground}{HTML}{F5F7FA}
+\definecolor{blueline}{HTML}{3B6FB6}\definecolor{bluefill}{HTML}{E8F0FB}\definecolor{tealline}{HTML}{1F7A6F}\definecolor{tealfill}{HTML}{E3F4F1}
+\definecolor{amberline}{HTML}{B5731A}\definecolor{amberfill}{HTML}{FDF1DC}\definecolor{purpleline}{HTML}{7A5AA6}\definecolor{purplefill}{HTML}{F0EBF8}
+\definecolor{redline}{HTML}{C2453D}\definecolor{redfill}{HTML}{FBEAEA}\definecolor{greyline}{HTML}{8898A8}\definecolor{greyfill}{HTML}{F1F4F8}
+\newcommand\tonecolors[3]{\definecolor{#1line}{HTML}{#2}\definecolor{#1fill}{HTML}{#3}}% \tonecolors{ours}{0173B2}{E3F0F8}, then tone=ours
+
+% ----- the marks file
+\newwrite\pf@out
+\AtBeginDocument{\immediate\openout\pf@out=\jobname.pfx }
+\AtEndDocument{\immediate\closeout\pf@out}
+\def\pf@write#1{\begingroup\edef\pf@x{#1}\immediate\write\pf@out{\unexpanded\expandafter{\pf@x}}\endgroup}
+\newcount\pf@n \pf@n=0
+\def\pf@bt{\global\advance\pf@n by 1\relax\pdfextension literal page{/Span <</MCID \the\pf@n>> BDC}\ignorespaces}
+\def\pf@et{\unskip\pdfextension literal page{EMC}}
+\def\pf@corner#1#2{\pgfpointanchor{#1}{#2}\pgfgetlastxy\pf@px\pf@py}
+\def\pf@node#1{{\pgftransformreset
+  \pf@corner{#1}{west}\let\pf@xa\pf@px\pf@corner{#1}{east}\let\pf@xb\pf@px\pf@corner{#1}{south}\let\pf@ya\pf@py\pf@corner{#1}{north}\let\pf@yb\pf@py
+  \pf@write{N|\the\pf@n|#1|\pf@xa|\pf@ya|\pf@xb|\pf@yb}}}
+\newif\ifpf@flow
+\def\pf@style{solid}\def\pf@heads{end}\def\pf@label{}
+\let\pf@setarrows\pgfsetarrows
+\def\pgfsetarrows{\ifpf@flow\else\pf@write{L|\the\inputlineno}\fi\pf@setarrows}
+
+\pgfkeys{/tikz/.cd,
+  pf node/.style={execute at begin node=\pf@bt, execute at end node=\pf@et, append after command={\pgfextra{\pf@node{\tikzlastnode}}}},
+  % what a node is
+  kind/.style={append after command={\pgfextra{\pf@write{K|\tikzlastnode|#1}}}},
+  words/.style={append after command={\pgfextra{\pf@write{R|\the\pf@n|arrow}}}},   % words beside an arrow, set by hand
+  skip/.style={append after command={\pgfextra{\pf@write{S|\the\pf@n}}}},          % numbers and single letters inside a drawn part
+  tone/.code={\pgfkeysalso{draw=#1line, fill=#1fill}},
+  % looks
+  panel/.style={kind=panel, rectangle, rounded corners=4bp, fill=ground, draw=none, inner sep=0pt},
+  card/.style={rectangle, rounded corners=3bp, draw=line, fill=white, line width=.75bp, inner sep=5bp, align=center, text=ink},
+  chip/.style={rounded rectangle, draw=greyline, fill=greyfill, line width=.6bp, inner xsep=5bp, inner ysep=2.5bp, align=center, text=ink},
+  badge/.style={rounded rectangle, draw=line, fill=greyfill, line width=.6bp, inner xsep=4bp, inner ysep=1.5bp, align=center, text=ink},
+  choice/.style={diamond, aspect=1.8, draw=line, fill=white, line width=.75bp, inner sep=1bp, align=center, text=ink},
+  drum/.style={cylinder, shape border rotate=90, aspect=.25, draw=line, fill=white, line width=.75bp, inner sep=5bp, align=center, text=ink},
+  plain text/.style={inner sep=1bp, align=center, text=ink},
+  % lines
+  pf dash/.style={dash pattern=on 2.8bp off 2bp}, pf dots/.style={dash pattern=on .6bp off 1.8bp, line cap=round},
+  dashed/.code={\def\pf@style{dashed}\pgfkeysalso{pf dash}}, dotted/.code={\def\pf@style{dotted}\pgfkeysalso{pf dots}},
+  heads/.is choice,
+  heads/end/.code={\def\pf@heads{end}\pgfkeysalso{arrows={-{Stealth[length=5bp,width=3.7bp,inset=1bp]}}}},
+  heads/start/.code={\def\pf@heads{start}\pgfkeysalso{arrows={{Stealth[length=5bp,width=3.7bp,inset=1bp]}-}}},
+  heads/both/.code={\def\pf@heads{both}\pgfkeysalso{arrows={{Stealth[length=5bp,width=3.7bp,inset=1bp]}-{Stealth[length=5bp,width=3.7bp,inset=1bp]}}}},
+  heads/none/.code={\def\pf@heads{none}\pgfkeysalso{arrows={-}}},
+  flow/.code 2 args={\pf@flowtrue\pgfkeysalso{draw=line, line width=1bp, rounded corners=3bp, heads=end}%
+    \tikz@addmode{\pgfsyssoftpath@getcurrentpath\pf@path\pf@dump{#1}{#2}}},
+}
+\def\pf@dump#1#2{\begingroup
+  \def\pgfsyssoftpath@movetotoken##1##2{m ##1 ##2 }\def\pgfsyssoftpath@linetotoken##1##2{l ##1 ##2 }%
+  \def\pgfsyssoftpath@curvetosupportatoken##1##2{c ##1 ##2 }\def\pgfsyssoftpath@curvetosupportbtoken##1##2{##1 ##2 }\def\pgfsyssoftpath@curvetotoken##1##2{##1 ##2 }%
+  \def\pgfsyssoftpath@rectcornertoken##1##2{}\def\pgfsyssoftpath@rectsizetoken##1##2{}\def\pgfsyssoftpath@closepathtoken##1##2{}\def\pgfsyssoftpath@specialroundtoken##1##2{}%
+  \pf@write{A|#1|#2|\pf@style|\pf@heads|\the\pgflinewidth|\pf@path|\detokenize\expandafter{\pf@label}}\endgroup}
+
+% ----- the page: \begin{paperpicture}{width}{height} ... \end{paperpicture}, origin at the lower left corner
+\newenvironment{paperpicture}[3][]{%
+  \pf@write{P|#2|#3}%
+  \begin{tikzpicture}[x=1bp, y=1bp, line cap=round, line join=round, every node/.append style={pf node}, every matrix/.append style={}, text=ink, #1]
+  \useasboundingbox (0,0) rectangle (#2,#3); \fill[white] (0,0) rectangle (#2,#3);}{\end{tikzpicture}}
+
+% ----- \Panel[options]{id}(left,bottom)(right,top){title}
+\NewDocumentCommand\Panel{O{} m r() r() m}{%
+  \path let \p1=(#3), \p2=(#4) in node[panel, minimum width=\x2-\x1, minimum height=\y2-\y1, #1] (#2) at ($(#3)!.5!(#4)$) {};
+  \if\relax\detokenize{#5}\relax\else\node[anchor=north west, inner sep=0pt, font=\paneltitle, align=left] at ($(#2.north west)+(8,-8)$) {#5};\fi}
+
+% ----- \Arrow[options]{encoder.east}{decoder.west}
+%  way = -- | -| | |- | -|- | |-|   (bend at=.5 shares out -|- and |-|);  curve={out=0,in=180};  via={(x,y) (x,y)}
+%  words=... with their ground on=colour; they stand in the middle of the level piece; words at=0..1 moves them along it; words leg=k: on the k-th piece of a line with via
+%  dashed, dotted, heads=end|start|both|none, any TikZ option (draw=blueline, line width=1.6bp); from=..., to=... if an end is no named box
+\def\pf@first#1.#2\pf@stop{#1}
+\newif\ifpf@curve
+\newcount\pf@leg
+\pgfkeys{/pf arrow/.is family, /pf arrow/.cd,
+  way/.store in=\pf@way, bend at/.store in=\pf@bend, curve/.code={\pf@curvetrue\def\pf@curveopts{#1}}, via/.store in=\pf@via,
+  words/.store in=\pf@words, words at/.store in=\pf@wordsat, words leg/.store in=\pf@wordsleg, words style/.store in=\pf@wordsstyle, on/.store in=\pf@on, from/.store in=\pf@from, to/.store in=\pf@to,
+  .unknown/.code={\ifx\pgfkeyscurrentvalue\pgfkeysnovalue@text\edef\pf@one{\pgfkeyscurrentname}\else\expandafter\pf@pair\expandafter{\pgfkeyscurrentvalue}\fi
+    \expandafter\pf@add\expandafter{\pf@one}}}
+\def\pf@pair#1{\edef\pf@one{\pgfkeyscurrentname={\unexpanded{#1}}}}
+\def\pf@add#1{\expandafter\def\expandafter\pf@extra\expandafter{\pf@extra,#1}}
+\def\pf@hv{-|-}\def\pf@vh{|-|}\def\pf@h{-|}\def\pf@v{|-}
+\NewDocumentCommand\Arrow{O{} m m}{\begingroup
+  \def\pf@way{--}\def\pf@bend{.5}\pf@curvefalse\let\pf@via\@empty\let\pf@words\@empty\def\pf@wordsat{.5}\def\pf@wordsleg{2}\let\pf@wordsstyle\@empty\def\pf@on{ground}\let\pf@extra\@empty
+  \edef\pf@from{\pf@first#2.\pf@stop}\edef\pf@to{\pf@first#3.\pf@stop}%
+  \pgfqkeys{/pf arrow}{#1}%
+  \let\pf@label\pf@words
+  \ifx\pf@via\@empty\ifpf@curve\else % the two bends of -| and |-: words on the level piece
+    \ifx\pf@way\pf@h\edef\pf@wordsat{\fpeval{\pf@wordsat/2}}\else\ifx\pf@way\pf@v\edef\pf@wordsat{\fpeval{.5+\pf@wordsat/2}}\fi\fi\fi\fi
+  \ifx\pf@words\@empty\def\pf@wordnode{}\else
+    \edef\pf@wordnode{node[pos=\pf@wordsat, words, fill=\pf@on, draw=none, solid, inner sep=1.6bp, rounded corners=0pt, align=center, text=ink, \unexpanded\expandafter{\pf@wordsstyle}] {\unexpanded\expandafter{\pf@words}}}\fi
+  \ifpf@curve\edef\pf@ops{to[\unexpanded\expandafter{\pf@curveopts}] \unexpanded\expandafter{\pf@wordnode}}%
+  \else\ifx\pf@via\@empty
+    \edef\pf@two{0}\ifx\pf@way\pf@hv\edef\pf@two{1}\fi\ifx\pf@way\pf@vh\edef\pf@two{2}\fi
+    \ifnum\pf@two=0 \edef\pf@ops{\pf@way \unexpanded\expandafter{\pf@wordnode}}\else
+      \path (#2) coordinate (pf a) (#3) coordinate (pf b) ($(pf a)!\pf@bend!(pf b)$) coordinate (pf m);%
+      \ifnum\pf@two=1 \edef\pf@ops{-- (pf m |- pf a) -- \unexpanded\expandafter{\pf@wordnode} (pf m |- pf b) --}\else\edef\pf@ops{-- (pf a |- pf m) -- \unexpanded\expandafter{\pf@wordnode} (pf b |- pf m) --}\fi\fi
+  \else\def\pf@ops{}\pf@leg=0 \edef\pf@list{\pf@via}\expandafter\pf@points\pf@list(\pf@stop\fi\fi
+  \edef\pf@do{\noexpand\draw[flow={\pf@from}{\pf@to}\unexpanded\expandafter{\pf@extra}] (#2) \unexpanded\expandafter{\pf@ops} (#3);}%
+  \pf@do\endgroup}
+\def\pf@points#1({\pf@point}
+\def\pf@point#1{\advance\pf@leg by 1 \ifnum\pf@leg=\pf@wordsleg\relax\let\pf@here\pf@wordnode\else\let\pf@here\@empty\fi
+  \ifx#1\pf@stop\edef\pf@ops{\unexpanded\expandafter{\pf@ops} -- \unexpanded\expandafter{\pf@here}}\else\expandafter\pf@coord\expandafter#1\fi}
+\def\pf@coord#1)#2({\edef\pf@ops{\unexpanded\expandafter{\pf@ops} -- \unexpanded\expandafter{\pf@here} (#1)}\pf@point}
+
+% ----- drawn parts; each is one box with the name {id} at its left lower corner (x,y)
+% \TokenStrip[tone=blue, cell=17, height=14, gap=2.5, strong=5]{id}(x,y){3.1,3.3,3.6}      the cell number "strong" is filled strongly
+\pgfkeys{/pf part/.is family, /pf part/.cd, tone/.store in=\pf@tone, cell/.store in=\pf@cell, height/.store in=\pf@height, gap/.store in=\pf@gap, strong/.store in=\pf@strong,
+  width/.store in=\pf@width, count/.store in=\pf@count, shift/.store in=\pf@shift, depth/.store in=\pf@depth, skew/.store in=\pf@skew}
+\NewDocumentCommand\TokenStrip{O{} m r() m}{\begingroup
+  \pgfqkeys{/pf part}{tone=blue, cell=17, height=14, gap=2.5, strong=0, #1}%
+  \foreach \pf@t [count=\pf@i] in {#4} {\ifnum\pf@i=\pf@strong\relax\def\pf@look{fill=\pf@tone line, text=white}\else\def\pf@look{fill=\pf@tone fill, text=\pf@tone line}\fi
+    \begingroup\edef\pf@do{\noexpand\node[skip, draw=\pf@tone line, line width=.6bp, rounded corners=1.6bp, inner sep=0pt, minimum width=\pf@cell bp, minimum height=\pf@height bp, \pf@look, anchor=south west]
+      (#2 cell \pf@i) at ($(#3)+({(\pf@i-1)*(\pf@cell+\pf@gap)},0)$)}\expandafter\pf@do\expandafter{\pf@t};\endgroup\xdef\pf@last{\pf@i}}%
+  \node[fit=(#2 cell 1)(#2 cell \pf@last), inner sep=0pt] (#2) {};\endgroup}
+% \Slabs[tone=blue, count=4, width=60, height=40, shift=4]{id}(x,y)                         layers of a network, one behind the other
+\NewDocumentCommand\Slabs{O{} m r()}{\begingroup
+  \pgfqkeys{/pf part}{tone=blue, count=4, width=60, height=40, shift=4, #1}%
+  \foreach \pf@i in {\pf@count,...,1} {\fill[\pf@tone fill, draw=\pf@tone line, line width=.6bp, rounded corners=2bp] ($(#3)+({(\pf@i-1)*\pf@shift},{(\pf@i-1)*\pf@shift})$) rectangle +(\pf@width,\pf@height);}%
+  \path (#3) coordinate (pf a) ($(#3)+({\pf@width+(\pf@count-1)*\pf@shift},{\pf@height+(\pf@count-1)*\pf@shift})$) coordinate (pf b);
+  \node[fit=(pf a)(pf b), inner sep=0pt] (#2) {};\endgroup}
+% \Heat[tone=blue, cell=8]{id}(x,y){{.9,.2,.1},{.3,.8,.1},{.1,.3,.9}}                       matrix; rows from the top, values 0 to 1
+\NewDocumentCommand\Heat{O{} m r() m}{\begingroup
+  \pgfqkeys{/pf part}{tone=blue, cell=8, gap=.8, #1}\gdef\pf@nr{0}\gdef\pf@nc{0}%
+  \foreach \pf@r [count=\pf@i] in {#4} {\foreach \pf@v [count=\pf@j] in \pf@r {\pgfmathsetmacro\pf@m{8+80*\pf@v}%
+      \fill[\pf@tone line!\pf@m!white, rounded corners=.8bp] ($(#3)+({(\pf@j-1)*\pf@cell},{-\pf@i*\pf@cell})$) rectangle +(\pf@cell-\pf@gap,\pf@cell-\pf@gap);\xdef\pf@nc{\pf@j}}\xdef\pf@nr{\pf@i}}%
+  \path ($(#3)+(0,{-\pf@nr*\pf@cell})$) coordinate (pf a) ($(#3)+({\pf@nc*\pf@cell-\pf@gap},{-\pf@gap})$) coordinate (pf b);
+  \node[fit=(pf a)(pf b), inner sep=0pt] (#2) {};\endgroup}
+\endinput

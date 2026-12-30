@@ -1,0 +1,19 @@
+% Name: What the appendix holds
+% Group: Appendix
+% Tier: special
+% Use: The appendix has three or more parts; this list opens it and says who needs which part.
+% Fill in: one row per part, with \ref{app:...} in place of the letter.
+% Preamble: base
+% Packages: tabularx, booktabs
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\bfseries}l P{0.27\linewidth} Y}
+\toprule
+\normalfont Part & What it holds & What it is for \\
+\midrule
+A & Settings and machines & to repeat the experiments \\ \addlinespace[3pt]
+B & Full results & every number behind the averages in the paper \\ \addlinespace[3pt]
+C & Prompts & word for word, in the order in which they are used \\ \addlinespace[3pt]
+D & Proofs & of the two statements the paper only sketches \\
+\bottomrule
+\end{tabularx}
+\end{center}

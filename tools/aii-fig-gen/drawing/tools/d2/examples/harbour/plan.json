@@ -1,0 +1,12 @@
+{"reading": "left to right, three panels",
+ "panels": [{"id": "sense", "title": "(a) Sense", "holds": ["tide", "wind"]}, {"id": "estimate", "title": "(b) Estimate", "holds": ["estimator", "mean", "trend", "score"]},
+            {"id": "decide", "title": "(c) Decide", "holds": ["test", "horn", "calm"]}],
+ "labels": [{"text": "Tide gauge", "in": "tide"}, {"text": "metres, one a minute", "in": "tide"}, {"text": "Wind mast", "in": "wind"}, {"text": "gusts in knots", "in": "wind"},
+            {"text": "Storm estimator", "in": "estimator"}, {"text": "Running mean", "in": "mean"}, {"text": "Trend of one hour", "in": "trend"}, {"text": "Storm score", "in": "score"},
+            {"text": "Score above the mark?", "in": "test"}, {"text": "Sound horn", "in": "horn"}, {"text": "Stay silent", "in": "calm"}],
+ "arrows": [{"from": "tide", "to": "estimator", "style": "solid", "heads": "end", "label": null}, {"from": "wind", "to": "estimator", "style": "solid", "heads": "end", "label": null},
+            {"from": "mean", "to": "trend", "style": "solid", "heads": "end", "label": null}, {"from": "trend", "to": "score", "style": "solid", "heads": "end", "label": null},
+            {"from": "estimator", "to": "test", "style": "solid", "heads": "end", "label": null}, {"from": "test", "to": "horn", "style": "solid", "heads": "end", "label": "yes"},
+            {"from": "test", "to": "calm", "style": "solid", "heads": "end", "label": "no"}, {"from": "horn", "to": "estimator", "style": "dashed", "heads": "end", "label": "every night"}],
+ "colours": [{"colour": "#3B6FB6", "for": "tide"}, {"colour": "#1F7A6F", "for": "wind"}, {"colour": "#B5731A", "for": "the estimator"}, {"colour": "#C2453D", "for": "alarm"}],
+ "own_words": []}

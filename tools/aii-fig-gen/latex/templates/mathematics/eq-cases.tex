@@ -1,0 +1,16 @@
+% Name: Formula with cases
+% Group: Mathematics
+% Tier: special
+% Use: A quantity that is computed differently depending on a condition.
+% Fill in: the usual case first; conditions that never overlap and leave no gap
+% Preamble: math-code
+% Packages: amsmath
+\begin{equation}
+  \label{eq:cases}
+  \mathrm{score}(a) =
+  \begin{cases}
+    1 & \text{if the answer $a$ is correct,} \\[2pt]
+    \tfrac12 & \text{if it is correct but incomplete,} \\[2pt]
+    0 & \text{in every other case.}
+  \end{cases}
+\end{equation}

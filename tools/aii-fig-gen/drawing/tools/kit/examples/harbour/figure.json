@@ -1,0 +1,34 @@
+{
+  "size": "16:9",
+  "style": {"font": "Inter"},
+  "root": {"id": "all", "row": [
+    {"id": "sense", "panel": {"title": "(a) Sense"}, "column": [
+      {"id": "tide", "part": "drawing", "file": "drawings/strip.svg", "title": "Tide gauge", "body": "metres, one a minute", "frame": true, "tone": "blue"},
+      {"id": "wind", "part": "drawing", "file": "drawings/gusts.svg", "title": "Wind mast", "body": "gusts in knots", "frame": true, "tone": "teal"}
+    ], "same": "width"},
+    {"id": "estimate", "panel": {"title": "(b) Estimate"}, "column": [
+      {"id": "estimator", "panel": {"title": "Storm estimator", "tone": "amber"}, "column": [
+        {"id": "mean", "part": "card", "title": "Running mean"},
+        {"id": "trend", "part": "card", "title": "Trend of one hour"},
+        {"id": "score", "part": "card", "title": "Storm score", "tone": "amber", "strong": true}
+      ], "same": "width", "grow": true}
+    ], "grow": true, "align": "stretch"},
+    {"id": "decide", "panel": {"title": "(c) Decide"}, "column": [
+      {"id": "test", "part": "diamond", "title": "Score above\nthe mark?"},
+      {"id": "answers", "row": [
+        {"id": "horn", "part": "card", "title": "Sound horn", "tone": "red"},
+        {"id": "calm", "part": "card", "title": "Stay silent"}
+      ], "gap": 40, "same": "width"}
+    ]}
+  ], "align": "stretch"},
+  "arrows": [
+    {"from": "tide.right", "to": "estimator.left", "weight": "main"},
+    {"from": "wind.right", "to": "estimator.left", "weight": "main"},
+    {"from": "mean.bottom", "to": "trend.top"},
+    {"from": "trend.bottom", "to": "score.top"},
+    {"from": "estimator.right", "to": "test.left", "weight": "main"},
+    {"from": "test.bottom", "to": "horn.top", "label": "yes"},
+    {"from": "test.bottom", "to": "calm.top", "label": "no"},
+    {"from": "horn.bottom", "to": "estimator.bottom", "style": "dashed", "label": "every night", "via": "below"}
+  ]
+}

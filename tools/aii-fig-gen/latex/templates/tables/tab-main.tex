@@ -1,0 +1,27 @@
+% Name: Main results, best value marked
+% Group: Tables
+% Tier: core
+% Use: Several methods against several measures; the reader looks for who wins and by how much.
+% Fill in: one row per method, one column per measure, the best value of each column in bold
+%   (\bfseries), an arrow that says which way is better. Yours is the last row, on the tint.
+% Preamble: base
+% Packages: booktabs, siunitx, colortbl
+\begin{table}[!htbp]
+  \centering
+  \caption{The finding in one sentence, with its number. Then what the reader needs to read the
+    table: the data, how many runs stand behind a value, and that bold marks the best value.}
+  \label{tab:main}
+  \begin{tabular}{l S[table-format=2.1] S[table-format=2.1] S[table-format=3.0] S[table-format=1.2]}
+    \toprule
+    & {First measure $\uparrow$} & {Second measure $\uparrow$} & {Time $\downarrow$} & {Cost $\downarrow$} \\
+    Method & {\elunit{\%}} & {\elunit{\%}} & {\elunit{ms}} & {\elunit{\$}} \\
+    \midrule
+    Simplest baseline         & 71.4 & 63.0 & \bfseries 38 & \bfseries 0.02 \\
+    Common baseline           & 78.9 & 70.2 & 120 & 0.11 \\
+    Strongest published       & 84.1 & 74.6 & 410 & 0.48 \\
+    \addlinespace[2pt]
+    \elmark Your method       & \bfseries 88.3 & \bfseries 79.5 & 145 & 0.14 \\
+    \bottomrule
+  \end{tabular}
+  \elscope{Which data these numbers cover, how many examples and runs, and what was left out.}
+\end{table}

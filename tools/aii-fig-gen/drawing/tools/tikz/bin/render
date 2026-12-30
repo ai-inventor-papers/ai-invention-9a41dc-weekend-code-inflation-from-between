@@ -1,0 +1,281 @@
+#!/usr/bin/python3 -I
+"""render SRC OUT: compiles SRC/figure.tex (LuaLaTeX, no shell escape) and writes OUT/figure.pdf, OUT/figure.png (long side 3840, drawn at that size), OUT/view.png (long side 2048), OUT/print.png (long side 528, the figure at print width), OUT/scene.json.
+
+The texts of scene.json come from the PDF itself, one text for each TikZ node; boxes and arrows from the marks that paperfig.sty writes while it draws.
+Wrong source: exit 1, the LaTeX errors with their lines on stderr. (Main session, 25 December, in use for runs: correct faults with small edits.)"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+SET = Path(__file__).resolve().parent.parent
+H = Path(os.environ.get("AMG_LLM_TO_IMAGE_HOME") or (Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / "amg-llm-to-image")).expanduser().resolve()
+PYBIN = H / "python-3.12/bin/python"
+if os.environ.get("AMG_LLM_TO_IMAGE_BOOTSTRAP") != "1" and PYBIN.exists():
+    os.environ["AMG_LLM_TO_IMAGE_BOOTSTRAP"] = "1"
+    os.execv(str(PYBIN), [str(PYBIN), "-I", "-B", str(Path(__file__).resolve()), *sys.argv[1:]])
+sys.dont_write_bytecode = True
+
+import pdfplumber
+import pypdfium2
+from PIL import Image
+
+FONTS = H / "fonts"
+TEX = (
+    Path(os.environ["AMG_LLM_TO_IMAGE_TEX"]).expanduser().resolve()
+    if os.environ.get("AMG_LLM_TO_IMAGE_TEX")
+    else (H / "texlive-2025" if (H / "texlive-2025").is_dir() else H / "texlive-2026")
+)
+BIN_CANDIDATES = [TEX / "bin/x86_64-linux/lualatex", TEX / "bin/lualatex", TEX / "x86_64-linux/lualatex", TEX / "lualatex"]
+if TEX.is_file():
+    LUATEX = TEX
+else:
+    LUATEX = next((x for x in BIN_CANDIDATES if x.is_file()), BIN_CANDIDATES[0])
+TEX_ROOT = next((x for x in [TEX, *(TEX.parents if TEX.is_dir() else [LUATEX.parent, *LUATEX.parents])] if (x / "texmf-dist").is_dir() or (x / "texmf-var").is_dir()), TEX)
+PT = 72 / 72.27
+
+
+def stop(text: str) -> None:
+    print("\n".join(text.strip().splitlines()[:20]), file=sys.stderr)
+    sys.exit(1)
+
+
+def compile_tex(src: Path, work: Path) -> None:
+    for f in src.iterdir():
+        (shutil.copytree if f.is_dir() else shutil.copy)(f, work / f.name)
+    cache = work / "fontcache"
+    if (SET / "cache").is_dir():
+        shutil.copytree(SET / "cache", cache, dirs_exist_ok=True)  # the fonts already read once: 9 seconds less
+    else:
+        cache.mkdir()
+    if not LUATEX.is_file():
+        stop(f"LuaLaTeX is not there at {LUATEX}; install texlive or point AMG_LLM_TO_IMAGE_TEX at its root or binary")
+    env = {"PATH": f"{TEX_ROOT}/bin/x86_64-linux:/usr/bin:/bin", "HOME": str(work), "TMPDIR": str(work), "LANG": "C.UTF-8", "PAPERFIG_FONTS": str(FONTS), "TEXINPUTS": f".:{SET}/tex//:",
+           "TEXMFCACHE": str(cache), "TEXMFOUTPUT": str(work), "TEXMFVAR": f"{TEX_ROOT}/texmf-var", "openout_any": "p", "shell_escape": "f", "max_print_line": "400", "error_line": "254", "half_error_line": "238",
+           "SOURCE_DATE_EPOCH": "1798156800"}
+    call = [str(LUATEX), "--no-shell-escape", "--interaction=nonstopmode", "--file-line-error", "figure.tex"]
+    for _ in range(3):
+        try:
+            r = subprocess.run(call, cwd=work, env=env, capture_output=True, text=True, errors="replace", timeout=100, check=False)
+        except subprocess.TimeoutExpired:
+            stop("LaTeX did not end in 100 seconds: an endless loop in figure.tex?")
+        log = (work / "figure.log").read_text(errors="replace") if (work / "figure.log").exists() else r.stdout
+        wrong = errors(log)
+        if wrong or not (work / "figure.pdf").exists():
+            stop(wrong or f"LaTeX made no PDF:\n{r.stdout[-1200:]}")
+        if "Rerun to get" not in log and "Label(s) may have changed" not in log:
+            break
+
+
+def errors(log: str) -> str:
+    out, lines = [], log.splitlines()
+    for i, l in enumerate(lines):
+        m = re.match(r"(?:\./)?([^:\s]+\.\w+):(\d+): (.*)", l)
+        if m or l.startswith("! "):
+            where = f"{Path(m.group(1)).name} line {m.group(2)}: {m.group(3)}" if m else l[2:]
+            more = next((x.strip() for x in lines[i + 1:i + 12] if re.match(r"l\.\d+", x)), "")
+            out.append(where + (f"\n    {more[:200]}" if more else ""))
+        elif (o := re.match(r"Overfull \\[hv]box \(([\d.]+)pt too (wide|high)\)(.*)", l)) and float(o.group(1)) > 2:
+            out.append(f"a text is {float(o.group(1)):.0f} pt too {o.group(2)} for its box{o.group(3)[:80]}: wider box, shorter lines or \\\\")
+        elif l.startswith("Missing character"):
+            out.append(l[:200])
+    return "\n".join(list(dict.fromkeys(out))[:9])
+
+
+def hexed(c) -> str:
+    if c is None:
+        return "#000000"
+    c = [float(x) for x in (c if isinstance(c, (tuple, list)) else [c]) if not isinstance(x, str)]
+    if len(c) == 1:
+        c = c * 3
+    elif len(c) == 4:
+        c = [(1 - x) * (1 - c[3]) for x in c[:3]]
+    return "#" + "".join(f"{round(max(0, min(1, x)) * 255):02x}" for x in (c + [0, 0, 0])[:3])
+
+
+def label(chars: list[dict]) -> dict | None:
+    """One text from the letters of one node: spaces from the gaps, a new line is a space, small shifted letters are indices."""
+    chars = [c for c in chars if c["text"].strip()]
+    if not chars:
+        return None
+    turned = abs(chars[0]["matrix"][0]) < 1e-3  # written upwards or downwards
+    way_of = 1 if chars[0]["matrix"][1] > 0 else -1
+    look = {id(c): c if not turned else dict(c, size=c["x1"] - c["x0"], x0=way_of * c["matrix"][5], x1=way_of * c["matrix"][5] + abs(c["bottom"] - c["top"]), low=-way_of * c["matrix"][4])
+            for c in chars}
+    real, chars = chars, [look[id(c)] for c in chars]
+    size = Counter(round(c["size"], 1) for c in chars).most_common(1)[0][0]
+    out, lines, last, base = "", [], None, None
+    sizes: Counter = Counter()
+    for n, c in enumerate(chars):
+        y = c["low"] if turned else c["matrix"][5]
+        low = base is not None and c["size"] < 0.87 * size and 0.05 * size < abs(y - base) < 0.8 * size
+        if last is not None:
+            if base is not None and abs(y - base) > 0.62 * size and not low or c["x0"] < last["x0"] - 1.5 * size:
+                out += " "
+                lines.append([])
+            elif c["x0"] - last["x1"] > 0.16 * max(c["size"], last["size"]):
+                out += " "
+        if not lines:
+            lines.append([])
+        if not low:
+            base = y
+            sizes[round(c["size"], 1)] += 1
+        out += c["text"]
+        lines[-1].append(real[n])
+        last = c
+    enough = sorted(s for s, n in sizes.items() if n >= 3)
+    main = max(chars, key=lambda c: c["size"])
+    a, b = main["matrix"][0], main["matrix"][1]
+    return {"text": re.sub(r"\s+", " ", out).strip(), "lines": [box_of(x) for x in lines if x], "box": box_of(real), "font_px": enough[0] if enough else (max(sizes) if sizes else size),
+            "font": re.sub(r"^[A-Z]{6}\+", "", chars[0]["fontname"]), "colour": hexed(chars[0]["non_stroking_color"]), "angle": 0 if abs(b) < 1e-3 and a > 0 else 90 if abs(a) < 1e-3 else 45}
+
+
+def box_of(chars: list[dict]) -> list[float]:
+    """The letters without the empty room above and below them."""
+    up = {c: 0.74 for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZbdfhklt0123456789()[]{}|/'\"!?%&"}
+    down = set("gjpqy()[]{}|,;/")
+    if any(abs(c["matrix"][1]) > 1e-3 for c in chars):
+        return [min(c["x0"] for c in chars), min(c["top"] for c in chars), max(c["x1"] for c in chars), max(c["bottom"] for c in chars)]
+    H = chars[0]["page_height"]
+    tops = [H - c["matrix"][5] - c["size"] * up.get(c["text"][:1], 0.55) for c in chars]
+    lows = [H - c["matrix"][5] + c["size"] * (0.21 if c["text"][:1] in down else 0.01) for c in chars]
+    return [min(c["x0"] for c in chars), min(tops), max(c["x1"] for c in chars), max(lows)]
+
+
+def way(text: str, H: float) -> list[list[float]]:
+    """The path in steps of at most 1 bp (5 pixels)."""
+    parts, out, at, i = text.split(), [], (0.0, 0.0), 0
+    num = lambda k: float(parts[k].removesuffix("pt")) * PT  # noqa: E731
+    while i < len(parts):
+        if parts[i] == "m":
+            at = (num(i + 1), num(i + 2))
+            out.append(at)
+            i += 3
+        elif parts[i] == "l":
+            to = (num(i + 1), num(i + 2))
+            n = max(1, int(max(abs(to[0] - at[0]), abs(to[1] - at[1]))) + 1)
+            out += [(at[0] + (to[0] - at[0]) * k / n, at[1] + (to[1] - at[1]) * k / n) for k in range(1, n + 1)]
+            at = to
+            i += 3
+        elif parts[i] == "c":
+            p = [at, *((num(i + 1 + 2 * k), num(i + 2 + 2 * k)) for k in range(3))]
+            n = max(8, int(sum(abs(b[0] - a[0]) + abs(b[1] - a[1]) for a, b in zip(p, p[1:]))) + 1)
+            for k in range(1, n + 1):
+                t = k / n
+                w = ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3)
+                out.append((sum(a * q[0] for a, q in zip(w, p)), sum(a * q[1] for a, q in zip(w, p))))
+            at = p[3]
+            i += 7
+        else:
+            i += 1
+    return [[round(x, 2), round(H - y, 2)] for x, y in out]
+
+
+def main() -> int:
+    if len(sys.argv) != 3:
+        stop("usage: render SRC OUT")
+    src, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    if not (src / "figure.tex").is_file():
+        stop("src/figure.tex is not there")
+    work = out / "tex"
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir()
+    compile_tex(src, work)
+    shutil.copy(work / "figure.pdf", out / "figure.pdf")
+    marks = [l.split("|") for l in (work / "figure.pfx").read_text(errors="replace").splitlines()] if (work / "figure.pfx").exists() else []
+    page = next((m for m in marks if m[0] == "P"), None)
+    if not page:
+        stop(r"figure.tex needs \usepackage{paperfig} and \begin{paperpicture}{396}{223} ... \end{paperpicture}")
+    wrong = []
+    with pdfplumber.open(out / "figure.pdf") as pdf:
+        if len(pdf.pages) != 1:
+            stop(f"the PDF has {len(pdf.pages)} pages, it must be one: only paperpicture between \\begin{{document}} and \\end{{document}}")
+        p = pdf.pages[0]
+        W, H = float(p.width), float(p.height)
+        if abs(W - float(page[1])) > 1 or abs(H - float(page[2])) > 1:
+            wrong.append(f"the page is {W:.0f} x {H:.0f}, not {page[1]} x {page[2]}: nothing may stand outside paperpicture, class standalone with border=0pt")
+        chars = [dict(c, page_height=H) for c in p.chars]
+    doc = pypdfium2.PdfDocument(out / "figure.pdf")
+    png = doc[0].render(scale=3840 / max(W, H)).to_pil().convert("RGB")
+    if max(png.size) != 3840:
+        k = 3840 / max(png.size)
+        png = png.resize((round(png.width * k), round(png.height * k)), Image.LANCZOS)
+    png.save(out / "figure.png")
+    for side, name in ((2048, "view.png"), (528, "print.png")):
+        k = side / max(png.size)
+        png.resize((round(png.width * k), round(png.height * k)), Image.LANCZOS).save(out / name)
+    k = png.width / W
+
+    skip, role, kind = {int(m[1]) for m in marks if m[0] == "S"}, {int(m[1]): m[2] for m in marks if m[0] == "R"}, {m[1]: m[2] for m in marks if m[0] == "K"}
+    boxes, holder = [], {}
+    for m in marks:
+        if m[0] == "N":
+            x1, y1, x2, y2 = (float(v.removesuffix("pt")) * PT for v in m[3:7])
+            named = not m[2].startswith(("tikz@f@", "pf "))
+            holder[int(m[1])] = m[2] if named else None
+            if named and int(m[1]) not in role and int(m[1]) not in skip and kind.get(m[2]) != "text":
+                boxes.append({"id": m[2], "box": [round(min(x1, x2), 2), round(H - max(y1, y2), 2), round(max(x1, x2), 2), round(H - min(y1, y2), 2)], "parent": None, "kind": kind.get(m[2])})
+    last = {b["id"]: b for b in boxes}  # a node drawn twice under one name: the last one
+    boxes = list(last.values())
+    area = lambda b: (b[2] - b[0]) * (b[3] - b[1])  # noqa: E731
+    for b in boxes:
+        round_it = [o for o in boxes if o is not b and area(o["box"]) > area(b["box"]) and o["box"][0] <= b["box"][0] + .3 and o["box"][1] <= b["box"][1] + .3 and o["box"][2] >= b["box"][2] - .3 and o["box"][3] >= b["box"][3] - .3]
+        b["parent"] = min(round_it, key=lambda o: area(o["box"]))["id"] if round_it else None
+    for b in boxes:
+        b["kind"] = b["kind"] or ("panel" if any(o["parent"] == b["id"] for o in boxes) else "box")
+
+    groups: dict = {}
+    for i, c in enumerate(chars):
+        groups.setdefault(c.get("mcid") if c.get("mcid") is not None else f"free{round(c['matrix'][5])}", []).append(c)
+    texts, skipped = [], []
+    pixels = png.load()
+    for n, cs in groups.items():
+        t = label(cs)
+        if not t:
+            continue
+        if n in skip:
+            skipped.append(t["text"])
+            continue
+        b = t["box"]
+        own = holder.get(n)
+        if own not in last:
+            mid = ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+            over = [o for o in boxes if o["box"][0] <= mid[0] <= o["box"][2] and o["box"][1] <= mid[1] <= o["box"][3]]
+            own = min(over, key=lambda o: area(o["box"]))["id"] if over else None
+        seen: Counter = Counter()
+        for x1, y1, x2, y2 in t["lines"]:
+            xs, ys = (round(x1 * k) - 4, round(x2 * k) + 4), (round(y1 * k) - 4, round(y2 * k) + 4)
+            for x in range(xs[0], xs[1], max(1, (xs[1] - xs[0]) // 40)):
+                seen.update(pixels[x, y] for y in ys if 0 <= x < png.width and 0 <= y < png.height)
+            for y in range(ys[0], ys[1], max(1, (ys[1] - ys[0]) // 12)):
+                seen.update(pixels[x, y] for x in xs if 0 <= x < png.width and 0 <= y < png.height)
+        back = "#%02x%02x%02x" % seen.most_common(1)[0][0] if seen else "#ffffff"
+        texts.append(t | {"box": [round(v, 2) for v in b], "lines": [[round(v, 2) for v in l] for l in t["lines"]], "in": own, "role": role.get(n, "label"), "back": back})
+    arrows = []
+    for m in marks:
+        if m[0] == "A":
+            pts = way(m[6], H)
+            if len(pts) < 2:
+                wrong.append(f"arrow {m[1]} -> {m[2]} has no line")
+                continue
+            words = "|".join(m[7:]).strip()
+            arrow = {"id": f"a{len(arrows) + 1}", "from": m[1] or None, "to": m[2] or None, "heads": m[4], "style": m[3], "points": pts, "label": words or None,
+                     "width": round(float(m[5].removesuffix("pt")) * PT, 2)}
+            if m[4] != "none":
+                arrow["head"] = round(5 * PT, 2)
+                arrow["head_w"] = round(3.7 * PT, 2)
+            arrows.append(arrow)
+        elif m[0] == "L":
+            wrong.append(f"figure.tex line {m[1]}: an arrow drawn without its ends; use \\Arrow{{a.east}}{{b.west}} or \\draw[flow={{a}}{{b}}] ...")
+    (out / "scene.json").write_text(json.dumps({"size": [round(W, 2), round(H, 2)], "texts": texts, "boxes": boxes, "arrows": arrows, "errors": list(dict.fromkeys(wrong)), "fonts_missing": [], "skipped": skipped},
+                                               indent=1, ensure_ascii=False))
+    shutil.rmtree(work, ignore_errors=True)
+    return 0
+
+
+sys.exit(main())

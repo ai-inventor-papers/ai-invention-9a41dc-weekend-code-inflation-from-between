@@ -1,0 +1,26 @@
+% Name: Example that shows a limit
+% Group: Mathematics
+% Tier: special
+% Use: To show that a condition is needed, or that a tempting claim is false, with the smallest case that breaks it.
+% Fill in: the case with its numbers, what happens in it, the lesson in the last sentence
+% Preamble: math-code
+% Packages: amsthm, booktabs
+\begin{example}[Why the condition is needed]
+  \label{ex:limit}
+  Give the smallest case: two groups, with 90 and 10 people. Method A is right for 80\% of the first group and 20\% of the
+  second.
+  \begin{center}
+    \small
+    \begin{tabular}{@{}lrrr@{}}
+      \toprule
+      & First group & Second group & All \\
+      \midrule
+      People & 90 & 10 & 100 \\
+      Right & 72 & 2 & 74 \\
+      Share right & 80\% & 20\% & 74\% \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  Say what goes wrong: the share over all people, 74\%, hides the second group. Close with the lesson, which is why
+  the definition asks for the smallest share and not the mean.
+\end{example}

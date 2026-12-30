@@ -1,0 +1,29 @@
+% Name: From assumption to corollary
+% Group: Mathematics
+% Tier: special
+% Use: A chain of statements in a theory section: what is assumed, the helper, the main result, what follows, a remark.
+% Fill in: keep only the kinds you need; all share one count, so a reader finds Theorem 3 after Lemma 2
+% Preamble: math-code
+% Packages: amsthm
+\begin{assumption}[What must hold]
+  \label{asm:bounded}
+  A condition on the setting that the reader can check: every value lies in $[0,1]$.
+\end{assumption}
+\begin{lemma}[A helper]
+  \label{lem:helper}
+  A result needed only on the way to the next one. Under Assumption~\ref{asm:bounded}, the variance is at most
+  $\tfrac14$.
+\end{lemma}
+\begin{theorem}[The main result]
+  \label{thm:family}
+  The result this section is about, with every symbol defined before it. Under Assumption~\ref{asm:bounded}, the mean of
+  $n$ independent values differs from $\mu$ by at most $1/(2\sqrt{n})$ on average.
+\end{theorem}
+\begin{corollary}
+  \label{cor:follows}
+  What follows from Theorem~\ref{thm:family} in a line or two, often the case people use: $n = 10{,}000$ values give an
+  average error of at most $0.005$.
+\end{corollary}
+\begin{remark}
+  A comment that is not a claim: how close the bound is, or what changes without Assumption~\ref{asm:bounded}.
+\end{remark}

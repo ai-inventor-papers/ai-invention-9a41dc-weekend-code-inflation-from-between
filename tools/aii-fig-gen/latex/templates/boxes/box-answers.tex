@@ -1,0 +1,30 @@
+% Name: Two answers to the same question
+% Group: Boxes
+% Tier: special
+% Use: One question and two long answers, to be read side by side.
+% Fill in: the same input for both; the answers word for word; the verdict with who gave it.
+%   Several short cases: tab-examples.
+% Preamble: boxes-diagrams
+% Packages: tcolorbox (raster)
+\begin{figure}[!htbp]
+\begin{tcolorbox}[elquote, colback=elPale]
+{\color{elGrey}Question to both:} the input, word for word, that both systems were given.
+\end{tcolorbox}
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=6pt]
+\begin{tcolorbox}[elquote, title={Earlier method\hfill\normalfont score}]
+\raggedright The answer of the earlier method, \elbad{with the weak part marked}, shortened where
+nothing is lost.
+\tcblower
+\elno\enspace Why it is worse, in a few words.
+\end{tcolorbox}
+\begin{tcolorbox}[elquote, colframe=elAccent, colbacktitle=elTint, title={Your method\hfill\normalfont score}]
+\raggedright The answer of your method, just as long, with \textbf{the part that makes the
+difference} in bold.
+\tcblower
+\elyes\enspace Why it is better, in a few words.
+\end{tcolorbox}
+\end{tcbraster}
+\caption{Two answers to the same question. Say who gave the scores, on which scale, and how often
+your method wins over all questions.}
+\label{fig:answers}
+\end{figure}

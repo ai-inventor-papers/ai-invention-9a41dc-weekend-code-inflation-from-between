@@ -1,0 +1,32 @@
+% Name: Timeline
+% Group: Diagrams
+% Tier: special
+% Use: The order of events and the time between them matter: phases of a study, how a field developed.
+% Fill in: first and last year, then one line per event; the places on the line are computed. Events
+%   stand above and below in turn, so two on the same side need about a fifth of the line between them.
+% Preamble: boxes-diagrams
+% Packages: tikz
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.78\linewidth, y=1cm,
+    event/.style={font=\small, align=center, text width=0.19\linewidth, inner sep=2pt},
+    dot/.style={circle, fill=white, draw=black!75, line width=0.9pt, inner sep=2pt}]
+  \def\first{2016}\def\last{2026}
+  % the shaded time, from one year to another
+  \fill[elTint] ({(2019-\first)/(\last-\first)},-0.15) rectangle ({(2024-\first)/(\last-\first)},0.15);
+  \draw[elLine, line width=1.2pt] (-0.04,0) -- (1.04,0);
+  \foreach \year/\what [count=\i, evaluate=\year as \place using (\year-\first)/(\last-\first)] in {
+      2016/{the first event, in a few words},
+      2019/{the study begins},
+      2021/{a change on the way},
+      2024/{the study ends},
+      2026/{the last check}} {
+    \node[dot] (p) at (\place,0) {};
+    \ifodd\i \node[event, above=7pt of p] {\textbf{\year}\\\what};
+    \else    \node[event, below=7pt of p] {\textbf{\year}\\\what}; \fi
+  }
+\end{tikzpicture}
+\caption{When things happened. Distances on the line are true to time; the shaded part is the time in
+which the data was collected.}
+\label{fig:timeline}
+\end{figure}

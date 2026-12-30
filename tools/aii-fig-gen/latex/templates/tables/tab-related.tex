@@ -1,0 +1,26 @@
+% Name: Earlier work against yours, with ticks
+% Group: Tables
+% Tier: core
+% Use: Shows at one look which properties earlier work has and which gap the paper fills.
+% Fill in: \elyes, \elno or \elpart in each cell, properties as columns, yours as the last row. Only
+%   properties that a reader can check in the cited paper; give each work its \citet.
+% Preamble: base
+% Packages: booktabs, tabularx, amssymb, colortbl
+\begin{table}[!htbp]
+  \centering
+  \caption{No earlier work has all the properties the question needs. Define every property here in
+    a few words, so that a reader can check each tick.}
+  \label{tab:related}
+  \begin{tabularx}{\linewidth}{l Z Z Z Z}
+    \toprule
+    Work & Needs no labels & Works on long texts & States its error & Code is public \\
+    \midrule
+    First group (Year)  & \elyes & \elno   & \elno   & \elyes \\
+    Second group (Year) & \elno  & \elyes  & \elno   & \elyes \\
+    Third group (Year)  & \elyes & \elpart & \elyes  & \elno \\
+    Fourth group (Year) & \elno  & \elyes  & \elpart & \elyes \\
+    \addlinespace[2pt]
+    \elmark This paper  & \elyes & \elyes  & \elyes  & \elyes \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

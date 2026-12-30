@@ -1,0 +1,17 @@
+% Name: One research question and its answer
+% Group: Boxes
+% Tier: special
+% Use: Closes the part of the results that answers one question; the same form once per
+%   question. Do not use together with Key finding.
+% Fill in: the question as the introduction asks it; the answer first (yes, no, by how much); then where
+%   it does not hold, and a \ref to the figure or table that shows it. All questions in one overview: tab-findings.
+% Preamble: boxes-diagrams
+% Packages: tcolorbox
+\begin{tcolorbox}[elbase, breakable, colback=white, top=2pt, bottom=2pt,
+  borderline west={0.6pt}{0pt}{elLine}]
+\textit{\textbf{Question 1.} The question, word for word as in the introduction?}
+
+\smallskip
+\textbf{Answer: yes, by value (unit)}, or no, or only in part. Then one sentence with the case in
+which the answer is a different one, and the figure or table that shows both.
+\end{tcolorbox}

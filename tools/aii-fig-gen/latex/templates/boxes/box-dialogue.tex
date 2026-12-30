@@ -1,0 +1,28 @@
+% Name: Dialogue
+% Group: Boxes
+% Tier: special
+% Use: A conversation between a person and a system, or between two systems, is what you study.
+% Fill in: three to six turns, word for word; give the turn the text talks about the accent frame.
+% Preamble: boxes-diagrams
+% Packages: tcolorbox
+\begin{figure}[!htbp]
+\begin{tcolorbox}[elturn]
+\textbf{Person}\par
+The first thing the person says, word for word.
+\end{tcolorbox}
+\begin{tcolorbox}[elturn, flush right]
+\textbf{System}\par
+The reply. Long replies are shortened with [\ldots] so that the point stays visible.
+\end{tcolorbox}
+\begin{tcolorbox}[elturn]
+\textbf{Person}\par
+The follow-up question that makes the case interesting.
+\end{tcolorbox}
+\begin{tcolorbox}[elturn, flush right, colback=elTint, borderline west={2pt}{0pt}{elAccent}]
+\textbf{System}\hfill\textcolor{elAccent}{the turn to look at}\par
+The reply your text talks about, for example where the system corrects itself.
+\end{tcolorbox}
+\caption{Part of a real conversation. Say who took part, how it was chosen, and what the marked turn
+shows.}
+\label{fig:dialogue}
+\end{figure}

@@ -1,0 +1,18 @@
+% Name: Definition
+% Group: Mathematics
+% Tier: special
+% Use: A term the paper relies on, fixed exactly, with the idea behind it and one example.
+% Fill in: the new term in \emph, one condition per item; then one sentence of intuition and the smallest example
+% Preamble: math-code
+% Packages: amsthm, enumitem
+\begin{definition}[Name of the term]
+  \label{def:term}
+  Let $f$ be a rule that maps an input $x$ to a score $f(x) \in [0,1]$. We call $f$ \emph{the new term, set in italics
+  where it is defined} if
+  \begin{enumerate}[label=(\roman*), itemsep=1pt, topsep=3pt]
+    \item the first condition holds, written so that one can check it: $f(x) = f(x')$ if $x \sim x'$; and
+    \item the second condition holds for every $\varepsilon > 0$.
+  \end{enumerate}
+\end{definition}
+In words: say what the definition is meant to capture, without symbols. The smallest example is a rule that
+gives every input the same score; one that fails condition~(i) is a rule that depends on the order of the words.

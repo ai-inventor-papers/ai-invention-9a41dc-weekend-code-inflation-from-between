@@ -1,0 +1,26 @@
+% Name: File tree
+% Group: Diagrams
+% Tier: special
+% Use: The reader gets code or data and needs to find the way in; usually in the appendix.
+% Fill in: only the files a reader opens, at most about 15; what each holds after elsays.
+% Preamble: boxes-diagrams
+% Packages: forest
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}{0.92\linewidth}
+\begin{forest} elfiles
+  [paper-code
+    [README.md, elsays={start here: how to get the main result}]
+    [data
+      [train.csv, elsays={what one row is, and how many rows}]
+      [test.csv, elsays={held back until the end}]]
+    [scripts
+      [prepare.py, elsays={raw data to clean data}]
+      [run.py, elsays={makes the numbers of the main table}]]
+    [results
+      [main.json, elsays={every number the paper prints}]]]
+\end{forest}
+\end{minipage}
+\caption{What is in the published code and data. Say where it is kept and under which licence.}
+\label{fig:files}
+\end{figure}

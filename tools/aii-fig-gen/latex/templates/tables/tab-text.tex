@@ -1,0 +1,28 @@
+% Name: Words in the cells
+% Group: Tables
+% Tier: special
+% Use: Compares ideas, themes or cases in short phrases; belongs in the appendix when cells are sentences.
+% Fill in: phrases, not sentences, the same kind of phrase down a column. P{width} sets a fixed
+%   column, Y shares what is left. Space between the rows does the work of lines.
+% Preamble: base
+% Packages: booktabs, tabularx, array
+\begin{table}[!htbp]
+  \centering
+  \caption{What the table compares and the one difference to notice. Say where the entries come
+    from: interviews, documents or your own reading.}
+  \label{tab:text}
+  \begin{tabularx}{\linewidth}{P{2.6cm} Y Y P{3.2cm}}
+    \toprule
+    Theme & What it means & In the words of a source & Where it was seen \\
+    \midrule
+    Name of the first theme & A definition short enough to hold in mind while reading on
+      & ``A quotation that shows the theme better than any summary.'' & 14 of 20 interviews \\
+    \addlinespace
+    Name of the second theme & What sets it apart from the first one
+      & ``Another one, cut to the words that matter.'' & 9 of 20 interviews, only in the first group \\
+    \addlinespace
+    Name of the third theme & The case that does not fit the other two
+      & ``A voice that disagrees belongs here too.'' & 3 of 20 interviews \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

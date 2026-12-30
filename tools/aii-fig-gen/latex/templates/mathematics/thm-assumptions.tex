@@ -1,0 +1,17 @@
+% Name: List of assumptions
+% Group: Mathematics
+% Tier: special
+% Use: When several results share the same conditions and the text must point to each one by its short name.
+% Fill in: short name, the condition, when it holds in practice; refer with \ref, which prints A1, A2, ...
+% Preamble: math-code
+% Packages: enumitem, amssymb
+The results below use three assumptions.
+\begin{enumerate}[label=\textbf{A\arabic*}, ref=A\arabic*, leftmargin=2.6em, labelsep=0.8em, itemsep=3pt, topsep=4pt]
+  \item\label{asm:independent} \textbf{Independent samples.} The condition as a formula or an exact sentence:
+    $x_1, \dots, x_n$ are drawn independently from $P$. Then when it holds in practice.
+  \item\label{asm:smooth} \textbf{Smooth loss.} $\lVert \nabla \ell(u) - \nabla \ell(v) \rVert \le L \lVert u - v \rVert$
+    for all $u, v$. It holds for the losses used here, with $L = 1$.
+  \item\label{asm:noise} \textbf{Bounded noise.} $\mathbb{E}\,\lVert \xi \rVert^2 \le \sigma^2$. Say here if you could not
+    check it.
+\end{enumerate}
+Say which result needs which: the first bound needs only \ref{asm:independent}; the rate needs all three.

@@ -1,0 +1,207 @@
+#!/usr/bin/python3 -I
+"""render SRC OUT: draws SRC/figure.html into OUT/figure.png (long side 3840, drawn at that size), OUT/view.png (long side 2048), OUT/print.png (long side 528), OUT/figure.pdf and OUT/scene.json.
+
+1. the page gets the fonts, base.css, KaTeX and page.js (maths, drawn parts, diamonds, drums);
+2. it is laid out once, and the boxes are measured;
+3. every <x-arrow from="a" to="b" ports="right,left"> gets its way round the boxes from the program `arrow` of the svg set (or keeps its own d), and the page is drawn with them.
+Wrong source: exit 1 and the reason on stderr. (Main session, 25 December, in use for runs: correct faults in it with small edits.)"""
+import html
+import importlib.util
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+SET = Path(__file__).resolve().parent.parent
+H = Path(os.environ.get("AMG_LLM_TO_IMAGE_HOME") or (Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / "amg-llm-to-image")).expanduser().resolve()
+SVGSET = Path(__file__).resolve().parents[3] / "tools/svg"
+NODE = H / "node-26.12.1/bin/node"
+SCENE_BROWSER = Path(__file__).resolve().parents[3] / "scripts/lib/scene_browser.mjs"
+PIECES_PATH = Path(__file__).resolve().parents[3] / "scripts/lib/pieces.py"
+KATEX = H / "npm/katex-0.19.1/dist"
+MARKS = {"style": "--style", "heads": "--heads", "round": "--round", "label": "--label", "bend-penalty": "--bend-penalty"}
+DASH = {"dashed": ' stroke-dasharray="14 10"', "dotted": ' stroke-dasharray="3 9" stroke-linecap="round"', "solid": ""}
+ARROW = re.compile(r"""<x-arrow\b((?:[^>"']|"[^"]*"|'[^']*')*?)/?>(?:\s*</x-arrow\s*>)?""", re.I)
+
+
+def load_pieces():
+    spec = importlib.util.spec_from_file_location("pieces", PIECES_PATH)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["pieces"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+ROUTE = None
+
+
+def load_route():
+    global ROUTE
+    if ROUTE is None:
+        spec = importlib.util.spec_from_file_location("svgroute", SVGSET / "lib/svgroute.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["svgroute"] = mod
+        spec.loader.exec_module(mod)
+        ROUTE = mod
+    return ROUTE
+
+
+def stop(text: str) -> None:
+    print(text.strip()[-2500:], file=sys.stderr)
+    sys.exit(1)
+
+
+def page(text: str, arrows: str = "") -> str:
+    """The source with our head and foot."""
+    head = (f'<meta charset="utf-8"><link rel="stylesheet" href="{(H / "fonts/fonts.css").as_uri()}"><link rel="stylesheet" href="{(KATEX / "katex.min.css").as_uri()}">'
+            f'<link rel="stylesheet" href="{(SET / "lib/base.css").as_uri()}">')
+    foot = (f'<template id="figure-arrows">{arrows}</template><script src="{(KATEX / "katex.min.js").as_uri()}"></script><script src="{(KATEX / "contrib/auto-render.min.js").as_uri()}"></script>'
+            f'<script src="{(SET / "lib/page.js").as_uri()}"></script>')
+    if re.search(r"<head\b[^>]*>", text, re.I):
+        text = re.sub(r"<head\b[^>]*>", lambda m: m.group(0) + head, text, count=1, flags=re.I)
+        return re.sub(r"</body\s*>", lambda m: foot + m.group(0), text, count=1, flags=re.I) if re.search(r"</body\s*>", text, re.I) else text + foot
+    return f'<!doctype html><html lang="en"><head>{head}</head><body>{text}{foot}</body></html>'
+
+
+def draw(source: Path, out: Path, base: Path) -> None:
+    r = subprocess.run([NODE, SCENE_BROWSER, "--src", source, "--out", out, "--base", base], capture_output=True, text=True, timeout=200, check=False)
+    if r.returncode:
+        stop(r.stderr or r.stdout)
+
+
+def one(marks: str, plan: Path, boxes: dict, n: int) -> str:
+    """One arrow as svg."""
+    a = {k.lower().removeprefix("data-"): html.unescape(v[1:-1]) for k, v in re.findall(r"""([\w:-]+)\s*=\s*("[^"]*"|'[^']*')""", marks)}
+    raw_from, raw_to = a.get("from") or "", a.get("to") or ""
+    name = f"arrow {raw_from} -> {raw_to}"
+    ports = [p.strip() for p in a.get("ports", "").split(",")]
+    from_box, from_side = (raw_from.split(":", 1) if ":" in raw_from else (raw_from, ports[0] if len(ports) > 0 else ""))
+    to_box, to_side = (raw_to.split(":", 1) if ":" in raw_to else (raw_to, ports[1] if len(ports) > 1 else ""))
+    for end in (from_box, to_box):
+        if end not in boxes:
+            stop(f'{name}: there is no element with data-box="{end}" (boxes: {", ".join(boxes)})')
+    a["from"], a["to"] = from_box, to_box
+    q = lambda s: html.escape(str(s), quote=True)  # noqa: E731
+    colour, width = a.get("colour") or a.get("color") or "#5F6B7A", a.get("width") or "5"
+    colour = {"blue": "#3B6FB6", "teal": "#1F7A6F", "amber": "#B5731A", "purple": "#7A5AA6", "red": "#C2453D", "grey": "#5F6B7A"}.get(colour, colour)
+    style, heads = a.get("style") or "solid", a.get("heads") or "end"
+    if style not in DASH or heads not in ("end", "start", "both", "none"):
+        stop(f'{name}: style is solid, dashed or dotted; heads is end, start, both or none')
+    try:
+        width_num = float(width)
+    except ValueError:
+        stop(f"{name}: width is {width}, not a number")
+    legacy = abs(width_num - 5.0) <= 1e-9
+    own_d, words = a.get("d"), ""
+    d = own_d
+    if not d:
+        if not from_side or not to_side:
+            stop(f'{name}: needs from="box:side" and to="box:side", or ports="right,left", or a d of its own')
+        call = [SVGSET / "bin/arrow", "--svg", plan, "--from", f"{from_box}:{from_side}", "--to", f"{to_box}:{to_side}"] + [f"{o}={a[k]}" for k, o in MARKS.items() if a.get(k)]
+        for stub in ("52", "24"):  # long first and last pieces where there is room
+            r = subprocess.run([str(c) for c in [*call, "--stub", stub]], capture_output=True, text=True, timeout=60, check=False)
+            if not r.returncode:
+                break
+        if r.returncode:
+            stop(f"{name}: {(r.stderr or r.stdout).strip()}")
+        first, words = (r.stdout.strip().split("\n", 1) + [""])[:2]
+        d = re.search(r'\sd="([^"]+)"', first).group(1)
+        words = re.sub(r'<rect\b[^>]*fill="url\(#g-halo\)"[^>]*/>', lambda m: m.group(0).replace('fill="url(#g-halo)"', 'fill="#fff" data-ground=""'), words).replace(' font-family="Inter" font-weight="500"', "")
+        if legacy and heads in ("start", "end", "both"):
+            reach = load_route().arrow_reach(width_num)
+            d = load_route().trim_path_d(d, -reach if heads in ("start", "both") else 0.0,
+                                         -reach if heads in ("end", "both") else 0.0)
+    if own_d and heads in ("start", "end", "both"):
+        route = load_route()
+        reach = route.arrow_reach(width_num)
+        done = set((a.get("head-trim") or "").split(","))
+        if legacy:
+            d = route.trim_path_d(d, -reach if "start" in done else 0.0, -reach if "end" in done else 0.0)
+        else:
+            d = route.trim_path_d(d, reach if heads in ("start", "both") and "start" not in done else 0.0,
+                                  reach if heads in ("end", "both") and "end" not in done else 0.0)
+    marker = "#arrow-legacy" if legacy else "#arrow"
+    ends = (f' marker-start="url({marker})"' if heads in ("start", "both") else "") + (f' marker-end="url({marker})"' if heads in ("end", "both") else "")
+    label = f' data-label="{q(a["label"])}"' if a.get("label") else ""
+    return (f'<path data-id="x{n}" data-from="{q(a["from"])}" data-to="{q(a["to"])}" data-heads="{heads}" data-style="{style}"{label} d="{q(d)}" fill="none" stroke="{q(colour)}" '
+            f'stroke-width="{q(width)}" stroke-linejoin="round"{DASH[style]}{ends}/>\n{words}')
+
+
+def main() -> int:
+    if len(sys.argv) != 3:
+        stop("usage: render SRC OUT")
+    src, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    source = src / "figure.html"
+    if not source.is_file():
+        stop("src/figure.html is not there")
+    text = source.read_text(encoding="utf-8")
+    pieces_mod = load_pieces()
+    cache = Path(os.environ.get("FIG_PIECES_DIR") or out / "pieces")
+    try:
+        info = pieces_mod.ensure_pieces(src, cache)
+    except pieces_mod.PiecesError as e:
+        stop(str(e))
+    try:
+        text = pieces_mod.expand_html(text, info["pieces"])
+    except pieces_mod.PiecesError as e:
+        stop(str(e))
+    if not re.search(r"""\bid\s*=\s*["']?figure\b""", text):
+        stop('figure.html needs one element with id="figure" and a height, like <div id="figure" style="height:1152px">')
+    # the page lies beside the source, so that relative names in it work
+    first, last = src / ".measure.html", src / ".figure.html"
+    comments = re.compile(r"<!--.*?-->", re.S)
+    found = [m.group(1) for m in ARROW.finditer(comments.sub("", text))]
+    try:
+        over = ""
+        if found:
+            first.write_text(page(text), encoding="utf-8")
+            measure = out / "measure"
+            draw(first, measure, src)
+            scene = json.loads((measure / "scene.json").read_text(encoding="utf-8"))
+            w, h = scene["size"]
+            boxes = {b["id"]: b["box"] for b in scene["boxes"]}
+            piece_boxes = pieces_mod.placed_boxes(scene, info["pieces"]) if info["pieces"] else {}
+            boxes.update(piece_boxes)
+            kids = {}
+            for b in scene["boxes"]:
+                kids.setdefault(b.get("parent"), []).append(b)
+
+            def group(b: dict) -> str:
+                x1, y1, x2, y2 = b["box"]
+                inner = "".join(group(k) for k in kids.get(b["id"], []))
+                return f'<g data-box={ET.tostring(ET.Element("a", x=b["id"]), encoding="unicode")[5:-3].strip()}><rect x="{x1}" y="{y1}" width="{x2 - x1}" height="{y2 - y1}" fill="#ffffff"/>{inner}</g>'
+
+            extra = "".join(
+                f'<g data-box="{html.escape(ident, quote=True)}"><rect x="{x1}" y="{y1}" width="{x2 - x1}" height="{y2 - y1}" fill="none" stroke="none"/></g>'
+                for ident, (x1, y1, x2, y2) in piece_boxes.items())
+            plan = measure / "boxes.svg"
+            plan.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">{"".join(group(b) for b in kids.get(None, []))}{extra}</svg>', encoding="utf-8")
+            include = ET.fromstring((SVGSET / "include.svg").read_text(encoding="utf-8"))
+            ET.register_namespace("", "http://www.w3.org/2000/svg")
+            heads = "".join(re.sub(r'\sxmlns(:\w+)?="[^"]*"', "", ET.tostring(e, encoding="unicode")).strip() for e in include if e.get("id") == "arrow")
+            heads += load_route().legacy_defs()
+            over = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="position:absolute;left:0;top:0;pointer-events:none;font-size:42px" fill="#1F2933">'
+                    f'<defs>{heads}</defs>{"".join(one(m, plan, boxes, n) for n, m in enumerate(found, 1))}</svg>')
+            shutil.rmtree(measure, ignore_errors=True)
+        last.write_text(page(text, over), encoding="utf-8")
+        draw(last, out, src)
+        if info["pieces"]:
+            raw = json.loads((out / "scene.json").read_text(encoding="utf-8"))
+            try:
+                merged = pieces_mod.merge_scene(raw, info["pieces"])
+            except pieces_mod.PiecesError as e:
+                stop(str(e))
+            (out / "scene.json").write_text(json.dumps(merged, indent=1), encoding="utf-8")
+    finally:
+        first.unlink(missing_ok=True)
+        last.unlink(missing_ok=True)
+    return 0
+
+
+sys.exit(main())

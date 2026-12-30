@@ -1,0 +1,24 @@
+% Name: Which results are formally checked
+% Group: Algorithms and code
+% Tier: special
+% Use: An overview for a paper with several results: which are proved by machine, which on paper, which are still open.
+% Fill in: one row per numbered result; the name as it stands in the file; the state as a sign and a few words
+% Preamble: math-code
+% Packages: booktabs, tabularx
+\begin{table}[!htbp]
+  \centering
+  \small
+  \caption{The results of this paper and how each was proved. Say in one sentence what a complete Lean proof rules out.}
+  \label{tab:lean-status}
+  \begin{tabularx}{\linewidth}{@{}lY>{\ttfamily\footnotesize}ll@{\hspace{0.5em}}l@{}}
+    \toprule
+    Result & What it says & \normalfont\small Name in the code & \multicolumn{2}{l@{}}{Proof} \\
+    \midrule
+    Lemma 1 & one line in plain words, no symbols if possible & limit\_exists & \elyes & in Lean, complete \\
+    Lemma 2 & the same for the next result & limit\_unique & \elyes & in Lean, complete \\
+    Theorem 3 & the main result, in the words of the introduction & main\_bound & \elpart & in Lean, one axiom \\
+    Corollary 4 & what follows from it & \normalfont\small -- & -- & on paper, Appendix A \\
+    Conjecture 5 & what is believed, with the reason to believe it & \normalfont\small -- & \elno & open \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

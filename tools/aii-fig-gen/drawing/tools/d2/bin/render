@@ -1,0 +1,41 @@
+#!/usr/bin/python3 -I
+"""render SRC OUT: SRC/figure.d2 (and SRC/parts.json) -> OUT/figure.png (long side 3840, drawn at that size), OUT/view.png (long side 2048), OUT/print.png (long side 528), OUT/figure.pdf, OUT/scene.json; the SVG in between stays as OUT/figure.svg.
+
+1. lib/compile.mjs reads the graph, measures the parts, lets D2 place them (lib/d2.mjs) and writes an SVG with named boxes and arrows without a way;
+2. draw/ (the renderer of the kit set) finds the way of every arrow round the boxes and draws.
+Wrong source: exit 1 and the reason with file and line on stderr."""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+SET = Path(__file__).resolve().parent.parent
+H = Path(os.environ.get("AMG_LLM_TO_IMAGE_HOME") or (Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / "amg-llm-to-image")).expanduser().resolve()
+NODE = H / "node-26.12.1/bin/node"
+
+
+def main() -> int:
+    if len(sys.argv) != 3:
+        print("usage: render SRC OUT", file=sys.stderr)
+        return 1
+    src, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="graph-") as t:
+        work = Path(t) / "src"
+        shutil.copytree(src, work)
+        r = subprocess.run([NODE, SET / "lib/compile.mjs", work, work / "figure.svg"], capture_output=True, text=True, timeout=60, check=False)
+        if r.returncode:
+            print((r.stderr or r.stdout).strip()[-2500:], file=sys.stderr)
+            return 1
+        print(r.stdout.strip())
+        d = subprocess.run([SET / "draw/bin/render", work, out], capture_output=True, text=True, timeout=220, check=False)
+        if d.returncode:
+            print((d.stderr or d.stdout).strip().replace("figure.svg", "the SVG made from your figure")[-2500:], file=sys.stderr)
+            return 1
+    return 0
+
+
+sys.exit(main())

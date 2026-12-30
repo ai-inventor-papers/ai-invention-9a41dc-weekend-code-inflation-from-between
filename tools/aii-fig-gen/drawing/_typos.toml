@@ -1,0 +1,15 @@
+[default]
+# The TeX Live installer's published archive install-tl-unx.tar.gz is a real
+# upstream filename: its middle part abbreviates "Unix", not a misspelling.
+# The plan example splits "government" into the morpheme cells "ment", which
+# typos reads as a misspelling; ignore it only inside those cells and pieces.
+# The OpenType TrueType glyph-location table is named loca; typos reads it as
+# a misspelling of local. Ignore only that exact table name.
+# Ignore only those exact forms and the archive; other text stays spell-checked.
+extend-ignore-re = [
+    "install-tl-unx\\.tar\\.gz",
+    "govern *\\| *ment",
+    "go *\\| *vern *\\| *ment",
+    "\\| *ment *\\|",
+    "\\bloca\\b",
+]

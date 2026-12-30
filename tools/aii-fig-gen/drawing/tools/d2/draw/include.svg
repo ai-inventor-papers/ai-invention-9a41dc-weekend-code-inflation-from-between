@@ -1,0 +1,29 @@
+<defs>
+  <!-- arrowheads: tip at x=28, length 27, width 19, one viewBox unit is the stroke width / 5, so a line of width 5 is 28 x 20 as before and wider lines get wider heads; the anchor at x=20 lies inside the head, the shaft ends there and the tip reaches the line's end; orient auto-start-reverse lets one marker serve both ends; the head takes the colour of its line -->
+  <marker id="arrow" viewBox="0 0 28 20" markerWidth="5.6" markerHeight="4" markerUnits="strokeWidth" refX="20" refY="10" orient="auto-start-reverse"><path d="M1,0.5 L28,10 L1,19.5 L6,10 Z" fill="context-stroke"/></marker>
+  <marker id="arrow-grey" viewBox="0 0 28 20" markerWidth="5.6" markerHeight="4" markerUnits="strokeWidth" refX="20" refY="10" orient="auto-start-reverse"><path d="M1,0.5 L28,10 L1,19.5 L6,10 Z" fill="context-stroke"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 28 20" markerWidth="5.6" markerHeight="4" markerUnits="strokeWidth" refX="20" refY="10" orient="auto-start-reverse"><path d="M1,0.5 L28,10 L1,19.5 L6,10 Z" fill="context-stroke"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 28 20" markerWidth="5.6" markerHeight="4" markerUnits="strokeWidth" refX="20" refY="10" orient="auto-start-reverse"><path d="M1,0.5 L28,10 L1,19.5 L6,10 Z" fill="context-stroke"/></marker>
+  <marker id="arrow-amber" viewBox="0 0 28 20" markerWidth="5.6" markerHeight="4" markerUnits="strokeWidth" refX="20" refY="10" orient="auto-start-reverse"><path d="M1,0.5 L28,10 L1,19.5 L6,10 Z" fill="context-stroke"/></marker>
+  <marker id="arrow-purple" viewBox="0 0 28 20" markerWidth="5.6" markerHeight="4" markerUnits="strokeWidth" refX="20" refY="10" orient="auto-start-reverse"><path d="M1,0.5 L28,10 L1,19.5 L6,10 Z" fill="context-stroke"/></marker>
+  <marker id="arrow-red" viewBox="0 0 28 20" markerWidth="5.6" markerHeight="4" markerUnits="strokeWidth" refX="20" refY="10" orient="auto-start-reverse"><path d="M1,0.5 L28,10 L1,19.5 L6,10 Z" fill="context-stroke"/></marker>
+  <!-- quiet gradients -->
+  <linearGradient id="g-panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F8FB"/><stop offset="1" stop-color="#EEF2F7"/></linearGradient>
+  <linearGradient id="g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F7FAFC"/></linearGradient>
+  <linearGradient id="g-focus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9FCFF"/><stop offset="1" stop-color="#E5EFFB"/></linearGradient>
+  <linearGradient id="g-halo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FAFCFE"/></linearGradient>
+  <!-- parts in the house style; place with <use href="#name" x=".." y=".." width=".." height=".."/>
+       chip (small badge) 120x40, token cell 60x34, slab (layer stack item) 180x34 -->
+  <symbol id="chip-neutral" viewBox="0 0 120 40"><rect x="2" y="2" width="116" height="36" rx="18" fill="#F1F4F8" stroke="#8898A8" stroke-width="2.5"/></symbol>
+  <symbol id="chip-blue" viewBox="0 0 120 40"><rect x="2" y="2" width="116" height="36" rx="18" fill="#E8F0FB" stroke="#3B6FB6" stroke-width="2.5"/></symbol>
+  <symbol id="chip-teal" viewBox="0 0 120 40"><rect x="2" y="2" width="116" height="36" rx="18" fill="#E3F4F1" stroke="#1F7A6F" stroke-width="2.5"/></symbol>
+  <symbol id="chip-amber" viewBox="0 0 120 40"><rect x="2" y="2" width="116" height="36" rx="18" fill="#FDF1DC" stroke="#B5731A" stroke-width="2.5"/></symbol>
+  <symbol id="chip-purple" viewBox="0 0 120 40"><rect x="2" y="2" width="116" height="36" rx="18" fill="#F0EBF8" stroke="#7A5AA6" stroke-width="2.5"/></symbol>
+  <symbol id="token" viewBox="0 0 60 34"><rect x="1.5" y="1.5" width="57" height="31" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/></symbol>
+  <symbol id="token-blue" viewBox="0 0 60 34"><rect x="1.5" y="1.5" width="57" height="31" rx="8" fill="#E8F0FB" stroke="#3B6FB6" stroke-width="2"/></symbol>
+  <symbol id="token-amber" viewBox="0 0 60 34"><rect x="1.5" y="1.5" width="57" height="31" rx="8" fill="#FDF1DC" stroke="#B5731A" stroke-width="2"/></symbol>
+  <symbol id="slab-neutral" viewBox="0 0 180 34"><rect x="2" y="2" width="176" height="30" rx="8" fill="#F7FAFC" stroke="#9AA7B4" stroke-width="2"/></symbol>
+  <symbol id="slab-blue" viewBox="0 0 180 34"><rect x="2" y="2" width="176" height="30" rx="8" fill="#E8F0FB" stroke="#3B6FB6" stroke-width="2"/></symbol>
+  <symbol id="slab-teal" viewBox="0 0 180 34"><rect x="2" y="2" width="176" height="30" rx="8" fill="#E3F4F1" stroke="#1F7A6F" stroke-width="2"/></symbol>
+  <symbol id="slab-amber" viewBox="0 0 180 34"><rect x="2" y="2" width="176" height="30" rx="8" fill="#FDF1DC" stroke="#B5731A" stroke-width="2"/></symbol>
+</defs>

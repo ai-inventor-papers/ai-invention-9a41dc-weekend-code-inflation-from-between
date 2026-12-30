@@ -1,0 +1,310 @@
+{
+ "size": "1:1",
+ "style": {
+  "font": "Latin Modern Roman",
+  "palette": "colorblind",
+  "gap": 30
+ },
+ "root": {
+  "id": "all",
+  "column": [
+   {
+    "id": "r1",
+    "row": [
+     {
+      "id": "card",
+      "part": "card",
+      "title": "card",
+      "body": "title and body",
+      "tone": "blue"
+     },
+     {
+      "id": "strongcard",
+      "part": "card",
+      "title": "card strong",
+      "strong": true,
+      "tone": "teal"
+     },
+     {
+      "id": "dash",
+      "part": "card",
+      "body": "card dashed,\nalign left",
+      "dashed": true,
+      "align": "left"
+     },
+     {
+      "id": "pill",
+      "part": "card",
+      "body": "card pill",
+      "shape": "pill",
+      "tone": "amber"
+     },
+     {
+      "id": "text",
+      "part": "text",
+      "title": "text",
+      "body": "words, no box"
+     },
+     {
+      "id": "chip",
+      "part": "chip",
+      "text": "chip",
+      "tone": "#CC78BC"
+     },
+     {
+      "id": "badge",
+      "part": "badge",
+      "n": 2,
+      "label": "badge",
+      "tone": "blue"
+     }
+    ]
+   },
+   {
+    "id": "r1b",
+    "row": [
+     {
+      "id": "badge0",
+      "part": "badge",
+      "n": 3,
+      "tone": "teal"
+     },
+     {
+      "id": "diamond",
+      "part": "diamond",
+      "title": "diamond?",
+      "tone": "amber"
+     },
+     {
+      "id": "circle",
+      "part": "circle",
+      "title": "h",
+      "tone": "blue"
+     },
+     {
+      "id": "plus",
+      "part": "operator",
+      "op": "plus"
+     },
+     {
+      "id": "soft",
+      "part": "operator",
+      "op": "softmax",
+      "tone": "purple"
+     }
+    ]
+   },
+   {
+    "id": "r2",
+    "row": [
+     {
+      "id": "tokens",
+      "part": "token_strip",
+      "tokens": [
+       "The",
+       "cat",
+       "sat",
+       "on"
+      ],
+      "marked": [
+       1
+      ],
+      "masked": [
+       3
+      ],
+      "tone": "#0173B2"
+     },
+     {
+      "id": "layers",
+      "part": "layer_stack",
+      "n": 4,
+      "title": "layer_stack",
+      "body": "n = 4",
+      "tone": "teal"
+     },
+     {
+      "id": "slab",
+      "part": "tensor_slab",
+      "sizes": [
+       "w",
+       "h",
+       "d"
+      ],
+      "tone": "purple"
+     },
+     {
+      "id": "matrix",
+      "part": "matrix",
+      "values": [
+       [
+        0.9,
+        0.2,
+        0.1,
+        0.3
+       ],
+       [
+        0.3,
+        0.8,
+        0.2,
+        0.1
+       ],
+       [
+        0.1,
+        0.4,
+        0.7,
+        0.2
+       ],
+       [
+        0.0,
+        0.2,
+        0.3,
+        0.9
+       ]
+      ],
+      "title": "matrix",
+      "tone": "#0173B2"
+     }
+    ]
+   },
+   {
+    "id": "r3",
+    "row": [
+     {
+      "id": "net",
+      "part": "small_network",
+      "layers": [
+       3,
+       4,
+       2
+      ],
+      "tone": "blue"
+     },
+     {
+      "id": "bars",
+      "part": "bars",
+      "bars": [
+       {
+        "name": "a",
+        "value": 0.7,
+        "text": "0.70"
+       },
+       {
+        "name": "b",
+        "value": 0.2,
+        "text": "0.20",
+        "tone": "amber"
+       },
+       {
+        "name": "c",
+        "value": 0.1,
+        "text": "0.10"
+       }
+      ],
+      "title": "bars",
+      "height": 170,
+      "tone": "blue"
+     },
+     {
+      "id": "plotline",
+      "part": "plot",
+      "kind": "line",
+      "title": "plot line",
+      "tone": "blue"
+     },
+     {
+      "id": "plotdist",
+      "part": "plot",
+      "kind": "distribution",
+      "title": "distribution",
+      "tone": "teal"
+     }
+    ]
+   },
+   {
+    "id": "r3b",
+    "row": [
+     {
+      "id": "db",
+      "part": "database",
+      "title": "database",
+      "body": "a cylinder",
+      "tone": "blue"
+     },
+     {
+      "id": "doc",
+      "part": "document",
+      "title": "document",
+      "body": "folded corner"
+     },
+     {
+      "id": "code",
+      "part": "code_block",
+      "lines": [
+       "for x in data:",
+       "    step(x)"
+      ],
+      "title": "code_block"
+     }
+    ]
+   },
+   {
+    "id": "r4",
+    "row": [
+     {
+      "id": "bubble",
+      "part": "bubble",
+      "title": "bubble",
+      "text": "What is new?",
+      "tone": "teal"
+     },
+     {
+      "id": "note",
+      "part": "note",
+      "title": "note",
+      "body": "a side remark"
+     },
+     {
+      "id": "eq",
+      "part": "equation",
+      "tex": "p(y \\mid x) = \\frac{e^{z_y}}{\\sum_k e^{z_k}}",
+      "caption": "equation"
+     },
+     {
+      "id": "drawn",
+      "part": "drawing",
+      "file": "drawings/window.svg",
+      "title": "drawing",
+      "body": "your own SVG"
+     },
+     {
+      "id": "brace",
+      "part": "brace",
+      "side": "right",
+      "label": "brace"
+     },
+     {
+      "id": "pic",
+      "part": "picture_slot",
+      "caption": "picture_slot"
+     }
+    ]
+   }
+  ]
+ },
+ "legend": {
+  "entries": [
+   {
+    "label": "solid: data",
+    "style": "solid"
+   },
+   {
+    "label": "dashed: gradient",
+    "style": "dashed"
+   },
+   {
+    "label": "trained",
+    "tone": "amber"
+   }
+  ]
+ }
+}

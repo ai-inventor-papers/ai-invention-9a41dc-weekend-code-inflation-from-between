@@ -1,0 +1,56 @@
+#!/usr/bin/python3 -I
+"""ports: prints the named ports of every data-box in an SVG, with coordinates in the SVG's viewBox units.
+
+  ports --svg figure.svg              prints left, right, top, bottom and 1/3, 2/3 places on each side
+  ports --svg figure.svg --n 4        adds 1/4, 2/4, 3/4 places
+
+Each line: box  port  x  y.  A port name is side or side:k/n, e.g. right:2/3 (2/3 of the way down the right side).
+Use it in arrow: --from encoder:right:2/3"""
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+
+def load(name: str):
+    path = Path(__file__).resolve().parent.parent / "lib" / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+geom = load("svggeom")
+
+
+def main() -> int:
+    a = argparse.ArgumentParser(description=__doc__)
+    a.add_argument("--svg", required=True)
+    a.add_argument("--n", type=int, default=3)
+    o = a.parse_args()
+    if o.n < 3:
+        print("ports: --n must be at least 3", file=sys.stderr)
+        return 1
+    try:
+        g = geom.SvgGeom(Path(o.svg))
+        boxes = g.by_id()
+    except ET.ParseError as e:
+        print(f"ports: figure.svg is not well-formed XML: {e}", file=sys.stderr)
+        return 1
+    except (OSError, ValueError) as e:
+        print(f"ports: {e}", file=sys.stderr)
+        return 1
+    for ident in boxes:
+        box = boxes[ident]
+        for name, x, y in geom.port_names(box, o.n):
+            print(f"{ident}\t{name}\t{x:.1f}\t{y:.1f}")
+    return 0
+
+
+sys.exit(main())

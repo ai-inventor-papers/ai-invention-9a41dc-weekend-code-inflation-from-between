@@ -1,0 +1,21 @@
+% Name: Long proof in named steps
+% Group: Mathematics
+% Tier: special
+% Use: A proof of more than half a page: each step first says what it shows, so a reader can check them one by one.
+% Fill in: the plan first; one claim per step in italics, then its argument; the last step puts them together
+% Preamble: math-code
+% Packages: amsthm
+\begin{proof}[Proof of the theorem (give its number)]
+  The plan in one or two sentences: we split the error into two parts, bound each, and add them.
+
+  \medskip\noindent\textbf{Step 1: the error splits into two parts.} \textit{Claim: $e = e_1 + e_2$ with $e_1 \ge 0$.}
+  Give the argument for this claim alone. Name the assumption or lemma each line uses.
+
+  \medskip\noindent\textbf{Step 2: the first part is small.} \textit{Claim: $e_1 \le d/n$.} The argument goes here. When
+  it is a routine calculation, say so and put it in the appendix.
+
+  \medskip\noindent\textbf{Step 3: the second part is small.} \textit{Claim: $e_2 \le \sigma^2/n$.} If the argument is that
+  of Step 2 with one change, name only the change.
+
+  \medskip\noindent\textbf{Conclusion.} Put the claims together: $e \le (d + \sigma^2)/n$, which is what the theorem says.
+\end{proof}

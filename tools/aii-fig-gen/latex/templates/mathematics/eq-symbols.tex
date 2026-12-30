@@ -1,0 +1,21 @@
+% Name: Formula with its symbols explained
+% Group: Mathematics
+% Tier: special
+% Use: A formula with many symbols, as in physics or statistics: each is explained right below, with its unit.
+% Fill in: every symbol of the formula once, in the order it appears, with unit or range
+% Preamble: math-code
+% Packages: amsmath
+\begin{equation}
+  \label{eq:symbols}
+  C(t) = \frac{D}{V}\, e^{-k t}
+\end{equation}
+where
+\begin{center}
+  \begin{tabular}{@{}r@{\quad}l@{\qquad}l@{}}
+    $C(t)$ & what the formula gives: concentration in the blood at time $t$ & mg/L \\
+    $t$ & what it depends on: the time since the dose & h \\
+    $D$ & what you set: the dose & mg \\
+    $V$ & what is measured: the volume it spreads into & L \\
+    $k$ & what is fitted to the data: how fast it leaves & 1/h
+  \end{tabular}
+\end{center}

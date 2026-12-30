@@ -1,0 +1,20 @@
+% Name: Optimisation problem
+% Group: Mathematics
+% Tier: special
+% Use: What is made as small or large as possible, and the conditions the answer must meet, each named at the right.
+% Fill in: the choice under min or max, one condition per line, its meaning in a few words
+% Preamble: math-code
+% Packages: amsmath, amssymb
+\begin{equation}
+  \label{eq:optimisation}
+  \begin{alignedat}{3}
+    &\underset{x \in \mathbb{R}^n}{\text{minimise}}\quad
+      && \textstyle\sum_{i=1}^{n} c_i x_i
+      &\quad& \text{the total cost} \\
+    &\text{subject to}\quad
+      && \textstyle\sum_{i=1}^{n} a_{ij} x_i \ge b_j, \quad j = 1, \dots, m
+      && \text{every need $j$ is met} \\
+    &&& \,0 \le x_i \le u_i, \quad i = 1, \dots, n
+      && \text{no source passes its limit}
+  \end{alignedat}
+\end{equation}

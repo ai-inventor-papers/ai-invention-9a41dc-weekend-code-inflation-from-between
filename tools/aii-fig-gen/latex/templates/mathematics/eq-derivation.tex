@@ -1,0 +1,17 @@
+% Name: Derivation with reasons
+% Group: Mathematics
+% Tier: special
+% Use: A calculation in steps where the reader should see why each step is allowed.
+% Fill in: one change per line, its reason at the right in a few words; number only the last line
+% Preamble: math-code
+% Packages: amsmath, amssymb
+\begin{align}
+  \mathbb{E}\bigl[(\hat{y} - y)^2\bigr]
+    &= \mathbb{E}\bigl[(\hat{y} - m + m - y)^2\bigr]
+    && \text{add and take away $m = \mathbb{E}[\hat{y}]$} \notag \\
+    &= \mathbb{E}\bigl[(\hat{y} - m)^2\bigr] + (m - y)^2
+    && \text{the mixed term has mean zero} \notag \\
+    &= \mathrm{Var}(\hat{y}) + \mathrm{Bias}(\hat{y})^2
+    && \text{by definition of the two names}
+  \label{eq:derivation}
+\end{align}

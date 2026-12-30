@@ -1,0 +1,30 @@
+% Name: Parts taken out one by one
+% Group: Tables
+% Tier: core
+% Use: Shows what each part of a method is worth: the full method first, then one part less per row.
+% Fill in: the full method on top, then one row per part taken out, the largest loss first. The last
+%   column is the difference to the full method; its sign is always written.
+% Preamble: base
+% Packages: booktabs, siunitx, colortbl
+\begin{table}[!htbp]
+  \centering
+  \caption{Which part matters most, with its loss. Then the measure, the data, and that each row
+    takes one part out of the full method and leaves the rest as it is.}
+  \label{tab:ablation}
+  \begin{tabular}{l S[table-format=2.1] S[table-format=+2.1, print-implicit-plus]}
+    \toprule
+    & {Accuracy $\uparrow$} & {Difference} \\
+    & {\elunit{\%}} & {\elunit{points}} \\
+    \midrule
+    \elmark Full method            & 88.3 & {--} \\
+    \addlinespace[2pt]
+    without the part that matters most & 79.1 & -9.2 \\
+    without the second part        & 84.6 & -3.7 \\
+    without the third part         & 87.5 & -0.8 \\
+    without the part that adds nothing & 88.4 & +0.1 \\
+    \midrule
+    without all four parts         & 71.4 & -16.9 \\
+    \bottomrule
+  \end{tabular}
+  \elscope{The data, the number of runs, and how large a difference chance alone makes.}
+\end{table}

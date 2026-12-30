@@ -1,0 +1,45 @@
+% Name: Graphical model
+% Group: Diagrams
+% Tier: special
+% Use: A probabilistic model; it shows which quantity depends on which, and what repeats.
+% Fill in: one node per variable (seen = observed, fixed = set by you), an arrow from cause to effect, a plate per repetition.
+% Preamble: boxes-diagrams
+% Packages: tikz
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=1.15cm and 1.5cm,
+    var/.style={circle, draw=black!75, line width=0.6pt, minimum size=0.95cm, inner sep=0pt},
+    seen/.style={var, fill=black!14},
+    fixed/.style={circle, fill=black!75, minimum size=5pt, inner sep=0pt},
+    plate/.style={draw=elLine, line width=0.6pt, rounded corners=3pt, inner xsep=9pt, inner ysep=9pt}]
+  \node[fixed, label={above:$\alpha$}] (alpha) {};
+  \node[var, right=of alpha]     (theta) {$\theta_i$};
+  \node[var, right=of theta]     (z)     {$z_{ij}$};
+  \node[seen, right=of z]        (x)     {$x_{ij}$};
+  \node[var, right=1.9cm of x]   (phi)   {$\phi_k$};
+  \draw[elarrow] (alpha) -- (theta);
+  \draw[elarrow] (theta) -- (z);
+  \draw[elarrow] (z) -- (x);
+  \draw[elarrow] (phi) -- (x);
+  \node[elword, below=2pt of alpha] (la) {fixed in\\advance};
+  \node[elword, below=2pt of theta] (lt) {one per\\group};
+  \node[elword, below=2pt of z]     (lz) {hidden\\kind};
+  \node[elword, below=2pt of x]     (lx) {what you\\observe};
+  \node[elword, below=2pt of phi]   (lp) {one per\\kind};
+  % room for the number in the corner of each frame
+  \coordinate (cx) at ([yshift=-8pt]lx.south);
+  \coordinate (cp) at ([yshift=-8pt]lp.south);
+  \begin{scope}[on background layer]
+    \node[plate, fit=(z)(x)(lz)(lx)(cx)] (inner) {};
+    \coordinate (ci) at ([yshift=-6pt]inner.south);
+    \node[plate, fit=(theta)(lt)(inner)(ci)] (outer) {};
+    \node[plate, fit=(phi)(lp)(cp)] (kinds) {};
+  \end{scope}
+  \node[elword, anchor=south east] at (inner.south east) {$j=1\ldots N_i$};
+  \node[elword, anchor=south east] at (outer.south east) {$i=1\ldots M$};
+  \node[elword, anchor=south east] at (kinds.south east) {$K$};
+\end{tikzpicture}
+\caption{The model as a graph. Grey circles are observed, white ones are estimated, a dot is
+fixed in advance. A frame means its content repeats as often as the number in its corner says.}
+\label{fig:model}
+\end{figure}

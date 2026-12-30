@@ -1,0 +1,22 @@
+% Name: Algorithm with its cost per step
+% Group: Algorithms and code
+% Tier: special
+% Use: When the point is speed or memory: every step shows what it costs, the last line adds them up.
+% Fill in: the cost of each line in the same symbols; name the step that decides the total
+% Preamble: math-code
+% Packages: algorithm, algpseudocode
+\begin{algorithm}[!htbp]
+  \caption{Name of your method, with the time of each step; the shaded step decides the total}
+  \label{alg:cost}
+  \small
+  \begin{algorithmic}[1]
+    \Require $n$ points in $d$ dimensions, number of neighbours $k$
+    \Ensure the $k$ nearest neighbours of every point \hfill \textbf{Time}
+    \State build the index over all points \hfill $O(n d \log n)$
+    \For{each point $x$} \hfill $n$ times
+      \State \algnew{visit the few cells near $x$} \hfill \algnew{$O(d \log n + k d)$}
+      \State keep the $k$ closest in a heap \hfill $O(k \log k)$
+    \EndFor
+    \Statex \textbf{Total} \hfill $O\bigl(n d \log n + n k (d + \log k)\bigr)$
+  \end{algorithmic}
+\end{algorithm}

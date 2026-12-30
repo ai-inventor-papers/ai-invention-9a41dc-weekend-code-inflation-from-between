@@ -1,0 +1,38 @@
+% Name: Two algorithms side by side
+% Group: Algorithms and code
+% Tier: special
+% Use: The usual method next to yours, when only a few steps differ and the reader should see which.
+% Fill in: the same step on the same line in both; where they differ, \algold{...} left and \algnew{...} right; lines of at most about 40 characters
+% Preamble: math-code
+% Packages: algorithm, algpseudocode
+\begin{algorithm}[!htbp]
+  \caption{The usual method (left) and yours (right). Grey: replaced; blue: new.}
+  \label{alg:side-by-side}
+  \small
+  \begin{minipage}[t]{0.47\linewidth}
+    \vspace{3pt}\textbf{Usual method}\par\smallskip
+    \begin{algorithmic}[1]
+      \Require data $D$, rounds $T$
+      \State $\theta \gets \theta_0$
+      \For{$t = 1, \dots, T$}
+        \State draw a batch $B$ from $D$
+        \State $g \gets \nabla \ell(\theta; B)$
+        \State \algold{$\theta \gets \theta - \eta\, g$}
+      \EndFor
+      \State \Return \,\algold{$\theta$}
+    \end{algorithmic}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\linewidth}
+    \vspace{3pt}\textbf{Your method}\par\smallskip
+    \begin{algorithmic}[1]
+      \Require data $D$, rounds $T$
+      \State $\theta \gets \theta_0$
+      \For{$t = 1, \dots, T$}
+        \State draw a batch $B$ from $D$
+        \State $g \gets \nabla \ell(\theta; B)$
+        \State \algnew{$\theta \gets \theta - \eta_t\, g$, with $\eta_t = \eta/\sqrt{t}$}
+      \EndFor
+      \State \Return \,\algnew{the mean of $\theta$ over all rounds}
+    \end{algorithmic}
+  \end{minipage}
+\end{algorithm}

@@ -1,0 +1,96 @@
+% Algorithms, code and mathematics. Goes after preamble.tex, which has the colours and tables.
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{etoolbox, listings, bussproofs, enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% Statements: one shared counter, so Lemma 2 comes before Theorem 3.
+% A paper or journal class that already names them keeps its own.
+\makeatletter
+\theoremstyle{plain}
+\@ifundefined{theorem}{\newtheorem{theorem}{Theorem}}{}
+\@ifundefined{lemma}{\newtheorem{lemma}[theorem]{Lemma}}{}
+\@ifundefined{proposition}{\newtheorem{proposition}[theorem]{Proposition}}{}
+\@ifundefined{corollary}{\newtheorem{corollary}[theorem]{Corollary}}{}
+\theoremstyle{definition}
+\@ifundefined{definition}{\newtheorem{definition}[theorem]{Definition}}{}
+\@ifundefined{assumption}{\newtheorem{assumption}[theorem]{Assumption}}{}
+\@ifundefined{example}{\newtheorem{example}[theorem]{Example}}{}
+\theoremstyle{remark}
+\@ifundefined{remark}{\newtheorem{remark}[theorem]{Remark}}{}
+\makeatother
+
+% The one statement the paper is about: soft tint, bar at the left.
+\tcbset{elemstatement/.style={enhanced, breakable, frame hidden, sharp corners,
+  boxrule=0pt, colback=elTint, borderline west={2pt}{0pt}{elAccent},
+  left=9pt, right=8pt, top=5pt, bottom=6pt, before skip=9pt, after skip=9pt,
+  before upper={\topsep=0pt\partopsep=0pt}}}
+
+% Pseudocode: Input and Output, quiet line numbers, comments at the right.
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\algrenewcommand\alglinenumber[1]{\footnotesize\textcolor{elGrey}{#1}}
+% A comment that does not fit beside its step goes whole to the next line, at the right.
+\algrenewcommand\algorithmiccomment[1]{\unskip\nobreak\hfill\penalty50\hskip1em\hbox{}\nobreak
+  \hfill\mbox{\textcolor{elGrey}{\textit{#1}}}}
+% A step longer than its line goes on under itself, a little further in.
+\makeatletter
+\newcommand{\elemwrapstep}{\parshape 2 \leftmargin \linewidth
+  \dimexpr\ALG@tlm+1.2em\relax \dimexpr\linewidth+\leftmargin-\ALG@tlm-1.2em\relax}
+\apptocmd{\ALG@beginblock}{\elemwrapstep}{}{\PackageError{latex-fig-gen}{algorithmicx changed}{}}
+\makeatother
+% A step that is new, on the blue tint of your method; the step it replaces, on light grey.
+\definecolor{elPale}{HTML}{F2F3F5}
+\newcommand{\elemstep}[2]{{\setlength{\fboxsep}{0pt}\hspace{-2pt}%
+  \colorbox{#1}{\strut\hspace{2pt}\smash{#2}\hspace{2pt}}\hspace{-2pt}}}
+\newcommand{\algnew}[1]{\elemstep{elTint}{#1}}
+\newcommand{\algold}[1]{\elemstep{elPale}{#1}}
+
+% Code: typewriter, comments in grey, words of the language in the accent colour.
+\lstdefinestyle{elemcode}{
+  basicstyle=\ttfamily\footnotesize, columns=fullflexible, keepspaces=true,
+  keywordstyle=\color{elAccent}, commentstyle=\color{elGrey}\itshape,
+  stringstyle=\color{black}, showstringspaces=false, upquote=true,
+  numberstyle=\footnotesize\color{elGrey}, numbersep=8pt,
+  breaklines=true, breakatwhitespace=true, breakindent=1.5em,
+  frame=tb, framerule=0.4pt, rulecolor=\color{elGrey}, framesep=4pt,
+  captionpos=t, abovecaptionskip=4pt, aboveskip=8pt, belowskip=8pt}
+% Output of a program: no lines, light grey.
+\lstdefinestyle{elemoutput}{style=elemcode, frame=single, rulecolor=\color{elPale}, numbers=none,
+  xleftmargin=4.4pt, xrightmargin=4.4pt,
+  backgroundcolor=\color{elPale}, keywordstyle=\color{black}}
+% markline=7, or markline={3,7}: the tint behind the lines with these numbers.
+\makeatletter
+\lst@Key{markline}{}{\def\elemmarked{#1}}
+\lst@AddToHook{EveryPar}{\@for\elemline:=\elemmarked\do{\ifnum\elemline=\c@lstnumber
+  \rlap{\hspace{-4pt}\textcolor{elTint}{\rule[-0.3\baselineskip]{\dimexpr\linewidth+4pt}{\baselineskip}}}\fi}}
+\makeatother
+% Lines taken out start with -, lines put in with +.
+\lstdefinelanguage{elemdiff}{
+  morecomment=[f][\color{elGrey}]{-},
+  morecomment=[f][\color{elAccent}\bfseries]{+}}
+\lstdefinelanguage{elemjson}{morestring=[b]", stringstyle=\color{black}}
+% Lean 4. The source stays plain ASCII: write a sign by the name typed for it in Lean's editor
+% (\forall, \le, \R, \to, \<h, h2\>, x\_1), and the sign is printed.
+\lstdefinelanguage{lean}{
+  morekeywords={theorem,lemma,example,def,abbrev,structure,class,instance,where,
+    variable,namespace,end,section,open,import,by,have,show,from,fun,let,in,if,
+    then,else,match,with,obtain,calc,exact,intro,apply,rw,simp,simpa,using,
+    refine,rcases,constructor,cases,induction,linarith,nlinarith,positivity,
+    norm_num,ring,omega,sorry,axiom,at},
+  sensitive=true, morecomment=[l]{--}, morecomment=[s]{/-}{-/}, morestring=[b]",
+  literate={\\<}{{$\langle$}}1 {\\>}{{$\rangle$}}1 {\\C}{{$\mathbb{C}$}}1 {\\N}{{$\mathbb{N}$}}1
+    {\\Q}{{$\mathbb{Q}$}}1 {\\R}{{$\mathbb{R}$}}1 {\\Z}{{$\mathbb{Z}$}}1 {\\\^-1}{{$^{-1}$}}1
+    {\\\^2}{{$^2$}}1 {\\\_0}{{$_0$}}1 {\\\_1}{{$_1$}}1 {\\\_2}{{$_2$}}1 {\\\_n}{{$_n$}}1
+    {\\alpha}{{$\alpha$}}1 {\\and}{{$\land$}}1 {\\beta}{{$\beta$}}1 {\\cap}{{$\cap$}}1
+    {\\cdot}{{$\cdot$}}1 {\\circ}{{$\circ$}}1 {\\cup}{{$\cup$}}1 {\\delta}{{$\delta$}}1
+    {\\eps}{{$\varepsilon$}}1 {\\eta}{{$\eta$}}1 {\\exists}{{$\exists$}}1 {\\forall}{{$\forall$}}1
+    {\\gamma}{{$\gamma$}}1 {\\ge}{{$\ge$}}1 {\\gets}{{$\leftarrow$}}1 {\\iff}{{$\leftrightarrow$}}1
+    {\\in}{{$\in$}}1 {\\infty}{{$\infty$}}1 {\\int}{{$\int$}}1 {\\lambda}{{$\lambda$}}1
+    {\\le}{{$\le$}}1 {\\mapsto}{{$\mapsto$}}1 {\\mid}{{$\mid$}}1 {\\mu}{{$\mu$}}1 {\\ne}{{$\ne$}}1
+    {\\norm}{{$\|$}}1 {\\not}{{$\lnot$}}1 {\\omega}{{$\omega$}}1 {\\or}{{$\lor$}}1
+    {\\phi}{{$\varphi$}}1 {\\prod}{{$\prod$}}1 {\\sigma}{{$\sigma$}}1 {\\subseteq}{{$\subseteq$}}1
+    {\\sum}{{$\sum$}}1 {\\theta}{{$\theta$}}1 {\\times}{{$\times$}}1 {\\to}{{$\to$}}1
+    {\\vdash}{{$\vdash$}}1 {\\notin}{{$\notin$}}1}

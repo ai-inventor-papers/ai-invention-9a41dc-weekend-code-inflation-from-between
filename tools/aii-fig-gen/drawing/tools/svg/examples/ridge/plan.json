@@ -1,0 +1,10 @@
+{"reading": "left to right, overview then zoomed part",
+ "panels": [{"id": "overview", "title": "(a) Ridge link", "holds": ["mast", "hut", "desk"]},
+            {"id": "zoomed", "title": "(b) Inside the relay hut", "holds": ["radio", "store", "power"]}],
+ "labels": [{"text": "Frost mast", "in": "mast"}, {"text": "reads frost", "in": "mast"}, {"text": "Relay hut", "in": "hut"}, {"text": "sends pulses", "in": "hut"},
+            {"text": "Cellar desk", "in": "desk"}, {"text": "plots odds", "in": "desk"}, {"text": "Radio cell", "in": "radio"}, {"text": "Night buffer", "in": "store"},
+            {"text": "Power pack", "in": "power"}],
+ "arrows": [{"from": "mast", "to": "hut", "style": "solid", "heads": "end", "label": null}, {"from": "hut", "to": "desk", "style": "solid", "heads": "end", "label": null},
+            {"from": "radio", "to": "store", "style": "solid", "heads": "end", "label": null}, {"from": "power", "to": "store", "style": "solid", "heads": "end", "label": null}],
+ "colours": [{"colour": "#1F7A6F", "for": "Frost mast and the frost bulb"}, {"colour": "#B5731A", "for": "Relay hut and its parts"}, {"colour": "#3B6FB6", "for": "Cellar desk"}, {"colour": "#8898A8", "for": "zoom guides"}],
+ "own_words": []}

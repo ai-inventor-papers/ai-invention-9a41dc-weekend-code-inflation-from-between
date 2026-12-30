@@ -1,0 +1,15 @@
+% Name: Formula with its parts named
+% Group: Mathematics
+% Tier: core
+% Use: The central formula of the paper: a few words under each part say what it does.
+% Fill in: two to four parts, two to four words each; a formula with more parts takes the list of symbols instead
+% Preamble: math-code
+% Packages: amsmath
+\begin{equation}
+  \label{eq:parts}
+  \underbrace{\mathcal{L}(\theta)\vphantom{\sum_{i=1}^{n}}}_{\text{what is made small}}
+  \;=\;
+  \underbrace{\frac{1}{n}\sum_{i=1}^{n} \bigl(y_i - f_\theta(x_i)\bigr)^2}_{\text{how far off the predictions are}}
+  \;+\;
+  \underbrace{\lambda\,\lVert \theta \rVert^2\vphantom{\sum_{i=1}^{n}}}_{\text{keeps the model simple}}
+\end{equation}

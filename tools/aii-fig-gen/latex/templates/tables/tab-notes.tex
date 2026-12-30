@@ -1,0 +1,35 @@
+% Name: Estimates with marks and notes
+% Group: Tables
+% Tier: special
+% Use: Fitted models side by side, with significance marks and the notes that explain them.
+% Fill in: one column per model, each estimate with its standard error below it. \elnote{a} sets a
+%   mark, \elscope explains it. Give the exact p value in the text for the result that matters.
+% Preamble: base
+% Packages: booktabs, siunitx
+\begin{table}[!htbp]
+  \centering
+  \caption{What the estimates say, in one sentence with the size of the effect. Then the outcome,
+    its unit and what each model adds.}
+  \label{tab:notes}
+  \begin{tabular}{l *{3}{S[table-format=-1.2, table-space-text-post={\elnote{**}}]}}
+    \toprule
+    & {Model 1} & {Model 2} & {Model 3} \\
+    & {alone} & {with controls} & {with groups} \\
+    \midrule
+    What you changed        & 0.42\elnote{**}  & 0.38\elnote{**} & 0.31\elnote{*} \\
+                            & {\elunit{0.09}} & {\elunit{0.09}} & {\elunit{0.12}} \\
+    \addlinespace
+    A property held fixed   &                 & -0.17\elnote{*} & -0.15 \\
+                            &                 & {\elunit{0.07}} & {\elunit{0.08}} \\
+    \addlinespace
+    Another one\elnote{a}    &                 & 0.05            & 0.04 \\
+                            &                 & {\elunit{0.06}} & {\elunit{0.06}} \\
+    \midrule
+    Observations            & {1,240}         & {1,240}         & {1,198} \\
+    Explained variance      & {0.21}          & {0.29}          & {0.36} \\
+    \bottomrule
+  \end{tabular}
+  \elscope{Standard errors in brackets below each estimate. Two-sided tests: \elnote{*}\,$p<0.05$,
+    \elnote{**}\,$p<0.01$, corrected for the number of tests by the method named here.\\
+    \elnote{a}\,What a reader must know about this one row, such as missing values.}
+\end{table}

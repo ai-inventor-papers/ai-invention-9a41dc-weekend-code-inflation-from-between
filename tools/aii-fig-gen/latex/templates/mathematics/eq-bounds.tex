@@ -1,0 +1,24 @@
+% Name: Known results and yours
+% Group: Mathematics
+% Tier: special
+% Use: In a theory paper: what was known, under which conditions, and what your result adds, in one look.
+% Fill in: oldest first, yours last and shaded; the same symbols in every row; one line on what the symbols mean
+% Preamble: math-code
+% Packages: booktabs, tabularx, colortbl
+\begin{table}[!htbp]
+  \centering
+  \small
+  \caption{Bounds on the number of examples needed for an error of at most $\varepsilon$; $d$ is the number of parameters. The
+    shaded row is new.}
+  \label{tab:bounds}
+  \begin{tabularx}{\linewidth}{lYll}
+    \toprule
+    Result & What it assumes & At most & At least \\
+    \midrule
+    First author (year) & the strongest condition, in words & $O(d^2/\varepsilon^2)$ & -- \\
+    Second author (year) & a weaker one & $O(d/\varepsilon^2)$ & $\Omega(d/\varepsilon)$ \\
+    \elmark
+    Theorem 3 (ours) & no condition on the inputs & $O(d/\varepsilon)$ & $\Omega(d/\varepsilon)$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

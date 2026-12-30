@@ -62,13 +62,13 @@ The frozen settings are convention `block_only`, weekday/weekend from Saturday/S
 To regenerate the paper figure from its spec (the aii-fig-gen chart script):
 
 ```bash
-.venv/bin/python /ai-inventor/.claude/skills/aii-fig-gen/charts/scripts/chart_gen.py --spec figures/weekend_raw_length_contrasts.spec.json --out figures/weekend_raw_length_contrasts
+.venv/bin/python ../../../tools/aii-fig-gen/charts/scripts/chart_gen.py --spec figures/weekend_raw_length_contrasts.spec.json --out figures/weekend_raw_length_contrasts
 ```
 
 This writes `figures/weekend_raw_length_contrasts.pdf` and `.png`. The exact plotted rows are in `results/weekend_raw_length_contrasts.csv`, and the paper caption is `results/figure1_caption.txt`. The slide card figure is regenerated separately with its own spec:
 
 ```bash
-.venv/bin/python /ai-inventor/.claude/skills/aii-fig-gen/charts/scripts/chart_gen.py --spec card/figure_spec.json --out card/figure --card
+.venv/bin/python ../../../tools/aii-fig-gen/charts/scripts/chart_gen.py --spec card/figure_spec.json --out card/figure --card
 ```
 
 The independent headline audit and the software smoke test are validation commands:
@@ -77,8 +77,8 @@ The independent headline audit and the software smoke test are validation comman
 .venv/bin/python results/rederive_headline.py
 .venv/bin/python results/rederive_integrity.py
 .venv/bin/python method.py --smoke
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_preview.py --input full_method_out.json
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_validate_schema.py --format exp_gen_sol_out --file full_method_out.json
+python3 ../../../tools/aii-json/scripts/aii_json_format_mini_preview.py --input full_method_out.json
+python3 ../../../tools/aii-json/scripts/aii_json_validate_schema.py --format exp_gen_sol_out --file full_method_out.json
 ```
 
 `method.py --smoke` runs a deterministic synthetic 300-question fixture under `test_run/` with 100 draws and audit size 20 and writes `test_run/full_method_out_test.json` (58,020 bytes). It is software validation only, not the protocol result. The schema validator should print `Validation PASSED`.

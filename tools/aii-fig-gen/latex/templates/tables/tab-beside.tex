@@ -1,0 +1,32 @@
+% Name: Small table beside a figure
+% Group: Tables
+% Tier: special
+% Use: A figure shows the shape and three or four numbers say how much; the reader needs both at once.
+% Fill in: your \includegraphics in place of \picturehere, at most three narrow columns in the table.
+%   Both have a caption and a label of their own.
+% Preamble: base, boxes-diagrams
+% Packages: caption, booktabs, siunitx
+\begin{figure}[!htbp]
+  \begin{minipage}[c]{0.56\linewidth}
+    \centering
+    \picturehere{4.6cm}{The figure: how the value changes}
+    \captionof{figure}{What the shape shows, in one sentence. The axes carry their names and units.}
+    \label{fig:beside}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.39\linewidth}
+    \centering
+    \captionof{table}{The numbers to remember from the figure beside it.}
+    \label{tab:beside}
+    \begin{tabular}{l S[table-format=2.1] S[table-format=3.0]}
+      \toprule
+      & {Best $\uparrow$} & {Steps $\downarrow$} \\
+      Method & {\elunit{\%}} & {\elunit{to best}} \\
+      \midrule
+      Baseline & 71.4 & 900 \\
+      Earlier  & 84.1 & 620 \\
+      \addlinespace[2pt]
+      \elmark Yours & \bfseries 88.3 & \bfseries 340 \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+\end{figure}

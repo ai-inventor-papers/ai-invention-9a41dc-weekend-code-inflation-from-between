@@ -1,0 +1,29 @@
+% Name: Matrix with named rows and columns
+% Group: Mathematics
+% Tier: special
+% Use: A small matrix whose rows and columns stand for something, such as chances of going from one state to another.
+% Fill in: at most 5 by 5; names of one short word, or widen both 2.9em; say in the text which way it is read
+% Preamble: math-code
+% Packages: amsmath, array
+\begin{equation}
+  \label{eq:matrix}
+  \setlength{\arraycolsep}{0pt}
+  P = \;
+  \begin{array}{r}
+    \text{\small from first} \\ \text{\small from second} \\ \text{\small from third}
+  \end{array}\,
+  \overset{
+    \begin{array}{*{3}{>{\centering\arraybackslash}p{2.9em}}}
+      \multicolumn{3}{c}{\text{\small to}} \\
+      \small first & \small second & \small third
+    \end{array}
+  }{
+    \left(\hspace{-0.35em}
+    \begin{array}{*{3}{>{\centering\arraybackslash}p{2.9em}}}
+      0.8 & 0.2 & 0 \\
+      0.1 & 0.7 & 0.2 \\
+      0 & 0 & 1
+    \end{array}
+    \hspace{-0.35em}\right)
+  }
+\end{equation}

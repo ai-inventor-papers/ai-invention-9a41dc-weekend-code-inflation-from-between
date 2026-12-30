@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 900" font-family="Inter" font-size="42" fill="#1F2933">
+  <rect width="2048" height="900" fill="#FFFFFF"/>
+
+  <!-- overview: three stations in one row, one straight reading direction -->
+  <g data-box="overview">
+    <rect x="16" y="16" width="1160" height="868" rx="20" fill="#F5F7FA"/>
+    <text x="52" y="80" font-size="49" font-weight="600">(a) Ridge link</text>
+
+    <g data-box="mast">
+      <rect x="69" y="260" width="310" height="420" rx="16" fill="#FFFFFF" stroke="#1F7A6F" stroke-width="4"/>
+      <text x="101" y="318" font-size="44" font-weight="600">Frost mast</text>
+      <!-- a small lattice mast with a frost bulb on top -->
+      <circle cx="235" cy="360" r="20" fill="#E3F4F1" stroke="#1F7A6F" stroke-width="4"/>
+      <path d="M235,385 L125,560 L345,560 Z" fill="#E3F4F1" fill-opacity="0.25" stroke="#1F7A6F" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M180,472 H290 M149,522 H321" fill="none" stroke="#1F7A6F" stroke-width="4"/>
+      <text x="101" y="636" fill="#52606D">reads frost</text>
+    </g>
+
+    <g data-box="hut">
+      <rect x="441" y="260" width="310" height="420" rx="16" fill="#FFFFFF" stroke="#B5731A" stroke-width="4"/>
+      <text x="473" y="318" font-size="44" font-weight="600">Relay hut</text>
+      <!-- a little hut with a whip aerial -->
+      <path d="M505,480 L593,405 L681,480 Z" fill="#FDF1DC" stroke="#B5731A" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="520" y="480" width="150" height="85" rx="8" fill="#FFFFFF" stroke="#B5731A" stroke-width="4"/>
+      <path d="M593,405 V365" fill="none" stroke="#B5731A" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="593" cy="353" r="10" fill="#FDF1DC" stroke="#B5731A" stroke-width="4"/>
+      <text x="473" y="636" fill="#52606D">sends pulses</text>
+    </g>
+
+    <g data-box="desk">
+      <rect x="813" y="260" width="310" height="420" rx="16" fill="#FFFFFF" stroke="#3B6FB6" stroke-width="4"/>
+      <text x="845" y="318" font-size="44" font-weight="600">Cellar desk</text>
+      <!-- a monitor with a little rising graph -->
+      <rect x="888" y="378" width="160" height="96" rx="10" fill="#E8F0FB" stroke="#3B6FB6" stroke-width="4"/>
+      <polyline points="900,458 918,448 936,454 954,432 972,440 990,416 1008,422 1028,418" fill="none" stroke="#3B6FB6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M968,474 V520" fill="none" stroke="#3B6FB6" stroke-width="5" stroke-linecap="round"/>
+      <rect x="888" y="520" width="160" height="22" rx="6" fill="#E8F0FB" stroke="#3B6FB6" stroke-width="3"/>
+      <text x="845" y="636" fill="#52606D">plots odds</text>
+    </g>
+  </g>
+
+  <!-- the enlarged part: inside the hut, three components in one stack -->
+  <g data-box="zoomed">
+    <rect x="1254" y="16" width="778" height="868" rx="20" fill="#F5F7FA"/>
+    <text x="1290" y="80" font-size="49" font-weight="600">(b) Inside the relay hut</text>
+
+    <g data-box="radio">
+      <rect x="1303" y="250" width="680" height="150" rx="10" fill="#FDF1DC" stroke="#B5731A" stroke-width="4"/>
+      <text x="1334" y="339" font-size="44" font-weight="600">Radio cell</text>
+      <path d="M1622,345 H1644 V305 H1684 V345 H1716 V325 H1756 V345 H1790 V300 H1830 V345 H1864 V318 H1902 V345 H1930 V330 H1950 V345" fill="none" stroke="#B5731A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+
+    <g data-box="store">
+      <rect x="1303" y="462" width="680" height="150" rx="10" fill="#FDF1DC" stroke="#B5731A" stroke-width="4"/>
+      <text x="1334" y="551" font-size="44" font-weight="600">Night buffer</text>
+      <!-- five packet cells, one written in the strong amber -->
+      <rect x="1620" y="512" width="54" height="48" rx="8" fill="#FDF1DC" stroke="#B5731A" stroke-width="3"/>
+      <rect x="1686" y="512" width="54" height="48" rx="8" fill="#B5731A" stroke="#B5731A" stroke-width="3"/>
+      <rect x="1752" y="512" width="54" height="48" rx="8" fill="#FDF1DC" stroke="#B5731A" stroke-width="3"/>
+      <rect x="1818" y="512" width="54" height="48" rx="8" fill="#FDF1DC" stroke="#B5731A" stroke-width="3"/>
+      <rect x="1884" y="512" width="54" height="48" rx="8" fill="#FDF1DC" stroke="#B5731A" stroke-width="3"/>
+    </g>
+
+    <g data-box="power">
+      <rect x="1303" y="674" width="680" height="150" rx="10" fill="#FDF1DC" stroke="#B5731A" stroke-width="4"/>
+      <text x="1334" y="763" font-size="44" font-weight="600">Power pack</text>
+      <!-- three battery cells with their charge bars -->
+      <rect x="1628" y="717" width="84" height="52" rx="10" fill="#FDF1DC" stroke="#B5731A" stroke-width="4"/>
+      <rect x="1732" y="717" width="84" height="52" rx="10" fill="#FDF1DC" stroke="#B5731A" stroke-width="4"/>
+      <rect x="1836" y="717" width="84" height="52" rx="10" fill="#FDF1DC" stroke="#B5731A" stroke-width="4"/>
+      <rect x="1640" y="730" width="50" height="26" rx="4" fill="#B5731A"/>
+      <rect x="1744" y="730" width="30" height="26" rx="4" fill="#B5731A"/>
+      <rect x="1848" y="730" width="56" height="26" rx="4" fill="#B5731A"/>
+    </g>
+  </g>
+
+  <!-- two thin dashed guides from the hut corners to the enlarged panel -->
+  <path d="M751,260 L1254,16" fill="none" stroke="#8898A8" stroke-width="3" stroke-dasharray="14 10"/>
+  <path d="M751,680 L1254,884" fill="none" stroke="#8898A8" stroke-width="3" stroke-dasharray="14 10"/>
+
+  <!-- arrows last: they lie on top -->
+  <path data-from="mast" data-to="hut" data-ports="right,left"/>
+  <path data-from="hut" data-to="desk" data-ports="right,left"/>
+  <path data-from="radio" data-to="store" data-ports="bottom,top"/>
+  <path data-from="power" data-to="store" data-ports="top,bottom"/>
+</svg>

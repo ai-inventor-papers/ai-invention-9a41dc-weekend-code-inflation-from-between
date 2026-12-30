@@ -1,0 +1,30 @@
+% Name: Results with small bars in the cells
+% Group: Tables
+% Tier: special
+% Use: One measure over six to twelve rows, where exact number and length should be seen together.
+% Fill in: the rows in order of their value, yours at its place. \elrange{0}{highest} once;
+%   \elbar{value} draws yours, \elbar[elRest]{value} the others. The last column names the row it
+%   is measured against, and that row says reference. Bars start at zero, so values within a few hundredths of each other look the same: take tab-main.
+%   \elgain and \elloss colour a signed difference.
+% Preamble: base
+% Packages: booktabs, siunitx, xcolor
+\begin{table}[!htbp]
+  \centering
+  \caption{Who is ahead and by how much, in one sentence. Then the measure and the data.}
+  \label{tab:bars}
+  \elrange{0}{88.3}
+  \begin{tabular}{l S[table-format=2.1] l r}
+    \toprule
+    & {Accuracy $\uparrow$} & & Gain over the \\
+    Method & {\elunit{\%}} & & simplest baseline \elunit{points} \\
+    \midrule
+    Simplest baseline   & 69.0 & \elbar[elRest]{69.0} & \textcolor{elGrey}{reference} \\
+    An older method     & 71.4 & \elbar[elRest]{71.4} & \elgain{+2.4} \\
+    Common baseline     & 78.9 & \elbar[elRest]{78.9} & \elgain{+9.9} \\
+    A larger model      & 81.6 & \elbar[elRest]{81.6} & \elgain{+12.6} \\
+    Strongest published & 84.1 & \elbar[elRest]{84.1} & \elgain{+15.1} \\
+    Your method         & \bfseries 88.3 & \elbar{88.3} & \elgain{+19.3} \\
+    \bottomrule
+  \end{tabular}
+  \elscope{The data, the number of runs, and where the numbers of others were taken from.}
+\end{table}

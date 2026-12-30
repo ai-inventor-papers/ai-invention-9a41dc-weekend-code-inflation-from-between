@@ -1,0 +1,31 @@
+% Name: Taxonomy
+% Group: Diagrams
+% Tier: special
+% Use: A survey or related-work section sorts methods, errors or data into kinds and sub-kinds.
+% Fill in: the subject, two to five kinds, their sub-kinds, and examples with \citep in the last column.
+% Preamble: boxes-diagrams
+% Packages: forest
+\begin{figure}[!htbp]
+\centering
+\begin{forest}
+  for tree={elbox, grow'=0, parent anchor=east, child anchor=west, anchor=west, node options={align=left},
+    edge={draw=elLine, line width=0.6pt}, l sep=12pt, s sep=5pt, inner sep=4pt},
+  forked edges,
+  where level=0{fill=elPale, font=\small\bfseries, node options={align=center}, text width=0.11\linewidth}{},
+  where level=1{text width=0.16\linewidth, font=\small\bfseries}{},
+  where level=2{text width=0.18\linewidth}{},
+  where level=3{draw=none, fill=none, text width=0.27\linewidth, font=\footnotesize, text=elGrey}{}
+  [What is\\sorted
+    [First kind
+      [Sub-kind A [two or three examples with their sources]]
+      [Sub-kind B [two or three examples with their sources]]]
+    [Second kind
+      [Sub-kind C [two or three examples with their sources]]
+      [\textbf{This paper}, draw=elAccent, fill=elTint, line width=0.9pt [where your work belongs]]]
+    [Third kind
+      [Sub-kind D [an example that fits nowhere else]]]]
+\end{forest}
+\caption{The kinds of \emph{what is sorted}, by the one property that separates them. Blue: this
+paper. Name the property here, and say how many works each kind has.}
+\label{fig:taxonomy}
+\end{figure}

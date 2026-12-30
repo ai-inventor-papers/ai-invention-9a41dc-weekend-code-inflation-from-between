@@ -1,0 +1,80 @@
+% Boxes, diagrams, layouts and appendix pages: packages, colours and the few
+% names their templates use, on top of preamble.tex.
+\usepackage{subcaption}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,raster}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,fit,positioning,shapes.geometric}
+\usepackage[edges]{forest}
+\usepackage{tikz-cd}
+\makeatletter
+% the Springer class sets a caption 2 pt below a drawing, which has no white edge of its own
+\@ifclassloaded{sn-jnl}{\setlength{\abovecaptionskip}{7pt}}{}
+\makeatother
+
+% The letter of a picture stands above it at the left, as in the charts and drawings.
+\captionsetup[subfigure]{position=above, justification=raggedright, singlelinecheck=false,
+  labelfont=bf, skip=4pt}
+
+% On top of the shared colours: hairlines and a quiet ground.
+\definecolor{elLine}{HTML}{9AA3AD}
+\definecolor{elPale}{HTML}{F2F3F5}
+
+% --- small words used inside the elements ------------------------------------
+\newcommand{\elhead}[1]{{\bfseries\color{elAccent}#1}}          % run-in heading of a box
+\newcommand{\elwarnhead}[1]{{\bfseries\color{elWarn}#1}}
+\newcommand{\elside}[1]{\leavevmode{\small\color{elGrey}#1}}    % side remark
+\newcommand{\elslot}[1]{\textcolor{elAccent}{\{#1\}}}           % a part filled in per case
+
+\newcounter{elprompt}% long prompts are numbered: Prompt~\ref{prm:...}
+
+% Three kinds of box and no more: a note, quoted material, one turn of a conversation.
+% --- boxes -------------------------------------------------------------------
+\tcbset{
+  elbase/.style={enhanced, sharp corners, boxrule=0pt, frame hidden, left=9pt, right=8pt,
+    top=6pt, bottom=6pt, before skip=10pt plus 2pt minus 2pt, after skip=10pt plus 2pt minus 2pt},
+  % a statement of the authors: accent rule at the left
+  elnote/.style={elbase, breakable, colback=elTint!55!white, borderline west={2pt}{0pt}{elAccent}},
+  % quoted material (prompts, answers, examples): grey frame, title bar
+  elquote/.style={enhanced, sharp corners, boxrule=0.4pt, colframe=elLine, colback=white,
+    colbacktitle=elPale, coltitle=black, fonttitle=\small\bfseries, titlerule=0.4pt,
+    halign title=flush left, halign lower=flush left,
+    fontupper=\small, fontlower=\small, left=7pt, right=7pt, top=5pt, bottom=5pt,
+    toptitle=2pt, bottomtitle=2pt, before skip=6pt, after skip=6pt},
+  % one turn of a conversation: a quiet ground, no frame
+  elturn/.style={elbase, width=0.80\linewidth, colback=elPale, fontupper=\small,
+    before skip=5pt, after skip=5pt},
+}
+
+% Stand-in for a picture: \picturehere{height}{what the picture shows}.
+% Replace every one with \includegraphics[width=\linewidth]{figures/<file>.pdf}.
+\newcommand{\picturehere}[2]{%
+  \begin{tcolorbox}[enhanced, sharp corners, colback=elPale, colframe=elLine, boxrule=0.4pt,
+    height=#1, valign=center, halign=center, left=4pt, right=4pt, top=2pt, bottom=2pt,
+    nobeforeafter, fontupper=\small\color{elGrey}]#2\end{tcolorbox}}
+
+% --- diagrams ----------------------------------------------------------------
+\tikzset{
+  elbox/.style={draw=elLine, line width=0.6pt, fill=white, align=center, font=\small,
+    inner sep=5pt, rounded corners=1.5pt, execute at begin node={\hyphenpenalty=10000 }},
+  elkey/.style={elbox, draw=elAccent, fill=elTint, line width=0.9pt},
+  elarrow/.style={-{Stealth[length=5pt,width=4.5pt]}, line width=0.6pt, draw=black!75},
+  elpath/.style={elarrow, draw=elAccent, line width=1.1pt},
+  elword/.style={font=\footnotesize, text=elGrey, align=center, inner sep=2pt,
+    execute at begin node={\hyphenpenalty=10000 }},
+}
+% \elrow{a/elbox, b/elkey}: frames of equal height (row-a, row-b) behind nodes that stand side by side
+\newcommand{\elrow}[1]{%
+  \gdef\elrownodes{}\foreach \name/\look in {#1} {\xdef\elrownodes{\elrownodes(\name)}}%
+  \begin{scope}[on background layer]
+    \node[inner sep=0pt, fit/.expanded=\elrownodes] (row) {};
+    \foreach \name/\look in {#1}
+      \node[\look, inner sep=0pt, fit={(\name.west |- row.north) (\name.east |- row.south)}] (row-\name) {};
+  \end{scope}}
+\forestset{
+  % a file tree: \begin{forest} elfiles [name [child, elsays={what it holds}]] \end{forest}
+  elfiles/.style={for tree={folder, grow'=0, font=\small\ttfamily, inner ysep=1.5pt,
+    inner xsep=2pt, s sep=1pt, edge={draw=elLine, line width=0.6pt}}},
+  elsays/.style={tikz+={\node[anchor=base west, inner sep=0pt, font=\footnotesize\rmfamily,
+    text=elGrey] at ([xshift=0.34\linewidth]!r.west |- .base) {#1};}},
+}

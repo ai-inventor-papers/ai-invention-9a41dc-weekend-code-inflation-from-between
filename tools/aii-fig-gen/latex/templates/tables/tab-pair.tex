@@ -1,0 +1,43 @@
+% Name: Two small tables side by side
+% Group: Tables
+% Tier: special
+% Use: Two narrow tables that answer one question together, such as two settings varied in turn.
+% Fill in: at most three columns on each side, the same measure in both, the chosen setting on the
+%   tint. One caption for both; the text refers to them as (a) and (b).
+% Preamble: base
+% Packages: booktabs, siunitx, colortbl
+\begin{table}[!htbp]
+  \centering
+  \caption{What both sides say together. (a)~What is varied on the left. (b)~What is varied on the
+    right, everything else as in (a). The tint marks the setting used in the paper.}
+  \label{tab:pair}
+  \begin{minipage}[t]{0.47\linewidth}
+    \centering
+    (a) First setting\par\vspace{4pt}
+    \begin{tabular}{l S[table-format=2.1] S[table-format=3.0]}
+      \toprule
+      & {Accuracy $\uparrow$} & {Time $\downarrow$} \\
+      Value & {\elunit{\%}} & {\elunit{ms}} \\
+      \midrule
+      small & 82.7 & 61 \\
+      \elmark medium & 88.3 & 145 \\
+      large & 88.6 & 402 \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\linewidth}
+    \centering
+    (b) Second setting\par\vspace{4pt}
+    \begin{tabular}{l S[table-format=2.1] S[table-format=3.0]}
+      \toprule
+      & {Accuracy $\uparrow$} & {Time $\downarrow$} \\
+      Value & {\elunit{\%}} & {\elunit{ms}} \\
+      \midrule
+      off & 84.0 & 139 \\
+      half & 86.9 & 142 \\
+      \elmark full & 88.3 & 145 \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+  \elscope{The data and the number of runs behind both sides.}
+\end{table}

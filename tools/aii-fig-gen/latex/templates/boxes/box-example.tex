@@ -1,0 +1,26 @@
+% Name: One example: input, output, and what went wrong
+% Group: Boxes
+% Tier: core
+% Use: The reader should see one real case before the averages, or understand one kind of error.
+% Fill in: a real case, shortened with [...]; mark the wrong part with \elbad; say how the case was chosen.
+% Preamble: boxes-diagrams
+% Packages: tcolorbox, tabularx
+\begin{figure}[!htbp]
+\begin{tcolorbox}[elquote, title={Example: the kind of case in a few words}]
+\begin{tabularx}{\linewidth}{@{}>{\leavevmode\color{elGrey}\raggedright\arraybackslash}p{0.17\linewidth}
+    >{\raggedright\arraybackslash}X@{}}
+Input & What the system was given, word for word and shortened with [\ldots] where nothing is lost. \\
+\addlinespace[4pt]
+Output & The answer of the system, \elbad{with the part that is wrong marked like this}, and the
+  rest of the answer as it was. \\
+\addlinespace[4pt]
+Right answer & What it should have said. \\
+\end{tabularx}
+\tcblower
+\elwarnhead{What went wrong.} The cause in one sentence, and how many of all errors are of this
+kind (count out of all).
+\end{tcolorbox}
+\caption{One real case of \emph{kind of error}. Say how it was chosen: at random, the most common, or
+the worst.}
+\label{fig:example}
+\end{figure}

@@ -1,0 +1,20 @@
+% Name: When to use it, and when not
+% Group: Boxes
+% Tier: special
+% Use: Practical advice at the end of a paper that compares methods or offers one.
+% Fill in: two to four cases on each side; each a situation the reader can recognise, with the reason.
+% Preamble: boxes-diagrams
+% Packages: tcolorbox
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=8pt,
+  raster before skip=10pt, raster after skip=10pt]
+\begin{tcolorbox}[elnote, breakable=false]
+\raggedright\elhead{\elyes\enspace Use it when}\par\smallskip
+the first situation applies, because of the result that shows it;\par\medskip
+the second situation applies, with the smallest size at which it pays off.
+\end{tcolorbox}
+\begin{tcolorbox}[elnote, breakable=false, colback=elPale, borderline west={2pt}{0pt}{elLine}]
+\raggedright\textbf{\elno\enspace Take something else when}\par\smallskip
+a condition is not met; name the method to take instead;\par\medskip
+the cost is higher than the gain; say from which size on.
+\end{tcolorbox}
+\end{tcbraster}

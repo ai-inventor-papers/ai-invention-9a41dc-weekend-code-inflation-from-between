@@ -1,0 +1,30 @@
+% Name: Table of symbols
+% Group: Mathematics
+% Tier: core
+% Use: Many symbols whose meanings need a sentence: one place to look them up, by topic, with where each is defined.
+% Fill in: grouped by topic, in the order of first use; meaning in a few words; where it is defined
+% Preamble: math-code
+% Packages: booktabs, tabularx
+\begin{table}[!htbp]
+  \centering
+  \small
+  \caption{Symbols used in this paper.}
+  \label{tab:notation}
+  \begin{tabularx}{\linewidth}{@{}lYl@{}}
+    \toprule
+    Symbol & Meaning & First used \\
+    \midrule
+    \elgroup{3}{Data} \\
+    $x_i,\, y_i$ & input and correct answer of example $i$ & Section 2 \\
+    $n$ & number of examples & Section 2 \\
+    \addlinespace
+    \elgroup{3}{Model} \\
+    $f_\theta$ & the model, with parameters $\theta \in \mathbb{R}^d$ & Section 3 \\
+    $\lambda$ & strength of the penalty; a number you choose & Equation 4 \\
+    \addlinespace
+    \elgroup{3}{Results} \\
+    $\mathcal{L}(\theta)$ & loss: a meaning long enough to need a second line shows how the text wraps under itself and leaves
+      the first column clear & Equation 4 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

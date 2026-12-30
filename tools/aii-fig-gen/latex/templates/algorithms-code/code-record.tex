@@ -1,0 +1,35 @@
+% Name: One record of the data, explained
+% Group: Algorithms and code
+% Tier: special
+% Use: To show what one entry of a data set or a result file looks like, with the meaning of each field beside it.
+% Fill in: one real but harmless record; one short line per field, in the order of the record
+% Preamble: math-code
+% Packages: listings, enumitem
+\begin{figure}[!htbp]
+  \small
+  \begin{minipage}[t]{0.50\linewidth}
+    \textbf{One record}
+\begin{lstlisting}[style=elemoutput, language=elemjson, aboveskip=4pt]
+{
+  "id": "q-0172",
+  "question": "text shown to the model",
+  "answer": "the correct answer",
+  "source": "where it was taken from",
+  "difficulty": 3
+}
+\end{lstlisting}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.45\linewidth}
+    \textbf{What each field means}\par\vspace{5pt}
+    \begin{description}[leftmargin=5.4em, style=sameline, itemsep=1.5pt, topsep=0pt, font=\normalfont\ttfamily\footnotesize]
+      \item[id] unique, never used twice
+      \item[question] at most 60 words, in English
+      \item[answer] checked by two people
+      \item[source] name and year of the collection
+      \item[difficulty] 1 (easy) to 5 (hard), the median of three ratings
+    \end{description}
+  \end{minipage}
+  \par\vspace{4pt}
+  \caption{One record of the data set, field by field. Say how many records there are.}
+  \label{fig:record}
+\end{figure}

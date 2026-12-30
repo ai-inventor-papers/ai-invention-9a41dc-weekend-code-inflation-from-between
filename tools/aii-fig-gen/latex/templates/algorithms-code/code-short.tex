@@ -1,0 +1,17 @@
+% Name: Short piece of code
+% Group: Algorithms and code
+% Tier: core
+% Use: The few lines that make your idea concrete, or show how your tool is called.
+% Fill in: at most about 15 lines that run as they stand; the caption says what the reader should notice, markline=... tints that line
+% Preamble: math-code
+% Packages: listings
+\begin{lstlisting}[style=elemcode, language=Python, numbers=left, markline=7, xleftmargin=2em, framexleftmargin=2em, float=!htbp, aboveskip=0pt, belowskip=0pt, caption={What this code does, and the one line to look at (blue)}, label={lst:short}]
+def pick_best(question, candidates, judge, limit=0.5):
+    """Say what goes in and what comes out."""
+    scores = {}
+    for answer in candidates:
+        # A comment gives the reason, not what the line does.
+        scores[answer] = judge(question, answer)
+    best = max(scores, key=scores.get)
+    return best if scores[best] >= limit else None
+\end{lstlisting}

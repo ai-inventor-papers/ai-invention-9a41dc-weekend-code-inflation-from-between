@@ -1,0 +1,22 @@
+% Name: Proof tree
+% Group: Mathematics
+% Tier: special
+% Use: One derivation in a logic or type system, from what is given (top) to what is shown (bottom).
+% Fill in: at most three levels and three branches; the name of the rule at the right of each line
+% Preamble: math-code
+% Packages: bussproofs
+\begin{figure}[!htbp]
+  \centering
+  \small
+    \AxiomC{given: $A \to B$}
+    \AxiomC{given: $A$}
+    \RightLabel{\textsc{\small name of rule}}
+    \BinaryInfC{$B$}
+    \AxiomC{given: $B \to C$}
+    \RightLabel{\textsc{\small name of rule}}
+    \BinaryInfC{shown: $C$}
+    \DisplayProof
+  \par\vspace{5pt}
+  \caption{What is derived, read from top to bottom: each line follows from the ones above it by the rule at its right.}
+  \label{fig:proof-tree}
+\end{figure}

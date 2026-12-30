@@ -1,0 +1,37 @@
+% Name: Four pictures with letters
+% Group: Page layouts
+% Tier: core
+% Use: Two to six pictures are read together and the text names them one by one (Figure 2b).
+% Fill in: one picture per cell, all of the same height; beside each letter only what differs from
+%   the others. Pictures placed here carry no letters of their own.
+% Preamble: boxes-diagrams
+% Packages: subcaption
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[b]{0.48\linewidth}
+  \caption{What is shown here}
+  \label{fig:grid-a}
+  % \includegraphics[width=\linewidth]{figures/first.pdf}
+  \picturehere{3cm}{the plain case the reader starts with}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.48\linewidth}
+  \caption{The one thing that changed}
+  \label{fig:grid-b}
+  \picturehere{3cm}{the same view, one thing changed}
+\end{subfigure}
+
+\medskip
+\begin{subfigure}[b]{0.48\linewidth}
+  \caption{The other thing that changed}
+  \label{fig:grid-c}
+  \picturehere{3cm}{the same view, another thing changed}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.48\linewidth}
+  \caption{Both together}
+  \label{fig:grid-d}
+  \picturehere{3cm}{both changes together}
+\end{subfigure}
+\caption{What the four pictures show together, in one sentence. All share the same axes; say here what
+the colours mean, once for all four.}
+\label{fig:grid}
+\end{figure}

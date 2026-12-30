@@ -1,0 +1,34 @@
+% Name: Results in groups of rows
+% Group: Tables
+% Tier: special
+% Use: Many rows that fall into kinds (data sets, families of methods); headings let the eye find one.
+% Fill in: one \elgroup heading per kind, its rows below it. The first number of \elgroup is the
+%   number of columns. Keep the same order of rows in every group.
+% Preamble: base
+% Packages: booktabs, siunitx
+\begin{table}[!htbp]
+  \centering
+  \caption{What differs between the groups, in one sentence. Then say what one row is, how many
+    examples a group has, and what bold marks.}
+  \label{tab:rows}
+  \begin{tabular}{@{}l S[table-format=2.1] S[table-format=2.1] S[table-format=+1.1, print-implicit-plus]@{}}
+    \toprule
+    & \multicolumn{2}{c}{Accuracy $\uparrow$ \elunit{\%}} & {Change} \\
+    \cmidrule(lr){2-3}
+    Method & {Before} & {After} & {\elunit{points}} \\
+    \midrule
+    \elgroup{4}{First group: say what its rows share} \\
+    \quad Short name of a method & 64.2 & 71.8 & +7.6 \\
+    \quad Another method         & 70.5 & 79.9 & \bfseries +9.4 \\
+    \addlinespace
+    \elgroup{4}{Second group: the same methods, other data} \\
+    \quad Short name of a method & 58.0 & 60.3 & +2.3 \\
+    \quad Another method         & 61.7 & 66.8 & \bfseries +5.1 \\
+    \addlinespace
+    \elgroup{4}{Third group: where the change fails} \\
+    \quad Short name of a method & 49.6 & 48.1 & -1.5 \\
+    \quad Another method         & 52.3 & 52.9 & \bfseries +0.6 \\
+    \bottomrule
+  \end{tabular}
+  \elscope{How many examples each group has, and how many runs stand behind a value.}
+\end{table}

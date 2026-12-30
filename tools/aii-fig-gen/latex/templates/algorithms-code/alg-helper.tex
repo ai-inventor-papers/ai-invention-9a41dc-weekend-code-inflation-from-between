@@ -1,0 +1,30 @@
+% Name: Algorithm with a helper
+% Group: Algorithms and code
+% Tier: special
+% Use: A longer method whose main loop stays short because one part of the work has its own name.
+% Fill in: main part first, then each helper; at most two helpers, about 20 lines in all
+% Preamble: math-code
+% Packages: algorithm, algpseudocode
+\begin{algorithm}[!htbp]
+  \caption{Search over candidate answers, with the scoring step as its own function}
+  \label{alg:helper}
+  \small
+  \begin{algorithmic}[1]
+    \Require question $q$, number of candidates $k$, limit $\tau$
+    \Ensure best answer found, or \textsc{none}
+    \State $A \gets$ draw $k$ candidate answers to $q$
+    \State $a^\ast \gets \arg\max_{a \in A}$ \Call{Score}{$q, a$} \Comment{the main part calls the helper by name}
+    \If{\Call{Score}{$q, a^\ast$} $< \tau$}
+      \State \Return \textsc{none} \Comment{say what happens when nothing is good enough}
+    \EndIf
+    \State \Return $a^\ast$
+    \Statex
+    \Function{Score}{$q, a$} \Comment{one sentence: what the helper gives back}
+      \State $s \gets 0$
+      \For{each check $c$ that applies to $q$}
+        \State $s \gets s + w_c \cdot c(q, a)$ \Comment{$w_c$: where the weights come from}
+      \EndFor
+      \State \Return $s$
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}

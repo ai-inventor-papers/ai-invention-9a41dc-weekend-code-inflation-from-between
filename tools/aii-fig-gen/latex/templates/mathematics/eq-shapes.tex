@@ -1,0 +1,16 @@
+% Name: Matrix product with sizes
+% Group: Mathematics
+% Tier: special
+% Use: A layer or model written with matrices, when the sizes tell the reader how the parts fit together.
+% Fill in: the size under each matrix; the inner numbers must match; one or two words above
+% Preamble: math-code
+% Packages: amsmath
+\begin{equation}
+  \label{eq:shapes}
+  \begin{array}{@{}c@{\;\;}c@{\;\;}c@{\;\;\;}c@{\;\;}c@{\;\;}c@{}}
+    \text{output} && \text{input} & \text{learned} && \text{shift} \\[1pt]
+    Y & = & X & W & + & \mathbf{1}\, b^{\top} \\[1pt]
+    \textcolor{elGrey}{n \times k} && \textcolor{elGrey}{n \times d} & \textcolor{elGrey}{d \times k}
+      && \textcolor{elGrey}{n \times k}
+  \end{array}
+\end{equation}

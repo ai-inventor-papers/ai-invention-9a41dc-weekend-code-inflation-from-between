@@ -1,0 +1,28 @@
+% Name: Steps that split and join
+% Group: Diagrams
+% Tier: special
+% Use: A method in which two or three parts work side by side on the same input before they come together.
+% Fill in: what each branch looks at that the other does not, and how the two results become one. A third
+%   branch goes between the two, right of the input.
+% Preamble: boxes-diagrams
+% Packages: tikz
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=0.35cm and 0.055\linewidth,
+    stage/.style={elbox, text width=0.17\linewidth}]
+  \node[stage]                          (in)  {\textbf{Input}\\what both branches get};
+  \node[stage, above right=of in]       (top) {\textbf{Usual branch}\\what it looks at};
+  \node[stage, elkey, below right=of in] (low) {\textbf{Your branch}\\what only it can see};
+  \coordinate (between) at ($(top.east)!0.5!(low.east)$);
+  \node[stage, right=of between]        (join) {\textbf{Join}\\the rule that makes one of two};
+  \node[stage, right=of join]           (out) {\textbf{Output}\\what the reader can use};
+  \draw[elarrow] (in.east) -- ++(0.0275\linewidth,0) |- (top.west);
+  \draw[elarrow] (in.east) -- ++(0.0275\linewidth,0) |- (low.west);
+  \draw[elarrow] (top.east) -- ++(0.02\linewidth,0) |- ([yshift=4pt]join.west);
+  \draw[elarrow] (low.east) -- ++(0.02\linewidth,0) |- ([yshift=-4pt]join.west);
+  \draw[elarrow] (join) -- (out);
+\end{tikzpicture}
+\caption{The two branches and how they come together. The blue branch is new; say what the result
+loses when it is taken out.}
+\label{fig:branches}
+\end{figure}

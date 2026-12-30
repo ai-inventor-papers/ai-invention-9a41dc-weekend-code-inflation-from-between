@@ -107,7 +107,7 @@ It takes about 30 s and writes `results/independent_headline_check.json` (6,197 
 ## Step 6: Regenerate mini and preview JSON variants
 
 ```bash
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_preview.py --input results/full_method_out.json --output-dir results
+python3 ../../../tools/aii-json/scripts/aii_json_format_mini_preview.py --input results/full_method_out.json --output-dir results
 ```
 
 This leaves the full file in place and creates `results/mini_method_out.json` and `results/preview_method_out.json`. The aii-json script path is the only absolute skill path used here.
@@ -137,7 +137,7 @@ cp results/preview_method_out.json preview_method_out.json
 The same headline numbers appear in `README.md`: verdict and gate failure in the opening summary, actual and planned counts under Gates, 194 of 200 under the parser audit, stratum counts and all-zero median/null figures under Strata and permutation null, and the five deviations under Deviations. `card/figure.png` is generated from `card/figure_spec.json`; regenerate it with:
 
 ```bash
-python3 /ai-inventor/.claude/skills/aii-fig-gen/charts/scripts/chart_gen.py --spec card/figure_spec.json --out card/figure --card --format png
+python3 ../../../tools/aii-fig-gen/charts/scripts/chart_gen.py --spec card/figure_spec.json --out card/figure --card --format png
 ```
 
 The three row values are 0 reached against 2 required check questions, 414,451 questions reached against a ceiling of 408,150, and 194 text checks agreed reached against a floor of 190.

@@ -1,0 +1,12 @@
+# typos allowances for this skill only.
+[default.extend-words]
+# "thm": the usual LaTeX label prefix of a theorem, here also in element ids.
+thm = "thm"
+
+[type.aii-fig-gen-latex-preamble]
+# Only the preamble names the font encoding below.
+extend-glob = ["preamble.tex"]
+
+[type.aii-fig-gen-latex-preamble.extend-words]
+# "OT1": the name of TeX's old font encoding.
+ot = "ot"

@@ -1,0 +1,31 @@
+% Name: Who took part
+% Group: Tables
+% Tier: special
+% Use: The first table of a study with people or animals: the groups before anything was done.
+% Fill in: one column per group and one for all, equally wide. Counts with their share, measured values as mean
+%   and spread. No significance tests here: with random groups they have no meaning.
+% Preamble: base
+% Packages: booktabs
+\begin{table}[!htbp]
+  \centering
+  \caption{The groups were alike at the start, except where you name it here. Counts with their
+    share in brackets; age and score as mean $\pm$ standard deviation.}
+  \label{tab:people}
+  \begin{tabular}{@{}l *{3}{w{r}{2.6cm}}@{}}
+    \toprule
+    & New treatment & Usual treatment & All \\
+    & $n = 212$ & $n = 208$ & $n = 420$ \\
+    \midrule
+    Age \elunit{years} & $46.2 \pm 12.1$ & $45.7 \pm 11.8$ & $46.0 \pm 11.9$ \\
+    Women              & 118 (56\%) & 111 (53\%) & 229 (55\%) \\
+    \addlinespace
+    \elgroup{4}{How severe it was at the start} \\
+    \quad light        & 74 (35\%)  & 79 (38\%)  & 153 (36\%) \\
+    \quad moderate     & 98 (46\%)  & 90 (43\%)  & 188 (45\%) \\
+    \quad severe       & 40 (19\%)  & 39 (19\%)  & 79 (19\%) \\
+    \addlinespace
+    Score at the start \elunit{0--100} & $58.4 \pm 9.6$ & $59.1 \pm 10.2$ & $58.7 \pm 9.9$ \\
+    Value missing      & 6 (3\%)    & 4 (2\%)    & 10 (2\%) \\
+    \bottomrule
+  \end{tabular}
+\end{table}

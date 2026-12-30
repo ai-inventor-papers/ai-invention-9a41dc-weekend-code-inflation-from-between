@@ -1,0 +1,28 @@
+% Name: Facts about a data set
+% Group: Appendix
+% Tier: special
+% Use: You publish a data set or build on one that few readers know; one page at most per data set.
+% Fill in: short answers. Leave a row out only when it cannot apply, never because the answer is unpleasant.
+% Preamble: boxes-diagrams
+% Packages: tcolorbox, tabularx, booktabs
+\begin{table}[!htbp]
+\caption{Facts about \emph{name of the data set}, version and date.}
+\label{tab:data-facts}
+\begin{tcolorbox}[elquote, before skip=0pt, title={Name of the data set\hfill\normalfont number of rows, size on disk}]
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{0.21\linewidth}
+    >{\raggedright\arraybackslash}X@{}}
+What it holds & What one row is, and which fields it has. \\ \addlinespace[4pt]
+Made for      & The question it was collected to answer, and by whom. \\ \addlinespace[4pt]
+Source        & Where the raw material comes from, and from which years. \\ \addlinespace[4pt]
+How collected & Who chose the cases and by which rule; who gave the labels, and how well they
+                agreed (measure, value). \\ \addlinespace[4pt]
+Split         & Rows for training, choosing settings, and the final test; what keeps them apart. \\
+\addlinespace[4pt]
+People in it  & Whether persons can be recognised, and whether they agreed. \\ \addlinespace[4pt]
+Known gaps    & \textcolor{elWarn}{What is missing or rare in it, and which results that can bend.} \\
+\addlinespace[4pt]
+Not to be used for & A use that looks obvious but would give wrong answers. \\ \addlinespace[4pt]
+Licence       & Name of the licence, and where the data can be had. \\
+\end{tabularx}
+\end{tcolorbox}
+\end{table}

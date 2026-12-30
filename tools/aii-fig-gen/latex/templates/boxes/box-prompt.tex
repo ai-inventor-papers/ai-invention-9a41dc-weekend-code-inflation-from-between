@@ -1,0 +1,23 @@
+% Name: Prompt given to a model
+% Group: Boxes
+% Tier: core
+% Use: The exact words matter for the result; a prompt of up to about 25 lines.
+% Fill in: the prompt word for word; \elslot{name} for every part that is filled in per case.
+%   A longer prompt: app-prompt.
+% Preamble: boxes-diagrams
+% Packages: tcolorbox
+\begin{figure}[!htbp]
+\begin{tcolorbox}[elquote, title={What the model has to do\hfill\normalfont name of the model}]
+\raggedright\frenchspacing
+\elside{System}\par
+{\ttfamily The role and the rules, word for word as they were sent.\par}
+\smallskip
+\elside{User}\par
+{\ttfamily The task in one sentence.\par
+Question: \elslot{question}\par
+Answer with one word from this list: \elslot{list of answers}\par}
+\end{tcolorbox}
+\caption{The prompt for \emph{which step}, word for word. Parts in braces are filled in for each
+case. Say here where the prompts of the other steps are.}
+\label{fig:prompt}
+\end{figure}

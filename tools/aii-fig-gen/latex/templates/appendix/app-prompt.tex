@@ -1,0 +1,28 @@
+% Name: Long prompt over several pages
+% Group: Appendix
+% Tier: special
+% Use: A prompt longer than half a page, printed whole in the appendix; it breaks across pages.
+% Fill in: the prompt word for word, one paragraph per \par; \elslot{name} for what is filled in per case.
+%   The text points to it with Prompt~\ref{prm:main}; give every prompt its own label.
+% Preamble: boxes-diagrams
+% Packages: tcolorbox
+\begin{tcolorbox}[elquote, breakable, before skip=10pt, after skip=10pt,
+  phantom={\refstepcounter{elprompt}\label{prm:main}},
+  title={Prompt \theelprompt: \emph{which step}\hfill\normalfont name of the model},
+  title after break={Prompt \theelprompt: \emph{which step}, continued}]
+\raggedright\ttfamily\frenchspacing
+{\normalfont\elside{Role}}\par
+Who the model is asked to be, and for whom it works.\par\medskip
+{\normalfont\elside{Task}}\par
+What it has to do, in the order in which it has to do it.\par
+1. The first thing to do with \elslot{text of the case}.\par
+2. The second thing, with the rule for doubtful cases.\par
+3. What to do when the information is missing.\par\medskip
+{\normalfont\elside{Examples given}}\par
+Input: a short example of an easy case.\par
+Output: the answer that was wanted.\par\medskip
+Input: a short example of a doubtful case.\par
+Output: the answer that was wanted, and why.\par\medskip
+{\normalfont\elside{Form of the answer}}\par
+The exact form, for example one line per finding: \elslot{name}, \elslot{number}, \elslot{reason}.
+\end{tcolorbox}

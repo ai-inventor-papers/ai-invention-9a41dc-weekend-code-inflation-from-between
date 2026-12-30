@@ -1,0 +1,206 @@
+"""A complete, runnable spec for each chart type of ``chart_renderers_compare.py``."""
+
+from __future__ import annotations
+
+from chart_examples_versus import VERSUS_EXAMPLES
+
+COMPARE_EXAMPLES: dict[str, dict] = {
+    **VERSUS_EXAMPLES,
+    "slope": {
+        "type": "slope",
+        "title": "Instruction tuning reorders the benchmark ranking",
+        "ylabel": "Accuracy (%)",
+        "categories": [
+            "GSM8K",
+            "MMLU",
+            "HumanEval",
+            "ARC-C",
+            "HellaSwag",
+            "TruthfulQA",
+        ],
+        "series": [
+            {"label": "Base model", "values": [34.2, 62.8, 29.9, 55.1, 78.4, 41.7]},
+            {
+                "label": "+ instruction tuning",
+                "values": [61.5, 66.3, 47.2, 63.8, 76.9, 38.4],
+            },
+        ],
+    },
+    "dumbbell": {
+        "type": "dumbbell",
+        "title": "Retrieval helps most on questions about rare entities",
+        "xlabel": "Exact-match accuracy (%)",
+        "annotate": True,
+        "fmt": "+.1f",
+        "sort": "desc",
+        "highlight": "+ dense retrieval",
+        "categories": [
+            "NaturalQuestions",
+            "TriviaQA",
+            "HotpotQA",
+            "2WikiMultihopQA",
+            "MuSiQue",
+            "PopQA",
+        ],
+        "series": [
+            {"label": "Closed book", "values": [28.4, 52.1, 19.8, 22.6, 8.3, 24.9]},
+            {
+                "label": "+ dense retrieval",
+                "values": [46.7, 68.9, 34.2, 41.5, 17.6, 55.3],
+            },
+        ],
+    },
+    "lollipop": {
+        "type": "lollipop",
+        "orient": "h",
+        "title": "Geometry and formal logic stay below half right",
+        "xlabel": "Accuracy (%)",
+        "sort": "desc",
+        "highlight": ["Geometry", "Formal logic"],
+        "annotate": True,
+        "fmt": ".1f",
+        "categories": [
+            "Arithmetic",
+            "Code repair",
+            "Date reasoning",
+            "Entity tracking",
+            "Formal logic",
+            "Geometry",
+            "Multi-hop QA",
+            "Physics QA",
+            "Table lookup",
+            "Temporal order",
+            "Unit conversion",
+            "Word problems",
+        ],
+        "series": [
+            {
+                "label": "Ours",
+                "values": [
+                    88.4,
+                    61.2,
+                    74.9,
+                    55.3,
+                    42.7,
+                    38.1,
+                    66.5,
+                    71.8,
+                    92.3,
+                    58.6,
+                    84.0,
+                    69.4,
+                ],
+            }
+        ],
+    },
+    "waterfall": {
+        "type": "waterfall",
+        "title": "Cleaning takes away 3800 of 10,000 records, most of them duplicates",
+        "ylabel": "Records",
+        "orient": "v",
+        "fmt": ",.0f",
+        "totals": [0, 5],
+        "categories": [
+            "Collected",
+            "Duplicates",
+            "Too short",
+            "Wrong language",
+            "Repaired",
+            "Kept",
+        ],
+        "series": [{"label": "Records", "values": [10000, -2400, -1300, -700, 600, 6200]}],
+    },
+    "diverging": {
+        "type": "diverging",
+        "title": "Reasoning improves, commonsense tasks lose a little",
+        "xlabel": "\u0394 accuracy (points)",
+        "sort": "desc",
+        "annotate": True,
+        "fmt": "+.1f",
+        "categories": [
+            "GSM8K",
+            "HumanEval",
+            "MATH",
+            "MMLU",
+            "ARC-C",
+            "TruthfulQA",
+            "HellaSwag",
+            "WinoGrande",
+        ],
+        "series": [
+            {
+                "label": "Ours \u2212 baseline",
+                "values": [12.7, 9.4, 6.8, 3.5, 1.2, -2.9, -4.6, -0.8],
+            }
+        ],
+    },
+    "bar_sig": {
+        "type": "bar_sig",
+        "title": "Our decoding beats all four others",
+        "ylabel": "Accuracy (%)",
+        "annotate": True,
+        "fmt": ".1f",
+        "highlight": "Ours",
+        "error_label": "Error bars: \u00b1 2 SD, 5 seeds",
+        "test": "Welch's t-test",
+        "categories": ["Greedy", "Beam search", "Reranking", "Voting", "Ours"],
+        "comparisons": [
+            {"a": "Greedy", "b": "Beam search", "label": "n.s."},
+            {"a": "Beam search", "b": "Reranking", "label": "*"},
+            {"a": "Reranking", "b": "Voting", "label": "n.s."},
+            {"a": "Voting", "b": "Ours", "label": "**"},
+            {"a": "Reranking", "b": "Ours", "label": "**"},
+            {"a": "Greedy", "b": "Ours", "label": "***"},
+        ],
+        "series": [
+            {
+                "label": "Accuracy",
+                "values": [52.3, 53.6, 58.9, 60.8, 67.4],
+                "errors": [1.8, 2.1, 1.9, 2.2, 1.6],
+            }
+        ],
+    },
+    "radar": {
+        "type": "radar",
+        "normalize": "none",
+        "title": "Capability profile across six evaluation axes",
+        "fmt": ".0f",
+        "rlim": [0, 100],
+        "highlight": "Ours 7B",
+        "categories": [
+            "Reasoning",
+            "Coding",
+            "Factuality",
+            "Safety",
+            "Multilingual",
+            "Long context",
+        ],
+        "series": [
+            {"label": "Ours 7B", "values": [67.0, 58.0, 69.0, 84.0, 52.0, 73.0]},
+            {"label": "Baseline 7B", "values": [48.0, 41.0, 62.0, 71.0, 39.0, 44.0]},
+            {"label": "Reference 70B", "values": [79.0, 74.0, 76.0, 81.0, 68.0, 66.0]},
+        ],
+    },
+    "parallel": {
+        "type": "parallel",
+        "title": "The best run has a small learning rate and a middling batch",
+        "highlight": "Best run",
+        "fmt": "g",
+        "categories": [
+            "Learning rate",
+            "Batch size",
+            "Warm-up steps",
+            "Weight decay",
+            "Dropout",
+            "Accuracy (%)",
+        ],
+        "series": [
+            {"label": "Best run", "values": [0.0003, 128, 2000, 0.05, 0.1, 69.4]},
+            {"label": "Run 2", "values": [0.0003, 64, 1000, 0.01, 0.1, 66.8]},
+            {"label": "Run 3", "values": [0.0001, 32, 500, 0.01, 0.0, 61.2]},
+            {"label": "Run 4", "values": [0.001, 128, 2000, 0.1, 0.2, 64.1]},
+            {"label": "Run 5", "values": [0.001, 256, 4000, 0.05, 0.2, 58.7]},
+            {"label": "Run 6", "values": [0.0006, 64, 1000, 0.1, 0.3, 62.5]},
+        ],
+    },
+}

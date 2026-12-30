@@ -1,0 +1,21 @@
+% Name: Theorem with its proof
+% Group: Mathematics
+% Tier: core
+% Use: A result with a proof short enough to stand right under it.
+% Fill in: all assumptions in the first sentence, the claim as a numbered formula; the proof names what each step uses
+% Preamble: math-code
+% Packages: amsthm, amsmath
+\begin{theorem}[Short name of the result]
+  \label{thm:result}
+  Let all assumptions come first: $x_1, \dots, x_n$ are independent, each with mean $\mu$ and values in $[0,1]$. Then for
+  every $\varepsilon > 0$,
+  \begin{equation}
+    \label{eq:result}
+    \Pr\bigl(\lvert \bar{x} - \mu \rvert \ge \varepsilon\bigr) \le 2 \exp\bigl(-2 n \varepsilon^2\bigr).
+  \end{equation}
+\end{theorem}
+\begin{proof}
+  Start with the idea in one sentence, so the reader knows where the proof is going. Then give the steps in order, and
+  for each the reason: by independence the factors separate; by Lemma~X each of them is at most
+  $e^{\lambda^2/(8n^2)}$. End where the claim stands: choosing $\lambda = 4 n \varepsilon$ gives~\eqref{eq:result}.
+\end{proof}

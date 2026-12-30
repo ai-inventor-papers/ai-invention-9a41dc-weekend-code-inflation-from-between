@@ -1,0 +1,26 @@
+% Name: The data sets in numbers
+% Group: Tables
+% Tier: core
+% Use: What the data are and how large, before the first result; one row per data set.
+% Fill in: size, split and source of each data set. Digits are grouped by themselves (12,480).
+% Preamble: base
+% Packages: booktabs, siunitx, tabularx
+\begin{table}[!htbp]
+  \centering
+  \caption{The data at a glance. Say what one example is and how the parts were split, by whom and
+    without overlap.}
+  \label{tab:data}
+  \begin{tabularx}{\linewidth}{l Y S[table-format=5.0] S[table-format=4.0] S[table-format=4.0] S[table-format=2.0]}
+    \toprule
+    Data set & What one example is & {Training} & {Tuning} & {Test} & {Classes} \\
+    \midrule
+    First name  & One short text with its topic, written by an expert & 12480 & 1560 & 1560 & 14 \\
+    \addlinespace
+    Second name & One pair of sentences and whether the first implies the second & 9210 & 1150 & 1152 & 3 \\
+    \addlinespace
+    Third name  & One picture of a cell with the outline drawn by hand & 3044 & 380 & 381 & 5 \\
+    \midrule
+    Together    & & 24734 & 3090 & 3093 & {--} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

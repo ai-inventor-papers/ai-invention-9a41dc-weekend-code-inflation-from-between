@@ -1,0 +1,36 @@
+% Name: Checklist
+% Group: Appendix
+% Tier: special
+% Use: A journal or conference asks for one (reproducibility, reporting, ethics), or you give one to the reader.
+% Fill in: the questions of the official list, word for word; an honest answer; the place that proves it.
+% Preamble: boxes-diagrams
+% Packages: tabularx, booktabs, amssymb
+\begin{table}[!htbp]
+\caption{Checklist of \emph{name of the official list}. \elyes\ means done,
+\textcolor{elWarn}{$\times$} not done (with the reason), and a dash that it does not apply.}
+\label{tab:checklist}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=1.15\hsize}X c
+    >{\raggedright\arraybackslash\hsize=0.85\hsize}X@{}}
+\toprule
+Question & Done & Where, or why not \\
+\midrule
+\multicolumn{3}{@{}l}{\bfseries Claims} \\
+\addlinespace[2pt]
+Does the summary say only what the results show? & \elyes & section with the main result \\
+\addlinespace[2pt]
+Are the limits of the work named? & \elyes & section with the limits \\
+\addlinespace[5pt]
+\multicolumn{3}{@{}l}{\bfseries Experiments} \\
+\addlinespace[2pt]
+Can a reader get every setting that is needed to repeat it? & \elyes & table with all settings \\
+\addlinespace[2pt]
+Is the spread over repeats given, and what it means? & \textcolor{elWarn}{$\times$} &
+  one run per setting; the reason, and what it means for the result \\
+\addlinespace[5pt]
+\multicolumn{3}{@{}l}{\bfseries People} \\
+\addlinespace[2pt]
+Did a committee approve the study? & -- & no people took part \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,24 @@
+% Name: One run of an agent, step by step
+% Group: Boxes
+% Tier: special
+% Use: The reader should follow what an agent thought, did and saw in one real run, the wrong turn included.
+% Fill in: the steps that matter, word for word and shortened; one grey row for each gap; mark with \elbad
+%   the step where it went wrong.
+% Preamble: boxes-diagrams
+% Packages: tcolorbox, tabularx
+\begin{figure}[!htbp]
+\begin{tcolorbox}[elquote, title={The task, in a few words\hfill\normalfont number of steps shown, of all}]
+\begin{tabularx}{\linewidth}{@{}r@{\hspace{8pt}}>{\bfseries}l@{\hspace{10pt}}>{\raggedright\arraybackslash}X@{}}
+1 & Thought & What the agent wants to find out first, in its own words. \\ \addlinespace[4pt]
+2 & Action  & \texttt{name\_of\_tool(what it was called with)} \\ \addlinespace[4pt]
+3 & Result  & What came back, cut to the lines it then used. \\ \addlinespace[4pt]
+4 & Thought & \elbad{The step where it went wrong, marked like this.} \\ \addlinespace[4pt]
+\elside{5--8} & \normalfont\elside{Left out} & \elside{What happened in between, in a few words.} \\ \addlinespace[4pt]
+9 & Action  & \texttt{name\_of\_tool(the call that repaired step 4)} \\ \addlinespace[4pt]
+10 & Answer & What it handed in at the end, and whether that was right. \\
+\end{tabularx}
+\end{tcolorbox}
+\caption{One real run, shortened. Say how it was chosen, which steps are left out, and how often runs go
+wrong at the marked place.}
+\label{fig:run}
+\end{figure}

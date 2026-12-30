@@ -1,0 +1,53 @@
+% Name: All settings
+% Group: Appendix
+% Tier: core
+% Use: Always, for work with a computer: every setting that somebody needs to repeat it, in one place.
+% Fill in: the value used, the values tried, how it was chosen. The rows are
+%   examples: replace every entry, drop the rows that do not apply. It may run over several pages.
+% Preamble: boxes-diagrams
+% Packages: longtable, booktabs, array
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.28\linewidth-1.5\tabcolsep}
+    >{\raggedright\arraybackslash}p{\dimexpr0.19\linewidth-1.5\tabcolsep}
+    >{\raggedright\arraybackslash}p{\dimexpr0.22\linewidth-1.5\tabcolsep}
+    >{\raggedright\arraybackslash}p{\dimexpr0.31\linewidth-1.5\tabcolsep}@{}}
+\caption{All settings of the main experiments. Say on which data they were chosen, never on the test
+data, and which experiments differ.}
+\label{tab:all-settings} \\
+\toprule
+Setting & Used & Also tried & How it was chosen \\
+\midrule
+\endfirsthead
+\toprule
+Setting & Used & Also tried & How it was chosen \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r@{}}{\footnotesize\color{elGrey}continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{4}{@{}l}{\bfseries Data} \\*
+\addlinespace[2pt]
+Data split (\%) & 80, 10, 10 & -- & training, validation, test \\
+Maximum length (tokens) & 512 & 256, 1,024 & covers 98\% of the texts \\
+\addlinespace[5pt]
+\multicolumn{4}{@{}l}{\bfseries Model} \\*
+\addlinespace[2pt]
+Base model & name, version & -- & newest open one at the start \\
+Hidden layers & 4 & 2, 8 & best on validation data \\
+Dropout & 0.1 & 0, 0.3 & best on validation data \\
+\addlinespace[5pt]
+\multicolumn{4}{@{}l}{\bfseries Training} \\*
+\addlinespace[2pt]
+Optimiser & AdamW & -- & usual for this model \\
+Learning rate & $10^{-4}$ & $10^{-5}$, $10^{-3}$ & best on validation data \\
+Batch size & 32 & 8, 16 & largest that fits in memory \\
+Epochs & 12 & up to 30 & early stopping after 3 epochs without gain \\
+Random seeds & 0 to 4 & -- & fixed in advance \\
+\addlinespace[5pt]
+\multicolumn{4}{@{}l}{\bfseries Hardware} \\*
+\addlinespace[2pt]
+GPU & 1 $\times$ A100, 40 GB & -- & what was available \\
+Time for one run (h) & 2.5 & -- & measured, mean of 5 runs \\
+\end{longtable}}

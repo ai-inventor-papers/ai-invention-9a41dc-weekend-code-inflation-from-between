@@ -1,0 +1,33 @@
+direction: right
+grid-columns: 3
+
+sense: (a) Sense {
+  grid-columns: 1
+  tide: Tide gauge
+  wind: Wind mast
+}
+
+estimate: (b) Estimate {
+  grid-columns: 1
+  estimator: Storm estimator {
+    direction: down
+    mean: Running mean
+    trend: Trend of one hour
+    score: Storm score
+    mean -> trend -> score
+  }
+}
+
+decide: (c) Decide {
+  direction: down
+  test: Score above\nthe mark? {shape: diamond}
+  horn: Sound horn {style.stroke: "#C2453D"}
+  calm: Stay silent
+  test -> horn: yes
+  test -> calm: no
+}
+
+sense.tide -> estimate.estimator {style.stroke-width: 4}
+sense.wind -> estimate.estimator {style.stroke-width: 4}
+estimate.estimator -> decide.test {style.stroke-width: 4}
+decide.horn -> estimate.estimator: every night {style.stroke-dash: 5}

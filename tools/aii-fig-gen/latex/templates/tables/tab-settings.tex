@@ -1,0 +1,26 @@
+% Name: Settings of the main experiment
+% Group: Tables
+% Tier: special
+% Use: In the main text: only the three to six settings that change the result; the complete list is
+%   the appendix table All settings.
+% Fill in: one row per setting that changes the result, the strongest first. The columns are those of
+%   the complete list (app-settings), so that a reader knows them there.
+% Preamble: base
+% Packages: booktabs, tabularx
+\begin{table}[!htbp]
+  \centering
+  \caption{The settings that change the result most. Say on which data they were chosen, never on
+    the test data, how many runs that took, and where the complete list stands.}
+  \label{tab:settings}
+  \begin{tabularx}{\linewidth}{l l l Y}
+    \toprule
+    Setting & Used & Also tried & How it was chosen \\
+    \midrule
+    Learning rate  & $10^{-4}$ & $10^{-5}$, $10^{-3}$ & best on validation data; the largest did not converge \\
+    \addlinespace
+    Batch size     & 32 & 8, 16 & largest that fits in memory \\
+    \addlinespace
+    Epochs         & 12 & up to 30 & early stopping after 3 epochs without gain \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

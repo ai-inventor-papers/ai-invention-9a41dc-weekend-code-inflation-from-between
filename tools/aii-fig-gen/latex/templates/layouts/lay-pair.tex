@@ -1,0 +1,20 @@
+% Name: Two pictures side by side, each with its own number
+% Group: Page layouts
+% Tier: special
+% Use: Two pictures of the same height that the text uses at different places; it saves half a page.
+% Fill in: two full captions, short because each has only half the width.
+% Preamble: boxes-diagrams
+% Packages: graphicx
+\begin{figure}[!htbp]
+\begin{minipage}[t]{0.48\linewidth}
+  % \includegraphics[width=\linewidth]{figures/first.pdf}
+  \picturehere{4cm}{the first picture}
+  \caption{What the first picture shows. It has its own number, so the text can use it alone.}
+  \label{fig:pair-left}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  \picturehere{4cm}{the second picture}
+  \caption{What the second picture shows. If the two only make sense together, use letters instead.}
+  \label{fig:pair-right}
+\end{minipage}
+\end{figure}

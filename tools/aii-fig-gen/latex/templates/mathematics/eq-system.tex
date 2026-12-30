@@ -1,0 +1,18 @@
+% Name: Model in several equations
+% Group: Mathematics
+% Tier: special
+% Use: A model made of a few equations that belong together, each with its role at the right.
+% Fill in: two to five equations, aligned at the sign; refer to one line as (1a) or to all as (1)
+% Preamble: math-code
+% Packages: amsmath
+\begin{subequations}
+  \label{eq:system}
+  \begin{align}
+    \dot{S} &= -\beta S I
+      && \text{first group: what makes it shrink} \label{eq:system-s} \\
+    \dot{I} &= \beta S I - \gamma I
+      && \text{second group: what adds, what removes} \label{eq:system-i} \\
+    \dot{R} &= \gamma I
+      && \text{third group: where the rest goes} \label{eq:system-r}
+  \end{align}
+\end{subequations}

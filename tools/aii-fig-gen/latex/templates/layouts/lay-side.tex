@@ -1,0 +1,21 @@
+% Name: Tall or small picture with its caption at the side
+% Group: Page layouts
+% Tier: special
+% Use: A picture narrower than half the text, which would leave the page white on both sides.
+% Fill in: the width of the picture; the caption stands level with its top edge.
+% Preamble: boxes-diagrams
+% Packages: graphicx
+\begin{figure}[!htbp]
+\begin{minipage}[t]{0.44\linewidth}
+  \vspace{0pt}
+  % \includegraphics[width=\linewidth]{figures/file.pdf}
+  \picturehere{5.6cm}{a small or tall picture, at most half as wide as the text}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.51\linewidth}
+  \vspace{0pt}
+  \caption{What the picture shows, in one sentence. The caption fills the space that a narrow picture
+  leaves empty, so it may say a little more here: what a point is, how many there are, and what the
+  error bars mean.}
+  \label{fig:side}
+\end{minipage}
+\end{figure}

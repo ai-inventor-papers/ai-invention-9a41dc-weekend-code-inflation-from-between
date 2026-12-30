@@ -1,0 +1,8 @@
+{"reading": "left to right in the panel, then the loop under it",
+ "panels": [{"id": "method", "title": "Method: Sprout soak", "holds": ["tray", "count", "adjust"]}],
+ "labels": [{"text": "Seed tray", "in": "tray"}, {"text": "wet cells", "in": "tray"}, {"text": "Sprout count", "in": "count"}, {"text": "count and graph", "in": "count"},
+            {"text": "Add one hour", "in": "adjust"}, {"text": "one more hour", "in": "adjust"}, {"text": "measured steps", "in": "method"}, {"text": "repeat soak", "in": "method"}],
+ "arrows": [{"from": "tray", "to": "count", "style": "solid", "heads": "end", "label": null}, {"from": "count", "to": "adjust", "style": "solid", "heads": "end", "label": null},
+            {"from": "adjust", "to": "tray", "style": "dashed", "heads": "end", "label": "repeat soak"}],
+ "colours": [{"colour": "#1F7A6F", "for": "the tray and wet seed cells"}, {"colour": "#B5731A", "for": "the sprout count and bars"}, {"colour": "#3B6FB6", "for": "the added hour"}],
+ "own_words": []}

@@ -1,0 +1,28 @@
+% Name: Steps from input to result
+% Group: Diagrams
+% Tier: core
+% Use: A method of three to five steps in one line, where the exact words and numbers matter.
+% Fill in: per step a name, what it does, and under it what comes out with its count. elkey marks the
+%   new step; the frames grow with the longest text. For five steps set the text width to 0.13\linewidth.
+% Preamble: boxes-diagrams
+% Packages: tikz
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=2pt and 0.055\linewidth,
+    stage/.style={elbox, draw=none, fill=none, text width=0.17\linewidth},
+    gives/.style={elword, text width=0.19\linewidth}]
+  \node[stage]                     (a) {\textbf{1. Collect}\\[2pt]what goes in and where it comes from};
+  \node[stage, base right=of a]         (b) {\textbf{2. Clean}\\[2pt]what is taken out, and by which rule};
+  \node[stage, base right=of b]    (c) {\textbf{3. Your step}\\[2pt]the part that is new in this paper};
+  \node[stage, base right=of c]         (d) {\textbf{4. Measure}\\[2pt]how the result is judged};
+  \elrow{a/elbox, b/elbox, c/elkey, d/elbox}
+  \foreach \from/\to in {a/b, b/c, c/d} \draw[elarrow] (row-\from) -- (row-\to);
+  \node[gives, below=of row-a] {number of cases};
+  \node[gives, below=of row-b] {number left over};
+  \node[gives, below=of row-c] {what comes out};
+  \node[gives, below=of row-d] {score (unit)};
+\end{tikzpicture}
+\caption{The method in four steps. Under each step stands what it hands on. The blue step is new;
+say in one sentence what it does differently.}
+\label{fig:steps}
+\end{figure}

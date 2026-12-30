@@ -1,0 +1,37 @@
+% Name: Who sends what to whom
+% Group: Diagrams
+% Tier: special
+% Use: Two to four parties exchange messages in a fixed order: agents, a protocol, a person and a system.
+% Fill in: the parties in the top row, then one line per message (sender, receiver, words), in the order
+%   of time. The rows place themselves; `fit' says which messages repeat.
+% Preamble: boxes-diagrams
+% Packages: tikz
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=0.17\linewidth,
+    party/.style={elbox, draw=none, fill=none, text width=0.17\linewidth, font=\small\bfseries},
+    top/.style={elbox, fill=elPale}]
+  \node[party]                (person) {Person};
+  \node[party, base right=of person] (system) {System};
+  \node[party, base right=of system] (tool)   {Tool or source};
+  \elrow{person/top, system/top, tool/top}
+  \foreach \from/\to/\words/\look [count=\i] in {
+      person/system/{the question}/elarrow,
+      system/tool/{what it asks for}/elarrow,
+      tool/system/{what comes back}/elarrow,
+      system/person/{the message that matters}/elpath,
+      person/system/{yes or no}/elarrow} {
+    \coordinate (f\i) at ([yshift=-0.75cm*\i]\from |- row.south);
+    \coordinate (t\i) at ([yshift=-0.75cm*\i]\to |- row.south);
+    \draw[\look] (f\i) -- node[above, font=\footnotesize, inner sep=2.5pt] {\words} (t\i);
+  }
+  \begin{scope}[on background layer]
+    \node[draw=elLine, dashed, line width=0.6pt, rounded corners=3pt, inner xsep=0.03\linewidth, inner ysep=0.45cm, yshift=0.1cm, fit=(f2)(t2)(f3)(t3)] (again) {};
+    \foreach \p in {person, system, tool} \draw[elLine, line width=0.6pt] (\p |- row.south) -- ++(0,-4.2cm);
+  \end{scope}
+  \node[elword, left=2pt of again] {repeated up\\to $n$ times};
+\end{tikzpicture}
+\caption{One round of the exchange, in the order of time from top to bottom. Blue: the message
+this paper changes. Say what ends the exchange, and how many rounds were usual.}
+\label{fig:messages}
+\end{figure}

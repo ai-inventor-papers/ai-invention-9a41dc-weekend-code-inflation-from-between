@@ -1,0 +1,30 @@
+% Name: Wide table on a turned page
+% Group: Tables
+% Tier: special
+% Use: Columns of words that need the long side of the page; best in the appendix.
+% Fill in: at most 7 columns here too, the width goes to the words. The text goes on in front of the
+%   turned page, so no half page stays empty. First try fewer columns, or items as rows.
+% Preamble: base
+% Packages: pdflscape, afterpage, booktabs, tabularx
+\afterpage{%
+\begin{landscape}
+  \begin{table}[!htbp]
+    \centering
+    \caption{Every study that was compared, with what it measured. Say how the studies were found
+      and which ones were left out.}
+    \label{tab:wide}
+    \begin{tabularx}{\linewidth}{l Y Y Y S[table-format=4.0] Y Y}
+      \toprule
+      Study & Question it asks & What was changed & What was measured & {People} & Main finding & Weak point \\
+      \midrule
+      First group (Year) & Does the new form help people find an answer sooner? & Form of the page, two versions & Time to the right answer, in seconds & 124 & Faster by a third with the new form & One school only \\
+      \addlinespace
+      Second group (Year) & Does the help last for a month? & Weeks of practice, none to four & Share of right answers after 30 days & 860 & Gains stay after two weeks of practice or more & A fifth of the people did not come back \\
+      \addlinespace
+      Third group (Year) & Is it the form or the extra time? & Form and time, all four pairs & Share of right answers on the same day & 2310 & The form explains most of the gain & The people chose their own time \\
+      \addlinespace
+      This paper & The question that the others leave open & The one thing you change & The measure, with its unit & 1480 & The answer, with its number & What you could not rule out \\
+      \bottomrule
+    \end{tabularx}
+  \end{table}
+\end{landscape}}

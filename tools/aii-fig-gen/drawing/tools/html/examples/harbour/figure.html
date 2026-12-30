@@ -1,0 +1,47 @@
+<style>
+  /* three panels in one row, equal width; every number of the layout stands here once */
+  #figure { height: 900px; padding: 16px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 78px; }
+  .source { position: absolute; left: 36px; right: 36px; height: 256px; padding: 24px 31px; display: flex; flex-direction: column; justify-content: space-between; }
+  #estimator { position: absolute; left: 36px; right: 36px; top: 114px; height: 640px; border-width: 6px; padding: 30px 46px; }
+  #estimator .card { height: 116px; border-width: 3px; border-radius: 10px; display: flex; }
+  .end { position: absolute; top: 534px; width: 256px; height: 128px; display: flex; padding: 0; }
+</style>
+<div id="figure">
+  <div class="panel" data-box="sense">
+    <div class="title">(a) Sense</div>
+    <div class="card blue source" data-box="tide" style="top:114px">
+      <div class="box-title">Tide gauge</div>
+      <div class="tokens" data-skip><span>3.1</span><span>3.3</span><span>3.6</span><span>3.9</span><span class="on">4.2</span></div>
+      <div class="muted">metres, one a minute</div>
+    </div>
+    <div class="card teal source" data-box="wind" style="top:498px">
+      <div class="box-title">Wind mast</div>
+      <svg width="480" height="80"><polyline points="2,70 62,52 122,62 182,26 242,36 302,10 362,20 422,4 478,10" fill="none" stroke="#1F7A6F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <div class="muted">gusts in knots</div>
+    </div>
+  </div>
+  <div class="panel" data-box="estimate">
+    <div class="title">(b) Estimate</div>
+    <div class="card amber col between" id="estimator" data-box="estimator">
+      <div class="box-title" style="text-align:center">Storm estimator</div>
+      <div class="card tint center" data-box="mean">Running mean</div>
+      <div class="card tint center" data-box="trend">Trend of one hour</div>
+      <div class="card amber strong center" data-box="score"><b style="font-weight:600">Storm score</b></div>
+    </div>
+  </div>
+  <div class="panel" data-box="decide">
+    <div class="title">(c) Decide</div>
+    <div class="choice" data-box="test" style="position:absolute;left:70px;right:70px;top:114px;height:256px">Score above<br>the mark?</div>
+    <div class="card red tint center end" data-box="horn" style="left:36px"><b style="font-weight:600">Sound horn</b></div>
+    <div class="card center end" data-box="calm" style="right:36px">Stay silent</div>
+  </div>
+  <!-- arrows: boxes and sides, the way is found -->
+  <x-arrow from="tide:right" to="estimator:left:1/5"></x-arrow>
+  <x-arrow from="wind:right" to="estimator:left:4/5"></x-arrow>
+  <x-arrow from="mean:bottom" to="trend:top" colour="amber"></x-arrow>
+  <x-arrow from="trend:bottom" to="score:top" colour="amber"></x-arrow>
+  <x-arrow from="estimator:right:1/5" to="test:left"></x-arrow>
+  <x-arrow from="test:bottom" to="horn:top" label="yes"></x-arrow>
+  <x-arrow from="test:bottom" to="calm:top" label="no"></x-arrow>
+  <x-arrow from="horn:bottom" to="estimator:bottom" style="dashed" label="every night"></x-arrow>
+</div>

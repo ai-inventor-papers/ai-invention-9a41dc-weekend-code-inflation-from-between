@@ -143,13 +143,13 @@ The fresh checkpoint-free first synthetic pipeline took about 1.3 seconds of she
 The derived `mini_method_out.json` and `preview_method_out.json` were produced from `full_method_out.json` with the aii-json formatting script; the command is:
 
 ```bash
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_format_mini_preview.py --input full_method_out.json
+python3 ../../../tools/aii-json/scripts/aii_json_format_mini_preview.py --input full_method_out.json
 ```
 
 Validate `full_method_out.json` against the `exp_gen_sol_out` schema with the aii-json validator; the recorded run passed:
 
 ```bash
-python3 /ai-inventor/.claude/skills/aii-json/scripts/aii_json_validate_schema.py --format exp_gen_sol_out --file full_method_out.json
+python3 ../../../tools/aii-json/scripts/aii_json_validate_schema.py --format exp_gen_sol_out --file full_method_out.json
 ```
 
 ## 6. Output files and expected numbers

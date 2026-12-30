@@ -1,0 +1,19 @@
+% Name: Main theorem, highlighted
+% Group: Mathematics
+% Tier: special
+% Use: The one result the paper is about, so a reader who turns the pages stops here. Once per paper.
+% Fill in: the claim in words first, then as a formula; what it means goes into the text after it
+% Preamble: math-code
+% Packages: amsthm, tcolorbox
+\begin{tcolorbox}[elemstatement]
+\begin{theorem}[Name of the main result]
+  \label{thm:main}
+  State the claim in words that need no symbol from later pages. Under Assumptions 1 and 2, the error after $n$ examples is
+  at most
+  \[
+    \mathrm{err}(n) \le C \sqrt{\frac{d}{n}},
+  \]
+  where $d$ is the number of parameters and $C$ does not depend on $n$ or $d$.
+\end{theorem}
+\end{tcolorbox}
+Then say what it means for the reader: four times as many examples halve the error.

@@ -1,0 +1,27 @@
+% Name: Cause and effect
+% Group: Diagrams
+% Tier: special
+% Use: A claim that one thing causes another; it shows what was held fixed and what could still disturb it.
+% Fill in: cause, effect, what lies between, and every common cause; dashed for what was not measured.
+% Preamble: boxes-diagrams
+% Packages: tikz
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=0.6cm and 0.13\linewidth,
+    item/.style={elbox, text width=0.19\linewidth}]
+  \node[item, elkey]                 (cause)   {\textbf{Cause}\\what you change};
+  \node[item, right=of cause]        (between) {\textbf{In between}\\how it works};
+  \node[item, elkey, right=of between] (effect) {\textbf{Effect}\\what you measure};
+  \node[item, double, double distance=1pt, above=of between] (held) {\textbf{Common cause}\\held fixed};
+  \node[item, dashed, below=of between] (open) {\textbf{Common cause}\\not measured};
+  \draw[elpath] (cause) -- (between);
+  \draw[elpath] (between) -- (effect);
+  \draw[elarrow] (held) -| (cause);
+  \draw[elarrow] (held) -| (effect);
+  \draw[elarrow, dashed] (open) -| (cause);
+  \draw[elarrow, dashed] (open) -| (effect);
+\end{tikzpicture}
+\caption{What we assume about cause and effect. Blue: the effect we estimate; double frame: held
+fixed in the analysis; dashed: not measured, so it could still explain part of the effect.}
+\label{fig:cause}
+\end{figure}

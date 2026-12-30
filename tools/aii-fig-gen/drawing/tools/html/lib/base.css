@@ -1,0 +1,42 @@
+/* House style of the html set (STYLE.md in px: 2048 px = 5.5 in). Put in before the styles of figure.html, so yours win. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+#figure {
+  --ink: #1F2933; --muted: #52606D; --line: #5F6B7A; --ground: #F5F7FA; --fill: #fff;
+  position: relative; width: 2048px; overflow: visible; background: #fff; color: var(--ink);
+  font: 400 42px/1.25 Inter, sans-serif; font-kerning: normal; hyphens: none; overflow-wrap: normal;
+}
+#figure.serif { font-family: "Latin Modern Roman", serif; font-size: 42px; }
+#figure p, #figure h1, #figure h2, #figure h3, #figure ul, #figure ol { margin: 0; padding: 0; font: inherit; list-style: none; }
+#figure svg { display: block; overflow: visible; }
+#figure code, #figure .mono { font-family: "Latin Modern Mono", monospace; font-size: 1.04em; }
+#figure sub, #figure sup { font-size: .72em; line-height: 0; }
+
+/* colours: border --line, tint --fill; class "tint" fills the box, "strong" makes it the focal one */
+.blue { --line: #3B6FB6; --fill: #E8F0FB; } .teal { --line: #1F7A6F; --fill: #E3F4F1; } .amber { --line: #B5731A; --fill: #FDF1DC; }
+.purple { --line: #7A5AA6; --fill: #F0EBF8; } .red { --line: #C2453D; --fill: #FBEAEA; } .grey { --line: #8898A8; --fill: #F1F4F8; }
+
+/* text */
+.title { font-size: 49px; font-weight: 600; line-height: 1.2; } .box-title { font-size: 44px; font-weight: 600; line-height: 1.2; }
+.serif .title, .serif .box-title { font-weight: 700; } .muted { color: var(--muted); } .nowrap { white-space: nowrap; }
+
+/* arrangement */
+.row { display: flex; flex-direction: row; align-items: center; } .col { display: flex; flex-direction: column; } .grid { display: grid; }
+.center { align-items: center; justify-content: center; text-align: center; } .between { justify-content: space-between; } .grow { flex: 1 1 0; min-width: 0; min-height: 0; }
+
+/* boxes */
+.panel { position: relative; background: var(--ground); border-radius: 20px; padding: 36px; }
+.card { position: relative; background: #fff; border: 4px solid var(--line); border-radius: 16px; padding: 24px 31px; }
+.chip { display: inline-flex; align-items: center; justify-content: center; background: var(--fill); border: 3px solid var(--line); border-radius: 999px; padding: 8px 28px; white-space: nowrap; }
+.card.tint, .tint { background: var(--fill); } .card.strong, .strong { background: var(--line); color: #fff; border-color: var(--line); }
+.amber.strong { background: #9A5F12; border-color: #9A5F12; }
+.choice, .drum { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.choice { padding: 0 20%; } .drum { padding: 58px 31px 28px; }
+.shape { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.step { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; background: var(--line); color: #fff; font-weight: 600; font-size: 38px; }
+
+/* drawn parts */
+.tokens { display: flex; gap: 14px; } .tokens > * { display: flex; align-items: center; justify-content: center; min-width: 84px; height: 72px; padding: 0 14px; border: 3px solid var(--line); border-radius: 9px;
+  background: var(--fill); color: var(--line); font-size: 42px; white-space: nowrap; } .tokens > .on { background: var(--line); color: #fff; }
+x-heat, x-slabs, x-bars { display: inline-block; line-height: 0; } x-arrow { display: none; }
+.lead { border: 0; border-top: 3px dashed var(--line); }

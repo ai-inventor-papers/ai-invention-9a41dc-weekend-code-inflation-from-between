@@ -1,0 +1,31 @@
+% Name: Real examples, answer against answer
+% Group: Tables
+% Tier: special
+% Use: Two or three real cases that show what the numbers mean: input, the other answer, yours.
+% Fill in: words copied from the data, cut with [...], not rewritten. \elgood marks the words that
+%   are right, \elbad the wrong ones. Show one case where yours fails, and say how they were chosen.
+% Preamble: base
+% Packages: booktabs, tabularx
+\begin{table}[!htbp]
+  \centering
+  \caption{What kind of error disappears, and which one stays. Say how the cases were chosen, at
+    random or by hand. Bold blue marks what is right, slanted amber what is wrong.}
+  \label{tab:examples}
+  \begin{tabularx}{\linewidth}{Y Y Y}
+    \toprule
+    Input & Baseline & Yours \\
+    \midrule
+    A short input as it stands in the data, with the words that decide the case
+      & An answer that sounds right but \elbad{names the wrong cause}
+      & The answer with \elgood{the right cause} and the reason for it \\
+    \addlinespace
+    A second input of another kind, cut where nothing is lost [...]
+      & An answer that \elbad{leaves out the second half} of the question
+      & Both halves answered, \elgood{each with its source} \\
+    \addlinespace
+    An input where your method fails too
+      & \elbad{The same mistake} in other words
+      & \elbad{A mistake worth showing}, because readers will meet it \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

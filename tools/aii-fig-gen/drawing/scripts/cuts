@@ -1,0 +1,64 @@
+#!/usr/bin/python3 -I
+"""cuts FIGURE.png SCENE.json OUT_FOLDER: the enlarged cuts for the eye of the model.
+
+cut-N-ID.png   the densest panels enlarged (at most 6, each at most 1,400 px wide), cut out of FIGURE.png (the 4K picture)
+"""
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+H = Path(os.environ.get("AMG_LLM_TO_IMAGE_HOME") or (Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / "amg-llm-to-image")).expanduser().resolve()
+PYBIN = H / "python-3.12/bin/python"
+if os.environ.get("AMG_LLM_TO_IMAGE_BOOTSTRAP") != "1" and PYBIN.exists():
+    os.environ["AMG_LLM_TO_IMAGE_BOOTSTRAP"] = "1"
+    os.execv(str(PYBIN), [str(PYBIN), "-I", "-B", str(Path(__file__).resolve()), *sys.argv[1:]])
+sys.dont_write_bytecode = True
+
+from PIL import Image
+
+
+def main() -> int:
+    if len(sys.argv) != 4:
+        print(__doc__, file=sys.stderr)
+        return 2
+    png, scene, out = Image.open(sys.argv[1]).convert("RGB"), json.loads(Path(sys.argv[2]).read_text()), Path(sys.argv[3])
+    out.mkdir(parents=True, exist_ok=True)
+    W, H = scene["size"]
+    f = png.width / W
+    boxes, texts = scene.get("boxes", []), scene.get("texts", [])
+    holds = {b.get("parent") for b in boxes}
+    whole = W * H
+
+    def area(b) -> float:
+        return (b[2] - b[0]) * (b[3] - b[1])
+
+    def within(b, o) -> bool:
+        return b[0] >= o[0] - 2 and b[1] >= o[1] - 2 and b[2] <= o[2] + 2 and b[3] <= o[3] + 2
+
+    rows = []
+    for b in boxes:
+        if b["id"] in holds and 0.03 * whole < area(b["box"]) < 0.8 * whole:
+            rows.append((sum(within(t["box"], b["box"]) for t in texts), b["id"], b["box"]))
+    # no panel inside a chosen panel; too few panels: the quarters of the picture
+    rows.sort(key=lambda r: -r[0])
+    chosen = []
+    for n, name, box in rows:
+        if n >= 3 and not any(within(box, c[2]) or within(c[2], box) for c in chosen):
+            chosen.append((n, name, box))
+    if len(chosen) < 2:
+        cols, lines = (3, 1) if W > 2 * H else (2, 2) if W >= H * 0.8 else (1, 3)
+        for y in range(lines):
+            for x in range(cols):
+                box = [max(0, x * W / cols - 0.03 * W), max(0, y * H / lines - 0.03 * H), min(W, (x + 1) * W / cols + 0.03 * W), min(H, (y + 1) * H / lines + 0.03 * H)]
+                chosen.append((0, f"part{y * cols + x + 1}", box))
+    for i, (_, name, b) in enumerate(chosen[:6], 1):
+        edge = 0.012 * max(W, H)
+        c = png.crop((max(0, round((b[0] - edge) * f)), max(0, round((b[1] - edge) * f)), min(png.width, round((b[2] + edge) * f)), min(png.height, round((b[3] + edge) * f))))
+        z = min(1400 / c.width, 1400 / c.height, 2.0)
+        c.resize((max(1, round(c.width * z)), max(1, round(c.height * z))), Image.LANCZOS).save(out / f"cut-{i}-{re.sub(r'[^A-Za-z0-9_-]', '_', name)[:30]}.png")
+    return 0
+
+
+sys.exit(main())

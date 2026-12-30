@@ -1,0 +1,44 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{paperfig} % option serif: Latin Modern, the font of a LaTeX paper
+\begin{document}
+\begin{paperpicture}{396}{174}
+  % panels: left lower corner, right upper corner, title
+  \Panel{sense}(3,3)(123,171){(a) Sense}
+  \Panel{estimate}(138,3)(258,171){(b) Estimate}
+  \Panel{decide}(273,3)(393,171){(c) Decide}
+
+  % (a) two sources with their data drawn
+  \node[card, draw=blueline, minimum width=106bp, minimum height=50bp] (tide) at (63,124) {};
+  \node[anchor=north west, font=\boxtitle, inner sep=0pt] at ($(tide.north west)+(6,-6)$) {Tide gauge};
+  \TokenStrip[tone=blue, cell=16.5, height=12, strong=5]{readings}(16,118){3.1,3.3,3.6,3.9,4.2}
+  \node[anchor=south west, inner sep=0pt, text=muted] at ($(tide.south west)+(6,6)$) {metres, one a minute};
+  \node[card, draw=tealline, minimum width=106bp, minimum height=50bp] (wind) at (63,50) {};
+  \node[anchor=north west, font=\boxtitle, inner sep=0pt] at ($(wind.north west)+(6,-6)$) {Wind mast};
+  \draw[tealline, line width=1.1bp] (16,46) -- (28,50) -- (40,47) -- (52,54) -- (64,51) -- (76,57) -- (88,54) -- (100,60) -- (110,58);
+  \node[anchor=south west, inner sep=0pt, text=muted] at ($(wind.south west)+(6,6)$) {gusts in knots};
+
+  % (b) the focal part
+  \node[card, draw=amberline, line width=1.2bp, minimum width=106bp, minimum height=124bp] (estimator) at (198,87) {};
+  \node[font=\boxtitle, inner sep=0pt] at ($(estimator.north)+(0,-12)$) {Storm estimator};
+  \begin{scope}[every node/.append style={card, tone=amber, minimum width=88bp, minimum height=23bp}]
+    \node (mean) at (198,112) {Running mean};
+    \node (trend) at (198,77) {Trend of one hour};
+    \node[fill=amberline!85!black, text=white, font=\body\bfseries] (score) at (198,42) {Storm score};
+  \end{scope}
+
+  % (c) the decision
+  \node[choice, minimum width=92bp, minimum height=52bp] (test) at (333,124) {Score above\\the mark?};
+  \node[card, tone=red, font=\body\bfseries, minimum width=50bp, minimum height=25bp] (horn) at (304.5,50) {Sound horn};
+  \node[card, minimum width=50bp, minimum height=25bp] (calm) at (361.5,50) {Stay silent};
+
+  % arrows: names and sides, never coordinates
+  \Arrow{tide.east}{estimator.west |- tide.east}
+  \Arrow{wind.east}{estimator.west |- wind.east}
+  \Arrow[draw=amberline]{mean.south}{trend.north}
+  \Arrow[draw=amberline]{trend.south}{score.north}
+  \Arrow{estimator.east |- test.west}{test.west}
+  \Arrow[way=|-|, bend at=.35, words=yes]{test.south}{horn.north}
+  \Arrow[way=|-|, bend at=.35, words=no]{test.south}{calm.north}
+  \Arrow[dashed, via={(304.5,14) (198,14)}, words=every night, words at=.68]{horn.south}{estimator.south}
+\end{paperpicture}
+\end{document}

@@ -1,0 +1,15 @@
+% Name: Checked proof in Lean
+% Group: Algorithms and code
+% Tier: special
+% Use: A short formal proof shown in full, when how it goes is of interest and not only that it exists.
+% Fill in: copy from the file that was checked; at most about 15 lines; comments mark the steps of the proof on paper; signs by their names in Lean's editor (\forall, \le, \R)
+% Preamble: math-code
+% Packages: listings
+\begin{lstlisting}[style=elemcode, language=lean, numbers=left, xleftmargin=2em, framexleftmargin=2em, float=!htbp, aboveskip=0pt, belowskip=0pt, caption={Name of the theorem and its full proof. Checked with Lean (version); no step left open}, label={lst:lean}]
+/-- One sentence: what the theorem says in plain words. -/
+theorem sum_sq_ge (x y : \R) : 2 * x * y \le x ^ 2 + y ^ 2 := by
+  -- Step 1: the idea of the proof, here that a square is never negative.
+  have h : 0 \le (x - y) ^ 2 := sq_nonneg (x - y)
+  -- Step 2: how the claim follows from it.
+  nlinarith [h]
+\end{lstlisting}

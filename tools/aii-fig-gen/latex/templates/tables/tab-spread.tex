@@ -1,0 +1,27 @@
+% Name: Mean and spread, aligned at the point
+% Group: Tables
+% Tier: core
+% Use: Repeated runs; the reader wants to see whether a difference is larger than the spread.
+% Fill in: write a value as 88.3 +- 0.6. The caption says what the spread is and over how many
+%   runs. Bold the best value, and every value whose spread overlaps with it.
+% Preamble: base
+% Packages: booktabs, siunitx, colortbl
+\begin{table}[!htbp]
+  \centering
+  \caption{Say which differences are larger than the spread. Values are the mean over five runs
+    $\pm$ two standard deviations; bold marks the best value and those that overlap with it.}
+  \label{tab:spread}
+  \begin{tabular}{l S[table-format=2.1(2)] S[table-format=2.1(2)] S[table-format=1.2(2)]}
+    \toprule
+    & {First measure $\uparrow$} & {Second measure $\uparrow$} & {Error $\downarrow$} \\
+    Method & {\elunit{\%}} & {\elunit{\%}} & {\elunit{mm}} \\
+    \midrule
+    Simplest baseline   & 71.4 +- 1.8 & 63.0 +- 2.4 & 4.10 +- 0.35 \\
+    Common baseline     & 78.9 +- 1.1 & 70.2 +- 1.9 & 3.42 +- 0.21 \\
+    Strongest published & 84.1 +- 0.9 & \bfseries 78.8 +- 1.2 & 2.95 +- 0.18 \\
+    \addlinespace[2pt]
+    \elmark Your method & \bfseries 88.3 +- 0.6 & \bfseries 79.5 +- 1.0 & \bfseries 2.31 +- 0.12 \\
+    \bottomrule
+  \end{tabular}
+  \elscope{What changed between the runs (seed, split or both), and the data they cover.}
+\end{table}

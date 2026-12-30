@@ -1,0 +1,51 @@
+% LaTeX elements, base: colours and tables. Goes after the paper's own \usepackage lines.
+\usepackage{array, tabularx, booktabs, longtable, multirow, makecell, colortbl, xcolor}
+\usepackage{siunitx, pdflscape, afterpage, amssymb}
+% The colours of the charts and drawings; gain and loss are darkened, for small type on white
+\definecolor{elAccent}{HTML}{0173B2}% your method, a rule, a heading
+\definecolor{elTint}{HTML}{D9EAF4}%   its light tint: a marked row, the ground of a box
+\definecolor{elGrey}{HTML}{5F6368}%   comments, units, what stands back
+\definecolor{elGain}{HTML}{017A59}%   better
+\definecolor{elWarn}{HTML}{9A5B00}%   worse, wrong
+\definecolor{elRest}{HTML}{C6CBD1}%   all others beside yours
+\makeatletter
+% article sets a table's caption tight on the rule below it
+\@ifclassloaded{article}{\usepackage{caption}\captionsetup[table]{position=above, skip=6pt}}{}
+\makeatother
+% \$, \S, \P and bullets from the paper's own font: the agents' TeX has the newer ones only as bitmaps
+\DeclareTextCommand{\textdollar}{OT1}{{\fontshape{n}\selectfont\char36}}
+\DeclareTextSymbolDefault{\textsection}{OMS}
+\DeclareTextSymbolDefault{\textparagraph}{OMS}
+\DeclareTextSymbolDefault{\textbullet}{OMS}
+% Columns: Y wraps, ragged; Z wraps, centred; R wraps, flush right; P{3cm} is Y with a width
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Numbers aligned at the point, bold ones too
+\sisetup{detect-weight=true, separate-uncertainty=true, table-align-uncertainty=false,
+  group-digits=integer, group-minimum-digits=4, group-separator={,}}
+\newcommand{\elunit}[1]{{\normalfont\color{elGrey}(#1)}}%      the unit in a column head
+\newcommand{\elgroup}[2]{\multicolumn{#1}{@{}l}{\textit{#2}}}% a heading over a group; first column @{}l
+\newcommand{\elyes}{\textcolor{elAccent}{\checkmark}}
+\newcommand{\elno}{\textcolor{elGrey}{$\times$}}
+\newcommand{\elpart}{\textcolor{elGrey}{partly}}
+\newcommand{\elmark}{\rowcolor{elTint}}%                       the row the reader should find first
+% A cell shaded by its value: \elrange{lowest}{highest} once, then \elheat{value}
+\newcommand{\elrange}[2]{\def\ellow{#1}\def\elhigh{#2}}
+\newcommand{\elwithin}[2]{\ifnum\fpeval{#1<#2||#1>\elhigh}=1
+  \PackageError{elements}{#1 is outside #2 to \elhigh: widen \string\elrange, or leave the bar out}{}\fi}
+\newcommand{\elheat}[1]{\elwithin{#1}{\ellow}\edef\elshade{\noexpand\cellcolor{elAccent!\fpeval{round(55*(#1-\ellow)/(\elhigh-\ellow))}}}\elshade $#1$}
+% A bar as long as its value, from zero; \elrange's second number fills the width
+\newcommand{\elbar}[2][elAccent]{\elwithin{#2}{0}\textcolor{#1}{\rule[-0.1ex]{\fpeval{round(3*(#2)/\elhigh,3)}cm}{1.5ex}}}
+\newcommand{\elgain}[1]{\textcolor{elGain}{$#1$}}%  a signed difference: better
+\newcommand{\elloss}[1]{\textcolor{elWarn}{$#1$}}%    worse
+\newcommand{\elgood}[1]{\leavevmode{\bfseries\color{elAccent}#1}}% words that are right, words that are wrong
+\newcommand{\elbad}[1]{\leavevmode{\itshape\color{elWarn}#1}}
+\newcommand{\elnote}[1]{\textsuperscript{#1}}% a mark that the scope note explains
+% The scope note, as wide as the table it follows
+\newsavebox{\elbox}
+\newcommand{\elscope}[1]{\unskip\setbox\elbox\lastbox\edef\elwide{\the\wd\elbox}%
+  \ifvoid\elbox\def\elwide{0.86\linewidth}\else\box\elbox\fi
+  \par\vspace{5pt}\begin{minipage}{\elwide}\footnotesize\raggedright #1\end{minipage}}
+\AtBeginDocument{\setlength{\LTcapwidth}{\textwidth}}% long tables: the caption is as wide as the text

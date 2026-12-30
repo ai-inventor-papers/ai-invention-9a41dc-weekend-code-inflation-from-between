@@ -1,0 +1,34 @@
+% Name: Set of rules
+% Group: Mathematics
+% Tier: special
+% Use: All rules of a small logic, type system or program semantics in one place, each with its name.
+% Fill in: above the line what must hold, below it what follows; group the rules that belong together
+% Preamble: math-code
+% Packages: bussproofs
+\begin{figure}[!htbp]
+  \centering
+  \small
+  \begin{minipage}[t]{0.31\linewidth}\centering
+    \textsc{Variable}\par\vspace{7pt}
+    \AxiomC{$x : \tau \in \Gamma$}
+    \UnaryInfC{$\Gamma \vdash x : \tau$}
+    \DisplayProof
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\linewidth}\centering
+    \textsc{Function}\par\vspace{7pt}
+    \AxiomC{$\Gamma, x : \sigma \vdash e : \tau$}
+    \UnaryInfC{$\Gamma \vdash \lambda x.\, e : \sigma \to \tau$}
+    \DisplayProof
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.36\linewidth}\centering
+    \textsc{Use of a function}\par\vspace{7pt}
+    \AxiomC{$\Gamma \vdash f : \sigma \to \tau$}
+    \AxiomC{$\Gamma \vdash e : \sigma$}
+    \BinaryInfC{$\Gamma \vdash f\, e : \tau$}
+    \DisplayProof
+  \end{minipage}
+  \par\vspace{5pt}
+  \caption{The rules of the system. Above each line: what must hold. Below: what then holds. $\Gamma \vdash e : \tau$ reads
+    ``in the setting $\Gamma$, $e$ has type $\tau$''.}
+  \label{fig:rules}
+\end{figure}

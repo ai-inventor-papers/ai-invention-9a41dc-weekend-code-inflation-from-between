@@ -1,0 +1,30 @@
+% Name: Form that people filled in
+% Group: Appendix
+% Tier: special
+% Use: People judged, labelled or answered something; the reader sees exactly what they saw.
+% Fill in: the instruction and the questions word for word, with every answer that could be ticked.
+% Preamble: boxes-diagrams
+% Packages: tcolorbox, tabularx, booktabs
+\begin{figure}[!htbp]
+\begin{tcolorbox}[elquote, title={What the participants saw\hfill\normalfont page 1 of 2}]
+\raggedright
+The instruction, word for word, as it stood at the top of the page.\par\medskip
+\setlength{\tabcolsep}{2pt}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X*{5}{>{\centering\arraybackslash}p{0.115\linewidth}}@{}}
+ & \elside{never} & \elside{rarely} & \elside{at times} & \elside{often} & \elside{always} \\
+\addlinespace[3pt]
+1. The first statement, which people rate. & $\bigcirc$ & $\bigcirc$ & $\bigcirc$ & $\bigcirc$ & $\bigcirc$ \\
+\addlinespace[5pt]
+2. A second one, about one thing only. & $\bigcirc$ & $\bigcirc$ & $\bigcirc$ & $\bigcirc$ & $\bigcirc$ \\
+\addlinespace[5pt]
+3. One that turns the first one round. & $\bigcirc$ & $\bigcirc$ & $\bigcirc$ & $\bigcirc$ & $\bigcirc$ \\
+\end{tabularx}
+\par\medskip
+4. An open question, answered in the person's own words.\par\smallskip
+\begin{tcolorbox}[enhanced, sharp corners, boxrule=0.4pt, colframe=elLine, colback=white, height=0.9cm]
+\end{tcolorbox}
+\end{tcolorbox}
+\caption{The form, word for word. Say how many people filled it in, how they were found, what they were
+paid, and in which order the questions came.}
+\label{fig:form}
+\end{figure}

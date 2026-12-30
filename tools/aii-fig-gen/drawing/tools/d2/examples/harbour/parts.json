@@ -1,0 +1,12 @@
+{
+  "size": "16:9",
+  "style": {"font": "Inter"},
+  "parts": {
+    "tide": {"part": "drawing", "file": "drawings/strip.svg", "body": "metres, one a minute", "frame": true, "tone": "blue"},
+    "wind": {"part": "drawing", "file": "drawings/gusts.svg", "body": "gusts in knots", "frame": true, "tone": "teal"},
+    "estimator": {"tone": "amber"},
+    "score": {"tone": "amber", "strong": true}
+  },
+  "same": [["mean", "trend", "score"], ["horn", "calm"]],
+  "around": [{"from": "horn", "to": "estimator", "edge": "below"}]
+}

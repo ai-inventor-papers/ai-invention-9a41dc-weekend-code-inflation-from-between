@@ -1,0 +1,24 @@
+% Name: Table of symbols in two halves
+% Group: Mathematics
+% Tier: special
+% Use: Ten or more symbols with meanings of a few words each: half the height of the full table of symbols.
+% Fill in: read down the left half, then the right; no meaning of more than about five words
+% Preamble: base
+% Packages: booktabs, tabularx
+\begin{table}[!htbp]
+  \centering
+  \small
+  \caption{Symbols used in this paper.}
+  \label{tab:notation-pairs}
+  \begin{tabularx}{\linewidth}{@{}lY@{\hspace{2.2em}}lY@{}}
+    \toprule
+    Symbol & Meaning & Symbol & Meaning \\
+    \midrule
+    $x_i$ & input of example $i$ & $f_\theta$ & the model \\
+    $y_i$ & its correct answer & $\theta$ & parameters, learned \\
+    $n$ & number of examples & $\lambda$ & strength of the penalty \\
+    $d$ & number of parameters & $\eta$ & step size, chosen \\
+    $B$ & one batch & $\mathcal{L}$ & loss, made small \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

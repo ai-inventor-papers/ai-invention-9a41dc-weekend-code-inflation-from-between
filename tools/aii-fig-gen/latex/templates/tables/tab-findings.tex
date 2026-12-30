@@ -1,0 +1,25 @@
+% Name: Question, answer, where it is shown
+% Group: Tables
+% Tier: special
+% Use: A paper with three or more research questions; tells the reader where each answer is proved.
+% Fill in: one row per question, the answer with its number, then \ref to the section, figure or
+%   table that shows it. It goes at the end of the introduction or the start of the results.
+% Preamble: base
+% Packages: booktabs, tabularx
+\begin{table}[!htbp]
+  \centering
+  \caption{The questions of this paper and their answers. Each answer stands with its number and
+    the place that shows it; one of them may well be no.}
+  \label{tab:findings}
+  \begin{tabularx}{\linewidth}{@{}P{4.6cm} Y P{2.9cm}@{}}
+    \toprule
+    Question & What we found & Shown in \\
+    \midrule
+    Does the new part help at all? & Yes: the measure rises by 9.2 points (71.4 to 80.6\%) & the main results table \\
+    \addlinespace
+    Does it help on other data too? & On two of three data sets; on the third there is no change & the section on other data \\
+    \addlinespace
+    Is it worth its cost? & Not below a certain size: say where the line lies & the figure of cost and gain \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

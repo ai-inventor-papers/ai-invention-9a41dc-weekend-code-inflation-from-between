@@ -1,0 +1,45 @@
+% Name: Formal statement beside plain words
+% Group: Algorithms and code
+% Tier: special
+% Use: A theorem stated in Lean, for readers who do not read Lean: each formal line next to what it says.
+% Fill in: one row per part (objects, assumptions, claim); the Lean text copied from the file that was checked; signs by their names in Lean's editor (\forall, \le, \R)
+% Preamble: math-code
+% Packages: listings
+\begin{figure}[!htbp]
+  \small
+  \begin{minipage}[t]{0.40\linewidth}\textbf{In plain words}\end{minipage}\hfill
+  \begin{minipage}[t]{0.56\linewidth}\textbf{In Lean}\end{minipage}
+  \par\vspace{2pt}\hrule height 0.4pt\vspace{5pt}
+  \begin{minipage}[t]{0.40\linewidth}\vspace{0pt}\raggedright
+    \textit{The objects.} Take real numbers $a_0, a_1, a_2, \dots$ and a real number~$c$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+\begin{lstlisting}[style=elemcode, language=lean, frame=none, aboveskip=0pt, belowskip=0pt]
+theorem name_in_the_file
+    (a : \N \to \R) (c : \R)
+\end{lstlisting}
+  \end{minipage}
+  \par\vspace{6pt}
+  \begin{minipage}[t]{0.40\linewidth}\vspace{0pt}\raggedright
+    \textit{What is assumed.} The sequence never goes down, and no term is larger than~$c$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+\begin{lstlisting}[style=elemcode, language=lean, frame=none, aboveskip=0pt, belowskip=0pt]
+    (h_up : Monotone a)
+    (h_max : \forall n, a n \le c) :
+\end{lstlisting}
+  \end{minipage}
+  \par\vspace{6pt}
+  \begin{minipage}[t]{0.40\linewidth}\vspace{0pt}\raggedright
+    \textit{What is claimed.} Then the sequence settles on a limit, and that limit is at most~$c$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+\begin{lstlisting}[style=elemcode, language=lean, frame=none, aboveskip=0pt, belowskip=0pt]
+    \exists L \le c, Filter.Tendsto a
+      Filter.atTop (nhds L)
+\end{lstlisting}
+  \end{minipage}
+  \par\vspace{5pt}\hrule height 0.4pt\vspace{9pt}
+  \caption{Name of the theorem, in words and as checked by Lean. Name the file, and say if the proof is complete.}
+  \label{fig:lean-words}
+\end{figure}
