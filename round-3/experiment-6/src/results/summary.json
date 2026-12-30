@@ -1,0 +1,196 @@
+{
+  "experiment_id": "gen_plan_experiment_3_idx3",
+  "release": "stackexchange_20260930",
+  "outcome": "measurement_route_pass_protocol_count_gate_fail_count_408157_unexplained",
+  "formal_protocol_verdict": "cannot_tell",
+  "verdict_basis": "protocol_count_gate_failed_count_408157_unexplained",
+  "outcome_meaning": "Gate rule: question count must equal exactly 408,150, both calibration records exact, parser audit >=190 agreements; any gate failure returns cannot_tell. No weekend/weekday contrast or bootstrap is run in this piece, so a passing conjunction still yields no support/against/no_difference claim (formal verdict cannot_tell).",
+  "gate_booleans": {
+    "provenance_verified": true,
+    "calibration_exact": true,
+    "audit_pass": true,
+    "measurement_route_pass": true,
+    "protocol_count_gate_pass": false,
+    "protocol_conjunction": false
+  },
+  "gate_failures": [
+    "protocol_count_gate"
+  ],
+  "counts": {
+    "protocol_eligible_count": 408157,
+    "strict_raw_count": 408157,
+    "reported_strict_count": 408157,
+    "required_protocol_count": 408150,
+    "strict_raw_delta_vs_reported": 0,
+    "protocol_eligible_delta_vs_required": 7,
+    "raw_rule_counts": {
+      "q_all": 425349,
+      "q_lt": 408157,
+      "q_le": 408157,
+      "q_eq": 0,
+      "q_date_lt": 408152,
+      "q_date_le": 408173,
+      "q_apr7_before": 5,
+      "q_apr7_after": 16
+    },
+    "noart_rule_counts": {
+      "q_all": 425349,
+      "q_lt": 408157,
+      "q_le": 408157,
+      "q_eq": 0,
+      "q_date_lt": 408152,
+      "q_date_le": 408173,
+      "q_apr7_before": 5,
+      "q_apr7_after": 16
+    },
+    "artificial_rows_count": 0,
+    "eligible_weekday_count": 304354,
+    "eligible_weekend_count": 103803
+  },
+  "calibration": {
+    "calibration_exact": true,
+    "failed_question_ids": [],
+    "failed_checks": {
+      "1509657": [],
+      "1509701": []
+    },
+    "per_question_observed": {
+      "1509657": {
+        "route": "posts_body_html",
+        "observed_measures": {
+          "raw": 504,
+          "code": 146,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.2896825396825397
+        },
+        "question_exact": true
+      },
+      "1509701": {
+        "route": "posts_body_html",
+        "observed_measures": {
+          "raw": 584,
+          "code": 0,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        },
+        "question_exact": true
+      }
+    }
+  },
+  "parser_audit": {
+    "primary": {
+      "audited_count": 200,
+      "agree_count": 194,
+      "agree_fraction": 0.97,
+      "gate_passed": true,
+      "pool_count": 190184,
+      "audit_ids_fingerprint": "ecac19e3df62277af1b7fe74d98a56e25e99525a59efc23b51000a8a691386e8",
+      "mismatch_ids": [
+        1071847,
+        1334171,
+        1404105,
+        1068664,
+        898718,
+        1456329
+      ],
+      "mismatch_count": 6,
+      "reason_counts": {
+        "posts_row_missing": 0,
+        "type2_text_missing": 0,
+        "code_diff": 2,
+        "raw_diff": 4,
+        "prose_diff": 6,
+        "agree": 194
+      }
+    },
+    "sensitivity": {
+      "route_consistent_single": {
+        "pool_count": 190184,
+        "audited_count": 200,
+        "agree_count": 194,
+        "gate_passed": true,
+        "mismatch_ids": [
+          1071847,
+          1334171,
+          1404105,
+          1068664,
+          898718,
+          1456329
+        ],
+        "identical_audit_ids_to_primary": true
+      },
+      "strict_type2_only": {
+        "pool_count": 190184,
+        "audited_count": 200,
+        "agree_count": 194,
+        "gate_passed": true,
+        "mismatch_ids": [
+          1071847,
+          1334171,
+          1404105,
+          1068664,
+          898718,
+          1456329
+        ],
+        "identical_audit_ids_to_primary": true
+      }
+    }
+  },
+  "rule_sensitivity": {
+    "target_counts": {
+      "required_408150": 408150,
+      "reported_strict_408157": 408157
+    },
+    "protocol_eligible_count": 408157,
+    "strict_raw_count": 408157,
+    "strict_raw_equals_reported_408157": true,
+    "strict_raw_delta_vs_reported_408157": 0,
+    "protocol_eligible_delta_vs_reported_408157": 0,
+    "protocol_eligible_delta_vs_required_408150": 7,
+    "protocol_count_gate_pass": false,
+    "matches_408150": [],
+    "protocol_variant_matches_408150": false,
+    "nonprotocol_variants_matching_408150": [],
+    "calendar_day_variants_matching_408150": [],
+    "any_rule_variant_matches_408150": false,
+    "any_nonprotocol_rule_variant_matches_408150": false,
+    "abs_delta_7_from_408157": [],
+    "any_variant_abs_delta_7": false,
+    "artificial_rows_in_posts": 0,
+    "artificial_question_rows_all_types": 0,
+    "artificial_question_rows_before_cutoff": 0,
+    "notes": "Protocol count is q_lt excluding artificial Ids (q_lt excluding_artificial_ids variant). Calendar-day and inclusive/exact-epoch variants are supplementary nonprotocol diagnostics and cannot pass the protocol count gate."
+  },
+  "deviations_count": 7,
+  "settings_sha256": "93fb11bc1d663291759c1e697c97dabc69201eafa28e678df1e4d9ec80390e48",
+  "runtime": {
+    "download_s": 1039.32,
+    "extraction_s": 65.98,
+    "posts_scan_s": 20.42,
+    "posthistory_scan_s": 32.46,
+    "calibration_s": 0.004,
+    "parser_audit_s": 41.34,
+    "total_s": 1206.34,
+    "compute_total_s": 94.22
+  },
+  "evidence_files": [
+    "results/archive_identity.json",
+    "results/archive_download_record.json",
+    "results/archive_members.json",
+    "results/extracted_members.json",
+    "results/xml_split_parts.json",
+    "results/posts_count_rules.json",
+    "results/posts_count_rules.csv",
+    "results/posthistory_diagnostics.json",
+    "results/calibration_pair.json",
+    "results/parser_audit.json",
+    "results/parser_audit.csv",
+    "results/summary.json",
+    "results/checks.txt",
+    "results/gates_verdict.json",
+    "results/settings.json",
+    "results/independent_check.json"
+  ]
+}

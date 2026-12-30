@@ -1,0 +1,1 @@
+Validation of the 30 September 2026 Ask Ubuntu dump passes provenance but fails the count gate

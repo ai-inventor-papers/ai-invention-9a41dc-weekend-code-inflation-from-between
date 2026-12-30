@@ -1,0 +1,414 @@
+{
+  "generated_at_utc": "2026-12-29T23:57:39Z",
+  "max_part_bytes_limit": 104857600,
+  "max_part_bytes_target": 99614720,
+  "storage": "row-aligned standalone XML parts under 100 MB each; one original header plus all row regions plus one footer reconstructs the original member",
+  "files": {
+    "Posts.xml": {
+      "source_path": "data/extracted/Posts.xml",
+      "source_original_size": 1464654738,
+      "source_original_sha256": "02a7e2bfaafc07d329e5e1b0f081632c4bca3031654f022b4881569af3541247",
+      "header_len": 299,
+      "header_sha256": "7b9451123f2aa53e2be3b30766dfb37dbf4cb4e989c1f2bb32b5cd460fc4d737",
+      "footer_len": 8,
+      "footer_sha256": "eb70b0739b2eb2d14b1ea663a559c82462641f53adda7c3d8e1d8d73ee7d86b8",
+      "row_count": 972849,
+      "row_bytes": 1464654431,
+      "parts_dir": "data/extracted/Posts.xml.parts",
+      "parts": [
+        {
+          "index": 0,
+          "filename": "part_0000.xml",
+          "size_bytes": 99611916,
+          "sha256": "a9810299dae1aad7da387f62d396b7007d3e17c54e4bedcb429addf208834670",
+          "row_count": 75500,
+          "path": "data/extracted/Posts.xml.parts/part_0000.xml"
+        },
+        {
+          "index": 1,
+          "filename": "part_0001.xml",
+          "size_bytes": 99613999,
+          "sha256": "1544c71c78df10851f0c5ed076c1c5e5f2c97d7658faa1fc1ad8d2f83b67fbfa",
+          "row_count": 68631,
+          "path": "data/extracted/Posts.xml.parts/part_0001.xml"
+        },
+        {
+          "index": 2,
+          "filename": "part_0002.xml",
+          "size_bytes": 99613880,
+          "sha256": "db030b2382393825626a5e2d610d48c3efab98547b46eaa50846afeb9c99041f",
+          "row_count": 82680,
+          "path": "data/extracted/Posts.xml.parts/part_0002.xml"
+        },
+        {
+          "index": 3,
+          "filename": "part_0003.xml",
+          "size_bytes": 99612418,
+          "sha256": "b95508f9e5d2dd39002770a63f492d79bcc20f1db327dc641896ac1cd896be53",
+          "row_count": 107082,
+          "path": "data/extracted/Posts.xml.parts/part_0003.xml"
+        },
+        {
+          "index": 4,
+          "filename": "part_0004.xml",
+          "size_bytes": 99613814,
+          "sha256": "eaebf4011aac10412af03db1a44ba062a8f474e2744d43888e3855fc91bed515",
+          "row_count": 98047,
+          "path": "data/extracted/Posts.xml.parts/part_0004.xml"
+        },
+        {
+          "index": 5,
+          "filename": "part_0005.xml",
+          "size_bytes": 99613827,
+          "sha256": "4f550363472b69a93f26a32548eec1ba232184acc5be94ffd8eebb2f2f8da7f9",
+          "row_count": 83979,
+          "path": "data/extracted/Posts.xml.parts/part_0005.xml"
+        },
+        {
+          "index": 6,
+          "filename": "part_0006.xml",
+          "size_bytes": 99614406,
+          "sha256": "ad6a512d46ec5f9e3a73a7e0fcb65529a4fe47dba3d0c497c60bd45967b08b4c",
+          "row_count": 52760,
+          "path": "data/extracted/Posts.xml.parts/part_0006.xml"
+        },
+        {
+          "index": 7,
+          "filename": "part_0007.xml",
+          "size_bytes": 99613452,
+          "sha256": "2719ce03e34d128e18938caa58a54e658a4185907264c393ae351e4af6153326",
+          "row_count": 64869,
+          "path": "data/extracted/Posts.xml.parts/part_0007.xml"
+        },
+        {
+          "index": 8,
+          "filename": "part_0008.xml",
+          "size_bytes": 99609262,
+          "sha256": "1d96e450f70e55787f9c8626aa390c501fda4008031c2361977d5f8bc480c1e5",
+          "row_count": 58576,
+          "path": "data/extracted/Posts.xml.parts/part_0008.xml"
+        },
+        {
+          "index": 9,
+          "filename": "part_0009.xml",
+          "size_bytes": 99612466,
+          "sha256": "48a86750514d95cb62af3c9f975ca51268f5d0ebdb74c3b90982f21b54098878",
+          "row_count": 55315,
+          "path": "data/extracted/Posts.xml.parts/part_0009.xml"
+        },
+        {
+          "index": 10,
+          "filename": "part_0010.xml",
+          "size_bytes": 99614060,
+          "sha256": "b6fcffef1427dea6f0c0bdaad94fcf530bb0fb66015af318bd73bceaffa2bef3",
+          "row_count": 54152,
+          "path": "data/extracted/Posts.xml.parts/part_0010.xml"
+        },
+        {
+          "index": 11,
+          "filename": "part_0011.xml",
+          "size_bytes": 99614089,
+          "sha256": "602117b2af83305c5f8da8037d388fcc754db726db9a618f9d3228b64ac81e0e",
+          "row_count": 51136,
+          "path": "data/extracted/Posts.xml.parts/part_0011.xml"
+        },
+        {
+          "index": 12,
+          "filename": "part_0012.xml",
+          "size_bytes": 99613642,
+          "sha256": "53ec111a55b3fafabcd3f544d5041f721429a58295675e339ccb5f83f1b7a324",
+          "row_count": 51647,
+          "path": "data/extracted/Posts.xml.parts/part_0012.xml"
+        },
+        {
+          "index": 13,
+          "filename": "part_0013.xml",
+          "size_bytes": 99611974,
+          "sha256": "2b72f51e318d9bca74b706beae4645c684ffd0a6a90382c25f88ee3785d8eb82",
+          "row_count": 41867,
+          "path": "data/extracted/Posts.xml.parts/part_0013.xml"
+        },
+        {
+          "index": 14,
+          "filename": "part_0014.xml",
+          "size_bytes": 70075831,
+          "sha256": "52dd3e59d9415ecc151e9a6ff5b3db3cba59cf852acb26640397f4abbf0c3d69",
+          "row_count": 26608,
+          "path": "data/extracted/Posts.xml.parts/part_0014.xml"
+        }
+      ],
+      "parts_count": 15,
+      "total_part_bytes": 1464659036,
+      "max_part_size_bytes": 99614406,
+      "max_bytes_target": 99614720,
+      "split_ok": true
+    },
+    "PostHistory.xml": {
+      "source_path": "data/extracted/PostHistory.xml",
+      "source_original_size": 3047129812,
+      "source_original_sha256": "b2abadad975946c482b77ac522e557c9490227ae98f35bd5aedf4cbe71c58af5",
+      "header_len": 305,
+      "header_sha256": "5d1fdd568a90a0eab2dded6ec7fed8d6c686e04de151798d2b51ffd7af042ccc",
+      "footer_len": 14,
+      "footer_sha256": "bdb91aacaf4a3f1edb881bba4f634b25c41e6abda25bca8116f6d579d015d367",
+      "row_count": 3202472,
+      "row_bytes": 3047129493,
+      "parts_dir": "data/extracted/PostHistory.xml.parts",
+      "parts": [
+        {
+          "index": 0,
+          "filename": "part_0000.xml",
+          "size_bytes": 99614501,
+          "sha256": "bcf02b1bfa228dd2c6d1b96e490da1dc0d875266adf318b20aee35a07c8e2492",
+          "row_count": 149949,
+          "path": "data/extracted/PostHistory.xml.parts/part_0000.xml"
+        },
+        {
+          "index": 1,
+          "filename": "part_0001.xml",
+          "size_bytes": 99613853,
+          "sha256": "c3372bdf6dfe98577375b83f7eb6cd8f476b26af2fd7c65979e46502b69d44f2",
+          "row_count": 143800,
+          "path": "data/extracted/PostHistory.xml.parts/part_0001.xml"
+        },
+        {
+          "index": 2,
+          "filename": "part_0002.xml",
+          "size_bytes": 99607336,
+          "sha256": "13adbbe0cf0b0202525bfea3fde6d6163d5c9b1fcd71b9b8706ef71f1fb06991",
+          "row_count": 135759,
+          "path": "data/extracted/PostHistory.xml.parts/part_0002.xml"
+        },
+        {
+          "index": 3,
+          "filename": "part_0003.xml",
+          "size_bytes": 99613851,
+          "sha256": "5ccfcef0b1853ca6ffec7596bfc737bc351333251b225fea4494d8ca3c089a74",
+          "row_count": 130441,
+          "path": "data/extracted/PostHistory.xml.parts/part_0003.xml"
+        },
+        {
+          "index": 4,
+          "filename": "part_0004.xml",
+          "size_bytes": 99614291,
+          "sha256": "0c5334a904ad57a587e2bc0e91ced64314c0666c3ba7098ee7dbae74e4762dda",
+          "row_count": 124290,
+          "path": "data/extracted/PostHistory.xml.parts/part_0004.xml"
+        },
+        {
+          "index": 5,
+          "filename": "part_0005.xml",
+          "size_bytes": 99614290,
+          "sha256": "659176f3de861f3e5ca0329b5e2aa9c2d176f2022013c0aa262d623eed2be0fa",
+          "row_count": 124799,
+          "path": "data/extracted/PostHistory.xml.parts/part_0005.xml"
+        },
+        {
+          "index": 6,
+          "filename": "part_0006.xml",
+          "size_bytes": 99609192,
+          "sha256": "4160a0bda3ae3cc8b8b731cf7520d513e49dbf878d4a1084d844e2e339fb2c8d",
+          "row_count": 120611,
+          "path": "data/extracted/PostHistory.xml.parts/part_0006.xml"
+        },
+        {
+          "index": 7,
+          "filename": "part_0007.xml",
+          "size_bytes": 99614552,
+          "sha256": "d0fae429e8929dcadb16d3be595b05112912001772407791447410f42f28cb24",
+          "row_count": 115361,
+          "path": "data/extracted/PostHistory.xml.parts/part_0007.xml"
+        },
+        {
+          "index": 8,
+          "filename": "part_0008.xml",
+          "size_bytes": 99613850,
+          "sha256": "1132d5716a18f9339fd7fdec7ae72fbae2310d841862c774bc1898e60f067814",
+          "row_count": 112174,
+          "path": "data/extracted/PostHistory.xml.parts/part_0008.xml"
+        },
+        {
+          "index": 9,
+          "filename": "part_0009.xml",
+          "size_bytes": 99614453,
+          "sha256": "3b69a380910e1cc954104fc1570eb97ec09e772babeb2a8148bc856b7e1d06eb",
+          "row_count": 109069,
+          "path": "data/extracted/PostHistory.xml.parts/part_0009.xml"
+        },
+        {
+          "index": 10,
+          "filename": "part_0010.xml",
+          "size_bytes": 99613502,
+          "sha256": "cadf15194b92d64cffbd611e4804df409493880ba6d4f6263bc68b574a2ea335",
+          "row_count": 103874,
+          "path": "data/extracted/PostHistory.xml.parts/part_0010.xml"
+        },
+        {
+          "index": 11,
+          "filename": "part_0011.xml",
+          "size_bytes": 99613234,
+          "sha256": "57da10677230ecdec98bf7565253c6f51bd5f9a6b99718e2902891cc305b9dac",
+          "row_count": 106699,
+          "path": "data/extracted/PostHistory.xml.parts/part_0011.xml"
+        },
+        {
+          "index": 12,
+          "filename": "part_0012.xml",
+          "size_bytes": 99613415,
+          "sha256": "862eadec3bef02ae7fe493786731a2fbf7594ab2fb2adf56deb1bb6365b476e6",
+          "row_count": 104421,
+          "path": "data/extracted/PostHistory.xml.parts/part_0012.xml"
+        },
+        {
+          "index": 13,
+          "filename": "part_0013.xml",
+          "size_bytes": 99614213,
+          "sha256": "89a9d3010050ec02953959b459ab999e78db1112055a831a0e8ba8b65238de2f",
+          "row_count": 102090,
+          "path": "data/extracted/PostHistory.xml.parts/part_0013.xml"
+        },
+        {
+          "index": 14,
+          "filename": "part_0014.xml",
+          "size_bytes": 99612797,
+          "sha256": "c1115ff383493e5a058660bfb2b23664be84cbe713e9f7798df60832d5886689",
+          "row_count": 81770,
+          "path": "data/extracted/PostHistory.xml.parts/part_0014.xml"
+        },
+        {
+          "index": 15,
+          "filename": "part_0015.xml",
+          "size_bytes": 99614612,
+          "sha256": "950bdd9e092aa3afac1489d59bdba9a8754c831062a9b4ae9150ff30562e45db",
+          "row_count": 79708,
+          "path": "data/extracted/PostHistory.xml.parts/part_0015.xml"
+        },
+        {
+          "index": 16,
+          "filename": "part_0016.xml",
+          "size_bytes": 99614032,
+          "sha256": "570a0d84674f8a7be006734edbe8605f443ded1bcff193ac88b18fb46cabd17c",
+          "row_count": 101506,
+          "path": "data/extracted/PostHistory.xml.parts/part_0016.xml"
+        },
+        {
+          "index": 17,
+          "filename": "part_0017.xml",
+          "size_bytes": 99613731,
+          "sha256": "8a3880fa657d2d5a1ec087bbbe5d2e754f4e54ac1770c861e851e1cdfef30563",
+          "row_count": 100291,
+          "path": "data/extracted/PostHistory.xml.parts/part_0017.xml"
+        },
+        {
+          "index": 18,
+          "filename": "part_0018.xml",
+          "size_bytes": 99613888,
+          "sha256": "52e6234ba77d033945bed530e47c36cf58137bccb362d9a98101279955be8c7d",
+          "row_count": 102234,
+          "path": "data/extracted/PostHistory.xml.parts/part_0018.xml"
+        },
+        {
+          "index": 19,
+          "filename": "part_0019.xml",
+          "size_bytes": 99602951,
+          "sha256": "be57dc795c2b51df852e2c695fa8b501b20d42a913c445cfeabc01c66dd28612",
+          "row_count": 98987,
+          "path": "data/extracted/PostHistory.xml.parts/part_0019.xml"
+        },
+        {
+          "index": 20,
+          "filename": "part_0020.xml",
+          "size_bytes": 99614417,
+          "sha256": "19226f02c788eaa40c47c8f1d319a4b001033f2da47f53bff08f31e40b44a093",
+          "row_count": 93034,
+          "path": "data/extracted/PostHistory.xml.parts/part_0020.xml"
+        },
+        {
+          "index": 21,
+          "filename": "part_0021.xml",
+          "size_bytes": 99614037,
+          "sha256": "026c14f734b9c1af9f06f28c49154b8fe5bf2406a0d52983a9e9ac66b6a639ab",
+          "row_count": 95020,
+          "path": "data/extracted/PostHistory.xml.parts/part_0021.xml"
+        },
+        {
+          "index": 22,
+          "filename": "part_0022.xml",
+          "size_bytes": 99614703,
+          "sha256": "299c8b44c073a48d8fbe7fadbbc1c7e37f233166696b51972d869b36f91278bd",
+          "row_count": 85970,
+          "path": "data/extracted/PostHistory.xml.parts/part_0022.xml"
+        },
+        {
+          "index": 23,
+          "filename": "part_0023.xml",
+          "size_bytes": 99612783,
+          "sha256": "10c3c79b6b2f2968daf0b50c7d0a3d39a22af3aea53078f99afd797b57c9a1f6",
+          "row_count": 94609,
+          "path": "data/extracted/PostHistory.xml.parts/part_0023.xml"
+        },
+        {
+          "index": 24,
+          "filename": "part_0024.xml",
+          "size_bytes": 99614294,
+          "sha256": "ad4d1ab49a601a1c6a6fb7ea3f430bf006b5ff7cf7e5d98598a99039aa64a46c",
+          "row_count": 93678,
+          "path": "data/extracted/PostHistory.xml.parts/part_0024.xml"
+        },
+        {
+          "index": 25,
+          "filename": "part_0025.xml",
+          "size_bytes": 99614396,
+          "sha256": "4d92b2d508e5a91790f0eccaab5616a5de71992cf19b94cfc8760103accf9c72",
+          "row_count": 90393,
+          "path": "data/extracted/PostHistory.xml.parts/part_0025.xml"
+        },
+        {
+          "index": 26,
+          "filename": "part_0026.xml",
+          "size_bytes": 99614525,
+          "sha256": "3f7604e9b5d9b6919c1ea2d9b5bc25161b8b7c7ce29ed8cdc5436a1dff8a3e42",
+          "row_count": 93311,
+          "path": "data/extracted/PostHistory.xml.parts/part_0026.xml"
+        },
+        {
+          "index": 27,
+          "filename": "part_0027.xml",
+          "size_bytes": 99612889,
+          "sha256": "56c6c8aff154d32796129a78b71ec520f5d29e64f2719e58136406eed3fbaeec",
+          "row_count": 91052,
+          "path": "data/extracted/PostHistory.xml.parts/part_0027.xml"
+        },
+        {
+          "index": 28,
+          "filename": "part_0028.xml",
+          "size_bytes": 99614563,
+          "sha256": "ff2a77f72dc1b6dbecd8eae6e220320b32dd76b2f0aeb9193d97656344254413",
+          "row_count": 84253,
+          "path": "data/extracted/PostHistory.xml.parts/part_0028.xml"
+        },
+        {
+          "index": 29,
+          "filename": "part_0029.xml",
+          "size_bytes": 99614553,
+          "sha256": "9eabe0082d0b1ac39d210665e89ccc8ad0fa797f82f564fb8b23f42f838e8ce3",
+          "row_count": 86172,
+          "path": "data/extracted/PostHistory.xml.parts/part_0029.xml"
+        },
+        {
+          "index": 30,
+          "filename": "part_0030.xml",
+          "size_bytes": 58741678,
+          "sha256": "24f98e164fcead25980a9d5e18afa291e35fbd00991b60ba2253cdf85930c3b3",
+          "row_count": 47147,
+          "path": "data/extracted/PostHistory.xml.parts/part_0030.xml"
+        }
+      ],
+      "parts_count": 31,
+      "total_part_bytes": 3047139382,
+      "max_part_size_bytes": 99614703,
+      "max_bytes_target": 99614720,
+      "split_ok": true
+    }
+  }
+}

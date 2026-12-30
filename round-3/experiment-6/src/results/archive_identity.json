@@ -1,0 +1,46 @@
+{
+  "identifier": "stackexchange_20260930",
+  "server": "ia803200.us.archive.org",
+  "dir": "/35/items/stackexchange_20260930",
+  "workable_servers": [
+    "ia803200.us.archive.org",
+    "ia903200.us.archive.org"
+  ],
+  "title": "Stack Exchange Data Dump 2026-09-30",
+  "publicdate": "2026-10-11 20:16:44",
+  "match_count": 1,
+  "candidate_names": [
+    "stackexchange_20260930/askubuntu.com.7z"
+  ],
+  "expected_basename": "askubuntu.com.7z",
+  "pinned_size": 1150048747,
+  "pinned_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+  "pinned_mtime": "1791750892",
+  "name": "stackexchange_20260930/askubuntu.com.7z",
+  "size": 1150048747,
+  "mtime_raw": "1791750892",
+  "mtime": "1791750892",
+  "sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+  "url": "https://ia803200.us.archive.org/35/items/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z",
+  "fallback_url": "https://archive.org/download/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z?download=1",
+  "metadata_entry": {
+    "name": "stackexchange_20260930/askubuntu.com.7z",
+    "size": "1150048747",
+    "sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+    "mtime": "1791750892",
+    "md5": "7eba4eea3edffed2fb7ed9c8cd8dcdfc",
+    "crc32": "d80eecfa",
+    "format": "7z",
+    "source": "original"
+  },
+  "metadata_url": "https://archive.org/metadata/stackexchange_20260930",
+  "metadata_ok": true,
+  "discrepancies": [],
+  "files_count": 371,
+  "item_size": 98637585309,
+  "download_urls": [
+    "https://ia803200.us.archive.org/35/items/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z",
+    "https://ia903200.us.archive.org/35/items/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z",
+    "https://archive.org/download/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z?download=1"
+  ]
+}

@@ -1,0 +1,563 @@
+{
+  "checked_question_ids": [
+    1509657,
+    1509701
+  ],
+  "convention": "block_only",
+  "gate_definition": "both checked questions reproduce the fixed protocol tuples (date, weekday/weekend label, owner, tag set, only type-2 body revision, as-posted route, code-block/raw/outside-code/prose integers, code share rounded to 3 decimals)",
+  "calibration_exact": true,
+  "all_checks_true": true,
+  "failed_checks": {
+    "1509657": [],
+    "1509701": []
+  },
+  "failed_question_ids": [],
+  "mismatch_details": [],
+  "per_question": {
+    "1509657": {
+      "question_id": 1509657,
+      "expected": {
+        "expected_utc_date": "2024-04-05",
+        "expected_weekday_label": "weekday",
+        "expected_owner": 217641,
+        "expected_tags": [
+          "22.04",
+          "kde",
+          "kubuntu",
+          "plasma"
+        ],
+        "expected_measures": {
+          "code": 146,
+          "raw": 504,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.29
+        }
+      },
+      "observed": {
+        "question_id": 1509657,
+        "present_in_posts": true,
+        "PostTypeId": "1",
+        "CreationDate": "2024-04-05T23:10:59.993",
+        "epoch": 1712358659,
+        "UTC_date": "2024-04-05",
+        "weekday_label": "weekday",
+        "is_weekend": false,
+        "OwnerUserId": 217641,
+        "tags": [
+          "22.04",
+          "kubuntu",
+          "kde",
+          "plasma"
+        ],
+        "tags_sorted": [
+          "22.04",
+          "kde",
+          "kubuntu",
+          "plasma"
+        ],
+        "tags_raw": "<22.04><kubuntu><kde><plasma>",
+        "tag_format": "angle",
+        "body_html_chars": 665,
+        "post_attributes_without_body": {
+          "Id": "1509657",
+          "PostTypeId": "1",
+          "CreationDate": "2024-04-05T23:10:59.993",
+          "Score": "1",
+          "ViewCount": "84",
+          "OwnerUserId": "217641",
+          "LastActivityDate": "2024-04-05T23:10:59.993",
+          "Title": "Kubuntu default cursor size does not works during boot",
+          "Tags": "<22.04><kubuntu><kde><plasma>",
+          "AnswerCount": "0",
+          "CommentCount": "0",
+          "ContentLicense": "CC BY-SA 4.0"
+        },
+        "as_posted_route": "posts_body_html",
+        "as_posted_measures": {
+          "raw": 504,
+          "code": 146,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.2896825396825397
+        },
+        "as_posted_share_rounded3": 0.29,
+        "history": {
+          "type_counts": {
+            "1": 1,
+            "2": 1,
+            "3": 1
+          },
+          "type_ids_present": [
+            1,
+            2,
+            3
+          ],
+          "type2_row_count": 1,
+          "type2_lowest_id": 6796809,
+          "type2_text_lowest": "In Kubuntu 22.04, I have cursor icon set called **Volantes Cursors** I succeeded to make it system's default cursor. i.e. it rendered before login in the SDDM. However, during login, I noticed for a while, it becomes smaller in size. The default size, I have chosen 32 px, for it.\r\n\r\nThe `/usr/share/icons/default/index.theme` settings are below:\r\n\r\n```config\r\n[Icon Theme]\r\nName=Volantes Cursors\r\nComment=design by varlesh\r\nInherits=volantes_cursors\r\nSize=32\r\nMinSize=32\r\nDialogDefault=32\r\nDesktopDefault=32\r\nToolbarDefault=32\r\n```\r\nWhat is the missing of these configurations that makes it rendered in size less than 32 px? ",
+          "has_type2": true,
+          "has_type5": false,
+          "has_type8": false,
+          "has_type24": false,
+          "body_revision_types_5_8": [],
+          "only_type2_body_revision": true,
+          "n_type5_rows": 0,
+          "n_type8_rows": 0,
+          "n_type24_rows": 0
+        },
+        "history_rows": [
+          {
+            "Id": "6796809",
+            "PostHistoryTypeId": "2",
+            "PostId": "1509657",
+            "RevisionGUID": "719e98a3-6827-4b07-9a23-ab2238811135",
+            "CreationDate": "2024-04-05T23:10:59.993",
+            "UserId": "217641",
+            "Text": "In Kubuntu 22.04, I have cursor icon set called **Volantes Cursors** I succeeded to make it system's default cursor. i.e. it rendered before login in the SDDM. However, during login, I noticed for a while, it becomes smaller in size. The default size, I have chosen 32 px, for it.\r\n\r\nThe `/usr/share/icons/default/index.theme` settings are below:\r\n\r\n```config\r\n[Icon Theme]\r\nName=Volantes Cursors\r\nComment=design by varlesh\r\nInherits=volantes_cursors\r\nSize=32\r\nMinSize=32\r\nDialogDefault=32\r\nDesktopDefault=32\r\nToolbarDefault=32\r\n```\r\nWhat is the missing of these configurations that makes it rendered in size less than 32 px? ",
+            "ContentLicense": "CC BY-SA 4.0"
+          },
+          {
+            "Id": "6796811",
+            "PostHistoryTypeId": "1",
+            "PostId": "1509657",
+            "RevisionGUID": "719e98a3-6827-4b07-9a23-ab2238811135",
+            "CreationDate": "2024-04-05T23:10:59.993",
+            "UserId": "217641",
+            "Text": "Kubuntu default cursor size does not works during boot",
+            "ContentLicense": "CC BY-SA 4.0"
+          },
+          {
+            "Id": "6796812",
+            "PostHistoryTypeId": "3",
+            "PostId": "1509657",
+            "RevisionGUID": "719e98a3-6827-4b07-9a23-ab2238811135",
+            "CreationDate": "2024-04-05T23:10:59.993",
+            "UserId": "217641",
+            "Text": "<22.04><kubuntu><kde><plasma>",
+            "ContentLicense": "CC BY-SA 4.0"
+          }
+        ],
+        "diagnostic_posts_body_html": {
+          "block_only": {
+            "raw": 504,
+            "code": 146,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.2896825396825397
+          },
+          "all_tags": {
+            "raw": 504,
+            "code": 146,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.2896825396825397
+          },
+          "no_boundary": {
+            "raw": 504,
+            "code": 146,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.2896825396825397
+          }
+        },
+        "diagnostic_rendered_type2_markdown": {
+          "block_only": {
+            "raw": 504,
+            "code": 146,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.2896825396825397
+          },
+          "all_tags": {
+            "raw": 504,
+            "code": 146,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.2896825396825397
+          },
+          "no_boundary": {
+            "raw": 504,
+            "code": 146,
+            "outside": 358,
+            "prose": 72,
+            "share": 0.2896825396825397
+          }
+        }
+      },
+      "deltas": {
+        "code": 0,
+        "raw": 0,
+        "outside": 0,
+        "prose": 0,
+        "share_observed_minus_expected": -0.0003174603174602719,
+        "share_rounded3_minus_expected": 0.0
+      },
+      "checks": {
+        "present_in_posts": true,
+        "post_type_1": true,
+        "protocol_eligible": true,
+        "utc_date_expected": true,
+        "weekday_label_expected": true,
+        "owner_expected": true,
+        "tags_expected": true,
+        "type2_row_present": true,
+        "only_type2_body_revision": true,
+        "route_selected_by_protocol": true,
+        "code_block_expected": true,
+        "raw_expected": true,
+        "outside_code_expected": true,
+        "prose_words_expected": true,
+        "share_rounded3_expected": true,
+        "raw_equals_code_plus_outside": true
+      },
+      "failed_checks": [],
+      "question_exact": true,
+      "route": "posts_body_html",
+      "route_selected_by_protocol": true
+    },
+    "1509701": {
+      "question_id": 1509701,
+      "expected": {
+        "expected_utc_date": "2024-04-06",
+        "expected_weekday_label": "weekend",
+        "expected_owner": 217641,
+        "expected_tags": [
+          "22.04",
+          "internet",
+          "kubuntu",
+          "network-manager",
+          "networking"
+        ],
+        "expected_measures": {
+          "code": 0,
+          "raw": 584,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        }
+      },
+      "observed": {
+        "question_id": 1509701,
+        "present_in_posts": true,
+        "PostTypeId": "1",
+        "CreationDate": "2024-04-06T17:08:00.087",
+        "epoch": 1712423280,
+        "UTC_date": "2024-04-06",
+        "weekday_label": "weekend",
+        "is_weekend": true,
+        "OwnerUserId": 217641,
+        "tags": [
+          "networking",
+          "22.04",
+          "kubuntu",
+          "network-manager",
+          "internet"
+        ],
+        "tags_sorted": [
+          "22.04",
+          "internet",
+          "kubuntu",
+          "network-manager",
+          "networking"
+        ],
+        "tags_raw": "<networking><22.04><kubuntu><network-manager><internet>",
+        "tag_format": "angle",
+        "body_html_chars": 816,
+        "post_attributes_without_body": {
+          "Id": "1509701",
+          "PostTypeId": "1",
+          "CreationDate": "2024-04-06T17:08:00.087",
+          "Score": "0",
+          "ViewCount": "162",
+          "OwnerUserId": "217641",
+          "LastActivityDate": "2024-04-06T17:08:00.087",
+          "Title": "Connecting to two different networks simultaneously using two network adapters to access Internet",
+          "Tags": "<networking><22.04><kubuntu><network-manager><internet>",
+          "AnswerCount": "0",
+          "CommentCount": "2",
+          "ContentLicense": "CC BY-SA 4.0"
+        },
+        "as_posted_route": "posts_body_html",
+        "as_posted_measures": {
+          "raw": 584,
+          "code": 0,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        },
+        "as_posted_share_rounded3": 0.0,
+        "history": {
+          "type_counts": {
+            "1": 1,
+            "2": 1,
+            "3": 1
+          },
+          "type_ids_present": [
+            1,
+            2,
+            3
+          ],
+          "type2_row_count": 1,
+          "type2_lowest_id": 6797262,
+          "type2_text_lowest": "#### Description\r\n1. I have two wifi adapters, each one is connected two a different network, while each network is connected to the Internet.\r\n2. The two networks have the same network mask and my computer has the same IP on each. i.e. `255.255.255.0` default gateway `192.168.1.1` IP `192.168.1.20`\r\n3. I use Kubuntu 22.04\r\n\r\n#### Requirement \r\nI need my computer to get Internet access via the two networks simultaneously. In other words, like happened in download managers apps, it could able to use multiple connections via the two networks at the same time.\r\n\r\n#### Question\r\nDoes it possible? To make the network manager to work as a router that utilize the multiple Internet connections simultaneously to get better download speed!\r\n",
+          "has_type2": true,
+          "has_type5": false,
+          "has_type8": false,
+          "has_type24": false,
+          "body_revision_types_5_8": [],
+          "only_type2_body_revision": true,
+          "n_type5_rows": 0,
+          "n_type8_rows": 0,
+          "n_type24_rows": 0
+        },
+        "history_rows": [
+          {
+            "Id": "6797262",
+            "PostHistoryTypeId": "2",
+            "PostId": "1509701",
+            "RevisionGUID": "3893ce7f-dcb2-45a5-9144-80305f98f4f3",
+            "CreationDate": "2024-04-06T17:08:00.087",
+            "UserId": "217641",
+            "Text": "#### Description\r\n1. I have two wifi adapters, each one is connected two a different network, while each network is connected to the Internet.\r\n2. The two networks have the same network mask and my computer has the same IP on each. i.e. `255.255.255.0` default gateway `192.168.1.1` IP `192.168.1.20`\r\n3. I use Kubuntu 22.04\r\n\r\n#### Requirement \r\nI need my computer to get Internet access via the two networks simultaneously. In other words, like happened in download managers apps, it could able to use multiple connections via the two networks at the same time.\r\n\r\n#### Question\r\nDoes it possible? To make the network manager to work as a router that utilize the multiple Internet connections simultaneously to get better download speed!\r\n",
+            "ContentLicense": "CC BY-SA 4.0"
+          },
+          {
+            "Id": "6797264",
+            "PostHistoryTypeId": "1",
+            "PostId": "1509701",
+            "RevisionGUID": "3893ce7f-dcb2-45a5-9144-80305f98f4f3",
+            "CreationDate": "2024-04-06T17:08:00.087",
+            "UserId": "217641",
+            "Text": "Connecting to two different networks simultaneously using two network adapters to access Internet",
+            "ContentLicense": "CC BY-SA 4.0"
+          },
+          {
+            "Id": "6797265",
+            "PostHistoryTypeId": "3",
+            "PostId": "1509701",
+            "RevisionGUID": "3893ce7f-dcb2-45a5-9144-80305f98f4f3",
+            "CreationDate": "2024-04-06T17:08:00.087",
+            "UserId": "217641",
+            "Text": "<networking><22.04><kubuntu><network-manager><internet>",
+            "ContentLicense": "CC BY-SA 4.0"
+          }
+        ],
+        "diagnostic_posts_body_html": {
+          "block_only": {
+            "raw": 584,
+            "code": 0,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0
+          },
+          "all_tags": {
+            "raw": 584,
+            "code": 0,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0
+          },
+          "no_boundary": {
+            "raw": 584,
+            "code": 0,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0
+          }
+        },
+        "diagnostic_rendered_type2_markdown": {
+          "block_only": {
+            "raw": 584,
+            "code": 0,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0
+          },
+          "all_tags": {
+            "raw": 584,
+            "code": 0,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0
+          },
+          "no_boundary": {
+            "raw": 584,
+            "code": 0,
+            "outside": 584,
+            "prose": 114,
+            "share": 0.0
+          }
+        }
+      },
+      "deltas": {
+        "code": 0,
+        "raw": 0,
+        "outside": 0,
+        "prose": 0,
+        "share_observed_minus_expected": 0.0,
+        "share_rounded3_minus_expected": 0.0
+      },
+      "checks": {
+        "present_in_posts": true,
+        "post_type_1": true,
+        "protocol_eligible": true,
+        "utc_date_expected": true,
+        "weekday_label_expected": true,
+        "owner_expected": true,
+        "tags_expected": true,
+        "type2_row_present": true,
+        "only_type2_body_revision": true,
+        "route_selected_by_protocol": true,
+        "code_block_expected": true,
+        "raw_expected": true,
+        "outside_code_expected": true,
+        "prose_words_expected": true,
+        "share_rounded3_expected": true,
+        "raw_equals_code_plus_outside": true
+      },
+      "failed_checks": [],
+      "question_exact": true,
+      "route": "posts_body_html",
+      "route_selected_by_protocol": true
+    }
+  },
+  "diagnostic_alternative_conventions": {
+    "1509657": {
+      "posts_body_html": {
+        "block_only": {
+          "raw": 504,
+          "code": 146,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.2896825396825397
+        },
+        "all_tags": {
+          "raw": 504,
+          "code": 146,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.2896825396825397
+        },
+        "no_boundary": {
+          "raw": 504,
+          "code": 146,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.2896825396825397
+        }
+      },
+      "rendered_type2_markdown": {
+        "block_only": {
+          "raw": 504,
+          "code": 146,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.2896825396825397
+        },
+        "all_tags": {
+          "raw": 504,
+          "code": 146,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.2896825396825397
+        },
+        "no_boundary": {
+          "raw": 504,
+          "code": 146,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.2896825396825397
+        }
+      }
+    },
+    "1509701": {
+      "posts_body_html": {
+        "block_only": {
+          "raw": 584,
+          "code": 0,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        },
+        "all_tags": {
+          "raw": 584,
+          "code": 0,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        },
+        "no_boundary": {
+          "raw": 584,
+          "code": 0,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        }
+      },
+      "rendered_type2_markdown": {
+        "block_only": {
+          "raw": 584,
+          "code": 0,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        },
+        "all_tags": {
+          "raw": 584,
+          "code": 0,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        },
+        "no_boundary": {
+          "raw": 584,
+          "code": 0,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        }
+      }
+    }
+  },
+  "diagnostic_alternative_conventions_available_for_both_sources": true,
+  "expected_summary": {
+    "1509657": {
+      "utc_date": "2024-04-05",
+      "weekday_label": "weekday",
+      "owner": 217641,
+      "tags": [
+        "22.04",
+        "kde",
+        "kubuntu",
+        "plasma"
+      ],
+      "measures": {
+        "code": 146,
+        "raw": 504,
+        "outside": 358,
+        "prose": 72,
+        "share": 0.29
+      }
+    },
+    "1509701": {
+      "utc_date": "2024-04-06",
+      "weekday_label": "weekend",
+      "owner": 217641,
+      "tags": [
+        "22.04",
+        "internet",
+        "kubuntu",
+        "network-manager",
+        "networking"
+      ],
+      "measures": {
+        "code": 0,
+        "raw": 584,
+        "outside": 584,
+        "prose": 114,
+        "share": 0.0
+      }
+    }
+  }
+}

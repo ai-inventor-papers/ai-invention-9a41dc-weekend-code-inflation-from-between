@@ -1,0 +1,182 @@
+{
+  "experiment_id": "gen_plan_experiment_3_idx3",
+  "convention": "block_only",
+  "seed": 20261229,
+  "audit_seed": 20261229,
+  "draws": 10000,
+  "close_window_seconds": 1209600,
+  "audit": {
+    "n": 200,
+    "min_agree": 190,
+    "tol_code": 2,
+    "tol_raw": 2,
+    "tol_prose": 1
+  },
+  "thresholds": {
+    "raw_code_outside_chars": 20.0,
+    "prose_words": 5.0,
+    "code_share": 0.02,
+    "min_strata_each": 300,
+    "max_share_half_width": 0.02,
+    "max_pooled_chars_half_width": 20.0
+  },
+  "pinned_archive": {
+    "item": "stackexchange_20260930",
+    "file": "askubuntu.com.7z",
+    "size": 1150048747,
+    "sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+    "mtime": "1791750892",
+    "snapshot_epoch": 1712475834,
+    "snapshot_utc": "2024-04-07T07:43:54Z",
+    "metadata_name": "stackexchange_20260930/askubuntu.com.7z"
+  },
+  "expected_question_count": 408150,
+  "reported_strict_count": 408157,
+  "artificial_post_ids": [
+    1000000001,
+    1000000010
+  ],
+  "day_start_epoch": 1712448000,
+  "next_day_start_epoch": 1712534400,
+  "calibration_expected": {
+    "1509657": {
+      "expected_utc_date": "2024-04-05",
+      "expected_is_weekend": false,
+      "expected_owner": 217641,
+      "expected_tags": [
+        "22.04",
+        "kde",
+        "kubuntu",
+        "plasma"
+      ],
+      "expected": {
+        "code": 146,
+        "raw": 504,
+        "outside": 358,
+        "prose": 72,
+        "share": 0.29
+      }
+    },
+    "1509701": {
+      "expected_utc_date": "2024-04-06",
+      "expected_is_weekend": true,
+      "expected_owner": 217641,
+      "expected_tags": [
+        "22.04",
+        "internet",
+        "kubuntu",
+        "network-manager",
+        "networking"
+      ],
+      "expected": {
+        "code": 0,
+        "raw": 584,
+        "outside": 584,
+        "prose": 114,
+        "share": 0.0
+      }
+    }
+  },
+  "protocol": {
+    "release_item": "stackexchange_20260930",
+    "archive_basename": "askubuntu.com.7z",
+    "archive_size": 1150048747,
+    "archive_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+    "archive_mtime": "1791750892",
+    "question_filter": "PostTypeId=1 and epoch(CreationDate) < 1712475834, artificial Ids 1000000001 and 1000000010 excluded",
+    "weekend_definition": "UTC Saturday or Sunday vs Monday-Friday",
+    "convention": "block_only",
+    "cutoff_epoch": 1712475834,
+    "day_start_epoch": 1712448000,
+    "next_day_start_epoch": 1712534400,
+    "required_question_count": 408150,
+    "reported_strict_count": 408157,
+    "artificial_post_ids": [
+      1000000001,
+      1000000010
+    ],
+    "calibration": {
+      "1509657": {
+        "expected_utc_date": "2024-04-05",
+        "expected_is_weekend": false,
+        "expected_owner": 217641,
+        "expected_tags": [
+          "22.04",
+          "kde",
+          "kubuntu",
+          "plasma"
+        ],
+        "expected": {
+          "code": 146,
+          "raw": 504,
+          "outside": 358,
+          "prose": 72,
+          "share": 0.29
+        }
+      },
+      "1509701": {
+        "expected_utc_date": "2024-04-06",
+        "expected_is_weekend": true,
+        "expected_owner": 217641,
+        "expected_tags": [
+          "22.04",
+          "internet",
+          "kubuntu",
+          "network-manager",
+          "networking"
+        ],
+        "expected": {
+          "code": 0,
+          "raw": 584,
+          "outside": 584,
+          "prose": 114,
+          "share": 0.0
+        }
+      }
+    },
+    "audit": {
+      "seed": 20261229,
+      "n": 200,
+      "min_agree": 190,
+      "tol_code": 2,
+      "tol_raw": 2,
+      "tol_prose": 1
+    },
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 20261229,
+      "close_window_seconds": 1209600,
+      "run": false
+    },
+    "thresholds": {
+      "raw_code_outside_chars": 20.0,
+      "prose_words": 5.0,
+      "code_share": 0.02,
+      "min_strata_each": 300,
+      "max_share_half_width": 0.02,
+      "max_pooled_chars_half_width": 20.0
+    }
+  },
+  "python": "3.12.14",
+  "numpy": "2.6.0",
+  "markdown_version": "3.11.5",
+  "environment": {
+    "python": "3.12.14",
+    "python_full": "3.12.14",
+    "numpy": "2.6.0",
+    "markdown": "3.11.5",
+    "lxml": "6.2.1",
+    "py7zr": "1.1.5",
+    "requests": "2.34.2",
+    "loguru": "0.8.0"
+  },
+  "pinned_versions": {
+    "numpy": "2.6.0",
+    "markdown": "3.11.5"
+  },
+  "settings_hashes": {
+    "protocol": "5ec05073e234912c99142ece283cf00dbdce474bdc71f7f6c586fecb010fcbea",
+    "audit": "fb161b44570de3f9a30fecda7bcf6366702b0a1f48f28d226e7e540c66301c9d"
+  },
+  "settings_sha256": "93fb11bc1d663291759c1e697c97dabc69201eafa28e678df1e4d9ec80390e48"
+}

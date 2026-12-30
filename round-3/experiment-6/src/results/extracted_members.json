@@ -1,0 +1,152 @@
+{
+  "archive": {
+    "path": "scratch/download/askubuntu.com.7z (deleted after extraction verification)",
+    "size": 1150048747,
+    "sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+    "sha256": "b4b09bbb780b04dfcb2a7938a09c5108126b83afcc84f439454b6ee8e62d7ff6",
+    "deleted_after_verification": true
+  },
+  "members": [
+    {
+      "filename": "Badges.xml",
+      "uncompressed": 251758531,
+      "compressed": 150802072,
+      "is_directory": false,
+      "creationtime": "2026-10-06 13:57:37.177378+00:00"
+    },
+    {
+      "filename": "Comments.xml",
+      "uncompressed": 498134904,
+      "compressed": null,
+      "is_directory": false,
+      "creationtime": "2026-10-06 13:57:33.022599+00:00"
+    },
+    {
+      "filename": "PostHistory.xml",
+      "uncompressed": 3047129812,
+      "compressed": 516417191,
+      "is_directory": false,
+      "creationtime": "2026-10-06 13:56:51.181260+00:00"
+    },
+    {
+      "filename": "PostLinks.xml",
+      "uncompressed": 26579962,
+      "compressed": 4515538,
+      "is_directory": false,
+      "creationtime": "2026-10-06 13:57:26.278904+00:00"
+    },
+    {
+      "filename": "Posts.xml",
+      "uncompressed": 1464654738,
+      "compressed": 319917783,
+      "is_directory": false,
+      "creationtime": "2026-10-06 13:57:23.041591+00:00"
+    },
+    {
+      "filename": "Tags.xml",
+      "uncompressed": 272459,
+      "compressed": 117399185,
+      "is_directory": false,
+      "creationtime": "2026-10-06 13:57:51.296451+00:00"
+    },
+    {
+      "filename": "Users.xml",
+      "uncompressed": 617131330,
+      "compressed": null,
+      "is_directory": false,
+      "creationtime": "2026-10-06 13:57:50.864892+00:00"
+    },
+    {
+      "filename": "Votes.xml",
+      "uncompressed": 490578252,
+      "compressed": 40968326,
+      "is_directory": false,
+      "creationtime": "2026-10-06 13:57:43.481593+00:00"
+    },
+    {
+      "filename": "license.txt",
+      "uncompressed": 1782,
+      "compressed": 1782,
+      "is_directory": false,
+      "creationtime": "2024-08-28 20:04:41.817646+00:00"
+    },
+    {
+      "filename": "sede-and-data-dump-schema.md",
+      "uncompressed": 26439,
+      "compressed": 26439,
+      "is_directory": false,
+      "creationtime": "2025-09-30 18:36:08.039635+00:00"
+    }
+  ],
+  "members_total": 10,
+  "target_members": {
+    "Posts.xml": "Posts.xml",
+    "PostHistory.xml": "PostHistory.xml"
+  },
+  "listing_uncompressed": {
+    "Posts.xml": 1464654738,
+    "PostHistory.xml": 3047129812
+  },
+  "extracted": {
+    "Posts.xml": {
+      "member": "Posts.xml",
+      "size": 1464654738,
+      "listing_uncompressed": 1464654738,
+      "size_matches_listing": true,
+      "sha256": "02a7e2bfaafc07d329e5e1b0f081632c4bca3031654f022b4881569af3541247",
+      "path": "data/extracted/Posts.xml.parts",
+      "storage": "row_aligned_xml_parts",
+      "parts_dir": "data/extracted/Posts.xml.parts",
+      "parts_count": 15,
+      "max_part_size_bytes": 99614406
+    },
+    "PostHistory.xml": {
+      "member": "PostHistory.xml",
+      "size": 3047129812,
+      "listing_uncompressed": 3047129812,
+      "size_matches_listing": true,
+      "sha256": "b2abadad975946c482b77ac522e557c9490227ae98f35bd5aedf4cbe71c58af5",
+      "path": "data/extracted/PostHistory.xml.parts",
+      "storage": "row_aligned_xml_parts",
+      "parts_dir": "data/extracted/PostHistory.xml.parts",
+      "parts_count": 31,
+      "max_part_size_bytes": 99614703
+    }
+  },
+  "extracted_dir": "data/extracted",
+  "sizes_match_listing": true,
+  "extract_ok": true,
+  "cleanup": {
+    "archive_path": "scratch/download/askubuntu.com.7z",
+    "archive_deleted_after_verification": true,
+    "download_parts_deleted": 549,
+    "download_parts_bytes_deleted": 1150048747,
+    "archive_bytes_deleted": 1150048747
+  },
+  "extraction_method": "py7zr_batch",
+  "elapsed_s": 65.98,
+  "xml_split_parts": {
+    "Posts.xml": {
+      "source_original_size": 1464654738,
+      "source_original_sha256": "02a7e2bfaafc07d329e5e1b0f081632c4bca3031654f022b4881569af3541247",
+      "parts_dir": "data/extracted/Posts.xml.parts",
+      "parts_count": 15,
+      "total_part_bytes": 1464659036,
+      "max_part_size_bytes": 99614406,
+      "manifest": "results/xml_split_parts.json"
+    },
+    "PostHistory.xml": {
+      "source_original_size": 3047129812,
+      "source_original_sha256": "b2abadad975946c482b77ac522e557c9490227ae98f35bd5aedf4cbe71c58af5",
+      "parts_dir": "data/extracted/PostHistory.xml.parts",
+      "parts_count": 31,
+      "total_part_bytes": 3047139382,
+      "max_part_size_bytes": 99614703,
+      "manifest": "results/xml_split_parts.json"
+    }
+  },
+  "split_applied_after_original_extraction_run": true,
+  "split_applied_at_utc": "2026-12-29T23:57:39Z",
+  "split_elapsed_s": 37.0,
+  "split_elapsed_s_note": "Measured separately in this workspace after the original full extraction run (shell SECONDS=37); not included in elapsed_s, which records the original full run extraction phase."
+}

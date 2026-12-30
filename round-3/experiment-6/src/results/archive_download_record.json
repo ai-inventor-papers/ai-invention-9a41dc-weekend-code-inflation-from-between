@@ -1,0 +1,47 @@
+{
+  "metadata_ok": true,
+  "download_attempted": true,
+  "identifier": "stackexchange_20260930",
+  "name": "stackexchange_20260930/askubuntu.com.7z",
+  "expected_size": 1150048747,
+  "expected_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+  "expected_mtime": "1791750892",
+  "size": 1150048747,
+  "size_matches_expected": true,
+  "downloaded_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+  "downloaded_sha256": "b4b09bbb780b04dfcb2a7938a09c5108126b83afcc84f439454b6ee8e62d7ff6",
+  "sha1_matches_expected": true,
+  "download_ok": true,
+  "download_phases": [
+    {
+      "chunks_total": 549,
+      "chunks_resumed": 0,
+      "chunks_downloaded": 549,
+      "download_elapsed_s": 1039.32,
+      "download_attempts_total": 549,
+      "failures": [],
+      "complete": true
+    }
+  ],
+  "download_attempts": [
+    {
+      "chunks_total": 549,
+      "chunks_resumed": 0,
+      "chunks_downloaded": 549,
+      "download_elapsed_s": 1039.32,
+      "download_attempts_total": 549,
+      "failures": [],
+      "complete": true
+    }
+  ],
+  "error": null,
+  "archive_path": "scratch/download/askubuntu.com.7z",
+  "download_urls": [
+    "https://ia803200.us.archive.org/35/items/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z",
+    "https://ia903200.us.archive.org/35/items/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z",
+    "https://archive.org/download/stackexchange_20260930/stackexchange_20260930/askubuntu.com.7z?download=1"
+  ],
+  "recorded_sha1": "9180981127c1df58b1380ed3b110550ee320f522",
+  "recorded_sha256": "b4b09bbb780b04dfcb2a7938a09c5108126b83afcc84f439454b6ee8e62d7ff6",
+  "recorded_size": 1150048747
+}
