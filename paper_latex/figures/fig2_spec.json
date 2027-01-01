@@ -1,0 +1,33 @@
+{
+  "type": "dot_rows",
+  "xlabel": "Weekend minus weekday median difference",
+  "aspect": "16:9",
+  "xlim": [-12, 4],
+  "error_label": "bars: 95% bootstrap percentile intervals (10,000 draws)",
+  "categories": [
+    "Visible characters",
+    "Outside-code characters",
+    "Code-block characters",
+    "Prose words",
+    "Code share (\u00d7100)"
+  ],
+  "color_map": {
+    "April 2024": "#949494",
+    "September 2026": "#949494"
+  },
+  "highlight": ["April 2024"],
+  "series": [
+    {
+      "label": "April 2024",
+      "marker": "o",
+      "values": [-6, -2, 0, 0, 0],
+      "errors": [3, 2, 0, 1, 0]
+    },
+    {
+      "label": "September 2026",
+      "marker": "s",
+      "values": [-5, -2, 0, 0, 0],
+      "errors": [2, 2, 0, 1, 0]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Weekend code inflation from between-asker composition
+# The weekend question-length difference on Ask Ubuntu is too small to matter
 
 <div align="center">
 
@@ -13,7 +13,7 @@
 
 </div>
 
-> **Hypothesis** — Among Ask Ubuntu data dump releases published after 2024-04-07, a release restricted to questions created before 1712475834 contains exactly 408,150 eligible questions and both calibration questions reproduce the expected measures; if such a release exists, the protocol contrast on it decides whether weekend questions are longer and more code-heavy.
+> **TL;DR** — Online question-and-answer sites receive millions of posts, and weekend traffic may come from different users than weekday traffic. Whether weekend questions are longer or shorter has not been measured against a threshold for meaningful size. We compared the median visible-character length of over four hundred thousand Ask Ubuntu questions posted on weekdays and weekends, in two archive releases, with bootstrap resampling. The weekend median was five to six characters below the weekday median in both releases, with intervals excluding zero but far below a pre-set twenty-character threshold. Within same-account, same-tag pairs pooling all shared tags, the difference was one to two characters in the opposite direction, with intervals spanning zero. Both releases failed a pre-registered count check, so these comparisons are exploratory. The weekend-weekday gap in question length is statistically detectable but too small to represent a meaningful shift.
 
 <details>
 <summary>Full hypothesis</summary>
@@ -21,6 +21,8 @@
 Among Ask Ubuntu data dump releases published after 2024-04-07, a release restricted to questions created before 1712475834 contains exactly 408,150 eligible questions and both calibration questions reproduce the expected measures; if such a release exists, the protocol contrast on it decides whether weekend questions are longer and more code-heavy. If every release slice is above 408,150, no released dump can satisfy the requested count-and-date conjunction and the nearest slice is 408,157.
 
 </details>
+
+[![Download PDF](https://img.shields.io/badge/Download-PDF-red)](https://cdn.jsdelivr.net/gh/ai-inventor-papers/ai-invention-9a41dc-weekend-code-inflation-from-between@main/paper.pdf) [![LaTeX Source](https://img.shields.io/badge/LaTeX-Source-orange)](https://github.com/ai-inventor-papers/ai-invention-9a41dc-weekend-code-inflation-from-between/tree/main/paper_latex)
 
 This repository contains all **7 artifacts** produced across **2 rounds** of an autonomous AI research run — round by round, exactly in the order they were invented.
 
@@ -65,7 +67,8 @@ artifact has its own folder with source code and a self-contained demo:
 │   ├── experiment-4/
 │   ├── experiment-5/
 │   └── experiment-6/
-├── tools/                           # Helper scripts that the artifacts' code runs
+├── paper.pdf                        # Research paper
+├── paper_latex/                     # LaTeX source files
 ├── chat/                            # Every prompt, response and tool call, per module
 ├── workflow.svg                     # Artifact dependency diagram (this page's header)
 └── README.md

@@ -1,0 +1,35 @@
+{
+  "type": "dot_rows",
+  "title": "Pooled gap reverses within account-tag strata",
+  "xlabel": "Weekend minus weekday difference (visible characters)",
+  "color_map": {
+    "Pooled": "#949494",
+    "Account-tag strata": "#0173B2"
+  },
+  "highlight": [
+    "Account-tag strata"
+  ],
+  "error_label": "95% bootstrap interval",
+  "categories": [
+    "April 2024\nPooled (414 k questions)",
+    "Account-tag strata (24 084)",
+    "September 2026\nPooled (408 k questions)",
+    "Account-tag strata (23 686)"
+  ],
+  "series": [
+    {
+      "label": "Pooled",
+      "marker": "o",
+      "values": [-6, null, -5, null],
+      "errors": [3, null, 3, null]
+    },
+    {
+      "label": "Account-tag strata",
+      "marker": "o",
+      "values": [null, 1, null, 1.5],
+      "errors": [null, 5.5, null, 5]
+    }
+  ],
+  "xlim": [-25, 25],
+  "aspect": "16:9"
+}
